@@ -204,8 +204,9 @@ def test_current_payload_does_not_leak_into_forecasts(tmp_path):
 
 
 @pytest.mark.slurm
+@pytest.mark.parametrize("scope", ["pooled", "vehicle"])
 def test_context_checkpoint_preserves_normalizers_and_exact_optimizer_rng_resume(
-    tmp_path, monkeypatch
+    tmp_path, monkeypatch, scope
 ):
     import lightning.pytorch as pl
 
@@ -227,10 +228,11 @@ def test_context_checkpoint_preserves_normalizers_and_exact_optimizer_rng_resume
             default_root_dir=tmp_path / name,
         )
 
-    full = context_model(dm, dropout=0.2)
+    options = dict(schema_version=3 if scope == "vehicle" else 2, timing_scope=scope)
+    full = context_model(dm, dropout=0.2, **options)
     full_trainer = trainer("full", 2)
     full_trainer.fit(full, datamodule=dm)
-    first = context_model(dm, dropout=0.2)
+    first = context_model(dm, dropout=0.2, **options)
     first_trainer = trainer("first", 1)
     first_trainer.fit(first, datamodule=dm)
     path = tmp_path / "context.ckpt"
@@ -241,6 +243,7 @@ def test_context_checkpoint_preserves_normalizers_and_exact_optimizer_rng_resume
         raise AssertionError("loaded checkpoint tried to refit normalizers")
 
     monkeypatch.setattr(context, "fit_timing_statistics", no_refit)
+    monkeypatch.setattr(context, "fit_vehicle_timing_statistics", no_refit)
     loaded.prepare_from_datamodule(dm)
     torch.testing.assert_close(
         loaded.timing_statistics, first.timing_statistics, rtol=0, atol=0

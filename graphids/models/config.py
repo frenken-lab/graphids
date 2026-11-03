@@ -28,7 +28,8 @@ class EventGraphMambaConfig(BaseModel):
     max_graph_tokens: int = Field(default=defaults.MAX_GRAPH_TOKENS, ge=1)
     use_id_gap: bool = True
     timing_min_support: int = Field(default=32, ge=1)
-    schema_version: Literal[1, 2] = 2
+    timing_scope: Literal["pooled", "vehicle"] = "pooled"
+    schema_version: Literal[1, 2, 3] = 2
 
     @model_validator(mode="before")
     @classmethod
@@ -55,9 +56,13 @@ class EventGraphMambaConfig(BaseModel):
 
     @model_validator(mode="after")
     def validate_feature_schema(self):
-        if self.use_id_gap != (self.schema_version == 2):
+        if self.use_id_gap != (self.schema_version >= 2):
             raise ValueError(
-                "per-ID gap requires model schema_version=2; legacy baseline uses schema_version=1"
+                "per-ID gap requires model schema_version=2 or 3; legacy baseline uses schema_version=1"
+            )
+        if (self.timing_scope == "vehicle") != (self.schema_version == 3):
+            raise ValueError(
+                "vehicle timing_scope requires model schema_version=3; pooled scope uses schema 1 or 2"
             )
         return self
 

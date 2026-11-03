@@ -12,6 +12,22 @@ for the one-stream baseline. This is one seed and a source-validation comparison
 weak attack-family coverage and independent operating-point evaluation remain open.
 Snapshot weights and calibration use a separate architecture and cannot load here.
 
+## Experiment status — November 3, 2026
+
+Retain pooled normalization and the selected checkpoint. The fresh paired control
+reached aggregate AP **0.947571**, versus **0.925308** with vehicle-scoped timing;
+scoped timing remains experimental. Fresh pooled non-DoS AP is **0.596181**,
+versus **0.598165** for the historical selected checkpoint, so the aggregate
+increase does not establish broader attack coverage.
+
+Pooled seeds **43/44** are submitted. Both **200-test CUDA gates** passed; fits
+**8290196/8290199** remain queued for scheduler priority, with comparison
+**8290269** dependent on their completeness reports. The source audit and full
+historical-winner report are complete, and the final CPU suite passed **179 tests**.
+Independent confirmation/calibration captures and trusted incident intervals
+remain unavailable. The [dated status note](../empirical-notes/2026-11-03-pooled-repeatability.md)
+records job IDs, evidence, subgroup results and reproduction commands.
+
 ## Selected per-ID timing gap
 
 The model and `can_event` representation default to schema 2.
@@ -32,6 +48,27 @@ table and a false support indicator. `timing_min_support` defaults to 32 sampled
 pairs. Fitted tables are checkpoint buffers, validated on load and never refitted
 from evaluation traffic. The legacy unused bus-normalizer row remains in the
 buffer to preserve selected-checkpoint identity.
+
+The separate opt-in preset
+`configs/experiments/graph_mamba_events_vehicle_scope_source.yml` uses model
+schema 3 and `timing_scope: vehicle`, with the same representation schema 2,
+51 observation fields and 35-field header. It fits separate normalizer tables
+only from each vehicle's verified-normal training queries. A known vehicle's
+unsupported IDs use that vehicle's pooled same-ID-gap distribution with false
+ID support. Vehicles without an approved fitted profile use the original
+source-pooled lookup, including its per-ID support and fallback rules. Explicit,
+nonempty `batch.vehicle` metadata is required; it selects statistics and is never
+concatenated to learned observations or embedded. Stream state binds the vehicle
+so a continuation cannot silently switch normalizers.
+
+The schema-3 checkpoint stores a canonical UTF-8 vehicle vocabulary, namespaced
+29-bit ID keys, per-ID tables and per-vehicle fallback tables as persistent
+buffers. The input contract binds the vocabulary digest and normalization scope;
+loading validates shapes, ordering, keys and finite positive scales. Evaluation
+and resume load these buffers without refitting. Schema 1/2 checkpoints retain
+their original pooled path; cross-schema resume is rejected. Scoped fits start
+fresh, and neither a loaded pooled checkpoint nor query observations implicitly
+create an approved vehicle profile. The selected default remains schema 2.
 
 The active preset uses one stream, unweighted BCE, a joint payload objective,
 25 epochs, 16,384-event chunks and a 65,536-event optimizer window.
@@ -118,6 +155,30 @@ current byte positions have observed training transition contexts. Even these
 observed contexts retain marginal smoothing. Per-frame byte counts, scores and
 masks are saved with the control predictions; `payload-profile-*.npz` preserves
 the sparse integer training tables, with hashes and fit exposure in the report.
+
+`python -m scripts.event_score_diagnostics --controls PAYLOAD_CONTROL_ROOT
+--output NEW_DIRECTORY` diagnoses those frozen artifacts inside a CPU allocation.
+It verifies report/profile/score hashes, reproduces the native local-gap scores,
+and requires the source-training pooled fit to match every scored per-ID table
+in the selected checkpoint exactly. Unscored bus/fallback rows allow at most eight
+float64 ULP of rounding, recorded separately; predictions retain the checkpoint
+buffers. Four diagnostic controls vary table scope (vehicle-local or
+pooled) and inference-time clipping on the identical intersection of supported
+preceding-ID rows. Fitted scales, log medians and IQRs remain fixed, including
+their original training clip; the unclipped controls remove only the evaluation
+transform's upper clamp. The classifier is compared on the same rows. Unknown
+labels remain excluded from metrics; unsupported attack frames remain misses in
+budgeted recall. These thresholds are fitted for diagnostics only.
+
+For each payload budget, the report attributes the entire excluded boundary tie
+to recording/vehicle/ID groups and shows the normal FP count that including that
+tie would cause. Byte-level examples reproduce the score from frozen marginal
+and pair counts. Per-ID training versus normal-validation score quantiles help
+identify scale differences and training-coverage gaps; the training quantiles
+are in-sample and cannot calibrate future errors. `report.json` preserves all
+attributions, common/native support, signed positive-gap summaries and provenance.
+`timing-*.npz` retains full timing scores and masks in physical row order. No
+diagnostic arm changes checkpoint selection or the production input contract.
 
 The no-elapsed, normalized-bus, payload delta/XOR and graph-age paths and the
 weighting/interleaving/classification-only generators have been retired. Their

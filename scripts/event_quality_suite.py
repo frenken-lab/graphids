@@ -192,10 +192,15 @@ def prepare(root, preset, *, seed=42):
     persist(manifest, raw)
     base["config"]["data"]["manifest_path"] = str(manifest)
     cfg = deepcopy(base)
-    cfg["experiment_name"] = f"event_id_gap_seed{seed}"
+    timing_scope = cfg["config"]["model"].get("timing_scope", "pooled")
+    cfg["experiment_name"] = (
+        f"event_id_gap_{timing_scope}_seed{seed}"
+        if timing_scope == "vehicle"
+        else f"event_id_gap_seed{seed}"
+    )
     cfg["seed"] = seed
     cfg["config"]["model"].update(
-        schema_version=2,
+        schema_version=3 if timing_scope == "vehicle" else 2,
         use_id_gap=True,
         positive_weight=1.0,
         payload_weight=1.0,
@@ -309,7 +314,8 @@ def prepare(root, preset, *, seed=42):
         expected_prediction_bytes=prediction_bytes,
         free_bytes_at_preparation=free,
         free_inodes_at_preparation=stat.f_favail,
-        candidate="per-ID timing gap, ordinary BCE, one stream, joint payload objective",
+        candidate=f"{timing_scope} per-ID timing gap, ordinary BCE, one stream, joint payload objective",
+        timing_scope=timing_scope,
         interpretation="Exploratory source validation; no target access or threshold fitting",
     )
     persist(root / "suite.json", suite)

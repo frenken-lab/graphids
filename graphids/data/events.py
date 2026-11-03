@@ -198,6 +198,7 @@ class CANEventBatch(_TensorFields):
     routing: EventRouting | None = None
     host_timestamps: tuple[float, ...] = ()
     context: EventLocalContext | None = None
+    vehicle: str = ""  # provenance only; selects schema-3 normalizer, never encoded
 
     def slice(self, start, stop):
         if not 0 <= start < stop <= len(self.ids):
@@ -270,6 +271,7 @@ class EventRecording:
             rec.payload_length_verified,
             tuple(arrays["ids"][start:stop].tolist()),
             stop == self.count,
+            vehicle=rec.vehicle,
         )
         batch.host_timestamps = tuple(physical.tolist())
         batch.routing = prepare_routing(

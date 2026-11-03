@@ -141,6 +141,7 @@ def serial_scan(model, batches, states=None, *, detach=False):
                 ids,
                 learn(nodes),
                 learn(h[0, -1]),
+                batch.vehicle if model.hparams.timing_scope == "vehicle" else "",
             )
         )
         outputs.append(output)

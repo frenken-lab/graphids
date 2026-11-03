@@ -109,7 +109,10 @@ def build_model(cfg: RunPayload, data: Any) -> Any:
     # Custom class-path models may omit this event-data preparation hook.
     prepare = getattr(model, "prepare_from_datamodule", None)
     if prepare is not None:
-        prepare(data)
+        if cfg.ckpt_path and cfg.model.get("type") == "event_graph_mamba":
+            prepare(data, fit_normalizers=False)
+        else:
+            prepare(data)
     _compile_model_if_requested(model, cfg.compile)
     return model
 

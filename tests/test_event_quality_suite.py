@@ -92,8 +92,10 @@ def test_cohort_is_source_only_and_reserved_targets_are_never_opened(tmp_path):
     }
 
 
-def prepared_suite(tmp_path, monkeypatch):
+def prepared_suite(tmp_path, monkeypatch, *, scope="pooled"):
     base = source_fixture(tmp_path)
+    if scope == "vehicle":
+        base["config"]["model"].update(schema_version=3, timing_scope="vehicle")
     preset = tmp_path / "base.yml"
     preset.write_text(yaml.safe_dump(base))
     repo = tmp_path / "repo"
@@ -122,6 +124,19 @@ def prepared_suite(tmp_path, monkeypatch):
     root = tmp_path / "suite"
     suite = quality.prepare(root, preset, seed=43)
     return root, suite, repo
+
+
+def test_vehicle_scope_preparation_preserves_explicit_model_identity(
+    tmp_path, monkeypatch
+):
+    root, suite, _ = prepared_suite(tmp_path, monkeypatch, scope="vehicle")
+    cfg = yaml.safe_load(Path(suite["training_jobs"][0]["config"]).read_text())
+    assert cfg["config"]["model"]["schema_version"] == 3
+    assert cfg["config"]["model"]["timing_scope"] == "vehicle"
+    assert cfg["representation_cfg"]["schema_version"] == 2
+    assert cfg["config"]["data"]["representation_cfg"]["schema_version"] == 2
+    assert suite["timing_scope"] == "vehicle"
+    quality.verify(root)
 
 
 def test_preparation_keeps_only_selected_candidate_and_freezes_dirty_source(

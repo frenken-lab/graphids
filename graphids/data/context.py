@@ -65,3 +65,35 @@ def fit_timing_statistics(recordings, *, min_support=32):
     return np.asarray(supported, dtype=np.int64), np.asarray(
         statistics, dtype=np.float64
     )
+
+
+def fit_vehicle_timing_statistics(recordings, *, min_support=32):
+    """Vehicle-local ID tables and same-vehicle pooled-gap fallback, TRAIN only.
+
+    The numeric namespace is a sorted vehicle ordinal plus the lossless 29-bit
+    CAN ID. Vehicle names select statistics and never become learned features.
+    """
+    groups = {}
+    for events in recordings:
+        rec = events.recording
+        if rec.role == "train_query" and rec.verified_normal:
+            if not isinstance(rec.vehicle, str) or not rec.vehicle:
+                raise ValueError(
+                    "vehicle timing fit requires nonempty vehicle metadata"
+                )
+            groups.setdefault(rec.vehicle, []).append(events)
+    if not groups:
+        raise ValueError("vehicle timing requires verified-normal training recordings")
+    names = tuple(sorted(groups))
+    keys, statistics, fallbacks = [], [], []
+    for index, name in enumerate(names):
+        ids, fitted = fit_timing_statistics(groups[name], min_support=min_support)
+        keys.append(ids + index * 2**29)
+        statistics.append(fitted[2:])
+        fallbacks.append(fitted[1])
+    return (
+        names,
+        np.concatenate(keys),
+        np.concatenate(statistics),
+        np.asarray(fallbacks),
+    )

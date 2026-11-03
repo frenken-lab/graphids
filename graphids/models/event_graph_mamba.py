@@ -7,6 +7,8 @@ count/change correlation edges. This is a separate, incompatible checkpoint type
 
 from __future__ import annotations
 
+import hashlib
+import json
 import math
 from dataclasses import dataclass, field, replace
 from pathlib import Path
@@ -36,6 +38,7 @@ class EventGraphMambaState:
     ids: tuple[int, ...] = ()
     nodes: torch.Tensor | None = None
     previous_bus: torch.Tensor | None = None
+    vehicle: str = ""
 
 
 class EventGraphMamba(pl.LightningModule):
@@ -57,6 +60,7 @@ class EventGraphMamba(pl.LightningModule):
         max_graph_tokens: int = defaults.MAX_GRAPH_TOKENS,
         use_id_gap: bool | None = None,
         timing_min_support: int = 32,
+        timing_scope: str = "pooled",
         schema_version: int = 2,
         **legacy_options,
     ):
@@ -75,8 +79,9 @@ class EventGraphMamba(pl.LightningModule):
             positive_weight=positive_weight,
             node_capacity=node_capacity,
             max_graph_tokens=max_graph_tokens,
-            use_id_gap=schema_version == 2 if use_id_gap is None else use_id_gap,
+            use_id_gap=schema_version >= 2 if use_id_gap is None else use_id_gap,
             timing_min_support=timing_min_support,
+            timing_scope=timing_scope,
             schema_version=schema_version,
             **legacy_options,
         )
@@ -128,6 +133,21 @@ class EventGraphMamba(pl.LightningModule):
             self.register_buffer(
                 "timing_statistics", torch.empty((0, 4), dtype=torch.float64)
             )
+        self._timing_vehicle_lookup = {}
+        self._resume_vehicle_digest = None
+        if cfg.timing_scope == "vehicle":
+            self.register_buffer(
+                "vehicle_timing_names", torch.empty(0, dtype=torch.uint8)
+            )
+            self.register_buffer(
+                "vehicle_timing_keys", torch.empty(0, dtype=torch.long)
+            )
+            self.register_buffer(
+                "vehicle_timing_statistics", torch.empty((0, 4), dtype=torch.float64)
+            )
+            self.register_buffer(
+                "vehicle_timing_fallbacks", torch.empty((0, 4), dtype=torch.float64)
+            )
         self.automatic_optimization = False
         self._training_states = {}
         self._epoch_complete = True
@@ -137,7 +157,7 @@ class EventGraphMamba(pl.LightningModule):
         self._resume_contract = None
         self._resume_rng = None
 
-    def prepare_from_datamodule(self, dm):
+    def prepare_from_datamodule(self, dm, *, fit_normalizers=True):
         digest = dm.manifest.digest
         if (
             self._source_manifest_digest is not None
@@ -150,6 +170,11 @@ class EventGraphMamba(pl.LightningModule):
             raise ValueError(
                 "per-ID context requires can_event representation schema_version=2"
             )
+        if not fit_normalizers:
+            # Public resume/test restores fitted buffers through Lightning after
+            # component construction. Bind provenance now, without a transient fit.
+            self._source_manifest_digest = digest
+            return
         if self.hparams.use_id_gap and not len(self.timing_statistics):
             from graphids.data.context import fit_timing_statistics
 
@@ -160,6 +185,26 @@ class EventGraphMamba(pl.LightningModule):
             device = self.timing_statistics.device
             self.timing_ids = torch.as_tensor(keys, device=device)
             self.timing_statistics = torch.as_tensor(statistics, device=device)
+        if self.hparams.timing_scope == "vehicle" and not len(
+            self.vehicle_timing_names
+        ):
+            from graphids.data.context import fit_vehicle_timing_statistics
+
+            names, keys, statistics, fallbacks = fit_vehicle_timing_statistics(
+                dm.event_recordings.values(),
+                min_support=self.hparams.timing_min_support,
+            )
+            encoded = json.dumps(
+                names, ensure_ascii=False, separators=(",", ":")
+            ).encode()
+            device = self.timing_statistics.device
+            self.vehicle_timing_names = torch.tensor(
+                list(encoded), dtype=torch.uint8, device=device
+            )
+            self.vehicle_timing_keys = torch.as_tensor(keys, device=device)
+            self.vehicle_timing_statistics = torch.as_tensor(statistics, device=device)
+            self.vehicle_timing_fallbacks = torch.as_tensor(fallbacks, device=device)
+            self._timing_vehicle_lookup = {name: i for i, name in enumerate(names)}
         self._source_manifest_digest = digest
 
     def _load_from_state_dict(self, state_dict, prefix, *args, **kwargs):
@@ -183,6 +228,66 @@ class EventGraphMamba(pl.LightningModule):
             for name in ("timing_ids", "timing_statistics"):
                 if prefix + name in state_dict:
                     getattr(self, name).resize_(state_dict[prefix + name].shape)
+        if self.hparams.timing_scope == "vehicle":
+            names = (
+                "vehicle_timing_names",
+                "vehicle_timing_keys",
+                "vehicle_timing_statistics",
+                "vehicle_timing_fallbacks",
+            )
+            if all(prefix + name in state_dict for name in names):
+                encoded, keys, statistics, fallbacks = (
+                    state_dict[prefix + name] for name in names
+                )
+                try:
+                    if encoded.dtype != torch.uint8 or encoded.ndim != 1:
+                        raise ValueError("invalid vocabulary encoding")
+                    raw = bytes(encoded.detach().cpu().tolist())
+                    vehicles = json.loads(raw.decode())
+                    if (
+                        not isinstance(vehicles, list)
+                        or not vehicles
+                        or any(not isinstance(v, str) or not v for v in vehicles)
+                        or vehicles != sorted(set(vehicles))
+                    ):
+                        raise ValueError("invalid vehicle vocabulary")
+                    if (
+                        self._resume_vehicle_digest is not None
+                        and hashlib.sha256(raw).hexdigest()
+                        != self._resume_vehicle_digest
+                    ):
+                        raise ValueError(
+                            "vehicle vocabulary differs from checkpoint contract"
+                        )
+                    if (
+                        keys.dtype != torch.long
+                        or keys.ndim != 1
+                        or statistics.dtype != torch.float64
+                        or fallbacks.dtype != torch.float64
+                        or statistics.shape != (len(keys), 4)
+                        or fallbacks.shape != (len(vehicles), 4)
+                    ):
+                        raise ValueError("invalid vehicle timing shapes")
+                    if (
+                        not ((keys >= 0) & (keys < len(vehicles) * 2**29)).all()
+                        or not (keys[1:] > keys[:-1]).all()
+                    ):
+                        raise ValueError("invalid vehicle timing keys")
+                    for table in (statistics, fallbacks):
+                        if (
+                            not torch.isfinite(table).all()
+                            or not (table[:, (0, 2, 3)] > 0).all()
+                        ):
+                            raise ValueError("invalid vehicle timing scales")
+                except (ValueError, TypeError, UnicodeError) as exc:
+                    raise ValueError(
+                        f"invalid fitted vehicle timing statistics: {exc}"
+                    ) from exc
+                self._timing_vehicle_lookup = {
+                    name: i for i, name in enumerate(vehicles)
+                }
+                for name in names:
+                    getattr(self, name).resize_(state_dict[prefix + name].shape)
         super()._load_from_state_dict(state_dict, prefix, *args, **kwargs)
 
     @staticmethod
@@ -193,6 +298,17 @@ class EventGraphMamba(pl.LightningModule):
         ).float()
 
     def _id_gap_features(self, batch):
+        if self.hparams.timing_scope == "vehicle":
+            vehicle = getattr(batch, "vehicle", "")
+            if not isinstance(vehicle, str) or not vehicle:
+                raise ValueError(
+                    "vehicle timing requires explicit nonempty batch.vehicle metadata"
+                )
+            if not self._timing_vehicle_lookup:
+                raise ValueError("vehicle timing normalizers are not fitted")
+            vehicle_index = self._timing_vehicle_lookup.get(vehicle)
+            if vehicle_index is not None:
+                return self._vehicle_id_gap_features(batch, vehicle_index)
         context = batch.context
         supported = torch.zeros_like(context.seen)
         index = torch.ones_like(batch.ids)
@@ -203,6 +319,26 @@ class EventGraphMamba(pl.LightningModule):
             supported = (self.timing_ids[position] == batch.ids) & context.seen
             index = torch.where(supported, position + 2, index)
         gap = self._normalize_gap(context.gaps, self.timing_statistics[index])
+        return torch.stack(
+            (gap * context.seen, supported.float(), (~context.seen).float()), -1
+        )
+
+    def _vehicle_id_gap_features(self, batch, vehicle_index):
+        context = batch.context
+        supported = torch.zeros_like(context.seen)
+        statistics = self.vehicle_timing_fallbacks[vehicle_index].expand(
+            len(batch.ids), -1
+        )
+        if len(self.vehicle_timing_keys):
+            keys = batch.ids + vehicle_index * 2**29
+            position = torch.searchsorted(self.vehicle_timing_keys, keys).clamp_max(
+                len(self.vehicle_timing_keys) - 1
+            )
+            supported = (self.vehicle_timing_keys[position] == keys) & context.seen
+            statistics = torch.where(
+                supported[:, None], self.vehicle_timing_statistics[position], statistics
+            )
+        gap = self._normalize_gap(context.gaps, statistics)
         return torch.stack(
             (gap * context.seen, supported.float(), (~context.seen).float()), -1
         )
@@ -359,6 +495,11 @@ class EventGraphMamba(pl.LightningModule):
                 batch.source_digest,
             ):
                 raise ValueError("event state belongs to another recording/source")
+            if (
+                self.hparams.timing_scope == "vehicle"
+                and state.vehicle != batch.vehicle
+            ):
+                raise ValueError("event state belongs to another vehicle normalizer")
         elif batch.row_start != 0:
             raise ValueError("a new event stream must start at physical row zero")
         if state.next_row != batch.row_start:
@@ -418,7 +559,11 @@ class EventGraphMamba(pl.LightningModule):
                     for name in ("gaps", "seen")
                 }
             )
-        fields, header = self.fields(packed)
+        if self.hparams.timing_scope == "vehicle":
+            pieces = [self.fields(b) for b in batches]
+            fields, header = (torch.cat([p[i] for p in pieces]) for i in (0, 1))
+        else:
+            fields, header = self.fields(packed)
         h = self.input_proj(fields).reshape(len(batches), len(batches[0].ids), -1)
         header = header.reshape(len(batches), len(batches[0].ids), -1)
         caches = []
@@ -460,6 +605,7 @@ class EventGraphMamba(pl.LightningModule):
                     ids,
                     learn(nodes),
                     learn(h[i, -1]),
+                    batch.vehicle if self.hparams.timing_scope == "vehicle" else "",
                 )
             )
         return outputs, following
@@ -717,6 +863,16 @@ class EventGraphMamba(pl.LightningModule):
             epoch_boundary=True,
             data_config=self._data_identity() if self._trainer is not None else None,
         )
+        if self.hparams.timing_scope == "vehicle":
+            if not self._timing_vehicle_lookup:
+                raise ValueError(
+                    "cannot checkpoint unfitted vehicle timing normalizers"
+                )
+            checkpoint["event_input_contract"]["timing_vehicle_vocabulary_sha256"] = (
+                hashlib.sha256(
+                    bytes(self.vehicle_timing_names.detach().cpu().tolist())
+                ).hexdigest()
+            )
         numpy_state = np.random.get_state()
         checkpoint["event_rng_state"] = dict(
             python=random.getstate(),
@@ -735,7 +891,7 @@ class EventGraphMamba(pl.LightningModule):
                 "effective_batch_events",
             )
         }
-        if self.hparams.schema_version == 2:
+        if self.hparams.schema_version >= 2:
             identity["representation_schema"] = dm.representation_cfg.schema_version
         return identity
 
@@ -777,6 +933,11 @@ class EventGraphMamba(pl.LightningModule):
         )
         if saved_config != dict(self.hparams):
             raise ValueError("checkpoint model configuration differs")
+        if self.hparams.timing_scope == "vehicle":
+            digest = contract.get("timing_vehicle_vocabulary_sha256")
+            if not isinstance(digest, str) or len(digest) != 64:
+                raise ValueError("checkpoint lacks vehicle timing vocabulary identity")
+            self._resume_vehicle_digest = digest
         self._resume_contract = contract
         self._resume_rng = checkpoint.get("event_rng_state")
         self._source_manifest_digest = contract["source_manifest_digest"]

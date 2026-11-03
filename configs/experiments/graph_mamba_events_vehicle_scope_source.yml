@@ -1,0 +1,7 @@
+# Opt-in source-only normalization-scope ablation; not the selected preset.
+extends: graph_mamba_events_source.yml
+experiment_name: graph_mamba_events_vehicle_scope_seed42
+config:
+  model:
+    schema_version: 3
+    timing_scope: vehicle

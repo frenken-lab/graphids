@@ -1,6 +1,6 @@
 # CAN event model: evidence and implementation plan
 
-Updated: 2026-11-02. Research reviewed through October 31.
+Updated: 2026-11-03. Research reviewed through October 31.
 
 The active candidate is **raw CAN frames plus normalized per-ID timing gap**, with
 one stream, ordinary BCE and the joint normal-payload objective. Keep this path
@@ -235,15 +235,18 @@ adaptations are engineering hypotheses, with the protocol differences stated.
   0.007263 on fuzzing, 0.026109 on double and 0.007340 on force-neutral, versus
   classifier AP 0.002617, 0.006380 and 0.035643 respectively. These are diagnostic
   head comparisons, not measured improvements from fusion or retraining.
-- [ ] Produce a source-only missed-attack report from the saved epoch-25 scores:
+- [x] Produce a source-only missed-attack report from the saved epoch-25 scores:
   per-recording/per-reviewed-family AP, pooled non-DoS AP, score distributions,
   support/first-seen rates and classifier/payload disagreement.
 - [x] Include unknown labels, missing payload support and all evaluated rows in
   coverage accounting; unsupported rows must not disappear from denominators.
-- [ ] Audit weak captures' reviewed labels, timestamps and timing support before
+- [x] Audit weak captures' reviewed labels, timestamps and timing support before
   inferring a model defect. Do not change labels based on the model's mistakes.
-- [ ] Freeze a repeat-run recipe, then evaluate seeds 43 and 44 with the same
-  source exposure/budget after the cleanup gate passes. No new full fits yet.
+- [ ] Obtain separately trusted incident ground truth and independent confirmation
+  captures; these are unavailable in the existing reviewed source contract.
+- [x] Freeze a repeat-run recipe with the retained pooled mechanism, source
+  exposure, 25-epoch budget and aggregate-AP checkpoint rule.
+- [ ] Complete seeds 43 and 44; both are submitted with passed CUDA gates.
 
 #### November 1 focused failure report
 
@@ -395,12 +398,12 @@ IDs and 160 with neural payload support. Transition AP 0.320196 versus marginal
 neural payload AP on exactly those rows are 0.062864 and 0.091614. The existing
 ID-novelty control remains the relevant diagnosis for most fuzzing positives.
 
-**Next: inspect normal-score tail ties and per-ID score scales, and isolate the
-timing scope/clipping difference on identical rows.** Keep calibration/confirmation
-grouping separate from this reused selection cohort. These simple one-byte
-conditional controls do not establish that a GRU will fix force-neutral or
-double, nor rule out richer multibyte/longer-history learning. Retain the selected
-model and avoid automatic fusion or a larger fit from this result alone.
+The following scope/tail diagnosis completes the per-ID score-scale and
+common-row clipping checks. Keep calibration/confirmation grouping separate from
+this reused selection cohort. These simple one-byte conditional controls do not
+establish that a GRU will fix force-neutral or double, nor rule out richer
+multibyte/longer-history learning. Retain the selected model and avoid automatic
+fusion or a larger fit from this result alone.
 
 Evidence root:
 `/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/event-payload-controls-20261102T175023Z/`.
@@ -408,6 +411,181 @@ Evidence root:
 two sparse count archives and `artifact-audit.json` retain the complete evidence.
 The [dated note](docs/empirical-notes/2026-11-02-payload-transition-controls.md)
 records formulas, coverage, all capture APs, operating-point limits and reproduction.
+
+#### November 2 score diagnosis: scope matters; clipping is not the weak-attack cause
+
+[`scripts/event_score_diagnostics.py`](scripts/event_score_diagnostics.py)
+completes both follow-ups using frozen payload profiles/scores and checkpoint
+timing buffers. CPU job **56958144** passed in **3m27s**, including **160 CPU
+tests** (24 compute/CUDA cases deselected), full-cohort diagnosis and artifact
+audit. All 12,758,965 validation rows align, and native local-gap predictions
+reproduce exactly. Four timing arms compare identical common-support rows;
+only table scope and the inference upper clamp vary. Fitted scales/centers/IQRs
+remain fixed. All 97 scored pooled-ID tables reproduce the checkpoint exactly.
+One unscored fallback IQR differs by two float64 ULP (1.11e-16); predictions
+retain the checkpoint buffers and the report records the bounded difference.
+
+- **The 0.01% payload budget is blocked by a concrete normal-coverage gap.**
+  Silverado ID `0x1A3` has 26,625 normal training frames, all with byte `0x80`.
+  Its reviewed-normal validation capture contains 614 frames with byte `0x00`,
+  absent from training. Their marginal NLL is exactly 15.734821. Including this
+  tie would cause 614 normal FP, above the 324 allowance. The transition tie
+  contains 613 of them; including it adds to two existing FP for 615 total.
+  Thus neither randomized tie breaking nor a finer quantile is the missing fix.
+  This is an observed source-profile coverage difference, not an independently
+  decoded operating-mode explanation or permission to update profiles on query.
+- At 0.1%, marginal is blocked by **1,072 normal `0x1ED` frames** (4,138 FP if
+  included versus 3,248 allowed); transition is blocked by **195 `0x185`
+  frames** (3,283 versus 3,248). Every boundary group has a current byte value
+  absent from normal training. All these groups belong to Silverado's normal
+  validation capture. Per-ID training scores are explicitly in-sample diagnostics.
+- **On identical double support**, local-clipped AP is **0.627940**, pooled-
+  clipped AP **0.019165**, and classifier AP **0.012035**. The 178 supported
+  positives are ID `0x34A`; the other 178 positives (`0x140`) remain unsupported
+  in both timing scopes and stay in budgeted recall denominators. For `0x34A`,
+  pooling widens fitted log-gap IQR from 0.003785 (Silverado) to 0.024595,
+  approximately 6.5x, shrinking median signed positive deviation from -123.89
+  to -19.02. At the 0.01% allowance, local timing detects 177/356 with 545 capture
+  FP, pooled detects zero with 1,113, and classifier detects seven with 414.
+  Achieved normal FP are 324 local/classifier and 323 pooled.
+- **Unclipping does not change any of the 36,141 scored positive timing scores.**
+  None of their gaps hits the upper clamp. Releasing it changes background
+  scores and lowers local aggregate AP from 0.781547 to 0.776642; pooled AP falls
+  from 0.336719 to 0.332754. Scope has a large control-level effect; removing the
+  upper clamp is not supported as the next change. Force-neutral remains weak
+  under both scopes, so scope alone is not a demonstrated universal remedy.
+
+**Next model experiment: one opt-in vehicle-scoped timing-normalizer ablation,
+retaining the current clip, raw fields and objectives.** Define the data/checkpoint
+contract and fallback for vehicles without an approved profile first; vehicle
+metadata selects a normalizer, not a learned vehicle embedding. Do not refit from
+validation or live query traffic, silently replace checkpoint buffers, or claim
+target-normal adaptation as zero-shot transfer. Preserve the existing preset and
+verified checkpoint. Freeze the matched source-only recipe and confirmation/
+calibration grouping before new full fits; repeated seeds remain required before
+promotion. More reviewed normal modes are a data priority, independent of whether
+a future architecture learns longer history.
+
+Evidence root:
+`/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/event-score-diagnostics-20261102T230013Z/`.
+`analysis/report.json`, `analysis/report.md`, eleven timing score archives and
+`artifact-audit.json` retain the proof. The
+[dated note](docs/empirical-notes/2026-11-02-score-tail-timing-scope.md) records
+scope/clipping tables, byte-level tie explanations, floating-point audit limits
+and the retained initial failed whole-table exact check.
+
+#### Vehicle-scope neural ablation: complete; retain the pooled default
+
+The opt-in preset is
+[`configs/experiments/graph_mamba_events_vehicle_scope_source.yml`](configs/experiments/graph_mamba_events_vehicle_scope_source.yml).
+Model schema 3 adds `timing_scope: vehicle` while keeping representation schema 2,
+all 51 observation/35 header fields, clipping, parameter dimensions and objectives.
+Only verified-normal training queries fit the bank. Known vehicles use local
+per-ID tables and their own pooled-gap fallback for sparse IDs; unprofiled vehicles
+use the original pooled lookup. Explicit vehicle metadata selects statistics,
+never a learned embedding. Stream state binds the vehicle. Checkpoints serialize
+the UTF-8 vocabulary, namespaced keys, tables and vocabulary digest; schema 1/2
+remain pooled and cross-schema resume fails explicitly.
+
+The current full CPU suite passes **172 tests** (28 compute/CUDA cases deselected).
+CPU job **56961192** passed eleven focused/resume cases, including exact optimizer/
+RNG resume for both scopes. A real-source feature audit checks **1,888 rows across
+all 21 query recordings**, including starts, first positive neighborhoods and
+tails: NumPy versus model timing-feature error is **zero**, with **97 pooled**
+versus **130 namespaced vehicle-ID tables**. Unknown-vehicle fields exactly match
+the pooled model. Clipping and raw-field widths remain unchanged.
+
+Matched seed-42 fresh fits are frozen under
+`/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/event-vehicle-scope-pair-20261103T014859Z/`.
+`protocol.json` verifies identical source, cohort and budget, with only scope/
+checkpoint schema differing. The original reviewed sessions and selection roles
+are retained. Calibration and confirmation sets are explicitly empty/unavailable;
+reference-role captures remain excluded. This is an exploratory paired source
+comparison, not an independent confirmation or a default-preset promotion.
+
+| Arm | CUDA gate | Fresh 25-epoch fit | Completeness report |
+| --- | --- | --- | --- |
+| Pooled schema 2 | 8277819 | 8277820 | 8277821 |
+| Vehicle schema 3 | 8277822 | 8277823 | 8277824 |
+
+All seven jobs completed with exit code 0. Both gates passed **196 tests**,
+official/reference outputs, caches and gradients, bounded source checks and the
+public launcher smoke. Both fits completed 25 epochs with identical coverage.
+Pair report **8277990** writes `pair-results.json` / `pair-results.md`, with
+selected/final checkpoint SHA checks and selected-score hashes verified.
+
+| Fresh seed-42 arm | Best classification AP | Recording macro AP | Best epoch | Final AP | Payload AP at selected epoch |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Pooled | **0.947571** | **0.482980** | 24 | **0.940211** | **0.889674** |
+| Vehicle | 0.925308 | 0.479462 | 24 | 0.890666 | 0.607918 |
+
+Scoped double AP improves **0.044160 -> 0.318883**, but force-neutral-4 falls
+**0.174780 -> 0.007341**, with declines on seven of nine attack recordings.
+Diagnostic threshold-0.5 total FP is 3,747 pooled versus 4,300 scoped; both have
+zero FP on the two normal captures. This does not measure independent calibrated
+alert rates. Scope alone fails to improve the overall paired result. Keep it
+experimental; retain the selected pooled preset and do not promote these
+single-seed source-validation checkpoints automatically.
+
+A final public-path audit found that component construction refitted normalizers
+before Lightning restored a checkpoint. The built-in checkpoint resume/test path
+now binds source provenance without fitting, then restores the saved buffers.
+This applies to both scopes and leaves fresh-fit execution unchanged. CPU job
+**56961776** passed **15 checkpoint/stream/resume cases**, including actual public
+Lightning test execution with both fitter functions disabled. This loading-only
+correction is preserved in a separate post-fit snapshot and does not change the
+frozen learning runs.
+
+Next, confirm the retained pooled mechanism with repeat seeds 43/44 and complete
+source grouping/ground-truth audits before another architecture change. The new
+pooled AP differs from the historical winner from an older frozen execution;
+that is not an independently confirmed architecture improvement or a controlled
+estimate of seed variability. Use the fresh paired control for this comparison.
+The
+[implementation note](docs/empirical-notes/2026-11-02-vehicle-normalizer-ablation.md)
+records contracts, tests and reproduction. Keep the selected schema-2 checkpoint
+until repeat seeds and independent confirmation warrant change.
+
+#### November 3 pooled repeats and full source reporting
+
+Fresh pooled seed-43/44 suites are prepared and submitted under
+`/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/event-pooled-repeat-20261103T165736Z/`.
+Preparation **56977286** verified expanded configs, exact reviewed manifests and
+cohort counts against the fresh paired seed-42 pooled control. Both new CUDA
+gates passed **200 tests**. Fits **8290196/8290199** and completeness reports
+**8290197/8290200** are pending; comparison **8290269** will automatically compare
+seeds 42/43/44 after both reports. No repeat learning result is available yet.
+Scheduler accounting rechecked November 3 at **18:04 UTC** confirms the completed
+gates and pending fit/report/comparison jobs.
+
+The maintained saved-score reporter, `scripts/event_repeat_report.py`, reproduces
+all fresh seed-42 aggregate/recording metrics and adds explicit reviewed-family,
+non-DoS, common-support, score-distribution and head-disagreement summaries.
+CPU job **56977390** passed **178 CPU tests** (28 deselected). Fresh seed-42
+classification AP is **0.596181 non-DoS**, **0.453319 family macro** and
+**0.482980 recording macro**, at the same selected epoch 24. Non-DoS excludes
+whole DoS captures and retains normal exposure; its 11,758,892 frames contain
+4,606 positives. This report does not change checkpoint selection.
+
+The source metadata recheck matches 25 source records in 21 existing capture
+groups. CPU job **56977435** passed the full pinned-upstream/clock-repair re-audit
+for all 21 source queries: 38 upstream files match their pinned identities and
+hashes, and all recorded clock repairs reproduce exactly. Final CPU job
+**56977789** passed **179 tests** (28 deselected), including seven focused
+report/provenance cases. Curator/replay-label correspondence is verified;
+separately trusted incident labels remain unavailable.
+CPU job **56977454** completed the all-nine-recording historical saved-winner
+report, verifying all 12,758,965 prediction rows and reproducing aggregate and
+recording metrics. Historical non-DoS AP is **0.598165**, versus **0.596181** for
+the fresh pooled control; historical family macro AP is **0.495885**, versus
+**0.453319** fresh. A higher fresh aggregate AP does not establish broad gains.
+The executions differ, so these are descriptive comparisons, not controlled
+seed repeats or an isolated architecture result. Missing upstream files
+from older directories are recovered into the new evidence root with strict
+commit/content identity; no historical snapshot is edited. Independent incident
+ground truth and confirmation/calibration captures remain unavailable.
+The [dated note](docs/empirical-notes/2026-11-03-pooled-repeatability.md) records
+the active jobs, completed baseline metrics, evidence destinations and limits.
 
 Use `graphids.evaluation.iter_score_chunks` and the packed indices for diagnosis;
 never read reserved target recordings. Any thresholds swept on the existing
