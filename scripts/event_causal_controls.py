@@ -10,7 +10,6 @@ from __future__ import annotations
 import argparse
 import json
 import os
-from dataclasses import asdict
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -25,6 +24,7 @@ from scripts.event_failure_report import (
     read_scores,
     timing_features,
 )
+from scripts.event_report import load_pilot, write_report
 
 
 def fit_controls(recordings, *, min_support=32):
@@ -356,10 +356,7 @@ def markdown(report):
 
 
 def main():
-    from graphids.exp.config import ExperimentConfig
-    from graphids.exp.run import build_component
-    from graphids.exp.slurm import dependency_versions, file_hash
-    from scripts.event_model_gate import source_provenance
+    from graphids._fs import file_hash
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pilot", type=Path, required=True)
@@ -375,19 +372,9 @@ def main():
         raise RuntimeError("run full source analysis inside a CPU Slurm allocation")
     args.output.mkdir(parents=True, exist_ok=False)
     pilot_path = args.pilot / "pilot/pilot.json"
-    pilot = json.loads(pilot_path.read_text())
+    dm, pilot = load_pilot(args.pilot)
     checkpoint = Path(pilot["checkpoint"])
-    if (
-        pilot["status"] != "finished"
-        or file_hash(checkpoint) != pilot["checkpoint_sha256"]
-    ):
-        raise ValueError("pilot incomplete or base checkpoint changed")
     configuration = args.pilot / "pilot/configuration.yml"
-    cfg = ExperimentConfig.from_yaml(configuration)
-    dm = build_component(cfg.config["data"])
-    dm.setup()
-    if dm.manifest.digest != pilot["source_manifest_digest"]:
-        raise ValueError("source manifest identity differs")
     report = evaluate(
         dm,
         args.pilot / "pilot/scores",
@@ -395,37 +382,27 @@ def main():
         output=args.output,
         payload_transition=args.payload_transition,
     )
-    git_head, diff, hashes = source_provenance(Path(__file__).resolve().parents[1])
     files = [pilot_path, configuration, checkpoint] + [
         args.pilot / "pilot/scores" / arm / name
         for arm in ("original", "ordinary", "balanced")
         for name in ("index.json", "scores.bin")
     ]
-    report["provenance"] = dict(
-        git_head=git_head,
-        slurm_job_id=os.environ["SLURM_JOB_ID"],
-        checkpoint_sha256=pilot["checkpoint_sha256"],
-        source_manifest_digest=dm.manifest.digest,
-        inputs={str(p): file_hash(p) for p in files},
-        source_hashes=hashes,
-        dependency_versions=dependency_versions(),
-        control_sha256={
-            p.name: file_hash(p) for p in args.output.glob("controls-*.npz")
-        },
-        payload_profile_sha256={
-            p.name: file_hash(p) for p in args.output.glob("payload-profile-*.npz")
-        },
+    write_report(
+        args.output,
+        report,
+        dm.manifest,
+        files,
+        markdown(report),
+        provenance=dict(
+            checkpoint_sha256=pilot["checkpoint_sha256"],
+            control_sha256={
+                p.name: file_hash(p) for p in args.output.glob("controls-*.npz")
+            },
+            payload_profile_sha256={
+                p.name: file_hash(p) for p in args.output.glob("payload-profile-*.npz")
+            },
+        ),
     )
-    for name, value in (
-        ("report.json", report),
-        ("source-manifest.json", asdict(dm.manifest)),
-    ):
-        (args.output / name).write_text(
-            json.dumps(value, indent=2, allow_nan=False) + "\n"
-        )
-    (args.output / "working-tree.diff").write_bytes(diff)
-    (args.output / "report.md").write_text(markdown(report))
-    print(f"Complete: {args.output / 'report.md'}", flush=True)
 
 
 if __name__ == "__main__":

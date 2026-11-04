@@ -10,6 +10,8 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Literal
 
+from graphids._fs import file_hash
+
 Role = Literal[
     "train_reference",
     "train_query",
@@ -135,11 +137,6 @@ class CANRecordingManifest:
         return hashlib.sha256(
             json.dumps(asdict(self), sort_keys=True).encode()
         ).hexdigest()
-
-
-def file_hash(path: Path) -> str:
-    with path.open("rb") as handle:
-        return hashlib.file_digest(handle, "sha256").hexdigest()
 
 
 def iter_rows(rec: Recording):

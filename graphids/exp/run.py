@@ -254,34 +254,6 @@ def _worker_loop(config: dict[str, Any]) -> None:
     train.report({**result["metrics"], "graphids_finished": 1.0})
 
 
-def probe_ray_train_imports() -> dict[str, str]:
-    """Import the Ray APIs GraphIDS relies on and return their module paths."""
-    try:
-        from ray.train import RunConfig as RayRunConfig
-        from ray.train import ScalingConfig
-        from ray.train.lightning import (
-            RayDDPStrategy,
-            RayLightningEnvironment,
-            RayTrainReportCallback,
-            prepare_trainer,
-        )
-        from ray.train.torch import TorchTrainer
-    except ModuleNotFoundError as exc:
-        raise RuntimeError(
-            "Ray is not installed. Install the project dependencies before launching experiments."
-        ) from exc
-
-    return {
-        "RunConfig": RayRunConfig.__module__,
-        "ScalingConfig": ScalingConfig.__module__,
-        "TorchTrainer": TorchTrainer.__module__,
-        "prepare_trainer": prepare_trainer.__module__,
-        "RayDDPStrategy": RayDDPStrategy.__module__,
-        "RayLightningEnvironment": RayLightningEnvironment.__module__,
-        "RayTrainReportCallback": RayTrainReportCallback.__module__,
-    }
-
-
 def launch_run(run: RunConfig, *, address: str | None = None) -> RunSummary:
     """Launch the supported single-worker run in a local or allocated Ray cluster."""
     try:

@@ -6,12 +6,13 @@ Run in a CPU Slurm allocation. Downloads alone never approve a recording manifes
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import shutil
 import urllib.parse
 import urllib.request
 from pathlib import Path
+
+from graphids._fs import file_hash
 
 COMMITS = {
     "can-dataset": "c7e146cc75a5bac5d79e2a064e300e2276d24c51",
@@ -81,8 +82,7 @@ def main():
                         errors.append(f"{candidate}: {exc}")
                 else:
                     raise RuntimeError("; ".join(errors))
-            with destination.open("rb") as handle:
-                digest = hashlib.file_digest(handle, "sha256").hexdigest()
+            digest = file_hash(destination)
             entry.update(
                 download=str(destination.resolve()),
                 bytes=destination.stat().st_size,

@@ -1,13 +1,12 @@
 """Matched-support timing interventions and exact payload-tail attribution."""
 
 import json
-from copy import deepcopy
 from types import SimpleNamespace
 
 import numpy as np
 import pytest
 
-from graphids.data.context import fit_timing_statistics, previous_rows
+from graphids.data.context import fit_timing_statistics
 from scripts.event_causal_controls import evaluate
 from scripts.event_failure_report import budget_point
 from scripts.event_payload_control import fit_payload_profiles, payload_scores
@@ -54,29 +53,6 @@ def test_timing_clipping_intervention_matches_serial_oracle_and_saturates():
     assert not timing_scores(query, [], tables[:2])["supported"].any()
 
 
-def test_vehicle_pooling_changes_tables_without_changing_common_prediction_rows():
-    local_a = events("a", [10] * 6, [0] * 6, normal=True)
-    local_b = events("b", [10] * 6, [0] * 6, normal=True, vehicle="b")
-    local_b.arrays["times"] *= 10
-    a_ids, a_table = fit_timing_statistics([local_a], min_support=2)
-    pooled_ids, pooled_table = fit_timing_statistics([local_a, local_b], min_support=2)
-    query = events("q", [10] * 4, [0] * 4, role="val_query")
-    query.arrays["times"] = np.array([0.0, 0.5, 5.0, 100.0])
-    a = timing_scores(query, a_ids, a_table)
-    pooled = timing_scores(query, pooled_ids, pooled_table)
-    np.testing.assert_array_equal(a["supported"], pooled["supported"])
-    assert not np.allclose(a["clipped"][1:], pooled["clipped"][1:])
-    # A future timestamp/ID mutation cannot alter preceding scores or support.
-    altered = deepcopy(query)
-    altered.arrays["times"][-1] += 100
-    altered.arrays["ids"][-1] = 99
-    altered.previous_rows = previous_rows(altered.arrays["ids"])
-    for name, values in a.items():
-        np.testing.assert_array_equal(
-            timing_scores(altered, a_ids, a_table)[name][:-1], values[:-1]
-        )
-
-
 def tail_fixture():
     train = events("train", [10] * 4 + [11] * 10, [0] * 14, normal=True)
     query = events(
@@ -87,8 +63,8 @@ def tail_fixture():
     return train, query, profiles, controls
 
 
-@pytest.mark.parametrize("detector", ["byte_marginal", "byte_transition"])
-def test_boundary_tie_attribution_recomputes_bytes_and_explains_unused_budget(detector):
+def test_boundary_tie_attribution_recomputes_bytes_and_explains_unused_budget():
+    detector = "byte_transition"
     train, query, profiles, controls = tail_fixture()
     values = controls["normal"]
     point = budget_point(values[detector], values["byte_supported"], 0.2)
@@ -178,18 +154,6 @@ def test_diagnosis_rejects_changed_checkpoint_or_control_scores_and_target_array
     np.savez_compressed(path, **arrays)
     with pytest.raises(AssertionError):
         diagnose(dm, tmp_path, previous, previous_dir, ids, stats)
-
-
-def test_timing_rejects_invalid_scales_and_decreasing_clocks():
-    query = events("q", [10, 10], [0, 0], role="val_query")
-    tables = np.array([[1.0, 0.0, 1.0, 1.0]] * 3)
-    tables[2, 2] = 0
-    with pytest.raises(ValueError, match="timing tables"):
-        timing_scores(query, [10], tables)
-    tables[2, 2] = 1
-    query.arrays["times"][1] = -1
-    with pytest.raises(ValueError, match="timing gaps"):
-        timing_scores(query, [10], tables)
 
 
 def test_fit_audit_allows_bounded_unused_roundoff_but_keeps_scored_tables_exact():

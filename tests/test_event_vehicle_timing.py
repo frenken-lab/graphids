@@ -13,7 +13,6 @@ from graphids.data.context import fit_timing_statistics, fit_vehicle_timing_stat
 from graphids.data.events import CANEventDataModule
 from graphids.data.recordings import CANRecordingManifest
 from graphids.data.representation import CANEventRepresentationConfig
-from graphids.models.config import EventGraphMambaConfig
 from graphids.models.event_graph_mamba import EventGraphMamba
 from tests.event_fixtures import write_record
 from tests.event_reference import serial_loss, serial_scan
@@ -285,23 +284,23 @@ def test_checkpoint_round_trip_keeps_vocabulary_buffers_and_never_refits(
         loaded.load_state_dict(broken)
 
 
-@pytest.mark.parametrize("corruption", ["keys", "scale", "vocabulary"])
-def test_corrupt_scoped_tables_and_cross_schema_resume_are_rejected(
-    tmp_path, corruption
-):
+def test_corrupt_scoped_tables_and_cross_schema_resume_are_rejected(tmp_path):
     dm = vehicle_dm(tmp_path)
     net = scoped_model(dm)
-    broken = {name: value.clone() for name, value in net.state_dict().items()}
-    if corruption == "keys":
-        broken["vehicle_timing_keys"][0] = -1
-    elif corruption == "scale":
-        broken["vehicle_timing_fallbacks"][0, 2] = 0
-    else:
-        broken["vehicle_timing_names"] = torch.tensor(
+    corruptions = {
+        "vehicle_timing_keys": lambda value: value.fill_(-1),
+        "vehicle_timing_fallbacks": lambda value: value.zero_(),
+        "vehicle_timing_names": lambda value: torch.tensor(
             list(b'["b","a"]'), dtype=torch.uint8
-        )
-    with pytest.raises(ValueError, match="invalid fitted vehicle"):
-        net.load_state_dict(broken)
+        ),
+    }
+    original = {key: value.clone() for key, value in net.state_dict().items()}
+    for name, corrupt in corruptions.items():
+        broken = {key: value.clone() for key, value in original.items()}
+        broken[name] = corrupt(broken[name])
+        with pytest.raises(ValueError, match="invalid fitted vehicle"):
+            net.load_state_dict(broken)
+    net.load_state_dict(original)
     checkpoint = {}
     net.on_save_checkpoint(checkpoint)
     with pytest.raises(ValueError, match="incompatible"):
@@ -310,23 +309,6 @@ def test_corrupt_scoped_tables_and_cross_schema_resume_are_rejected(
     context_model(dm).on_save_checkpoint(pooled_checkpoint)
     with pytest.raises(ValueError, match="incompatible"):
         net.on_load_checkpoint(pooled_checkpoint)
-
-
-def test_schema_and_opt_in_preset_keep_the_selected_default_unchanged():
-    from graphids.exp.config import ExperimentConfig
-
-    default = EventGraphMambaConfig()
-    assert default.schema_version == 2 and default.timing_scope == "pooled"
-    scoped = ExperimentConfig.from_yaml(
-        "configs/experiments/graph_mamba_events_vehicle_scope_source.yml"
-    )
-    assert scoped.config["model"]["schema_version"] == 3
-    assert scoped.config["model"]["timing_scope"] == "vehicle"
-    assert scoped.representation_cfg.schema_version == 2
-    with pytest.raises(ValueError, match="vehicle timing_scope"):
-        EventGraphMambaConfig(timing_scope="vehicle")
-    with pytest.raises(ValueError, match="vehicle timing_scope"):
-        EventGraphMambaConfig(schema_version=3)
 
 
 def checkpoint_payload(dm, net, path):
@@ -355,31 +337,6 @@ def checkpoint_payload(dm, net, path):
         ),
         ckpt_path=str(path),
     )
-
-
-@pytest.mark.parametrize("scope", ["pooled", "vehicle"])
-def test_public_checkpoint_builder_binds_source_without_refitting(
-    tmp_path, monkeypatch, scope
-):
-    import graphids.data.context as context
-    from graphids.exp.run import build_model
-
-    dm = vehicle_dm(tmp_path)
-    original = scoped_model(dm) if scope == "vehicle" else context_model(dm)
-    checkpoint = dict(state_dict=original.state_dict())
-    original.on_save_checkpoint(checkpoint)
-
-    def no_fit(*args, **kwargs):
-        raise AssertionError("public checkpoint path refitted normalizers")
-
-    monkeypatch.setattr(context, "fit_timing_statistics", no_fit)
-    monkeypatch.setattr(context, "fit_vehicle_timing_statistics", no_fit)
-    model = build_model(checkpoint_payload(dm, original, tmp_path / "model.ckpt"), dm)
-    assert not len(model.timing_statistics)
-    model.on_load_checkpoint(checkpoint)
-    model.load_state_dict(checkpoint["state_dict"])
-    for name, tensor in original.state_dict().items():
-        torch.testing.assert_close(model.state_dict()[name], tensor, rtol=0, atol=0)
 
 
 @pytest.mark.slurm

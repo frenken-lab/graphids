@@ -1,0 +1,9 @@
+# Full-duration fresh fit of the selected pooled model, with unchanged learning recipe.
+extends: graph_mamba_events_source.yml
+experiment_name: graph_mamba_events_id_gap_100epochs_seed42
+resources:
+  time_limit: "03:00:00"
+config:
+  trainer:
+    min_epochs: 100
+    max_epochs: 100

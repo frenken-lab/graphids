@@ -1,13 +1,4 @@
-"""Project-wide path helpers + dataset registry.
-
-This module still owns:
-- dataset registry lookup (``load_catalog``, ``dataset_names``)
-- raw / cache paths under ``$GRAPHIDS_LAKE_ROOT`` (``data_dir``, ``cache_dir``)
-- run-root helpers for local and SLURM launches
-
-Import-safe: no torch imports, so this stays usable from login-node code
-paths and config composition.
-"""
+"""Dataset registry and runtime paths; import-safe on login nodes."""
 
 from __future__ import annotations
 
@@ -15,35 +6,11 @@ import json
 import os
 from functools import lru_cache
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any
 
-# ---------------------------------------------------------------------------
-# Type aliases
-# ---------------------------------------------------------------------------
-
-# Concrete Literal — Pydantic needs this for field validation.
-ModelType = Literal["event_graph_mamba"]
-
-
-# ---------------------------------------------------------------------------
-# Static path roots / filename literals
-# ---------------------------------------------------------------------------
-
-# This file lives at <project_root>/graphids/paths.py — one parent up from
-# the package, two from this file.
 PROJECT_ROOT: Path = Path(__file__).resolve().parents[1]
 CONFIG_DIR: Path = PROJECT_ROOT / "configs"
 DATASET_REGISTRY_PATH: Path = CONFIG_DIR / "data" / "datasets.json"
-
-PREPROCESSING_VERSION: str = "12.0.0"
-CKPT_SUBPATH: str = "checkpoints/best_model.ckpt"
-
-# Phase markers are kept for filesystem probes and diagnostics.
-LAST_CKPT_SUBPATH: str = "checkpoints/last.ckpt"
-PHASE_MARKERS: dict[str, str] = {
-    "train": ".train_complete",
-    "test": ".test_complete",
-}
 
 
 @lru_cache(maxsize=1)
@@ -69,15 +36,6 @@ def env_value(key: str) -> str | None:
     return os.environ.get(key) or _dotenv_values().get(key)
 
 
-# Compatibility for existing callers of the former private helper.
-_env_value = env_value
-
-
-# ---------------------------------------------------------------------------
-# Lake-root paths (raw CSVs, preprocessed caches)
-# ---------------------------------------------------------------------------
-
-
 def lake_root() -> str:
     """Resolve `$GRAPHIDS_LAKE_ROOT`, fail-fast if unset.
 
@@ -85,26 +43,10 @@ def lake_root() -> str:
     """
     lr = env_value("GRAPHIDS_LAKE_ROOT")
     if not lr:
-        raise RuntimeError("GRAPHIDS_LAKE_ROOT unset — set it to the shared data lake root")
+        raise RuntimeError(
+            "GRAPHIDS_LAKE_ROOT unset — set it to the shared data lake root"
+        )
     return lr
-
-
-def data_dir(lake_root: str, dataset: str) -> Path:
-    """Path to raw CSVs for a dataset: ``{lake_root}/raw/{dataset}``."""
-    return Path(lake_root) / "raw" / dataset
-
-
-def cache_dir(lake_root: str, dataset: str) -> Path:
-    """Path to preprocessed tensor cache. Pinned to
-    :data:`PREPROCESSING_VERSION` so a bump of the version forces rebuild
-    without deleting the old tree.
-    """
-    return Path(lake_root) / "cache" / f"v{PREPROCESSING_VERSION}" / dataset
-
-
-# ---------------------------------------------------------------------------
-# Run-root helpers
-# ---------------------------------------------------------------------------
 
 
 def trial_dir() -> Path:
@@ -128,11 +70,6 @@ def slurm_log_dir() -> Path:
     return PROJECT_ROOT / "slurm"
 
 
-# ---------------------------------------------------------------------------
-# Dataset registry
-# ---------------------------------------------------------------------------
-
-
 @lru_cache(maxsize=1)
 def load_catalog() -> dict[str, dict[str, Any]]:
     """Flat view of ``configs/data/datasets.json`` — ``{dataset: {name, **entry}}``.
@@ -144,8 +81,3 @@ def load_catalog() -> dict[str, dict[str, Any]]:
         raise FileNotFoundError(f"Dataset registry missing: {DATASET_REGISTRY_PATH}")
     registry = json.loads(DATASET_REGISTRY_PATH.read_text())
     return {name: {"name": name, **entry} for name, entry in registry.items()}
-
-
-def dataset_names() -> list[str]:
-    """Public dataset names — entries starting with `_` are excluded."""
-    return [k for k in load_catalog() if not k.startswith("_")]

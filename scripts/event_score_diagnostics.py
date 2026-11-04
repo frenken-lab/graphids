@@ -10,7 +10,6 @@ from __future__ import annotations
 import argparse
 import json
 import os
-from dataclasses import asdict
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -26,6 +25,7 @@ from scripts.event_failure_report import (
     read_scores,
 )
 from scripts.event_payload_control import byte_probabilities, lookup, payload_scores
+from scripts.event_report import load_pilot, write_report
 
 TIMING_ARMS = ("local_clipped", "local_unclipped", "pooled_clipped", "pooled_unclipped")
 BYTE_ARMS = ("byte_marginal", "byte_transition")
@@ -526,10 +526,7 @@ def markdown(report):
 def main():
     import torch
 
-    from graphids.exp.config import ExperimentConfig
-    from graphids.exp.run import build_component
-    from graphids.exp.slurm import dependency_versions, file_hash
-    from scripts.event_model_gate import source_provenance
+    from graphids._fs import file_hash
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--controls", type=Path, required=True)
@@ -560,14 +557,8 @@ def main():
         input_files[name] = digest
     preparation = json.loads((args.controls / "preparation.json").read_text())
     pilot = Path(preparation["pilot"])
-    pilot_receipt = json.loads((pilot / "pilot/pilot.json").read_text())
-    cfg = ExperimentConfig.from_yaml(pilot / "pilot/configuration.yml")
-    dm = build_component(cfg.config["data"])
-    dm.setup()
-    if (
-        dm.manifest.digest != previous["provenance"]["source_manifest_digest"]
-        or dm.manifest.digest != pilot_receipt["source_manifest_digest"]
-    ):
+    dm, pilot_receipt = load_pilot(pilot)
+    if dm.manifest.digest != previous["provenance"]["source_manifest_digest"]:
         raise ValueError("source manifest identity changed")
     checkpoint = torch.load(
         pilot_receipt["checkpoint"], map_location="cpu", weights_only=False
@@ -581,26 +572,18 @@ def main():
         checkpoint["state_dict"]["timing_statistics"].numpy(),
         output=args.output,
     )
-    git_head, diff, hashes = source_provenance(Path(__file__).resolve().parents[1])
-    report["provenance"] = dict(
-        git_head=git_head,
-        slurm_job_id=os.environ["SLURM_JOB_ID"],
-        source_manifest_digest=dm.manifest.digest,
-        inputs=input_files,
-        source_hashes=hashes,
-        dependency_versions=dependency_versions(),
-        timing_sha256={p.name: file_hash(p) for p in args.output.glob("timing-*.npz")},
+    write_report(
+        args.output,
+        report,
+        dm.manifest,
+        input_files,
+        markdown(report),
+        provenance=dict(
+            timing_sha256={
+                p.name: file_hash(p) for p in args.output.glob("timing-*.npz")
+            }
+        ),
     )
-    for name, value in (
-        ("report.json", report),
-        ("source-manifest.json", asdict(dm.manifest)),
-    ):
-        (args.output / name).write_text(
-            json.dumps(value, indent=2, allow_nan=False) + "\n"
-        )
-    (args.output / "working-tree.diff").write_bytes(diff)
-    (args.output / "report.md").write_text(markdown(report))
-    print(f"Complete: {args.output / 'report.md'}", flush=True)
 
 
 if __name__ == "__main__":

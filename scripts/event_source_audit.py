@@ -13,7 +13,8 @@ import tempfile
 from datetime import UTC, datetime
 from pathlib import Path
 
-from graphids.data.recordings import CANRecordingManifest, file_hash
+from graphids._fs import file_hash
+from graphids.data.recordings import CANRecordingManifest
 from scripts.can_multiattack_manifest import (
     Components,
     acquisition_overlap,

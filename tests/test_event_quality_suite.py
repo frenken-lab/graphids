@@ -10,7 +10,8 @@ import numpy as np
 import pytest
 import yaml
 
-from graphids.data.recordings import CANRecordingManifest, Recording, file_hash
+from graphids._fs import file_hash
+from graphids.data.recordings import CANRecordingManifest, Recording
 from scripts import event_quality_suite as quality
 
 
@@ -79,21 +80,9 @@ def source_fixture(tmp_path):
     return base
 
 
-def test_cohort_is_source_only_and_reserved_targets_are_never_opened(tmp_path):
-    result = quality.cohort(source_fixture(tmp_path))
-    assert result["training_rows"] == 7
-    assert result["validation_rows"] == 3
-    assert result["training_positives"] == 1
-    assert result["training_negatives"] == 6
-    assert {r["recording"] for r in result["recordings"]} == {
-        "attack",
-        "normal",
-        "selection",
-    }
-
-
-def prepared_suite(tmp_path, monkeypatch, *, scope="pooled"):
+def prepared_suite(tmp_path, monkeypatch, *, scope="pooled", epochs=25):
     base = source_fixture(tmp_path)
+    base["config"]["trainer"]["max_epochs"] = epochs
     if scope == "vehicle":
         base["config"]["model"].update(schema_version=3, timing_scope="vehicle")
     preset = tmp_path / "base.yml"
@@ -142,11 +131,13 @@ def test_vehicle_scope_preparation_preserves_explicit_model_identity(
 def test_preparation_keeps_only_selected_candidate_and_freezes_dirty_source(
     tmp_path, monkeypatch
 ):
-    root, suite, repo = prepared_suite(tmp_path, monkeypatch)
+    epochs = 100
+    root, suite, repo = prepared_suite(tmp_path, monkeypatch, epochs=epochs)
     jobs = suite["training_jobs"]
     assert len(jobs) == 1
     assert jobs[0]["phases"] == ["candidate"]
-    assert suite["expected_prediction_bytes"] == 3 * 6 * 8 * 25
+    assert suite["expected_prediction_bytes"] == 3 * 6 * 8 * epochs
+    assert suite["max_epochs"] == epochs
     for job in jobs:
         cfg = yaml.safe_load(Path(job["config"]).read_text())
         assert cfg["seed"] == 43
@@ -155,7 +146,7 @@ def test_preparation_keeps_only_selected_candidate_and_freezes_dirty_source(
         assert cfg["config"]["model"]["payload_weight"] == 1
         assert cfg["config"]["data"]["stream_batch_size"] == 1
         assert cfg["representation_cfg"]["schema_version"] == 2
-        assert cfg["config"]["trainer"]["max_epochs"] == 25
+        assert cfg["config"]["trainer"]["max_epochs"] == epochs
         assert cfg["config"]["data"]["effective_batch_events"] == 65536
         assert cfg["config"]["model"]["max_graph_tokens"] == 8388608
         script = Path(job["script"]).read_text()

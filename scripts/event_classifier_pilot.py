@@ -264,9 +264,10 @@ def evaluate(model, heads, dm, output):
 
 
 def main():
+    from graphids._fs import file_hash
     from graphids.exp.config import ExperimentConfig
     from graphids.exp.run import build_component
-    from graphids.exp.slurm import dependency_versions, file_hash
+    from graphids.exp.slurm import dependency_versions
     from graphids.models.event_graph_mamba import EventGraphMamba
     from scripts.event_model_gate import source_provenance
 

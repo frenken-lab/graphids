@@ -13,7 +13,6 @@ import argparse
 import json
 import math
 import os
-from dataclasses import asdict
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -21,6 +20,7 @@ import numpy as np
 
 from graphids.evaluation import iter_score_chunks
 from graphids.metrics import frame_metrics
+from scripts.event_report import load_pilot, write_report
 
 ARMS = ("original", "ordinary", "balanced")
 BUDGETS = (0.0, 1e-5, 1e-4, 1e-3)
@@ -546,11 +546,6 @@ def markdown(report):
 def main():
     import torch
 
-    from graphids.exp.config import ExperimentConfig
-    from graphids.exp.run import build_component
-    from graphids.exp.slurm import dependency_versions, file_hash
-    from scripts.event_model_gate import source_provenance
-
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pilot", type=Path, required=True)
     parser.add_argument("--focus", type=Path, required=True)
@@ -559,21 +554,10 @@ def main():
     if not os.environ.get("SLURM_JOB_ID"):
         raise RuntimeError("run full source analysis inside a CPU Slurm allocation")
     args.output.mkdir(parents=True, exist_ok=False)
-    pilot = json.loads((args.pilot / "pilot/pilot.json").read_text())
-    if (
-        pilot["status"] != "finished"
-        or file_hash(Path(pilot["checkpoint"])) != pilot["checkpoint_sha256"]
-    ):
-        raise ValueError("pilot incomplete or base checkpoint changed")
+    dm, pilot = load_pilot(args.pilot)
     focus = json.loads(args.focus.read_text())
-    cfg = ExperimentConfig.from_yaml(args.pilot / "pilot/configuration.yml")
-    dm = build_component(cfg.config["data"])
-    dm.setup()
     saved = torch.load(pilot["checkpoint"], map_location="cpu", weights_only=False)
-    if (
-        dm.manifest.digest != pilot["source_manifest_digest"]
-        or dm.manifest.digest != saved["event_input_contract"]["source_manifest_digest"]
-    ):
+    if dm.manifest.digest != saved["event_input_contract"]["source_manifest_digest"]:
         raise ValueError("source manifest identity differs")
     arrays = saved["state_dict"]
     report = diagnose(
@@ -583,7 +567,6 @@ def main():
         arrays["timing_ids"].numpy(),
         arrays["timing_statistics"].numpy(),
     )
-    git_head, diff, hashes = source_provenance(Path(__file__).resolve().parents[1])
     files = [
         args.focus,
         args.pilot / "pilot/pilot.json",
@@ -595,25 +578,14 @@ def main():
         for arm in ARMS
         for name in ("index.json", "scores.bin")
     ]
-    report["provenance"] = dict(
-        git_head=git_head,
-        slurm_job_id=os.environ["SLURM_JOB_ID"],
-        checkpoint_sha256=pilot["checkpoint_sha256"],
-        source_manifest_digest=dm.manifest.digest,
-        inputs={str(p): file_hash(p) for p in files},
-        source_hashes=hashes,
-        dependency_versions=dependency_versions(),
+    write_report(
+        args.output,
+        report,
+        dm.manifest,
+        files,
+        markdown(report),
+        provenance=dict(checkpoint_sha256=pilot["checkpoint_sha256"]),
     )
-    for name, value in (
-        ("report.json", report),
-        ("source-manifest.json", asdict(dm.manifest)),
-    ):
-        (args.output / name).write_text(
-            json.dumps(value, indent=2, allow_nan=False) + "\n"
-        )
-    (args.output / "working-tree.diff").write_bytes(diff)
-    (args.output / "report.md").write_text(markdown(report))
-    print(f"Complete: {args.output / 'report.md'}", flush=True)
 
 
 if __name__ == "__main__":

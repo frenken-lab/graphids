@@ -1,6 +1,7 @@
 import csv
 
-from graphids.data.recordings import Recording, file_hash
+from graphids._fs import file_hash
+from graphids.data.recordings import Recording
 
 
 def write_record(

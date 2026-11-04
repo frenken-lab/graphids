@@ -13,7 +13,8 @@ import json
 from decimal import Decimal
 from pathlib import Path
 
-from scripts.can_pilot_manifest import compare_log, sha256
+from graphids._fs import file_hash
+from scripts.can_pilot_manifest import compare_log
 
 
 def repair_clock(source, destination, bound=Decimal("0.001")):
@@ -67,10 +68,10 @@ def repair_clock(source, destination, bound=Decimal("0.001")):
         changed_rows=changed,
         maximum_correction_seconds=str(largest),
         bound_seconds=str(bound),
-        raw_sha256=sha256(source),
-        derived_sha256=sha256(destination),
+        raw_sha256=file_hash(source),
+        derived_sha256=file_hash(destination),
         audit=str(audit),
-        audit_sha256=sha256(audit),
+        audit_sha256=file_hash(audit),
     )
 
 
@@ -166,10 +167,10 @@ def repair_replay_clock(source, log_path, destination, bound=Decimal("0.001")):
         rows=len(rows),
         maximum_correction_seconds=str(largest),
         bound_seconds=str(bound),
-        raw_sha256=sha256(source),
-        derived_sha256=sha256(destination),
+        raw_sha256=file_hash(source),
+        derived_sha256=file_hash(destination),
         audit=str(audit),
-        audit_sha256=sha256(audit),
+        audit_sha256=file_hash(audit),
     )
 
 
@@ -259,11 +260,11 @@ def main():
     for path, item in assignments.items():
         rec = inventory[canonical[path]]
         raw = args.raw_root / path
-        if rec["bad_payload"] or rec["bad_labels"] or sha256(raw) != rec["sha256"]:
+        if rec["bad_payload"] or rec["bad_labels"] or file_hash(raw) != rec["sha256"]:
             raise ValueError(f"invalid/changed capture: {path}")
         upstream = [s for s in sources if s["local"] == path]
         for s in upstream:
-            if sha256(s["download"]) != s["sha256"]:
+            if file_hash(s["download"]) != s["sha256"]:
                 raise ValueError(f"changed upstream evidence: {path}")
         log = next(s for s in upstream if s["source"].endswith(".log"))
         if (
@@ -297,12 +298,12 @@ def main():
         if (
             cached.get("fingerprint") == fingerprint
             and Path(cached["path"]).is_file()
-            and sha256(cached["path"]) == cached["sha256"]
+            and file_hash(cached["path"]) == cached["sha256"]
             and (
                 cached.get("repair") is None
                 or (
                     Path(cached["repair"]["audit"]).is_file()
-                    and sha256(cached["repair"]["audit"])
+                    and file_hash(cached["repair"]["audit"])
                     == cached["repair"]["audit_sha256"]
                 )
             )
@@ -345,10 +346,10 @@ def main():
                 match["interfaces"] = ["reviewed-physical-original"]
                 match["reused_correspondence_review"] = dict(
                     root=str(prior_root),
-                    manifest_sha256=sha256(
+                    manifest_sha256=file_hash(
                         prior_root / "can-recording-manifest-v1.json"
                     ),
-                    proof_sha256=sha256(prior_root / "pilot-provenance.json"),
+                    proof_sha256=file_hash(prior_root / "pilot-provenance.json"),
                 )
             else:
                 match = compare_log(
@@ -367,7 +368,7 @@ def main():
             progress[path] = dict(
                 fingerprint=fingerprint,
                 path=str(local),
-                sha256=sha256(local),
+                sha256=file_hash(local),
                 match=match,
                 repair=repair,
             )
@@ -388,7 +389,7 @@ def main():
                 vehicle=vehicle,
                 session="pending",
                 path=str(local.resolve()),
-                sha256=sha256(local),
+                sha256=file_hash(local),
                 role=item["role"],
                 verified_normal=normal,
                 timestamp_unit="seconds",

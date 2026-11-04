@@ -78,6 +78,13 @@ successful gate, and a report after the fit terminates. `status OUTPUT` refreshe
 accounting and `candidate-results.json`. Separate directories and `--seed` select
 repeat runs. Preparation alone does not submit anything.
 
+For a fresh 100-epoch fit, prepare with
+`--preset configs/experiments/graph_mamba_events_source_100epochs.yml`.
+This extends the selected recipe with a 100-epoch minimum/maximum and a three-hour
+Slurm limit. Preparation preserves the preset's epoch budget and scales the
+complete-prediction storage check to it (about 61.2 GB for 100 epochs on the
+reviewed source cohort).
+
 Each epoch summary includes `recording_macro_ap` over mixed-class recordings and
 `recordings_by_ap` ordered weakest first. Undefined single-class AP is excluded
 from that mean; all recording metrics remain available. The CLI shows the three

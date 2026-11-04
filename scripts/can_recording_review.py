@@ -18,6 +18,8 @@ from collections import Counter, defaultdict, deque
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
+from graphids._fs import file_hash
+
 WINDOW = 64
 MASK = (1 << 64) - 1
 BASE = 1000003
@@ -26,8 +28,7 @@ BASE = 1000003
 def inspect_recording(task):
     root, expected = task
     path = Path(root) / expected["path"]
-    with path.open("rb") as handle:
-        digest = hashlib.file_digest(handle, "sha256").hexdigest()
+    digest = file_hash(path)
     if digest != expected["sha256"]:
         raise ValueError(f"raw hash changed: {path}")
     fingerprints = {}

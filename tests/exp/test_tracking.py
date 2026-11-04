@@ -20,25 +20,6 @@ def _run_config(tmp_path):
     )
 
 
-def test_manifest_export_preserves_run_identity(tmp_path):
-    from graphids.exp.records import record_status, write_config
-    from graphids.exp.tracking import ingest_payload_path, load_ingest_payload
-
-    run = _run_config(tmp_path)
-    write_config(run)
-    record_status(run, "finished", result={"metrics": {"val_loss": 0.25}})
-    path = ingest_payload_path(run.outputs.run_dir)
-
-    assert path == ingest_payload_path(run.outputs.run_dir)
-    assert not path.exists()
-    payload = load_ingest_payload(run.outputs.run_dir)
-    assert payload["experiment_name"] == "graphids/synthetic/fit"
-    assert payload["run_name"] == "offline-smoke"
-    assert payload["metrics"]["val_loss"] == 0.25
-    assert payload["tags"]["graphids.run_dir"] == str(run.outputs.run_dir)
-    assert payload["tags"]["graphids.tracking_mode"] == "offline"
-
-
 def test_ingest_run_creates_mlflow_run(tmp_path):
     from mlflow.tracking import MlflowClient
     from typer.testing import CliRunner

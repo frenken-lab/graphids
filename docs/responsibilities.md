@@ -33,3 +33,8 @@ The active flow is YAML → typed run → Ray/Slurm launch → Lightning `fit`/`
 → `.graphids/` journal and score artifacts → `gx exp ingest`.
 Training uses one GPU. Snapshot reproduction lives in the verified
 `archives/snapshot-2026-10-16.tar.gz` working-tree archive.
+
+`graphids/_fs.py` owns streamed file hashing and atomic JSON publication.
+`scripts/event_report.py` shares finished-pilot/source identity checks and report
+bundle publication across the source diagnostics. Individual analysis scripts
+own their numerical calculations and report-specific provenance.

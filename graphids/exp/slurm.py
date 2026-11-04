@@ -15,6 +15,7 @@ from pathlib import Path
 
 import yaml
 
+from graphids._fs import file_hash
 from graphids.exp.config import ExperimentConfig
 from graphids.paths import PROJECT_ROOT, env_value, slurm_log_dir
 
@@ -49,11 +50,6 @@ def dependency_versions() -> dict[str, str]:
         dist.metadata["Name"]: dist.version
         for dist in importlib.metadata.distributions()
     }
-
-
-def file_hash(path: Path) -> str:
-    with path.open("rb") as stream:
-        return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
 def snapshot_source(

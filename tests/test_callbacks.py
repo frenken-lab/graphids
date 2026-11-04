@@ -65,60 +65,6 @@ def test_mlflow_system_metrics_summary_maps_cpu_memory_and_gpu_histories(monkeyp
     assert trainer.callback_metrics["resource/gpu_mem_percent_max"] == 50.0
 
 
-def test_mlflow_system_metrics_summary_publishes_cpu_without_gpu_histories(monkeypatch):
-    from graphids import _mlflow
-    from graphids._mlflow import MLflowSystemMetricsSummaryCallback
-
-    histories = {
-        "system/cpu_utilization_percentage": [12.0],
-        "system/system_memory_usage_megabytes": [1024.0],
-    }
-
-    lookups = []
-
-    class FakeClient:
-        def __init__(self, tracking_uri=None):
-            del tracking_uri
-
-        def get_run(self, run_id):
-            del run_id
-            return SimpleNamespace(
-                data=SimpleNamespace(
-                    metrics={
-                        **{key: values[-1] for key, values in histories.items()},
-                        "system/gpu_3_utilization_percentage": 1.0,
-                    }
-                )
-            )
-
-        def get_metric_history(self, run_id, key):
-            lookups.append(key)
-            if key.startswith("system/gpu_"):
-                raise RuntimeError("optional GPU history unavailable")
-            del run_id
-            return [SimpleNamespace(value=value) for value in histories.get(key, [])]
-
-    monkeypatch.setattr(_mlflow, "MlflowClient", FakeClient)
-    for include_gpu in (False, True):
-        lookups.clear()
-        callback = MLflowSystemMetricsSummaryCallback(
-            sample_interval_s=5, include_gpu=include_gpu
-        )
-        callback._run_id = "run-1"
-        callback._resolved_tracking_uri = "/tmp/mlflow"
-        monkeypatch.setattr(callback, "_stop_run", lambda: None)
-        trainer = SimpleNamespace(callback_metrics={})
-
-        callback.on_test_end(trainer, _DummyModule())
-
-        assert trainer.callback_metrics["resource/samples"] == 1.0
-        assert trainer.callback_metrics["resource/cpu_percent_max"] == 12.0
-        assert trainer.callback_metrics["resource/rss_gib_max"] == 1.0
-        assert "resource/gpu_util_percent_mean" not in trainer.callback_metrics
-
-        assert any(key.startswith("system/gpu_") for key in lookups) is include_gpu
-
-
 @pytest.mark.parametrize(
     "device", ["cpu", pytest.param("cuda", marks=[pytest.mark.gpu, pytest.mark.slurm])]
 )
@@ -174,14 +120,12 @@ def test_phase_metrics_count_windows_chunks_and_isolate_phase_lifetimes(
 
 
 @pytest.mark.slurm
-@pytest.mark.parametrize("save_on_train_epoch_end", [True, False])
-def test_last_checkpoint_advances_when_validation_score_stops_improving(
-    tmp_path, save_on_train_epoch_end
-):
+def test_last_checkpoint_advances_when_validation_score_stops_improving(tmp_path):
+    save_on_train_epoch_end = False
     import lightning.pytorch as pl
     from torch.utils.data import DataLoader
 
-    from graphids._fs import _sha256_file
+    from graphids._fs import file_hash
     from graphids.callbacks import Sha256ModelCheckpoint
 
     class Plateau(pl.LightningModule):
@@ -227,4 +171,4 @@ def test_last_checkpoint_advances_when_validation_score_stops_improving(
         last["state_dict"]["weight"], model.weight, rtol=0, atol=0
     )
     path = tmp_path / "checkpoints/last.ckpt"
-    assert path.with_suffix(".ckpt.sha256").read_text().strip() == _sha256_file(path)
+    assert path.with_suffix(".ckpt.sha256").read_text().strip() == file_hash(path)

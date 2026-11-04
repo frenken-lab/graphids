@@ -16,6 +16,7 @@ from pathlib import Path
 
 import numpy as np
 
+from graphids._fs import file_hash
 from graphids.evaluation import SCORE_COLUMNS, SCORE_DTYPE, SCORE_FILE
 
 
@@ -64,8 +65,7 @@ def pack_epoch(directory: Path, *, remove_shards=False):
             os.fsync(output.fileno())
         if coverage != index["coverage"]:
             raise ValueError("legacy cohort coverage differs from index")
-        with target.open("rb") as packed:
-            actual = hashlib.file_digest(packed, "sha256").hexdigest()
+        actual = file_hash(target)
         if actual != digest.hexdigest():
             raise ValueError("packed event score hash mismatch")
         updated = dict(

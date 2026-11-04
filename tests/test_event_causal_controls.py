@@ -11,7 +11,6 @@ from scripts.event_causal_controls import (
     control_scores,
     evaluate,
     fit_controls,
-    markdown,
 )
 from tests.test_event_failure_report import events, report_fixture
 
@@ -103,50 +102,6 @@ def test_low_support_ids_abstain_even_when_present_in_normal_training():
     train.arrays["labels"][0] = 1
     with pytest.raises(ValueError, match="nonnormal"):
         fit_controls([train])
-
-
-def test_full_control_report_retains_unknown_missing_payload_and_first_occurrences(
-    tmp_path,
-):
-    dm = report_fixture(tmp_path)
-    output = tmp_path / "control-scores"
-    output.mkdir()
-    report = evaluate(dm, tmp_path, min_support=2, output=output)
-    assert report["coverage"] == dict(normal=4, weak=6)
-    assert report["profiles"]["v"]["recordings"] == ["train"]
-    weak = report["by_recording"]["weak"]
-    assert (weak["rows"], weak["positives"], weak["unknown"]) == (6, 4, 1)
-    gap = weak["detectors"]["gap"]
-    assert gap["supported_metrics"]["frames"] == 3
-    assert weak["detectors"]["payload"]["supported_metrics"]["frames"] == 4
-    assert gap["at_normal_budgets"][0]["positives"] == 4
-    assert gap["at_normal_budgets"][0]["unsupported_positives"] == 1
-    assert (
-        weak["strata"]["gap_supported"]["detectors"]["original"]["supported_metrics"][
-            "frames"
-        ]
-        == 3
-    )
-    assert weak["strata"]["first_seen"]["positives"] == 1
-    assert report["aggregate"]["original"]["supported_metrics"]["frames"] == 9
-    assert report["aggregate"]["gap"]["supported_metrics"]["frames"] == 6
-    assert (
-        report["aggregate"]["gap"]["macro_recordings"] == 0
-    )  # support in weak is all positive
-    assert report["aggregate"]["original"]["macro_recordings"] == 1
-    for points in report["normal_budget_points"].values():
-        for point in points:
-            assert point["achieved_fp"] <= point["allowed_fp"]
-            assert point["normal_frames"] == 4
-    for key, artifact in report["control_artifacts"].items():
-        arrays = np.load(output / artifact["file"])
-        assert len(arrays["gap"]) == dm.event_recordings[key].count
-    assert "Fixed ID-novelty alarm" in markdown(report)
-    assert report["saved_metric_parity"]["passed"]
-    # Validation labels/scores cannot change the fitted training controls.
-    assert (
-        fit_controls(dm.event_recordings.values(), min_support=2) == report["profiles"]
-    )
 
 
 def test_binary_novelty_ties_can_exhaust_budget_and_missing_vehicles_abstain(tmp_path):

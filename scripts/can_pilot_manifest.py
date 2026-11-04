@@ -9,10 +9,11 @@ from __future__ import annotations
 
 import argparse
 import csv
-import hashlib
 import json
 from collections import Counter
 from pathlib import Path
+
+from graphids._fs import file_hash
 
 ASSIGNMENTS = {
     "set_01/train_01_attack_free/accessory-1.csv": "train_reference",
@@ -28,11 +29,6 @@ ASSIGNMENTS = {
     "set_02/test_04_unknown_vehicle_unknown_attack/DoS-3.csv": "target_attack_test",
     "set_02/test_04_unknown_vehicle_unknown_attack/DoS-4.csv": "target_attack_test",
 }
-
-
-def sha256(path):
-    with Path(path).open("rb") as handle:
-        return hashlib.file_digest(handle, "sha256").hexdigest()
 
 
 def compare_log(local, source, *, interface_labels=False):
@@ -148,7 +144,7 @@ def main():
         if rec["bad_clock"] or rec["bad_payload"] or rec["bad_labels"]:
             raise ValueError(f"invalid raw capture: {path}")
         local = args.raw_root / path
-        if sha256(local) != rec["sha256"]:
+        if file_hash(local) != rec["sha256"]:
             raise ValueError(f"local content changed: {path}")
         sources = [s for s in upstream if s["local"] == path]
         if any("error" in s for s in sources) or not sources:
@@ -160,7 +156,7 @@ def main():
             raise ValueError(f"positive labels in declared normal acquisition: {path}")
         if not normal:
             labeled = next(s for s in sources if s["source"].endswith(".csv"))
-            if sha256(labeled["download"]) != rec["sha256"]:
+            if file_hash(labeled["download"]) != rec["sha256"]:
                 raise ValueError(f"curator label file differs: {path}")
         dataset = path.split("/")[0]
         vehicle = log["source"].split("/")[0]
@@ -190,7 +186,9 @@ def main():
                 "vehicle": vehicle,
                 **correspondence,
                 "span_seconds": rec["span_seconds"],
-                "upstream": [{**s, "sha256": sha256(s["download"])} for s in sources],
+                "upstream": [
+                    {**s, "sha256": file_hash(s["download"])} for s in sources
+                ],
             }
         )
     for i, left in enumerate(evidence):

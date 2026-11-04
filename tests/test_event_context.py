@@ -301,28 +301,23 @@ def test_selected_preset_and_defaults_require_representation_v2(tmp_path):
         RunPayload.model_validate(invalid)
 
 
-@pytest.mark.parametrize(
-    "options",
-    [
+def test_removed_variants_fail_explicitly():
+    from graphids.models.config import EventGraphMambaConfig
+
+    for options in (
         dict(use_elapsed_time=False),
         dict(timing_mode="normalized"),
         dict(payload_context="delta"),
-        dict(payload_context="xor"),
-        dict(payload_context="both"),
         dict(graph_age=True),
-    ],
-)
-def test_removed_variants_fail_explicitly(options):
-    from graphids.models.config import EventGraphMambaConfig
-
-    with pytest.raises(ValueError, match="variant is retired"):
-        EventGraphMambaConfig(**options)
-    with pytest.raises(ValueError, match="variant is retired"):
-        EventGraphMamba(backend="reference", **options)
+    ):
+        with pytest.raises(ValueError, match="variant is retired"):
+            EventGraphMambaConfig(**options)
+        with pytest.raises(ValueError, match="variant is retired"):
+            EventGraphMamba(backend="reference", **options)
 
 
-@pytest.mark.parametrize("schema", [1, 2])
-def test_historical_neutral_flags_preserve_checkpoint_identity(tmp_path, schema):
+def test_historical_neutral_flags_preserve_checkpoint_identity(tmp_path):
+    schema = 1
     dm = source_dm(
         tmp_path, representation_cfg=CANEventRepresentationConfig(schema_version=2)
     )

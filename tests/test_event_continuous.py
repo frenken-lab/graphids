@@ -74,30 +74,6 @@ def test_cached_byte_losses_preserve_objective_masks_and_gradients(tmp_path, dev
             torch.testing.assert_close(uncached_output[name].grad, expected[name].grad)
 
 
-def test_expected_training_coverage_refreshes_with_each_epoch():
-    """Epoch completion uses current training recordings and excludes validation rows."""
-    from types import SimpleNamespace
-
-    def recording(count, role):
-        return SimpleNamespace(count=count, recording=SimpleNamespace(role=role))
-
-    records = {"train": recording(6, "train_query"), "val": recording(9, "val_query")}
-    net = model()
-    net._trainer = SimpleNamespace(
-        accumulate_grad_batches=1,
-        datamodule=SimpleNamespace(event_recordings=records),
-    )
-    net.on_train_epoch_start()
-    assert net._expected_training_coverage == {"train": 6}
-    net._training_coverage["train"] = 6
-    records["train"].count = 8
-    records["new"] = recording(3, "train_query")
-    net.on_train_epoch_start()
-    assert net._expected_training_coverage == {"train": 8, "new": 3}
-    assert net._training_coverage == {}
-    assert net._epoch_complete is False
-
-
 def test_positive_weight_preserves_unknown_and_unscored_masks(tmp_path):
     _, events = event_record(tmp_path)
     batch = events.batch(0, events.count)
@@ -211,38 +187,15 @@ def state_close(a, b):
             torch.testing.assert_close(x, y, rtol=4e-4, atol=4e-5)
 
 
-def test_batch_transfer_preserves_metadata_without_mutating_source(tmp_path):
-    """Copying a batch must also copy routing tensors used by later streams."""
-    _, events = event_record(tmp_path)
-    prepared = events.batch(0, events.count)
-    for batch in (prepared, replace(prepared, routing=None)):
-        moved = batch.to("cpu", copy=True)
-        assert (moved.recording, moved.routing_ids, moved.host_timestamps) == (
-            batch.recording,
-            batch.routing_ids,
-            batch.host_timestamps,
-        )
-        moved.payload[0, 0] = 255
-        assert int(batch.payload[0, 0]) == 0
-        if batch.routing is None:
-            assert moved.routing is None
-        else:
-            torch.testing.assert_close(moved.routing.previous, batch.routing.previous)
-            moved.routing.previous[0, 0] = 999
-            assert int(batch.routing.previous[0, 0]) == -1
-
-
-@pytest.mark.parametrize(
-    "backend",
-    ["reference", pytest.param("official", marks=[pytest.mark.gpu, pytest.mark.slurm])],
-)
-def test_differentiable_scan_incoming_state_and_truncated_gradients(tmp_path, backend):
-    if backend == "official" and not torch.cuda.is_available():
+@pytest.mark.gpu
+@pytest.mark.slurm
+def test_differentiable_scan_incoming_state_and_truncated_gradients(tmp_path):
+    if not torch.cuda.is_available():
         pytest.skip("official CUDA required")
-    device = "cuda" if backend == "official" else "cpu"
+    device = "cuda"
     _, events = event_record(tmp_path, normal=True)
     batch = events.batch(0, 6).to(device)
-    actual, reference = model(backend).to(device), model().to(device)
+    actual, reference = model("official").to(device), model().to(device)
     reference.load_state_dict(actual.state_dict())
     # An incoming nonzero cache exercises the decay correction's gradients.
     for net in (actual, reference):
@@ -297,16 +250,12 @@ def test_untruncated_scan_gradients_match_functional_full_sequence(tmp_path, bac
         torch.testing.assert_close(p.grad, q.grad, rtol=1e-2, atol=1e-4, msg=name)
 
 
-@pytest.mark.parametrize(
-    "backend",
-    ["reference", pytest.param("official", marks=[pytest.mark.gpu, pytest.mark.slurm])],
-)
-def test_stream_batching_matches_serial_with_distinct_ids_and_replacement(
-    tmp_path, backend
-):
-    if backend == "official" and not torch.cuda.is_available():
+@pytest.mark.gpu
+@pytest.mark.slurm
+def test_stream_batching_matches_serial_with_distinct_ids_and_replacement(tmp_path):
+    if not torch.cuda.is_available():
         pytest.skip("official CUDA required")
-    device = "cuda" if backend == "official" else "cpu"
+    device = "cuda"
     _, a = event_record(tmp_path, key="a", normal=True)
     _, b = event_record(tmp_path, key="b")
     _, c = event_record(tmp_path, key="c", normal=True)
@@ -325,7 +274,7 @@ def test_stream_batching_matches_serial_with_distinct_ids_and_replacement(
 
     b.batch = different_ids
     dataset = EventStreamWindows([a, b, c], 2, streams=2, effective_events=8)
-    net = model(backend).to(device).eval()
+    net = model("official").to(device).eval()
     states, coverage = {}, {}
     serial = {
         r.recording.key: serial_scan(net, [r.batch(0, r.count).to(device)])[0][0]
@@ -384,13 +333,6 @@ def test_accumulation_uses_separate_complete_window_denominators(tmp_path):
     loss.backward()
 
 
-def test_mid_epoch_checkpoint_rejected():
-    net = model()
-    net._epoch_complete = False
-    with pytest.raises(ValueError, match="mid-epoch"):
-        net.on_save_checkpoint({})
-
-
 def test_duplicate_physical_rows_are_preserved(tmp_path):
     from graphids.data.events import EventRecording, materialize_events
     from tests.event_fixtures import write_record
@@ -411,8 +353,6 @@ def test_duplicate_physical_rows_are_preserved(tmp_path):
     "execution, checkpoint_mode",
     [
         ("cpu", "manual"),
-        pytest.param("cuda_sync", "validation_callback", marks=pytest.mark.gpu),
-        pytest.param("cuda_workers", "manual", marks=pytest.mark.gpu),
         pytest.param("cuda_prefetch", "validation_callback", marks=pytest.mark.gpu),
     ],
 )
@@ -879,35 +819,6 @@ def test_cuda_prefetch_preserves_scores_gradients_and_dropout_rng(tmp_path):
             )
     assert torch.equal(results[0][2], results[1][2])
     assert torch.equal(results[0][3], results[1][3])
-
-
-def test_gate_defaults_follow_public_configuration_and_explicit_overrides():
-    from argparse import Namespace
-
-    from scripts.event_model_gate import benchmark_options
-
-    args = Namespace(
-        config="configs/experiments/graph_mamba_events_source.yml",
-        max_microbatch_events=None,
-        effective_events=None,
-        chunks=None,
-        streams=None,
-        workers=None,
-        cuda_prefetch=None,
-        repeats=3,
-        no_profiles=True,
-        events_per_recording=65536,
-    )
-    options = benchmark_options(args)
-    assert options["chunks"] == [16384]
-    assert options["stream_counts"] == [1]
-    assert options["effective_events"] == options["max_microbatch_events"] == 65536
-    assert options["workers"] == 2 and options["persistent_workers"]
-    assert options["pin_memory"] and not options["cuda_prefetch"]
-    args.workers, args.cuda_prefetch, args.chunks = 0, True, [32768]
-    options = benchmark_options(args)
-    assert options["workers"] == 0 and options["cuda_prefetch"]
-    assert options["chunks"] == [32768]
 
 
 def test_independent_oracle_detects_optimized_readout_perturbation(

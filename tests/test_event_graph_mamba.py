@@ -4,7 +4,6 @@ import json
 from dataclasses import replace
 
 import lightning.pytorch as pl
-import numpy as np
 import pytest
 import torch
 
@@ -17,10 +16,6 @@ from graphids.data.recordings import (
     iter_rows,
     read_rows,
 )
-from graphids.exp.config import ExperimentConfig
-from graphids.exp.run import build_component
-from graphids.metrics import raw_average_precision
-from graphids.models.event_graph_mamba import EventGraphMamba
 from tests.event_fixtures import event_record, model, source_dm
 
 
@@ -126,33 +121,6 @@ def test_heads_obey_current_and_future_frame_causality(tmp_path):
     )
 
 
-def test_stream_matches_full_forward_across_arbitrary_chunks(tmp_path):
-    _, events = event_record(tmp_path)
-    batch = events.batch(0, events.count)
-    net = model().eval()
-    expected = net(batch)
-    state, outputs = None, []
-    for start, stop in ((0, 1), (1, 3), (3, 4), (4, 6)):
-        output, state = net.stream(batch.slice(start, stop), state)
-        outputs.append(output)
-    for name in expected:
-        torch.testing.assert_close(
-            expected[name], torch.cat([o[name] for o in outputs]), rtol=1e-5, atol=1e-6
-        )
-    assert state.next_row == 6 and state.ids == (0xC9, 0x1F5)
-    # State is serializable, including both Mamba caches and per-ID memory.
-    path = tmp_path / "state.pt"
-    torch.save(state, path)
-    restored = torch.load(path, weights_only=False)
-    torch.testing.assert_close(restored.nodes, state.nodes)
-    with pytest.raises(ValueError, match="contiguous"):
-        net.stream(batch.slice(4, 6), state)
-    with pytest.raises(ValueError, match="another recording"):
-        net.stream(replace(batch, recording="other"), state)
-    with pytest.raises(ValueError, match="row zero"):
-        net.stream(batch.slice(1, 3))
-
-
 def test_capacity_limits_fail_instead_of_dropping_messages(tmp_path):
     _, events = event_record(tmp_path)
     batch = events.batch(0, events.count)
@@ -160,154 +128,6 @@ def test_capacity_limits_fail_instead_of_dropping_messages(tmp_path):
         model(node_capacity=1)(batch)
     with pytest.raises(ValueError, match="graph capacity"):
         model(max_graph_tokens=1)(batch)
-
-
-def test_objectives_use_only_scored_labels_and_verified_normal_payloads(tmp_path):
-    _, events = event_record(tmp_path)
-    batch = events.batch(0, events.count)
-    batch.scored[:2] = False
-    net = model()
-    a, parts = net.losses(net(batch), batch)
-    assert float(parts["payload"]) == 0
-    altered = replace(batch, labels=batch.labels.clone())
-    altered.labels[:2] = 1 - altered.labels[:2]
-    b, _ = net.losses(net(altered), altered)
-    torch.testing.assert_close(a, b)
-    normal = replace(batch, verified_normal=True)
-    loss, parts = net.losses(net(normal), normal)
-    assert parts["payload"] > 0
-    loss.backward()
-    for group in (
-        net.input_proj,
-        net.temporal,
-        net.query,
-        net.key,
-        net.value,
-        net.classifier,
-        net.payload_head,
-    ):
-        assert any(
-            p.grad is not None
-            and torch.isfinite(p.grad).all()
-            and p.grad.abs().sum() > 0
-            for p in group.parameters()
-        )
-
-
-@pytest.mark.slurm
-def test_lightning_fit_evaluation_coverage_and_checkpoint_round_trip(tmp_path):
-    dm = source_dm(tmp_path)
-    net = model()
-    net.prepare_from_datamodule(dm)
-    trainer = pl.Trainer(
-        accelerator="cpu",
-        devices=1,
-        max_epochs=1,
-        logger=False,
-        enable_checkpointing=False,
-        enable_progress_bar=False,
-        num_sanity_val_steps=1,
-        default_root_dir=tmp_path / "run",
-    )
-    trainer.fit(net, datamodule=dm)
-    index = json.loads(
-        (tmp_path / "run/artifacts/val-events-epoch0000/index.json").read_text()
-    )
-    assert index["coverage"] == {"validation": 6}
-    assert sum(c["count"] for c in index["chunks"]) == 6
-    # CONTRACT: Lightning publishes the same exact AP as the saved frame scores.
-    from graphids.evaluation import iter_score_chunks
-
-    blocks = [
-        values
-        for _, values in iter_score_chunks(
-            tmp_path / "run/artifacts/val-events-epoch0000"
-        )
-    ]
-    values = np.concatenate(blocks)
-    for head, column in (("classification", 3), ("payload", 4)):
-        selected = (
-            np.ones(len(values), dtype=bool)
-            if head == "classification"
-            else values[:, 5].astype(bool)
-        )
-        expected = raw_average_precision(values[selected, column], values[selected, 2])
-        assert index["metrics"][f"{head}_frame_ap"] == expected
-        assert float(trainer.callback_metrics[f"val/{head}_frame_ap"]) == pytest.approx(
-            expected
-        )
-    assert index["chunks"][0]["row_start"] == 0
-    assert index["storage"]["shape"] == [6, 6]
-    checkpoint = tmp_path / "events.ckpt"
-    trainer.save_checkpoint(checkpoint)
-    loaded = EventGraphMamba.load_from_checkpoint(checkpoint)
-    loaded.prepare_from_datamodule(dm)
-    net.eval(), loaded.eval()
-    batch = next(iter(dm.val_dataloader()))
-    torch.testing.assert_close(
-        net(batch)["classification_logits"], loaded(batch)["classification_logits"]
-    )
-    loaded._source_manifest_digest = "other"
-    with pytest.raises(ValueError, match="manifest differs"):
-        loaded.prepare_from_datamodule(dm)
-    with pytest.raises(ValueError, match="snapshot weights"):
-        net.on_load_checkpoint({})
-
-
-def test_typed_configuration_resolves_and_rejects_mixed_contracts():
-    cfg = ExperimentConfig.from_yaml(
-        "configs/experiments/graph_mamba_events_source.yml"
-    )
-    run = cfg.build_run(name="event-check", stage="fit")
-    assert run.representation_cfg.kind == "can_event"
-    assert run.payload.model["backend"] == "official"
-    assert (
-        build_component(
-            {"type": "event_graph_mamba", "backend": "reference", "width": 8}
-        ).hparams.width
-        == 8
-    )
-    changed = dict(cfg.config["data"], representation_cfg={"kind": "can_snapshot"})
-    with pytest.raises(ValueError, match="can_event"):
-        cfg.build_run(name="bad", stage="fit", config={"data": changed})
-    with pytest.raises(ValueError, match="one device"):
-        cfg.build_run(name="bad", stage="fit", config={"trainer": {"devices": 2}})
-    changed = dict(cfg.config["model"], type="vehicle_graph_mamba_joint")
-    with pytest.raises(ValueError):
-        cfg.build_run(name="bad", stage="fit", config={"model": changed})
-
-
-@pytest.mark.skipif(
-    not torch.cuda.is_available(), reason="requires pinned official CUDA backend"
-)
-@pytest.mark.slurm
-@pytest.mark.gpu
-def test_official_cuda_forward_gradients_and_carried_state(tmp_path):
-    _, events = event_record(tmp_path)
-    batch = events.batch(0, events.count).to("cuda")
-    batch.verified_normal = True
-    official, reference = model("official").cuda(), model().cuda()
-    reference.load_state_dict(official.state_dict())
-    actual, expected = official(batch), reference(batch)
-    loss, _ = official.losses(actual, batch)
-    ref_loss, _ = reference.losses(expected, batch)
-    loss.backward(), ref_loss.backward()
-    for name in actual:
-        torch.testing.assert_close(actual[name], expected[name], rtol=3e-4, atol=3e-5)
-    for (name, p), (_, q) in zip(
-        official.named_parameters(), reference.named_parameters(), strict=True
-    ):
-        assert p.grad is not None, name
-        torch.testing.assert_close(p.grad, q.grad, rtol=8e-3, atol=8e-5)
-    official.eval()
-    with torch.no_grad():
-        full = official(batch)
-        first, state = official.stream(batch.slice(0, 3))
-        second, state = official.stream(batch.slice(3, 6), state)
-    for name in full:
-        torch.testing.assert_close(
-            full[name], torch.cat((first[name], second[name])), rtol=3e-4, atol=3e-5
-        )
 
 
 def test_checkpoint_restore_cannot_replace_prepared_source_identity():

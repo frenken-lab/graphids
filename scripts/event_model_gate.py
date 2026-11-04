@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import gc
+import hashlib
 import json
 import os
 import random
@@ -15,6 +16,8 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+
+from graphids._fs import file_hash
 
 
 def persist(path, value):
@@ -25,8 +28,6 @@ def persist(path, value):
 
 def source_provenance(root):
     """Identify either a working checkout or a frozen, Git-free runtime copy."""
-    import hashlib
-
     receipt = root / "source-provenance.json"
     if receipt.exists():
         saved = json.loads(receipt.read_text())
@@ -44,7 +45,7 @@ def source_provenance(root):
             text=True,
         ).splitlines()
     hashes = {
-        name: hashlib.sha256((root / name).read_bytes()).hexdigest()
+        name: file_hash(root / name)
         for name in names
         if name.startswith(("graphids/", "tests/", "scripts/", "configs/"))
         and (root / name).is_file()
@@ -195,8 +196,6 @@ def benchmark(
         )
         for r in events
     ]
-    import hashlib
-
     git_head, diff, source_hashes = source_provenance(
         Path(__file__).resolve().parents[1]
     )

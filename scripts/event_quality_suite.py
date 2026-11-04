@@ -26,7 +26,8 @@ from pathlib import Path
 import numpy as np
 import yaml
 
-from graphids.data.recordings import CANRecordingManifest, file_hash
+from graphids._fs import file_hash
+from graphids.data.recordings import CANRecordingManifest
 from graphids.exp.config import ExperimentConfig
 from graphids.exp.slurm import (
     build_experiment_job,
@@ -150,9 +151,11 @@ def prepare(root, preset, *, seed=42):
     base = ExperimentConfig.from_yaml(preset).model_dump(mode="json")
     if base["stage"] != "fit" or base["config"].get("ckpt_path"):
         raise ValueError("candidate runs require fresh fits, not checkpoint resumes")
+    epochs = base["config"]["trainer"]["max_epochs"]
+    if isinstance(epochs, bool) or not isinstance(epochs, int) or epochs < 1:
+        raise ValueError("candidate runs require a finite positive max_epochs")
     population = cohort(base)
-    # One fresh fit, with the same 25-epoch budget as the selected ablation.
-    prediction_bytes = population["validation_rows"] * 6 * 8 * 25
+    prediction_bytes = population["validation_rows"] * 6 * 8 * epochs
     free = shutil.disk_usage(root.parent).free
     if free < prediction_bytes * 1.2 + 2 * 1024**3:
         raise ValueError("insufficient space for complete candidate score artifacts")
@@ -214,7 +217,7 @@ def prepare(root, preset, *, seed=42):
         effective_batch_events=65536,
         max_microbatch_events=65536,
     )
-    cfg["config"]["trainer"].update(max_epochs=25, enable_checkpointing=True)
+    cfg["config"]["trainer"].update(enable_checkpointing=True)
     jobs = []
     config_hashes = {}
     verify_command = [
@@ -307,6 +310,7 @@ def prepare(root, preset, *, seed=42):
         prepared_at=datetime.now(UTC).isoformat(),
         git_sha=git_sha,
         seed=seed,
+        max_epochs=epochs,
         status="prepared",
         training_jobs=jobs,
         gates=gate_scripts,

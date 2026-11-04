@@ -35,7 +35,9 @@ def test_query_result_view_latest_per_variant(tmp_path):
     from graphids.exp.results import query_result_view
 
     tracking_uri = f"sqlite:///{tmp_path / 'mlflow.db'}"
-    old_run = _log_temporal_run(tracking_uri=tracking_uri, dataset="hcrl_sa", variant="temporal_gat", mcc=0.1)
+    old_run = _log_temporal_run(
+        tracking_uri=tracking_uri, dataset="hcrl_sa", variant="temporal_gat", mcc=0.1
+    )
     latest_run = _log_temporal_run(
         tracking_uri=tracking_uri,
         dataset="hcrl_sa",

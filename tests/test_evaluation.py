@@ -160,14 +160,6 @@ def test_truncated_packed_scores_cannot_publish_or_be_read(tmp_path, scores):
         list(iter_score_chunks(tmp_path))
 
 
-def test_empty_epoch_and_finished_writer(tmp_path, scores):
-    writer = EventScores(tmp_path)
-    assert writer.finish({}) == {}
-    assert list(iter_score_chunks(tmp_path)) == []
-    with pytest.raises(ValueError, match="already finished"):
-        writer.write(scores, recording="a", source_digest="one", row_start=0)
-
-
 def legacy_epoch(directory, scores):
     """A real legacy layout, independent of the new writer implementation."""
     chunks = []

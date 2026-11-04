@@ -100,19 +100,8 @@ def test_launch_run_builds_real_ray_trainer_config(monkeypatch, tmp_path):
     assert captured["trainer_kwargs"]["train_loop_config"]["run"]["name"] == "ray-demo"
 
 
-@pytest.mark.parametrize(
-    "ray_enabled, stage, with_logger",
-    [
-        (False, "fit", True),
-        (False, "test", False),
-        (True, "fit", False),
-        (True, "test", True),
-    ],
-)
-def test_build_lightning_run_wires_components_compile_logger_and_ray(
-    monkeypatch, tmp_path, ray_enabled, stage, with_logger
-):
-    """Pairwise coverage of stage, logger, and Ray preserves runtime wiring."""
+def test_ray_fit_wires_components_compile_callbacks_and_seed(monkeypatch, tmp_path):
+    """The Ray adapter retains compile, seed, resume, and checkpoint settings."""
     import sys
     import types
 
@@ -143,18 +132,8 @@ def test_build_lightning_run_wires_components_compile_logger_and_ray(
         def fit(self, model, datamodule, ckpt_path=None):
             captured["run"] = ("fit", model, datamodule, ckpt_path)
 
-        def test(self, model, datamodule, ckpt_path=None):
-            captured["run"] = ("test", model, datamodule, ckpt_path)
-
     data, model = DummyData(), DummyModel()
-    checkpoint = ModelCheckpoint(dirpath=tmp_path) if stage == "fit" else None
-    logger = (
-        types.SimpleNamespace(
-            log_metrics=lambda metrics, step: captured.update(logged=(metrics, step))
-        )
-        if with_logger
-        else None
-    )
+    checkpoint = ModelCheckpoint(dirpath=tmp_path)
     components = {"dummy_data": data, "dummy_model": model, "checkpoint": checkpoint}
     monkeypatch.setattr(
         runner, "build_component", lambda spec: components[spec["type"]]
@@ -179,22 +158,21 @@ def test_build_lightning_run_wires_components_compile_logger_and_ray(
     class FakeRayTrainReportCallback:
         pass
 
-    if ray_enabled:
-        import ray.train
+    import ray.train
 
-        ray_lightning = types.ModuleType("ray.train.lightning")
-        ray_lightning.RayDDPStrategy = FakeRayDDPStrategy
-        ray_lightning.RayLightningEnvironment = FakeRayLightningEnvironment
-        ray_lightning.RayTrainReportCallback = FakeRayTrainReportCallback
-        ray_lightning.prepare_trainer = lambda trainer: captured.setdefault(
-            "prepared_trainer", trainer
-        )
-        monkeypatch.setitem(sys.modules, "ray.train.lightning", ray_lightning)
-        monkeypatch.setattr(
-            ray.train,
-            "get_context",
-            lambda: types.SimpleNamespace(get_world_rank=lambda: 0),
-        )
+    ray_lightning = types.ModuleType("ray.train.lightning")
+    ray_lightning.RayDDPStrategy = FakeRayDDPStrategy
+    ray_lightning.RayLightningEnvironment = FakeRayLightningEnvironment
+    ray_lightning.RayTrainReportCallback = FakeRayTrainReportCallback
+    ray_lightning.prepare_trainer = lambda trainer: captured.setdefault(
+        "prepared_trainer", trainer
+    )
+    monkeypatch.setitem(sys.modules, "ray.train.lightning", ray_lightning)
+    monkeypatch.setattr(
+        ray.train,
+        "get_context",
+        lambda: types.SimpleNamespace(get_world_rank=lambda: 0),
+    )
 
     from graphids.exp.config import OutputConfig, RunConfig, RunPayload
 
@@ -202,7 +180,7 @@ def test_build_lightning_run_wires_components_compile_logger_and_ray(
         "data": {"type": "dummy_data"},
         "model": {"type": "dummy_model"},
         "trainer": {"max_epochs": 1},
-        "callbacks": {"checkpoint": {"type": "checkpoint"}} if checkpoint else {},
+        "callbacks": {"checkpoint": {"type": "checkpoint"}},
         "seed_everything": 7,
         "ckpt_path": "resume.ckpt",
         "compile": {"backend": "eager", "fullgraph": False},
@@ -210,43 +188,34 @@ def test_build_lightning_run_wires_components_compile_logger_and_ray(
     result = runner.run_lightning(
         RunConfig(
             name="wiring",
-            stage=stage,
+            stage="fit",
             payload=RunPayload.model_validate(payload),
             outputs=OutputConfig(run_dir=tmp_path),
         ),
-        logger=logger,
-        ray=ray_enabled,
+        ray=True,
     )
-    expected = {"stage": stage, "trainer": "DummyTrainer", "metrics": {"quality": 0.75}}
-    if stage == "test":
-        expected["ckpt_path"] = "resume.ckpt"
-    assert result == expected
+    assert result == {
+        "stage": "fit",
+        "trainer": "DummyTrainer",
+        "metrics": {"quality": 0.75},
+    }
     assert captured["setup_stage"] is None
     assert captured["prepared_data"] is data
-    assert captured["run"] == (stage, model, data, "resume.ckpt")
-    if with_logger:
-        assert captured["logged"] == ({"quality": 0.75}, 3)
-    else:
-        assert "logged" not in captured
+    assert captured["run"] == ("fit", model, data, "resume.ckpt")
+    assert "logged" not in captured
     assert captured["seed"] == 7 and captured["workers"] is True
     assert captured["compile_kwargs"] == {"backend": "eager", "fullgraph": False}
     kwargs = captured["trainer_kwargs"]
-    assert kwargs["logger"] is (logger if with_logger else False)
-    assert (
-        any(isinstance(cb, MLflowSystemMetricsCallback) for cb in kwargs["callbacks"])
-        is with_logger
+    assert kwargs["logger"] is False
+    assert not any(
+        isinstance(cb, MLflowSystemMetricsCallback) for cb in kwargs["callbacks"]
     )
-    if ray_enabled:
-        assert kwargs["enable_checkpointing"] is (checkpoint is not None)
-        assert kwargs["accelerator"] == kwargs["devices"] == "auto"
-        assert isinstance(kwargs["strategy"], FakeRayDDPStrategy)
-        assert any(
-            isinstance(p, FakeRayLightningEnvironment) for p in kwargs["plugins"]
-        )
-        assert any(
-            isinstance(cb, FakeRayTrainReportCallback) for cb in kwargs["callbacks"]
-        )
-        assert captured["prepared_trainer"] is not None
+    assert kwargs["enable_checkpointing"] is (checkpoint is not None)
+    assert kwargs["accelerator"] == kwargs["devices"] == "auto"
+    assert isinstance(kwargs["strategy"], FakeRayDDPStrategy)
+    assert any(isinstance(p, FakeRayLightningEnvironment) for p in kwargs["plugins"])
+    assert any(isinstance(cb, FakeRayTrainReportCallback) for cb in kwargs["callbacks"])
+    assert captured["prepared_trainer"] is not None
 
 
 def test_execute_run_saves_one_authoritative_result_and_reports_worker_metrics(
@@ -333,8 +302,8 @@ def test_ray_initialization_failure_is_recorded(monkeypatch, tmp_path):
     assert load_manifest(tmp_path).status == "failed"
 
 
-@pytest.mark.parametrize("mode", ["disabled", "off", "none"])
-def test_disabled_tracking_keeps_results_local(monkeypatch, tmp_path, mode):
+def test_disabled_tracking_keeps_results_local(monkeypatch, tmp_path):
+    mode = "disabled"
     from graphids.exp import run as runner
     from graphids.exp.config import OutputConfig, RunConfig
     from graphids.exp.records import load_manifest

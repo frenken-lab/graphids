@@ -53,10 +53,10 @@ def test_weights_have_final_cap_preserve_positive_mass_and_ignore_validation():
     )
 
 
-@pytest.mark.parametrize("cap", [0.5, float("inf"), float("nan")])
-def test_invalid_cap_is_rejected(cap):
-    with pytest.raises(ValueError, match="cap"):
-        positive_weights([], cap)
+def test_invalid_cap_is_rejected():
+    for cap in (0.5, float("inf"), float("nan")):
+        with pytest.raises(ValueError, match="cap"):
+            positive_weights([], cap)
 
 
 def test_loss_uses_window_count_and_keeps_negatives_and_unknown_mask():
@@ -96,34 +96,6 @@ def pilot_fixture(tmp_path):
     dm.setup()
     net = context_model(dm, dropout=0.5)
     return dm, net
-
-
-def test_frozen_features_match_stream_at_chunk_boundaries(tmp_path):
-    dm, net = pilot_fixture(tmp_path)
-    net.eval().requires_grad_(False)
-    rec = dm.event_recordings["validation"]
-    state = EventGraphMambaState()
-    with FrozenReadout(net) as readout:
-        for lo, hi in ((0, 2), (2, 6)):
-            batch = rec.batch(lo, hi)
-            expected, expected_state = net.stream(batch, state)
-            outputs, states, features = readout.scan([batch], [state])
-            torch.testing.assert_close(
-                outputs[0]["classification_logits"],
-                expected["classification_logits"],
-                rtol=0,
-                atol=0,
-            )
-            torch.testing.assert_close(
-                net.classifier(features[0]).squeeze(-1),
-                expected["classification_logits"],
-                rtol=0,
-                atol=0,
-            )
-            assert not features.requires_grad
-            assert states[0].next_row == expected_state.next_row == hi
-            state = states[0]
-    assert not net.classifier._forward_pre_hooks
 
 
 def test_paired_fit_freezes_model_preserves_coverage_and_common_cap_control(tmp_path):

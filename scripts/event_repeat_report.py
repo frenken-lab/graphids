@@ -19,7 +19,8 @@ from pathlib import Path
 import numpy as np
 import yaml
 
-from graphids.data.recordings import CANRecordingManifest, file_hash
+from graphids._fs import file_hash
+from graphids.data.recordings import CANRecordingManifest
 from graphids.evaluation import iter_score_chunks
 from graphids.metrics import frame_metrics
 from scripts.event_failure_report import BUDGETS, budget_point, decisions, quantiles

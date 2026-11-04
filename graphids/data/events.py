@@ -20,12 +20,12 @@ from filelock import FileLock
 from torch.utils.data import DataLoader, Dataset
 
 from graphids import event_defaults as defaults
+from graphids._fs import file_hash
 from graphids.data.config import CANEventDataConfig
 from graphids.data.context import previous_rows
 from graphids.data.recordings import (
     CANRecordingManifest,
     Recording,
-    file_hash,
     iter_rows,
 )
 

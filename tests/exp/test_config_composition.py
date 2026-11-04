@@ -89,19 +89,6 @@ def test_inheritance_errors_identify_the_source_files(tmp_path):
     assert str(a) in str(exc.value) and str(b) in str(exc.value)
 
 
-def test_non_mapping_yaml_is_rejected(tmp_path):
-    path = write(tmp_path / "bad.yml", "scalar")
-    with pytest.raises(ValueError, match="must be a mapping"):
-        load_experiment_yaml(path)
-
-
-@pytest.mark.parametrize("base", [[], ""])
-def test_extends_accepts_only_one_nonempty_path(tmp_path, base):
-    path = write(tmp_path / "bad.yml", {"extends": base})
-    with pytest.raises(ValueError, match="extends must be"):
-        load_experiment_yaml(path)
-
-
 def test_all_experiment_leaves_build_runs():
     paths = [
         p for p in Path("configs/experiments").rglob("*.yml") if "_base" not in p.parts

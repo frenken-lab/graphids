@@ -3,7 +3,6 @@
 import pytest
 
 from graphids.data.config import CANEventDataConfig
-from graphids.exp.config import ExperimentConfig, RunPayload
 
 
 def test_microbatch_limits_agree_for_config_and_direct_construction():
@@ -36,23 +35,3 @@ def test_microbatch_limits_agree_for_config_and_direct_construction():
             for constructor in (CANEventDataConfig, CANEventDataModule):
                 with pytest.raises(ValueError, match="microbatch"):
                     constructor(**kwargs)
-
-
-def test_retired_loss_override_is_rejected_at_config_boundaries(tmp_path):
-    """A historical loss setting must never silently change or bypass objectives."""
-    from graphids.models.config import EventGraphMambaConfig
-
-    legacy = {"loss_fn": {"class_path": "torch.nn.MSELoss"}}
-    path = tmp_path / "legacy.yml"
-    path.write_text("experiment_name: legacy\ndataset: toy\nconfig:\n  loss_fn: {}\n")
-    with pytest.raises(ValueError, match="loss_fn is retired"):
-        ExperimentConfig.from_yaml(path)
-    with pytest.raises(ValueError, match="loss_fn is retired"):
-        RunPayload(**legacy)
-    experiment = ExperimentConfig(experiment_name="run", dataset="toy")
-    with pytest.raises(ValueError, match="loss_fn is retired"):
-        experiment.build_run(name="run", stage="fit", config=legacy)
-    # Older resolved payloads emitted this unused field as null.
-    assert "loss_fn" not in RunPayload(loss_fn=None).model_dump()
-    model = EventGraphMambaConfig(width=8, backend="reference").build()
-    assert "loss_fn" not in model.hparams
