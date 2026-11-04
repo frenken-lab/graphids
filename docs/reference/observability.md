@@ -99,26 +99,13 @@ losses, plus exact frame metrics such as `val/classification_frame_ap`.
 `graphids.exp.run` captures scalar `trainer.callback_metrics` after
 `fit` and `test` into the authoritative manifest; vector metrics are omitted.
 
-`graphids._mlflow.MLflowSystemMetricsCallback` records phase throughput under
-`.graphids/phase_metrics.json`. When a live MLflow run is available it also starts
-MLflow's native system metrics monitor.
+`graphids.callbacks.MLflowSystemMetricsCallback` records phase throughput under
+`.graphids/phase_metrics.json` using atomic JSON publication. When a live MLflow
+run is available it also starts MLflow's native system metrics monitor.
 Phase bookkeeping accumulates detached integer event counts and float64 time
 sums on each batch device. It transfers totals once at phase end before recording
 elapsed wall time. The scored mask determines event counts independently of
 label availability; exceptions discard unfinished counters.
-
-
-Offline diagnostic runs can include
-`graphids._mlflow.MLflowSystemMetricsSummaryCallback`. It maps native MLflow
-histories to `resource/*` CPU, system-memory, and GPU summaries, which are copied
-from final callback metrics into the manifest for subsequent MLflow export.
-`resource/rss_gib_*` is a retained metric name for system memory usage, not
-process RSS. Missing optional GPU histories leave GPU summary keys absent.
-Summary metric families share history collection and reductions. GPU utilization
-means pool samples across devices, memory summaries retain their existing units,
-and `resource/samples` is the largest individual history length. Disabling GPU
-summaries avoids GPU-history lookups; unavailable histories remain optional.
-
 
 ## SLURM Logs
 
@@ -142,7 +129,7 @@ squeue -j 47912353 -o '%i %j %T %M %R'
 ## Querying MLflow
 
 ```python
-from graphids._mlflow import configure_tracking_uri
+from graphids.exp.tracking import configure_tracking_uri
 from mlflow.tracking import MlflowClient
 
 configure_tracking_uri()

@@ -107,7 +107,7 @@ def test_ray_fit_wires_components_compile_callbacks_and_seed(monkeypatch, tmp_pa
 
     from lightning.pytorch.callbacks import ModelCheckpoint
 
-    from graphids._mlflow import MLflowSystemMetricsCallback
+    from graphids.callbacks import MLflowSystemMetricsCallback
     from graphids.exp import run as runner
 
     captured = {}

@@ -16,7 +16,7 @@ and `docs/responsibilities.md` for the active module map.
 
 - YAML → `ExperimentConfig` → `RunConfig` → Ray/SLURM → Lightning `fit`/`test`.
 - `graphids/exp/config.py` owns YAML inheritance and launch validation;
-  `graphids/exp/runtime.py` constructs built-in and class-path components.
+  `graphids/exp/run.py` constructs built-in and class-path components.
 - `graphids/data/config.py` and `graphids/models/config.py` own component configs
   and validate direct construction. YAML types remain `can_event_dm` and
   `event_graph_mamba`; the representation kind is `can_event`.
@@ -28,7 +28,7 @@ and `docs/responsibilities.md` for the active module map.
   truncated backpropagation, and epoch-boundary checkpoints.
 - `graphids/evaluation.py` owns packed frame scores and coverage validation.
 - The Typer commands are in `graphids/cli/exp.py` and `graphids/cli/can.py`.
-- Workers journal state and offline ingest payloads under `.graphids/`.
+- Workers journal authoritative status and results under `.graphids/`.
   `gx exp ingest` serializes shared MLflow writes after jobs complete.
 - Retired snapshot experiments are reproduced from `archives/`, not live shims.
 

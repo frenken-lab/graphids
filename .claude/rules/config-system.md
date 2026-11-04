@@ -12,7 +12,7 @@ jsonnet composition, and old `gx run`/`gx plans` commands are retired.
 - Keep dataset, split policy, geometry, and treatment differences in leaves.
 - Component configs forbid unknown fields. Shared constructor validation is in
   `graphids/data/config.py` and `graphids/models/config.py`; direct
-  constructors reuse those definitions. Construction is in `graphids/exp/runtime.py`.
+  constructors reuse those definitions. Construction is in `graphids/exp/run.py`.
 - Keep component imports and configured class paths aligned across code,
   configs, scripts, and live documentation. Preserve checkpoint contents when
   moving Python modules.

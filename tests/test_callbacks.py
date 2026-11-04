@@ -1,68 +1,10 @@
 from __future__ import annotations
 
+import json
 from types import SimpleNamespace
 
 import pytest
 import torch
-
-
-class _DummyModule:
-    def __init__(self) -> None:
-        self.logged: list[tuple[str, float | int, dict]] = []
-
-    def log(self, name: str, value: float | int, **kwargs) -> None:
-        self.logged.append((name, value, kwargs))
-
-
-def test_mlflow_system_metrics_summary_maps_cpu_memory_and_gpu_histories(monkeypatch):
-    from graphids import _mlflow
-    from graphids._mlflow import MLflowSystemMetricsSummaryCallback
-
-    histories = {
-        "system/cpu_utilization_percentage": [10.0, 30.0],
-        "system/system_memory_usage_megabytes": [1024.0, 2048.0],
-        "system/gpu_0_utilization_percentage": [20.0, 80.0],
-        "system/gpu_1_utilization_percentage": [40.0, 60.0, 100.0],
-        "system/gpu_0_memory_usage_megabytes": [1024.0, 3072.0],
-        "system/gpu_1_memory_usage_megabytes": [2048.0, 4096.0],
-        "system/gpu_0_memory_usage_percentage": [12.5, 37.5],
-        "system/gpu_1_memory_usage_percentage": [25.0, 50.0],
-    }
-
-    class FakeClient:
-        def __init__(self, tracking_uri=None):
-            assert tracking_uri == "/tmp/mlflow"
-
-        def get_run(self, run_id):
-            assert run_id == "run-1"
-            return SimpleNamespace(
-                data=SimpleNamespace(
-                    metrics={key: values[-1] for key, values in histories.items()}
-                )
-            )
-
-        def get_metric_history(self, run_id, key):
-            assert run_id == "run-1"
-            return [SimpleNamespace(value=value) for value in histories.get(key, [])]
-
-    monkeypatch.setattr(_mlflow, "MlflowClient", FakeClient)
-    callback = MLflowSystemMetricsSummaryCallback(sample_interval_s=5)
-    callback._run_id = "run-1"
-    callback._resolved_tracking_uri = "/tmp/mlflow"
-    monkeypatch.setattr(callback, "_stop_run", lambda: None)
-    trainer = SimpleNamespace(callback_metrics={})
-
-    callback.on_fit_end(trainer, _DummyModule())
-
-    assert trainer.callback_metrics["resource/samples"] == 3.0
-    assert trainer.callback_metrics["resource/cpu_percent_mean"] == 20.0
-    assert trainer.callback_metrics["resource/cpu_percent_max"] == 30.0
-    assert trainer.callback_metrics["resource/rss_gib_mean"] == 1.5
-    assert trainer.callback_metrics["resource/rss_gib_max"] == 2.0
-    assert trainer.callback_metrics["resource/gpu_util_percent_mean"] == 60.0
-    assert trainer.callback_metrics["resource/gpu_util_percent_max"] == 100.0
-    assert trainer.callback_metrics["resource/gpu_mem_gib_max"] == 4.0
-    assert trainer.callback_metrics["resource/gpu_mem_percent_max"] == 50.0
 
 
 @pytest.mark.parametrize(
@@ -72,14 +14,14 @@ def test_phase_metrics_count_windows_chunks_and_isolate_phase_lifetimes(
     tmp_path, monkeypatch, device
 ):
     """Deferred counters preserve masks across devices, phase changes, and failures."""
-    from graphids._mlflow import MLflowSystemMetricsCallback
+    from graphids.callbacks import MLflowSystemMetricsCallback
     from graphids.data.events import EventStreamWindows
     from tests.event_fixtures import event_record
 
     if device == "cuda" and not torch.cuda.is_available():
         pytest.skip("CUDA required")
     _, events = event_record(tmp_path)
-    callback = MLflowSystemMetricsCallback()
+    callback = MLflowSystemMetricsCallback(phase_output=tmp_path / "phase_metrics.json")
     monkeypatch.setattr(callback, "_sample_gpu", lambda: None)
     callback._begin_phase("train")
     callback._batch_phase(EventStreamWindows([events], 2, 1, 8192)[0].to(device))
@@ -117,6 +59,11 @@ def test_phase_metrics_count_windows_chunks_and_isolate_phase_lifetimes(
     assert callback.phase_summaries[-1]["scored_events"] == 0
     assert callback.phase_summaries[-1]["scored_seconds"] == 0.0
     assert isinstance(callback.phase_summaries[-1]["scored_seconds"], float)
+    callback.on_fit_end(SimpleNamespace(global_step=7), None)
+    saved = json.loads(callback.phase_output.read_text())
+    assert saved == callback.phase_summaries
+    assert saved[-1]["phase"] == "fit_complete"
+    assert saved[-1]["optimizer_steps"] == 7
 
 
 @pytest.mark.slurm

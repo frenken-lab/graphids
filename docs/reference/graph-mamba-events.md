@@ -308,6 +308,9 @@ fault-state model. Source attack recordings do not train the normal-only loss.
 Payload NLL is reported as an uncalibrated anomaly ranking. It does not reuse
 snapshot calibration. Both scores remain distinct: an abnormal payload score is
 not an assertion of attacker origin. No operational fault labels have been added.
+There is no active fusion or fallback rule combining payload NLL with classifier
+probability. Checkpoints are selected by aggregate validation classification AP;
+the payload head shares the temporal encoder and is not an independent detector.
 An observed-frame interface has no prediction unit during complete silence;
 absence/suppression detection will require a separately evaluated clock or
 next-arrival survival objective. No such objective is implied by frame scores.

@@ -1,4 +1,4 @@
-"""Single-writer MLflow ingestion for completed GraphIDS runs."""
+"""Online MLflow logging and single-writer ingestion of saved runs."""
 
 from __future__ import annotations
 
@@ -58,12 +58,25 @@ def mlflow_hparams(run: RunConfig) -> dict[str, Any]:
     }
 
 
-def make_logger(run: RunConfig):
-    from graphids._mlflow import make_logger as build_logger
+def configure_tracking_uri() -> None:
+    """Default MLflow URI to ``sqlite:///{lake_root}/mlflow.db`` when unset."""
+    import mlflow
 
-    logger = build_logger(
+    if not mlflow.config.is_tracking_uri_set():
+        from graphids.paths import lake_root
+
+        mlflow.set_tracking_uri(f"sqlite:///{lake_root().rstrip('/')}/mlflow.db")
+
+
+def make_logger(run: RunConfig):
+    import mlflow
+    from lightning.pytorch.loggers import MLFlowLogger
+
+    configure_tracking_uri()
+    logger = MLFlowLogger(
         experiment_name=f"graphids/{run.dataset or 'unknown'}/{run.stage}",
         run_name=run.name,
+        tracking_uri=mlflow.get_tracking_uri(),
         tags=mlflow_tags(run),
         artifact_location=mlflow_artifact_location(run),
     )
@@ -231,8 +244,6 @@ def ingest_run(
     if tracking_uri:
         mlflow.set_tracking_uri(tracking_uri)
     else:
-        from graphids._mlflow import configure_tracking_uri
-
         configure_tracking_uri()
 
     payload = load_ingest_payload(run_dir)

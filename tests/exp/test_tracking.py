@@ -63,6 +63,31 @@ def test_ingest_run_creates_mlflow_run(tmp_path):
     assert '"status": "skipped"' in cli.stdout
 
 
+def test_online_logger_records_run_identity_metrics_and_artifact_root(tmp_path):
+    import mlflow
+    from mlflow.tracking import MlflowClient
+
+    from graphids.exp.tracking import make_logger, mlflow_artifact_location
+
+    run = _run_config(tmp_path)
+    tracking_uri = f"sqlite:///{tmp_path / 'online.db'}"
+    mlflow.set_tracking_uri(tracking_uri)
+    logger = make_logger(run)
+    logger.log_metrics({"val_loss": 0.25}, step=3)
+    logger.finalize("success")
+
+    client = MlflowClient(tracking_uri=tracking_uri)
+    saved = client.get_run(logger.run_id)
+    experiment = client.get_experiment(saved.info.experiment_id)
+    assert experiment.name == "graphids/synthetic/fit"
+    assert experiment.artifact_location == mlflow_artifact_location(run)
+    assert saved.info.status == "FINISHED"
+    assert saved.data.tags["graphids.plan_id"] == "offline-plan"
+    assert saved.data.tags["graphids.run_dir"] == str(run.outputs.run_dir)
+    assert saved.data.params["graphids.seed"] == str(run.seed)
+    assert saved.data.metrics["val_loss"] == 0.25
+
+
 def test_legacy_payloads_and_manifests_remain_readable_and_current_state_wins(tmp_path):
     from graphids.exp.records import load_manifest, record_status, write_config
     from graphids.exp.tracking import (

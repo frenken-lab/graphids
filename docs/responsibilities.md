@@ -22,12 +22,13 @@ tied-score ranking pass.
 
 `graphids/exp/run.py` constructs components and executes a validated run through
 Lightning and Ray. `graphids/exp/records.py` owns saved configuration, authoritative
-status/results and lifecycle events. `graphids/exp/tracking.py` derives MLflow
-exports from those records and reads historical offline payloads.
+status/results and lifecycle events. `graphids/exp/tracking.py` configures MLflow,
+constructs online loggers, derives exports from those records and reads historical
+offline payloads.
 `graphids/exp/slurm.py` renders single-node jobs, freezes source and submits
 dependency-aware jobs. `graphids/cli/exp.py` exposes these operations.
-`graphids/callbacks.py` provides checkpoint hashes and resource callbacks;
-`graphids/_mlflow.py` owns tracking and system metrics.
+`graphids/callbacks.py` provides checkpoint hashes, phase throughput reports,
+and online MLflow system metrics.
 
 The active flow is YAML → typed run → Ray/Slurm launch → Lightning `fit`/`test`
 → `.graphids/` journal and score artifacts → `gx exp ingest`.

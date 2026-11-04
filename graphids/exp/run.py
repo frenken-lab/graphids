@@ -153,7 +153,7 @@ def run_lightning(
 
         writer = train.get_context().get_world_rank() == 0
     if writer and (logger is not None or hasattr(data, "manifest")):
-        from graphids._mlflow import MLflowSystemMetricsCallback
+        from graphids.callbacks import MLflowSystemMetricsCallback
 
         if logger is not None:
             trainer_kwargs["logger"] = logger

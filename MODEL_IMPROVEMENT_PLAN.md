@@ -1,6 +1,6 @@
 # CAN event model: evidence and implementation plan
 
-Updated: 2026-11-03. Research reviewed through October 31.
+Updated: 2026-11-04. Research reviewed through October 31.
 
 The active candidate is **raw CAN frames plus normalized per-ID timing gap**, with
 one stream, ordinary BCE and the joint normal-payload objective. Keep this path
@@ -599,6 +599,95 @@ Reserve new independent confirmation captures before reporting a final improveme
 Add positive-capture macro AP and reviewed-family results to reporting first,
 without silently changing the historical aggregate-AP checkpoint selection rule.
 
+#### November 4 full-duration fit and frozen-checkpoint gradient audit
+
+The fresh pooled seed-42 fit **8319842** completed all **100 epochs / 13,200
+optimizer steps** on one A100 in **1h22m25s**. Gate **8319841**, completeness
+report **8319843** and source diagnostics **8319844** also completed with exit
+code zero. All epochs retain 8,526,701 training frames and 12,758,965 validation
+frames. Selected and final checkpoint hashes verify.
+
+| Metric | Selected epoch 81 | Final epoch 100 |
+| --- | ---: | ---: |
+| Classification AP | 0.978104 | 0.675660 |
+| Recording macro AP | 0.556122 | 0.524923 |
+| Payload anomaly AP | 0.015938 | 0.015955 |
+| Classification recall at diagnostic threshold 0.5 | 0.968671 | 0.254248 |
+
+The selected checkpoint's non-DoS AP is 0.719317 and family macro AP is 0.537387.
+Weak families remain: double AP 0.023757, RPM 0.214021 and random-ID fuzzing
+0.001805. Classification AP at epochs 80/81/82 is
+**0.463501 / 0.978104 / 0.605818**. Payload AP peaks at **0.656503 in epoch 28**;
+selecting the best classifier epoch does not preserve the best anomaly ranking.
+These are reused source-selection results from one long fit, not independent
+confirmation or a controlled improvement over the earlier 25-epoch executions.
+
+Fit evidence root:
+`/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/event-full-training-20261104T191449Z/training/`.
+`candidate-results.json` retains the full learning curve, while
+`diagnostics/repeat-results.json` retains family/support/decision diagnostics.
+The selected file is `checkpoints/epoch=80-step=10692.ckpt` (zero-based epoch 80),
+SHA256 `953b18e0152094ffbe7cac1e86cca171dc6a3422f26e18f54cb292986aa98d54`.
+
+The subsequent read-only gradient audit, **Ascend 8321637**, completed on an
+A100 PCIe 40 GB with exit code zero in **1m58s**. It measures 28 selected optimizer
+windows per checkpoint under two diagnostic dropout seeds, 42/43. These seeds
+are repeated forward-pass randomness, not independently trained models. Each
+pass replays all 8,526,701 training frames with complete causal prefixes,
+production chunk/window sizes, detached boundary states and training-mode
+dropout; no optimizer runs and all checkpoint weights/buffers remain unchanged.
+No validation or target recordings are opened by this gradient probe.
+
+Window selection takes the first, middle, last and most-positive window touching
+each training recording, then deduplicates. Six selected windows have payload
+targets, yielding twelve joint-loss observations per checkpoint. Gradients use
+the actual separate optimizer-window denominators and configured payload weight
+1. Shared-layer comparisons include `input_proj`, `norms` and `temporal`, excluding
+the private graph/classifier/payload readouts. The decomposition into the two
+objectives passes a synthetic joint-gradient comparison, masking and zero-vector
+checks before probing the official CUDA model.
+
+| Gradient measurement | Epoch 81 | Epoch 100 |
+| --- | ---: | ---: |
+| Negative shared-gradient cosine, joint-loss observations | 0/12 | 6/12 |
+| Median shared-gradient cosine | 0.167029 | -0.016227 |
+| Median weighted payload/classifier shared-gradient norm ratio | 37,289 | 82,144 |
+| Minimum global gradient clipping scale | 0.002476 | 0.000977 |
+
+The classifier loss is already tiny on these predominantly normal windows, which
+inflates the norm ratio. Different scalar loss magnitudes or this ratio alone do
+not prescribe a new loss weight. Negative cosine establishes local directional
+conflict in sampled final-checkpoint gradients; these frozen probes do not
+recover historical optimizer gradients or prove the cause of the AP swings.
+Clipping scales describe raw gradients, not AdamW parameter-update ratios.
+
+The exact single-stream schedule has **47 payload-active and 85 classifier-only
+updates per epoch**, with the last payload-active window at **48/132**. The final
+**84 consecutive updates** therefore change the shared encoder without a normal
+payload objective. Loss imbalance and sequential representation drift are
+credible follow-ups. A controlled scheduling experiment should distribute the
+same normal exposure throughout the epoch, preserve every recording's chronology,
+coverage and update budget, and log gradients during actual optimization. Do not
+install PCGrad, new loss weights or a larger model from this probe alone.
+
+The existing anomaly component is the normal-only categorical byte predictor,
+sharing the temporal encoder with classification. Mean valid-byte NLL is saved
+separately from classifier probability. There is **no active fusion/fallback
+decision**, and checkpoint selection uses classifier AP only. At the saved
+0.01% empirical normal-frame FPR budget, selected-epoch payload scores add **zero
+extra true positives** beyond classification on double, RPM, fuzzing and
+Silverado gear. Payload detects two fuzzing positives already detected by the
+classifier, and none on the other three captures. These are reused selection
+thresholds, not calibrated alert rates or an evaluated fused detector. The
+ID-novelty and timing controls also remain diagnostic, not installed fallbacks.
+
+Gradient evidence root:
+`/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/event-gradient-audit-20261104T212625Z/`.
+It retains the standalone `probe.py`, `probe.log`, frozen `source/` snapshot with
+provenance, complete per-window `report.json` and compact `summary.json`.
+Report SHA256: `8ff1246b4381e0d589b3c021dc248f43228e9bffb73175df35835133ea0adfc2`.
+The audit changes no training recipe, checkpoint or production detector.
+
 ### P1. Establish how much timing and payload scores explain without new architecture
 
 - [x] Fit a lightweight same-ID-gap detector on verified-normal training data,
@@ -760,16 +849,20 @@ Do not reintroduce the retired graph-age bias as part of this change.
 
 ### P4. Improve payload learning only where diagnostics justify it
 
-The selected payload head already has aggregate AP 0.7344 / AUC 0.9953; do not
-assume it is broken because the old baseline was poor. Inspect byte/ID/vehicle
-normal-score distributions, counters, high-entropy bytes and weak-family overlap.
+The historical selected payload head has aggregate AP 0.7344 / AUC 0.9953, while
+the November 4 100-epoch fit has payload AP only 0.015938 at its classifier-selected
+epoch 81. Keep the execution and epoch identities explicit. Inspect byte/ID/vehicle
+normal-score distributions, counters, high-entropy bytes and weak-family overlap;
+normal-byte prediction loss and attack-ranking quality are different measurements.
 The classification-only baseline control did not isolate payload utility on the
-selected model.
+selected per-ID model.
 
-Log separate classifier/payload gradient norms and cosine on shared parameters
-at representative training windows. If sustained conflict appears, test one
-loss-schedule or gradient-balancing intervention; PCGrad is a conditional candidate,
-not an automatic addition. If normal coverage limits representation learning,
+The November 4 frozen-checkpoint audit above measures shared-gradient norms,
+cosines and clipping, including conflict in 6/12 final-checkpoint joint-loss
+observations and an 84-update classifier-only tail. Log these quantities during
+actual optimization before attributing the learning-curve swings to conflict.
+Test one loss-schedule or gradient-balancing intervention at a time; PCGrad
+remains conditional. If normal coverage limits representation learning,
 compare normal-only causal pretraining followed by supervised fine-tuning with
 an equal-exposure joint-training control. Only two training captures are currently
 verified normal, so collecting more independently reviewed normal driving modes

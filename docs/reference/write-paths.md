@@ -24,7 +24,7 @@ Relevant code:
 - `graphids/paths.py`: lake, cache, run, and catalog helpers.
 - `graphids/exp/config.py`: `OutputConfig` and run-directory resolution.
 - `graphids/exp/slurm.py`: SLURM script/log path resolution.
-- `graphids/_mlflow.py`: MLflow tracking URI.
+- `graphids/exp/tracking.py`: MLflow tracking URI and online logger.
 
 ## Filesystem Layout
 
@@ -131,7 +131,7 @@ gx exp ingest-root <root>
 ```
 
 `GRAPHIDS_MLFLOW_MODE=online` restores the live MLflow logger for controlled
-debug runs. In online mode, `graphids._mlflow.configure_tracking_uri()` defaults
+debug runs. In online mode, `graphids.exp.tracking.configure_tracking_uri()` defaults
 MLflow to:
 
 ```text
@@ -149,11 +149,10 @@ MLflow artifact roots are explicit lake paths:
 {lake_root}/mlartifacts/{dataset}/{stage}/
 ```
 
-MLflow system metrics are sampled by `MLflowSystemMetricsCallback` only when
-`GRAPHIDS_MLFLOW_MODE=online`. Offline diagnostic profiles can still record
-aggregate `resource/*` CPU/RSS/GPU metrics through `graphids._mlflow.MLflowSystemMetricsSummaryCallback`
-because those values are copied from final `trainer.callback_metrics` into
-the manifest.
+`graphids.callbacks.MLflowSystemMetricsCallback` records phase throughput and
+GPU samples in `.graphids/phase_metrics.json` in both offline and online runs.
+It starts MLflow's native system metrics monitor when a live logger is available
+in online mode.
 
 ## SLURM
 

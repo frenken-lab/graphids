@@ -7,9 +7,9 @@ encode policy Lightning's stock callbacks don't:
   + a `<ckpt>.sha256` sidecar. Saved-score reports verify these hashes before
   reading checkpoint metadata.
 
-`graphids._mlflow.MLflowSystemMetricsCallback` records phase throughput and native
-MLflow system metrics. `graphids._mlflow.MLflowSystemMetricsSummaryCallback`
-summarizes native metric histories for offline diagnostic runs.
+`graphids.callbacks.MLflowSystemMetricsCallback` records phase throughput and native
+MLflow system metrics for online runs. Phase reports are published atomically
+in both offline and online runs.
 
 Lightning owns the training loop and callback lifecycle.
 

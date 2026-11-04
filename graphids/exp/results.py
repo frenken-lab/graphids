@@ -9,7 +9,7 @@ from typing import Any, Literal
 import yaml
 from mlflow.tracking import MlflowClient
 
-from graphids._mlflow import configure_tracking_uri
+from graphids.exp.tracking import configure_tracking_uri
 from graphids.paths import CONFIG_DIR
 
 DEFAULT_VIEW_PATH = CONFIG_DIR / "result_views.yml"
