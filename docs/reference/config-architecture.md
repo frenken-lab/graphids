@@ -21,7 +21,7 @@ The YAML contains:
 
 - `experiment_name`, `dataset`, `seed`, `plan_id`, `stage`
 - top-level `representation_cfg`
-- `resources` for Ray/SLURM execution
+- `resources` for SLURM execution
 - `config`, whose shape depends on `stage`
 
 Supported stages are currently `fit` and `test`.
@@ -101,7 +101,7 @@ Data/model config objects are Pydantic models with `extra="forbid"`:
 `graphids.data.representation.CANEventRepresentationConfig` is the frozen
 dataclass describing the message-preserving event representation.
 
-Ray launch instantiation accepts either:
+Component instantiation accepts either:
 
 - dictionaries with `type: can_event_dm` or `type: event_graph_mamba`, resolved
   directly to the corresponding config class, or
@@ -109,9 +109,8 @@ Ray launch instantiation accepts either:
   importlib.
 
 `graphids.exp.run` owns component construction, seeding, model preparation,
-callbacks, Lightning execution and Ray launch. It consumes a resolved `RunConfig`;
-only the Ray process boundary serializes and revalidates that object. Bounded
-event benchmarks reuse the component builders.
+callbacks and direct Lightning execution. It consumes a resolved `RunConfig`.
+Bounded event benchmarks reuse the component builders.
 Direct data/model constructors reuse component validation, including checkpoint
 reconstruction. Builders propagate errors without argument filtering or retries.
 The event model owns its objectives: a non-null `loss_fn` setting is rejected
@@ -128,7 +127,7 @@ The experiment package has six implementation modules:
 | Module | Responsibility |
 | --- | --- |
 | `config.py` | YAML composition, validation, resolved configuration |
-| `run.py` | Component construction, Lightning execution, Ray launch |
+| `run.py` | Component construction and direct Lightning execution |
 | `records.py` | Resolved input file, manifest, events and status summaries |
 | `slurm.py` | Single-node scripts, source snapshots, dependencies and submission |
 | `tracking.py` | MLflow tags, export and ingestion, including historical readers |
@@ -139,17 +138,16 @@ in `records`; MLflow formatting belongs in `tracking`. The former `runtime`,
 `ray_backend`, `journal` and `ingest` modules have been replaced by these owners;
 Python callers should use the current module paths.
 
-`run.launch_run(run)` passes a resolved config to one Ray `TorchTrainer` worker.
-`run.execute_run(run, ray=True)` records startup, builds and executes Lightning,
-and saves success or failure. `run_lightning` supports the same `fit`/`test`
-execution locally for diagnostics. Training dependencies remain lazy imports,
+`run.launch_run(run)` calls `run.execute_run(run)` in the current process and
+returns the saved summary. `execute_run` records startup, executes Lightning and
+saves success or failure. `run_lightning` owns the shared `fit`/`test` construction. Training dependencies remain lazy imports,
 so configuration inspection does not load Torch or Lightning.
 
 Each run saves `resolved-run.yml` and `.graphids/manifest.json`. Schema-2 manifests
 hold authoritative status, metrics, result metadata and failure details. Events
 record lifecycle history without another copy of the final metrics. Logger and
 backend startup failures are recorded as failures as well as training failures.
-Ray reports use the result directly; execution does not read MLflow exports back.
+Execution does not read MLflow exports back.
 
 Offline runs write no new `mlflow_ingest.json`. `gx exp ingest` derives the export
 from the saved config and schema-2 manifest. Historical schema-1 manifests and
@@ -180,7 +178,7 @@ receipt = submit_script(job.script_path, dependency="afterok:12345")
 
 `build_experiment_job` validates once at preparation and returns the script plus
 its expanded, content-named config. Preflight argv is shell-quoted and runs before
-Ray starts. `write_job` writes both artifacts. `submit_script` handles parsable
+Lightning starts. `write_job` writes both artifacts. `submit_script` handles parsable
 scheduler receipts and cancellation on invalid dependencies for either a training
 job or a recipe-specific gate/report script. `submit_experiment` combines these
 steps for the CLI. `--dry-run` prints without writing or submitting.
@@ -221,3 +219,8 @@ Datasets, results, clock repairs and reviewed manifests remain in place.
 
 Add tests when the YAML exercises new launch behavior, component fields, or
 representation semantics.
+
+Recipe preparation preserves the expanded YAML's model, data, trainer, seed and
+callback settings. An explicit `--seed` overrides only the seed. Preparation
+relocates the reviewed manifest, binds source provenance and chooses output
+paths; invalid recipes fail validation instead of being silently rewritten.

@@ -122,3 +122,21 @@ def source_dm(tmp_path, *, representation_cfg=None):
     assert len(dm.event_recordings) == 2
     assert all(not r.role.startswith("target") for r in dm.manifest.records)
     return dm
+
+
+def schedule_dm(tmp_path):
+    """Distinct normal/attack training streams for scheduling and resume checks."""
+    from graphids.data.events import EventRecording, materialize_events
+    from graphids.data.recordings import CANRecordingManifest
+
+    dm = source_dm(tmp_path)
+    attack = write_record(tmp_path, key="attack-training")
+    dm.manifest = CANRecordingManifest(
+        (*dm.manifest.records, attack), provenance_reviewed=True
+    )
+    dm.manifest.validate(verify_files=True)
+    dm.event_recordings[attack.key] = EventRecording(
+        materialize_events(attack, dm.cache_root)
+    )
+    dm.effective_batch_events = 4
+    return dm

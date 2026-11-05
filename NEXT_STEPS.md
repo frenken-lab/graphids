@@ -1,4 +1,71 @@
-## 2026-10-16 consolidation
+# Next session: choose the training schedule to develop
+
+Updated: 2026-11-05. **First check the existing 100-epoch recording-order versus
+interleaved comparison. Do not prepare or submit another copy.**
+
+The retained architecture is raw CAN frames plus pooled normalized per-ID timing
+gap. Both arms use that same architecture, initialization recipe, source cohort,
+loss weights, exposure and update budget. **No scheduling winner is established.**
+Interleaving is the more promising hypothesis because it reduces the longest
+classifier-only streak from 84 updates to one and distributes payload-active
+updates across the epoch (47 to 125), preserving per-chunk objective weights.
+This is a training-schedule hypothesis, not evidence of greater model capacity or
+a demonstrated detection gain. The completed two-epoch synthetic study verifies
+execution only.
+
+Full study root:
+`/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/event-schedule-direct-20261105T183632Z/`.
+
+| Job | Purpose |
+| --- | --- |
+| 8348441 | Shared CUDA gate; both fits require success |
+| 8348442 | Original recording-order control, 100 epochs |
+| 8348443 | Interleaved treatment, 100 epochs |
+| 8348444 | CPU-only completeness and comparison report after both fits terminate |
+
+At the last check, the gate was pending scheduler priority and the remaining
+jobs were pending dependencies. Check current status rather than assuming they
+have completed:
+
+```bash
+squeue -M ascend -j 8348441,8348442,8348443,8348444
+sacct -M ascend -j 8348441,8348442,8348443,8348444 -X \
+  --format=JobID,State,ExitCode,Elapsed
+```
+
+When available, read `comparison-results.json` at the study root, each arm's
+`candidate-results.json`, and the gradient/learning-curve summaries. The automatic
+report must say `complete`; an absent or incomplete result is not a model result.
+If a job failed, inspect its saved Slurm log and receipts before deciding how to
+recover it. Reporting or prediction rescoring belongs in a Slurm allocation.
+
+The next decision is which schedule deserves further development:
+
+1. Verify both fits completed all 100 epochs, with identical initialization,
+   8,526,701 training frames, 12,758,965 validation frames and 132 updates per epoch.
+2. Compare non-DoS AP, recording/family macro AP and the weak Silverado double,
+   force-neutral, fuzzing and Impala RPM groups. Use each arm's single
+   aggregate-AP-selected epoch for all subgroup metrics; DoS dominates aggregate
+   AP, so a higher pooled peak alone does not settle the choice.
+3. Compare full learning curves and last-20-epoch stability, payload AP at the
+   classifier-selected and separately retained payload-selected checkpoints,
+   and actual gradient conflicts/clipping. Check whether interleaving improves
+   the instability and weak-group failures that motivated it.
+4. Record the result and its tradeoffs before changing architecture or objectives.
+   A promising single-seed result on reused selection data needs matched repeats
+   before promotion. Historical Ray and new direct runs are not controlled seed
+   repeats: the backend transition is not bitwise equivalent. Both current arms
+   deliberately use the same direct-Lightning runner.
+
+The seven-job predecessor was cancelled while entirely pending; its frozen
+evidence is retained. `replacement.json` under the current root records the
+replacement and verifies unchanged scientific configs, manifests and schedules.
+Implementation, validation and previous diagnoses are in
+[MODEL_IMPROVEMENT_PLAN.md](MODEL_IMPROVEMENT_PLAN.md).
+
+---
+
+## Historical handoff: 2026-10-16 consolidation
 
 The sole active pipeline is now `can_event` / `can_event_dm` /
 `event_graph_mamba`, with continuous history, chunk-boundary detachment and

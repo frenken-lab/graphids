@@ -1,0 +1,6 @@
+# Change only recording order/grouping; retain original per-chunk loss weights.
+extends: graph_mamba_events_schedule_recording.yml
+experiment_name: graph_mamba_events_schedule_interleaved_seed42
+config:
+  data:
+    training_schedule: interleaved

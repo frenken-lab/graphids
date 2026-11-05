@@ -1,4 +1,4 @@
-"""Construct and execute one validated run locally or through Ray Train."""
+"""Construct and execute one validated single-device Lightning run."""
 
 from __future__ import annotations
 
@@ -12,7 +12,6 @@ from pydantic import BaseModel
 from graphids.exp.config import RunConfig, RunPayload
 from graphids.exp.records import (
     RunSummary,
-    load_manifest,
     record_status,
     summarize_run,
     write_config,
@@ -134,7 +133,6 @@ def run_lightning(
     run: RunConfig,
     *,
     logger: Any | None = None,
-    ray: bool = False,
 ) -> dict[str, Any]:
     import lightning.pytorch as pl
 
@@ -147,12 +145,7 @@ def run_lightning(
     trainer_kwargs = trainer_components(cfg)
     trainer_kwargs.setdefault("default_root_dir", str(run.outputs.run_dir))
     callbacks = trainer_kwargs["callbacks"]
-    writer = True
-    if ray and (logger is not None or hasattr(data, "manifest")):
-        from ray import train
-
-        writer = train.get_context().get_world_rank() == 0
-    if writer and (logger is not None or hasattr(data, "manifest")):
+    if logger is not None or hasattr(data, "manifest"):
         from graphids.callbacks import MLflowSystemMetricsCallback
 
         if logger is not None:
@@ -161,36 +154,8 @@ def run_lightning(
     if logger is None:
         trainer_kwargs.setdefault("logger", False)
 
-    if ray:
-        from ray.train.lightning import (
-            RayDDPStrategy,
-            RayLightningEnvironment,
-            RayTrainReportCallback,
-            prepare_trainer,
-        )
-
-        trainer_kwargs["accelerator"] = "auto"
-        trainer_kwargs["devices"] = "auto"
-        trainer_kwargs["strategy"] = RayDDPStrategy()
-        if hasattr(data, "train_sampler"):
-            trainer_kwargs["use_distributed_sampler"] = False
-        plugins = trainer_kwargs.get("plugins")
-        if plugins is None:
-            plugins = []
-        elif not isinstance(plugins, list):
-            plugins = [plugins]
-        plugins.append(RayLightningEnvironment())
-        trainer_kwargs["plugins"] = plugins
-        callbacks.append(RayTrainReportCallback())
-        trainer_kwargs.setdefault(
-            "enable_checkpointing",
-            any(isinstance(cb, pl.callbacks.ModelCheckpoint) for cb in callbacks),
-        )
     trainer_kwargs["callbacks"] = callbacks
-
     trainer = pl.Trainer(**trainer_kwargs)
-    if ray:
-        trainer = prepare_trainer(trainer)
 
     ckpt_path = cfg.ckpt_path or None
     if stage == "fit":
@@ -208,18 +173,12 @@ def run_lightning(
     return result
 
 
-def execute_run(run: RunConfig, *, ray: bool = False) -> dict[str, Any]:
-    """Own the run lifecycle; tracking and Ray consume the saved result."""
-    writer = True
-    if ray:
-        from ray import train
-
-        writer = train.get_context().get_world_rank() == 0
+def execute_run(run: RunConfig) -> dict[str, Any]:
+    """Own training, durable status and optional MLflow logging in one process."""
     logger = None
     mode = tracking_mode()
-    if writer:
-        write_config(run)
-        record_status(run, "running", message="worker_started", tracking_mode=mode)
+    write_config(run)
+    record_status(run, "running", message="run_started", tracking_mode=mode)
     try:
         if (
             run.resources.accelerator == "gpu"
@@ -229,78 +188,26 @@ def execute_run(run: RunConfig, *, ray: bool = False) -> dict[str, Any]:
             from graphids.runtime_checks import assert_mamba_backend
 
             assert_mamba_backend()
-        if writer and mode == "online":
+        if mode == "online":
             logger = make_logger(run)
-        result = run_lightning(run, logger=logger, ray=ray)
-        if writer:
-            record_status(run, "finished", result=result)
+        result = run_lightning(run, logger=logger)
+        record_status(run, "finished", result=result)
         if logger is not None and logger.run_id is not None:
             logger.experiment.set_terminated(logger.run_id, status="FINISHED")
         return result
     except BaseException as exc:
-        if writer:
-            record_status(run, "failed", failure=f"{type(exc).__name__}: {exc}")
+        record_status(run, "failed", failure=f"{type(exc).__name__}: {exc}")
         if logger is not None and logger.run_id is not None:
             logger.experiment.set_terminated(logger.run_id, status="FAILED")
         raise
 
 
-def _worker_loop(config: dict[str, Any]) -> None:
-    from ray import train
-
-    # Serialization and validation happen at the process boundary.
-    run = RunConfig.model_validate(config["run"])
-    result = execute_run(run, ray=True)
-    train.report({**result["metrics"], "graphids_finished": 1.0})
-
-
-def launch_run(run: RunConfig, *, address: str | None = None) -> RunSummary:
-    """Launch the supported single-worker run in a local or allocated Ray cluster."""
-    try:
-        import ray
-        from ray.train import RunConfig as RayRunConfig
-        from ray.train import ScalingConfig
-        from ray.train.torch import TorchTrainer
-    except ModuleNotFoundError as exc:
-        raise RuntimeError(
-            "Ray is not installed. Install the project dependencies before launching experiments."
-        ) from exc
-
-    try:
-        if not ray.is_initialized():
-            ray.init(address=address, ignore_reinit_error=True)
-        resources = run.resources
-        use_gpu = resources.accelerator == "gpu" or resources.gpus_per_worker > 0
-        worker_resources = {"CPU": max(1, resources.cpus_per_worker)}
-        if use_gpu:
-            worker_resources["GPU"] = resources.gpus_per_worker or 1
-        TorchTrainer(
-            _worker_loop,
-            train_loop_config={"run": run.model_dump(mode="json")},
-            scaling_config=ScalingConfig(
-                num_workers=1,
-                use_gpu=use_gpu,
-                resources_per_worker=worker_resources,
-            ),
-            run_config=RayRunConfig(
-                storage_path=str(run.outputs.run_dir.parent),
-                name=run.outputs.run_dir.name,
-            ),
-        ).fit()
-    except BaseException as exc:
-        manifest = load_manifest(run.outputs.run_dir, name=run.outputs.manifest_name)
-        if manifest is None or manifest.status != "failed":
-            write_config(run)
-            record_status(
-                run,
-                "failed",
-                failure=f"{type(exc).__name__}: {exc}",
-                tracking_mode=tracking_mode(),
-            )
-        raise
+def launch_run(run: RunConfig) -> RunSummary:
+    """Execute Lightning directly and return the authoritative saved summary."""
+    execute_run(run)
     summary = summarize_run(run.outputs.run_dir)
     if summary is None:
         raise RuntimeError(
-            f"Ray run finished without a GraphIDS manifest: {run.outputs.run_dir}"
+            f"run finished without a GraphIDS manifest: {run.outputs.run_dir}"
         )
     return summary

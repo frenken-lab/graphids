@@ -3,105 +3,46 @@ from __future__ import annotations
 import pytest
 
 
-def test_launch_run_builds_real_ray_trainer_config(monkeypatch, tmp_path):
-    import ray
-    import ray.train
-    import ray.train.torch
+@pytest.mark.gpu
+@pytest.mark.slurm
+def test_fresh_process_validates_cuda_backend_before_training():
+    import subprocess
+    import sys
 
+    subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            "from graphids.runtime_checks import assert_mamba_backend; assert_mamba_backend()",
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+
+
+def test_launch_run_executes_directly_and_returns_saved_summary(monkeypatch, tmp_path):
     from graphids.exp import run as runner
-    from graphids.exp.config import (
-        OutputConfig,
-        ResourceConfig,
-        RunConfig,
-        RunPayload,
-    )
-    from graphids.exp.records import RunManifest, RunSummary, write_manifest
+    from graphids.exp.config import OutputConfig, RunConfig
+    from graphids.exp.records import load_manifest
 
-    captured: dict[str, object] = {}
+    calls = []
 
-    class FakeScalingConfig:
-        def __init__(self, **kwargs):
-            captured["scaling_config"] = kwargs
+    def lightning(actual, **kwargs):
+        calls.append(actual)
+        return dict(stage="fit", trainer="Trainer", metrics={"val/ap": 0.75})
 
-    class FakeRunConfig:
-        def __init__(self, **kwargs):
-            captured["run_config"] = kwargs
-
-    class FakeTorchTrainer:
-        def __init__(self, train_loop_per_worker, **kwargs):
-            captured["train_loop_per_worker"] = train_loop_per_worker
-            captured["trainer_kwargs"] = kwargs
-
-        def fit(self):
-            return type(
-                "FakeResult",
-                (),
-                {"path": "/tmp/ray-result", "metrics": {"val_loss": 1.25}},
-            )()
-
-    monkeypatch.setattr(ray, "is_initialized", lambda: False)
-    monkeypatch.setattr(
-        ray, "init", lambda **kwargs: captured.setdefault("ray_init", kwargs)
-    )
-    monkeypatch.setattr(ray.train, "ScalingConfig", FakeScalingConfig)
-    monkeypatch.setattr(ray.train, "RunConfig", FakeRunConfig)
-    monkeypatch.setattr(ray.train.torch, "TorchTrainer", FakeTorchTrainer)
-    monkeypatch.setattr(
-        runner,
-        "summarize_run",
-        lambda run_dir: RunSummary(
-            run_dir=str(run_dir), status="finished", stage="fit", name="ray-demo"
-        ),
-    )
-
-    run = RunConfig(
-        name="ray-demo",
-        stage="fit",
-        resources=ResourceConfig(
-            accelerator="gpu", cpus_per_worker=4, gpus_per_worker=1.0
-        ),
-        outputs=OutputConfig(run_dir=tmp_path / "ray-demo"),
-        payload=RunPayload(
-            trainer={"devices": 1},
-            callbacks={
-                "best": {
-                    "class_path": "lightning.pytorch.callbacks.ModelCheckpoint",
-                    "monitor": "val_loss",
-                    "mode": "min",
-                    "save_top_k": 3,
-                }
-            },
-        ),
-    )
-    write_manifest(
-        run.outputs.run_dir,
-        RunManifest(
-            run_id=run.name,
-            name=run.name,
-            stage=run.stage,
-            git_sha=run.git_sha,
-            run_dir=str(run.outputs.run_dir),
-        ),
-    )
-
-    summary = runner.launch_run(run, address="local")
-
+    monkeypatch.setenv("GRAPHIDS_MLFLOW_MODE", "offline")
+    monkeypatch.setattr(runner, "run_lightning", lightning)
+    run = RunConfig(name="direct", stage="fit", outputs=OutputConfig(run_dir=tmp_path))
+    summary = runner.launch_run(run)
+    assert calls == [run]
     assert summary.status == "finished"
-    assert captured["ray_init"] == {"address": "local", "ignore_reinit_error": True}
-    assert captured["scaling_config"] == {
-        "num_workers": 1,
-        "use_gpu": True,
-        "resources_per_worker": {"CPU": 4, "GPU": 1.0},
-    }
-    ray_run_config = captured["run_config"]
-    assert ray_run_config["storage_path"] == str(run.outputs.run_dir.parent)
-    assert ray_run_config["name"] == run.outputs.run_dir.name
-    assert "checkpoint_config" not in ray_run_config
-    assert captured["trainer_kwargs"]["train_loop_config"]["run"]["name"] == "ray-demo"
+    assert load_manifest(tmp_path).metrics == {"val/ap": 0.75}
 
 
-def test_ray_fit_wires_components_compile_callbacks_and_seed(monkeypatch, tmp_path):
-    """The Ray adapter retains compile, seed, resume, and checkpoint settings."""
+def test_direct_fit_wires_components_compile_callbacks_and_seed(monkeypatch, tmp_path):
+    """The direct runner retains compile, seed, resume, and checkpoint settings."""
     import sys
     import types
 
@@ -149,37 +90,12 @@ def test_ray_fit_wires_components_compile_callbacks_and_seed(monkeypatch, tmp_pa
     monkeypatch.setitem(sys.modules, "lightning", lightning)
     monkeypatch.setitem(sys.modules, "lightning.pytorch", pytorch)
 
-    class FakeRayDDPStrategy:
-        pass
-
-    class FakeRayLightningEnvironment:
-        pass
-
-    class FakeRayTrainReportCallback:
-        pass
-
-    import ray.train
-
-    ray_lightning = types.ModuleType("ray.train.lightning")
-    ray_lightning.RayDDPStrategy = FakeRayDDPStrategy
-    ray_lightning.RayLightningEnvironment = FakeRayLightningEnvironment
-    ray_lightning.RayTrainReportCallback = FakeRayTrainReportCallback
-    ray_lightning.prepare_trainer = lambda trainer: captured.setdefault(
-        "prepared_trainer", trainer
-    )
-    monkeypatch.setitem(sys.modules, "ray.train.lightning", ray_lightning)
-    monkeypatch.setattr(
-        ray.train,
-        "get_context",
-        lambda: types.SimpleNamespace(get_world_rank=lambda: 0),
-    )
-
     from graphids.exp.config import OutputConfig, RunConfig, RunPayload
 
     payload = {
         "data": {"type": "dummy_data"},
         "model": {"type": "dummy_model"},
-        "trainer": {"max_epochs": 1},
+        "trainer": {"max_epochs": 1, "accelerator": "cpu", "devices": 1},
         "callbacks": {"checkpoint": {"type": "checkpoint"}},
         "seed_everything": 7,
         "ckpt_path": "resume.ckpt",
@@ -192,7 +108,6 @@ def test_ray_fit_wires_components_compile_callbacks_and_seed(monkeypatch, tmp_pa
             payload=RunPayload.model_validate(payload),
             outputs=OutputConfig(run_dir=tmp_path),
         ),
-        ray=True,
     )
     assert result == {
         "stage": "fit",
@@ -210,19 +125,12 @@ def test_ray_fit_wires_components_compile_callbacks_and_seed(monkeypatch, tmp_pa
     assert not any(
         isinstance(cb, MLflowSystemMetricsCallback) for cb in kwargs["callbacks"]
     )
-    assert kwargs["enable_checkpointing"] is (checkpoint is not None)
-    assert kwargs["accelerator"] == kwargs["devices"] == "auto"
-    assert isinstance(kwargs["strategy"], FakeRayDDPStrategy)
-    assert any(isinstance(p, FakeRayLightningEnvironment) for p in kwargs["plugins"])
-    assert any(isinstance(cb, FakeRayTrainReportCallback) for cb in kwargs["callbacks"])
-    assert captured["prepared_trainer"] is not None
+    assert kwargs["accelerator"] == "cpu" and kwargs["devices"] == 1
+    assert kwargs["callbacks"] == [checkpoint]
+    assert "strategy" not in kwargs and "plugins" not in kwargs
 
 
-def test_execute_run_saves_one_authoritative_result_and_reports_worker_metrics(
-    monkeypatch, tmp_path
-):
-    import ray.train
-
+def test_execute_run_saves_one_authoritative_result(monkeypatch, tmp_path):
     from graphids.exp import run as runner
     from graphids.exp.config import OutputConfig, RunConfig
     from graphids.exp.records import load_events, load_manifest
@@ -234,14 +142,7 @@ def test_execute_run_saves_one_authoritative_result_and_reports_worker_metrics(
     result = dict(stage="fit", trainer="fixture", metrics={"val/ap": 0.75})
     monkeypatch.setenv("GRAPHIDS_MLFLOW_MODE", "offline")
     monkeypatch.setattr(runner, "run_lightning", lambda actual, **kwargs: result)
-    monkeypatch.setattr(
-        ray.train,
-        "get_context",
-        lambda: type("Context", (), {"get_world_rank": lambda self: 0})(),
-    )
-    reported = []
-    monkeypatch.setattr(ray.train, "report", reported.append)
-    runner._worker_loop({"run": run.model_dump(mode="json")})
+    runner.execute_run(run)
     manifest = load_manifest(tmp_path)
     assert manifest.schema_version == 2
     assert manifest.status == "finished"
@@ -250,7 +151,6 @@ def test_execute_run_saves_one_authoritative_result_and_reports_worker_metrics(
     assert [event.status for event in load_events(tmp_path)] == ["running", "finished"]
     assert not (tmp_path / ".graphids/mlflow_ingest.json").exists()
     assert load_ingest_payload(tmp_path)["metrics"] == manifest.metrics
-    assert reported == [{"val/ap": 0.75, "graphids_finished": 1.0}]
 
 
 @pytest.mark.parametrize("failure_at", ["logger", "lightning"])
@@ -281,25 +181,6 @@ def test_startup_and_training_errors_leave_failed_records(
     assert manifest.status == "failed"
     assert manifest.failure == f"RuntimeError: {error}"
     assert load_ingest_payload(tmp_path)["status"] == "FAILED"
-
-
-def test_ray_initialization_failure_is_recorded(monkeypatch, tmp_path):
-    import ray
-
-    from graphids.exp.config import OutputConfig, RunConfig
-    from graphids.exp.records import load_manifest
-    from graphids.exp.run import launch_run
-
-    monkeypatch.setattr(ray, "is_initialized", lambda: False)
-
-    def broken(**kwargs):
-        raise RuntimeError("cluster unavailable")
-
-    monkeypatch.setattr(ray, "init", broken)
-    run = RunConfig(name="startup", stage="fit", outputs=OutputConfig(run_dir=tmp_path))
-    with pytest.raises(RuntimeError, match="cluster unavailable"):
-        launch_run(run)
-    assert load_manifest(tmp_path).status == "failed"
 
 
 def test_disabled_tracking_keeps_results_local(monkeypatch, tmp_path):

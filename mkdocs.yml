@@ -133,7 +133,7 @@ nav:
       - Temporal throughput (historical): reference/temporal-throughput.md
       - Temporal dependency (historical): reference/temporal-dependency.md
   - API Reference:
-      - Ray launcher: api/ray-backend.md
+      - Run execution: api/run-execution.md
       - CLI: api/cli.md
       - Callbacks: api/callbacks.md
       - Data: api/data.md

@@ -1,9 +1,9 @@
 # CLI
 
-The current experiment surface is **validate → Ray launch/submit → inspect**.
+The current experiment surface is **validate → Lightning launch/Slurm submit → inspect**.
 Validation is pure YAML/Pydantic checking; launch runs one typed
-`ExperimentConfig` through Ray Train; submit wraps that launch in a Ray
-allocation sbatch script; inspect reads the run manifest and event log.
+`ExperimentConfig` directly with Lightning; submit wraps that launch in a
+single-node sbatch script; inspect reads the run manifest and event log.
 The resolved config records inputs; the run manifest records status and results.
 MLflow is an export and query surface.
 

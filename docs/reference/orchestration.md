@@ -3,7 +3,7 @@
 > Status: **historical archive**
 
 The old `graphids/orchestrate.py` row dispatcher has been retired. The
-live launch surface is Ray-backed `graphids.exp.run`, which works
+live launch surface is Lightning-backed `graphids.exp.run`, which works
 with typed `RunConfig` objects instead of rendered rows.
 
 This page stays around so the older docs have a home, but it should be

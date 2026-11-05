@@ -156,6 +156,7 @@ class EventGraphMamba(pl.LightningModule):
         self._source_manifest_digest = None
         self._resume_contract = None
         self._resume_rng = None
+        self._gradient_observer = None
 
     def prepare_from_datamodule(self, dm, *, fit_normalizers=True):
         digest = dm.manifest.digest
@@ -711,7 +712,7 @@ class EventGraphMamba(pl.LightningModule):
         optimizer.zero_grad()
         cls_total = next(self.parameters()).new_zeros(())
         payload_total = cls_total.clone()
-        for batches in window.groups:
+        for group_index, batches in enumerate(window.groups):
             incoming = [
                 self._training_states.get(b.recording, EventGraphMambaState())
                 for b in batches
@@ -727,11 +728,27 @@ class EventGraphMamba(pl.LightningModule):
                     self._training_states[batch.recording] = state
             cls, nc, payload, npayload = self.batched_loss_sums(outputs, batches)
             self._training_totals += torch.stack((cls, nc, payload, npayload)).detach()
-            cls = cls / max(1, window.classification_targets)
-            payload = payload / max(1, window.payload_targets)
+            nc_denom, np_denom = (
+                window.loss_denominators[group_index]
+                if window.loss_denominators is not None
+                else (
+                    max(1, window.classification_targets),
+                    max(1, window.payload_targets),
+                )
+            )
+            cls = cls / nc_denom
+            payload = payload / np_denom
             cls_total += cls.detach()
             payload_total += payload.detach()
+            if self._gradient_observer is not None:
+                self._gradient_observer.observe(
+                    cls, self.hparams.payload_weight * payload
+                )
             self.manual_backward(cls + self.hparams.payload_weight * payload)
+        if self._gradient_observer is not None:
+            self._gradient_observer.finish(
+                self, window, batch_idx, cls_total, payload_total
+            )
         self.clip_gradients(
             optimizer, gradient_clip_val=1.0, gradient_clip_algorithm="norm"
         )
@@ -741,7 +758,7 @@ class EventGraphMamba(pl.LightningModule):
             and self._training_coverage == self._expected_training_coverage
             and not self._training_states
         )
-        # Publish before epoch-end callbacks (including Ray's report/checkpoint).
+        # Publish before epoch-end checkpoint and reporting callbacks.
         if self._epoch_complete:
             cls, nc, payload, npayload = self._training_totals
             self.log_dict(
@@ -893,6 +910,9 @@ class EventGraphMamba(pl.LightningModule):
         }
         if self.hparams.schema_version >= 2:
             identity["representation_schema"] = dm.representation_cfg.schema_version
+        if dm.training_schedule != "recording":
+            identity["training_schedule"] = dm.training_schedule
+            identity["loss_weighting"] = "recording_window_reference_v1"
         return identity
 
     def on_train_start(self):

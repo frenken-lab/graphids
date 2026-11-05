@@ -18,7 +18,6 @@ import os
 import shlex
 import shutil
 import subprocess
-from copy import deepcopy
 from dataclasses import asdict
 from datetime import UTC, datetime
 from pathlib import Path
@@ -71,7 +70,7 @@ def cohort(base):
         if len(labels) != metadata["count"] or len(ids) != len(labels):
             raise ValueError(f"incomplete source cache: {rec.key}")
         unique_ids = len(np.unique(ids))
-        if unique_ids > 512:
+        if unique_ids > base["config"]["model"].get("node_capacity", 512):
             raise ValueError(f"source exceeds declared node capacity: {rec.key}")
         rows.append(
             dict(
@@ -104,26 +103,39 @@ def cohort(base):
     )
 
 
-def job_script(root, name, commands, *, gpu=False):
+def job_script(
+    root,
+    name,
+    commands,
+    *,
+    resources,
+    gpu=False,
+    verify_module="scripts.event_quality_suite",
+):
+    if not resources.cluster or not resources.partition:
+        raise ValueError(
+            "frozen studies require an explicit resource cluster and partition"
+        )
     source = root / "source"
     lines = [
         "#!/usr/bin/env bash",
-        "#SBATCH --clusters=ascend",
-        "#SBATCH --account=pas1266",
-        "#SBATCH --partition=nextgen",
+        f"#SBATCH --clusters={resources.cluster}",
+        f"#SBATCH --partition={resources.partition}",
         "#SBATCH --nodes=1",
         "#SBATCH --ntasks=1",
-        f"#SBATCH --cpus-per-task={8 if gpu else 2}",
-        f"#SBATCH --mem={64 if gpu else 8}G",
-        f"#SBATCH --time={'00:45:00' if gpu else '00:10:00'}",
+        f"#SBATCH --cpus-per-task={max(8, resources.cpus_per_worker) if gpu else 2}",
+        f"#SBATCH --mem={64 if gpu else 16}G",
+        f"#SBATCH --time={'00:45:00' if gpu else '00:30:00'}",
         f"#SBATCH --job-name={name}",
         f"#SBATCH --output={root / 'slurm' / (name + '-%j.log')}",
     ]
+    if account := resources.account or env_value("GRAPHIDS_SLURM_ACCOUNT"):
+        lines.append(f"#SBATCH --account={account.lower()}")
     if gpu:
-        lines.append("#SBATCH --gres=gpu:a100:1")
+        lines.append(f"#SBATCH --gres={resources.gres or 'gpu:1'}")
     lines += [
         "set -euo pipefail",
-        "module load python/3.12 cuda/12.8.1",
+        "module load python/3.12" + (" cuda/12.8.1" if gpu else ""),
         f"cd {shlex.quote(str(source))}",
         'export PYTHONPATH="$PWD" PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1',
         "export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1",
@@ -132,7 +144,7 @@ def job_script(root, name, commands, *, gpu=False):
             [
                 str(source / ".venv/bin/python"),
                 "-m",
-                "scripts.event_quality_suite",
+                verify_module,
                 "verify",
                 str(root),
             ]
@@ -144,30 +156,11 @@ def job_script(root, name, commands, *, gpu=False):
     return str(path)
 
 
-def prepare(root, preset, *, seed=42):
-    root = root.resolve()
-    if root.exists():
-        raise FileExistsError(f"suite already exists: {root}")
-    base = ExperimentConfig.from_yaml(preset).model_dump(mode="json")
-    if base["stage"] != "fit" or base["config"].get("ckpt_path"):
-        raise ValueError("candidate runs require fresh fits, not checkpoint resumes")
-    epochs = base["config"]["trainer"]["max_epochs"]
-    if isinstance(epochs, bool) or not isinstance(epochs, int) or epochs < 1:
-        raise ValueError("candidate runs require a finite positive max_epochs")
-    population = cohort(base)
-    prediction_bytes = population["validation_rows"] * 6 * 8 * epochs
-    free = shutil.disk_usage(root.parent).free
-    if free < prediction_bytes * 1.2 + 2 * 1024**3:
-        raise ValueError("insufficient space for complete candidate score artifacts")
-    stat = os.statvfs(root.parent)
-    if stat.f_favail and stat.f_favail < 5000:
-        raise ValueError("insufficient inode headroom for source and run artifacts")
-    root.mkdir()
-    for directory in ("comparison", "slurm/scripts", "source"):
-        (root / directory).mkdir(parents=True)
+def freeze_source(root):
+    """Freeze one sanitized runtime snapshot, reusable by every arm in a study."""
     source = root / "source"
     snapshot = snapshot_source(source, source_root=PROJECT_ROOT)
-    hashes, git_sha = snapshot.hashes, snapshot.git_sha
+    hashes = snapshot.hashes
     (root / "working-tree.diff").write_text(snapshot.diff)
     # Sanitized runtime settings: credentials and live tracking are not copied.
     settings = dict(
@@ -184,40 +177,62 @@ def prepare(root, preset, *, seed=42):
     hashes[".env"] = file_hash(source / ".env")
     persist(root / "source-sha256.json", hashes)
     persist(root / "dependency-versions.json", dependency_versions())
+    return snapshot
+
+
+def prepare(root, preset, *, seed=None, shared_root=None):
+    root = root.resolve()
+    if root.exists():
+        raise FileExistsError(f"suite already exists: {root}")
+    cfg = ExperimentConfig.from_yaml(preset).model_dump(mode="json")
+    if seed is not None:
+        cfg["seed"] = seed
+    validated = ExperimentConfig.model_validate(cfg)
+    validated.build_run(name=validated.experiment_name, stage=validated.stage)
+    if cfg["stage"] != "fit" or cfg["config"].get("ckpt_path"):
+        raise ValueError("candidate runs require fresh fits, not checkpoint resumes")
+    epochs = cfg["config"]["trainer"]["max_epochs"]
+    if isinstance(epochs, bool) or not isinstance(epochs, int) or epochs < 1:
+        raise ValueError("candidate runs require a finite positive max_epochs")
+    if cfg["config"]["trainer"].get("enable_checkpointing", True) is False:
+        raise ValueError("candidate reports require checkpointing")
+    population = cohort(cfg)
+    prediction_bytes = population["validation_rows"] * 6 * 8 * epochs
+    free = shutil.disk_usage(root.parent).free
+    if free < prediction_bytes * 1.2 + 2 * 1024**3:
+        raise ValueError("insufficient space for complete candidate score artifacts")
+    stat = os.statvfs(root.parent)
+    if stat.f_favail and stat.f_favail < 5000:
+        raise ValueError("insufficient inode headroom for source and run artifacts")
+    root.mkdir()
+    for directory in ("comparison", "slurm/scripts"):
+        (root / directory).mkdir(parents=True)
+    if shared_root is None:
+        freeze_source(root)
+    else:
+        shared_root = shared_root.resolve()
+        for name in (
+            "source",
+            "source-sha256.json",
+            "dependency-versions.json",
+            "working-tree.diff",
+        ):
+            (root / name).symlink_to(shared_root / name)
+        (root / "candidate-gate").symlink_to(shared_root / "candidate-gate")
+    source = root / "source"
+    provenance = json.loads((source / "source-provenance.json").read_text())
+    git_sha = provenance["git_head"]
     persist(root / "training-cohort.json", population)
     manifest = root / "training-manifest.json"
     # Resolve paths before relocating the manifest, including reserved metadata.
     original = CANRecordingManifest.load(
-        base["config"]["data"]["manifest_path"], verify_files=False
+        cfg["config"]["data"]["manifest_path"], verify_files=False
     )
-    raw = json.loads(Path(base["config"]["data"]["manifest_path"]).read_text())
+    raw = json.loads(Path(cfg["config"]["data"]["manifest_path"]).read_text())
     raw["records"] = [asdict(rec) for rec in original.records]
     persist(manifest, raw)
-    base["config"]["data"]["manifest_path"] = str(manifest)
-    cfg = deepcopy(base)
+    cfg["config"]["data"]["manifest_path"] = str(manifest)
     timing_scope = cfg["config"]["model"].get("timing_scope", "pooled")
-    cfg["experiment_name"] = (
-        f"event_id_gap_{timing_scope}_seed{seed}"
-        if timing_scope == "vehicle"
-        else f"event_id_gap_seed{seed}"
-    )
-    cfg["seed"] = seed
-    cfg["config"]["model"].update(
-        schema_version=3 if timing_scope == "vehicle" else 2,
-        use_id_gap=True,
-        positive_weight=1.0,
-        payload_weight=1.0,
-        max_graph_tokens=8388608,
-    )
-    cfg["representation_cfg"]["schema_version"] = 2
-    cfg["config"]["data"].update(
-        representation_cfg=deepcopy(cfg["representation_cfg"]),
-        chunk_events=16384,
-        stream_batch_size=1,
-        effective_batch_events=65536,
-        max_microbatch_events=65536,
-    )
-    cfg["config"]["trainer"].update(enable_checkpointing=True)
     jobs = []
     config_hashes = {}
     verify_command = [
@@ -227,7 +242,6 @@ def prepare(root, preset, *, seed=42):
         "verify",
         str(root),
     ]
-    cfg["experiment_name"] = root.name + "_" + cfg["experiment_name"]
     cfg["git_sha"] = git_sha
     path = root / "comparison" / f"{cfg['experiment_name']}.yml"
     path.write_text(yaml.safe_dump(cfg, sort_keys=False))
@@ -238,6 +252,11 @@ def prepare(root, preset, *, seed=42):
         log_dir=root / "slurm",
         preflight=[verify_command],
         modules=["cuda/12.8.1"],
+        run_dir=root
+        / "runs"
+        / cfg["dataset"]
+        / cfg["experiment_name"]
+        / cfg["experiment_name"],
     )
     for artifact in (path, *write_job(job)):
         config_hashes[str(artifact.relative_to(root))] = file_hash(artifact)
@@ -247,6 +266,7 @@ def prepare(root, preset, *, seed=42):
             config=str(path),
             script=str(job.script_path),
             phases=["candidate"],
+            cluster=cfg["resources"].get("cluster") or "ascend",
         )
     )
     python = str(source / ".venv/bin/python")
@@ -275,12 +295,23 @@ def prepare(root, preset, *, seed=42):
             "32",
         ]
     )
-    gate_scripts = [
-        dict(
-            phase="candidate",
-            script=job_script(root, "candidate-gate", [gate_command], gpu=True),
-        )
-    ]
+    gate_scripts = (
+        []
+        if shared_root
+        else [
+            dict(
+                phase="candidate",
+                cluster=validated.resources.cluster,
+                script=job_script(
+                    root,
+                    "candidate-gate",
+                    [gate_command],
+                    resources=validated.resources,
+                    gpu=True,
+                ),
+            )
+        ]
+    )
     report_command = shlex.join(
         [
             python,
@@ -293,12 +324,22 @@ def prepare(root, preset, *, seed=42):
             str(root / "candidate-results.json"),
         ]
     )
-    reports = [
-        dict(
-            phase="candidate",
-            script=job_script(root, "candidate-report", [report_command]),
-        )
-    ]
+    reports = (
+        []
+        if shared_root
+        else [
+            dict(
+                phase="candidate",
+                cluster=validated.resources.cluster,
+                script=job_script(
+                    root,
+                    "candidate-report",
+                    [report_command],
+                    resources=validated.resources,
+                ),
+            )
+        ]
+    )
     for entry in [*gate_scripts, *reports]:
         path = Path(entry["script"])
         config_hashes[str(path.relative_to(root))] = file_hash(path)
@@ -309,7 +350,7 @@ def prepare(root, preset, *, seed=42):
         root=str(root),
         prepared_at=datetime.now(UTC).isoformat(),
         git_sha=git_sha,
-        seed=seed,
+        seed=cfg["seed"],
         max_epochs=epochs,
         status="prepared",
         training_jobs=jobs,
@@ -318,8 +359,9 @@ def prepare(root, preset, *, seed=42):
         expected_prediction_bytes=prediction_bytes,
         free_bytes_at_preparation=free,
         free_inodes_at_preparation=stat.f_favail,
-        candidate=f"{timing_scope} per-ID timing gap, ordinary BCE, one stream, joint payload objective",
+        candidate="YAML-configured CAN event model",
         timing_scope=timing_scope,
+        shared_root=str(shared_root) if shared_root else None,
         interpretation="Exploratory source validation; no target access or threshold fitting",
     )
     persist(root / "suite.json", suite)
@@ -345,6 +387,8 @@ def submit(root):
     verify(root)
     path = root / "suite.json"
     suite = json.loads(path.read_text())
+    if suite.get("shared_root"):
+        raise ValueError("submit shared arms through their study, not independently")
     if suite["status"] != "prepared":
         raise ValueError(
             "suite already submitted or partially submitted; inspect before retrying"
@@ -382,29 +426,45 @@ def status(root):
         for item in [*suite["gates"], *suite["training_jobs"], *suite["reports"]]
         if item.get("job_id")
     ]
-    if job_ids:
+    accounting = {}
+    entries = [*suite["gates"], *suite["training_jobs"], *suite["reports"]]
+    for cluster in sorted(
+        {item.get("cluster", "ascend") for item in entries if item.get("job_id")}
+    ):
+        ids = [
+            item["job_id"]
+            for item in entries
+            if item.get("job_id") and item.get("cluster", "ascend") == cluster
+        ]
         output = subprocess.check_output(
             [
                 "sacct",
                 "-M",
-                "ascend",
+                cluster,
                 "-X",
                 "-n",
                 "-P",
                 "-j",
-                ",".join(job_ids),
+                ",".join(ids),
                 "--format=JobIDRaw,State,ExitCode,Elapsed",
             ],
             text=True,
         )
-        suite["scheduler_accounting"] = {
-            fields[0]: dict(state=fields[1], exit_code=fields[2], elapsed=fields[3])
-            for line in output.splitlines()
-            if len(fields := line.split("|")) >= 4
-        }
+        accounting.update(
+            {
+                fields[0]: dict(state=fields[1], exit_code=fields[2], elapsed=fields[3])
+                for line in output.splitlines()
+                if len(fields := line.split("|")) >= 4
+            }
+        )
+    suite["scheduler_accounting"] = accounting
     reports = []
-    for entry in suite["reports"]:
-        phase = entry["phase"]
+    phases = dict.fromkeys(
+        phase
+        for job in suite["training_jobs"]
+        for phase in job.get("phases", ["candidate"])
+    )
+    for phase in phases:
         report = suite_report(path, phase=phase)
         persist(root / f"{phase}-results.json", report)
         reports.append(report)
@@ -445,7 +505,7 @@ def main():
         type=Path,
         default=(PROJECT_ROOT / "configs/experiments/graph_mamba_events_source.yml"),
     )
-    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--seed", type=int)
     args = parser.parse_args()
     root = args.root.resolve()
     if args.action == "prepare":

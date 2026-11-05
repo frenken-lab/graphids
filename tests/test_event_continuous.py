@@ -353,6 +353,7 @@ def test_duplicate_physical_rows_are_preserved(tmp_path):
     "execution, checkpoint_mode",
     [
         ("cpu", "manual"),
+        ("cpu_interleaved", "manual"),
         pytest.param("cuda_prefetch", "validation_callback", marks=pytest.mark.gpu),
     ],
 )
@@ -363,13 +364,18 @@ def test_epoch_boundary_resume_matches_uninterrupted_optimizer_and_rng(
     import lightning.pytorch as pl
 
     from graphids.models.event_graph_mamba import EventGraphMamba
-    from tests.event_fixtures import source_dm
+    from tests.event_fixtures import schedule_dm, source_dm
 
-    if execution != "cpu" and not torch.cuda.is_available():
+    if not execution.startswith("cpu") and not torch.cuda.is_available():
         pytest.skip("CUDA required")
-    dm = source_dm(tmp_path)
+    dm = (
+        schedule_dm(tmp_path) if execution == "cpu_interleaved" else source_dm(tmp_path)
+    )
+    dm.training_schedule = (
+        "interleaved" if execution == "cpu_interleaved" else "recording"
+    )
     dm.cuda_prefetch = execution == "cuda_prefetch"
-    dm.pin_memory = execution != "cpu"
+    dm.pin_memory = not execution.startswith("cpu")
     dm.num_workers = 2 if execution in ("cuda_workers", "cuda_prefetch") else 0
     dm.persistent_workers = dm.num_workers > 0
 
@@ -390,7 +396,7 @@ def test_epoch_boundary_resume_matches_uninterrupted_optimizer_and_rng(
 
     def trainer(name, epochs):
         return pl.Trainer(
-            accelerator="cpu" if execution == "cpu" else "gpu",
+            accelerator="cpu" if execution.startswith("cpu") else "gpu",
             devices=1,
             max_epochs=epochs,
             logger=False,
@@ -425,7 +431,11 @@ def test_epoch_boundary_resume_matches_uninterrupted_optimizer_and_rng(
     resumed = new_model()
     resumed_trainer = trainer("resumed", 2)
     resumed_trainer.fit(resumed, datamodule=dm, ckpt_path=path)
-    assert resumed_trainer.global_step == full_trainer.global_step == 2
+    assert (
+        resumed_trainer.global_step
+        == full_trainer.global_step
+        == 2 * len(dm.train_dataloader())
+    )
     for name, p in full.state_dict().items():
         torch.testing.assert_close(
             p, resumed.state_dict()[name], rtol=0, atol=0, msg=name

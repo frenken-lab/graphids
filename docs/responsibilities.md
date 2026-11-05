@@ -21,16 +21,16 @@ and the standard library. Shared exact AP and AUC live in `graphids/metrics.py`,
 tied-score ranking pass.
 
 `graphids/exp/run.py` constructs components and executes a validated run through
-Lightning and Ray. `graphids/exp/records.py` owns saved configuration, authoritative
+Lightning directly. `graphids/exp/records.py` owns saved configuration, authoritative
 status/results and lifecycle events. `graphids/exp/tracking.py` configures MLflow,
 constructs online loggers, derives exports from those records and reads historical
 offline payloads.
 `graphids/exp/slurm.py` renders single-node jobs, freezes source and submits
 dependency-aware jobs. `graphids/cli/exp.py` exposes these operations.
-`graphids/callbacks.py` provides checkpoint hashes, phase throughput reports,
-and online MLflow system metrics.
+`graphids/callbacks.py` provides checkpoint hashes, optional task-gradient logs,
+phase throughput reports and online MLflow system metrics.
 
-The active flow is YAML → typed run → Ray/Slurm launch → Lightning `fit`/`test`
+The active flow is YAML → typed run → Slurm launch → Lightning `fit`/`test`
 → `.graphids/` journal and score artifacts → `gx exp ingest`.
 Training uses one GPU. Snapshot reproduction lives in the verified
 `archives/snapshot-2026-10-16.tar.gz` working-tree archive.
@@ -39,3 +39,6 @@ Training uses one GPU. Snapshot reproduction lives in the verified
 `scripts/event_report.py` shares finished-pilot/source identity checks and report
 bundle publication across the source diagnostics. Individual analysis scripts
 own their numerical calculations and report-specific provenance.
+`scripts/event_schedule_pair.py` freezes, audits and submits the matched
+recording/interleaved pair and reports source metrics, gradient observations
+and initialization/coverage checks without automatic model promotion.

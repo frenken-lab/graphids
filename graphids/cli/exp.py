@@ -78,20 +78,21 @@ def manifest(
 @exp_app.command("launch")
 def launch(
     path: Annotated[Path, typer.Argument(help="YAML experiment config")],
-    address: Annotated[
-        str | None, typer.Option("--address", help="Existing Ray cluster address")
+    run_dir: Annotated[
+        Path | None, typer.Option("--run-dir", help="Explicit output directory")
     ] = None,
 ) -> None:
-    """Launch one experiment config through Ray Train."""
+    """Execute one experiment directly with Lightning."""
     exp_cfg = ExperimentConfig.from_yaml(path)
     run = exp_cfg.build_run(
         name=exp_cfg.experiment_name,
         stage=exp_cfg.stage,
         config=exp_cfg.config,
+        run_dir=run_dir,
     )
 
     try:
-        result = launch_run(run, address=address)
+        result = launch_run(run)
     except RuntimeError as exc:
         raise typer.BadParameter(str(exc)) from exc
     console.print_json(data=asdict(result))
@@ -123,7 +124,7 @@ def submit(
         typer.Option("--dry-run", help="Print the sbatch script without submitting"),
     ] = False,
 ) -> None:
-    """Submit one experiment YAML as a Ray Train SLURM job."""
+    """Submit one experiment YAML as a direct Lightning SLURM job."""
     exp_cfg = ExperimentConfig.from_yaml(path)
     result = submit_experiment(
         exp_cfg,

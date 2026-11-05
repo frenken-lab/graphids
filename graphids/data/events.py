@@ -11,6 +11,7 @@ import json
 import shutil
 import tempfile
 from dataclasses import asdict, dataclass, replace
+from fractions import Fraction
 from pathlib import Path
 
 import lightning.pytorch as pl
@@ -316,6 +317,8 @@ class EventTrainingWindow:
     groups: list[list[CANEventBatch]]
     classification_targets: int
     payload_targets: int
+    # Interleaving retains each chunk's original recording-schedule weighting.
+    loss_denominators: list[tuple[int, int]] | None = None
 
     def to(self, device, **kwargs):
         return replace(
@@ -339,6 +342,8 @@ class EventStreamWindows(Dataset):
         chunk_events,
         streams=defaults.STREAM_BATCH_SIZE,
         effective_events=defaults.EFFECTIVE_BATCH_EVENTS,
+        *,
+        training_schedule="recording",
     ):
         self.recordings, self.windows = recordings, []
         pending = iter(range(len(recordings)))
@@ -382,6 +387,46 @@ class EventStreamWindows(Dataset):
             active = following
         if groups:
             self.windows.append(groups)
+        self.reference_denominators = {}
+        if training_schedule == "interleaved":
+            if streams != 1:
+                raise ValueError("interleaved scheduling requires stream_batch_size=1")
+            self._interleave(effective_events)
+        elif training_schedule != "recording":
+            raise ValueError(f"unknown training schedule: {training_schedule}")
+
+    def _interleave(self, effective_events):
+        """Fair progress across recordings with unchanged chunks, steps and weights."""
+        chunks = []
+        slots = [len(window) for window in self.windows]
+        for window in self.windows:
+            nc = npayload = 0
+            for ((index, start, stop),) in window:
+                events = self.recordings[index]
+                nc += int((events.arrays["labels"][start:stop] >= 0).sum())
+                if (
+                    events.recording.verified_normal
+                    and events.recording.payload_length_verified
+                ):
+                    npayload += int(events.arrays["lengths"][start:stop].sum())
+            for (chunk,) in window:
+                self.reference_denominators[chunk] = (max(1, nc), max(1, npayload))
+                chunks.append(chunk)
+        # Midpoint progress spreads both long normal captures across the epoch.
+        # Within a recording this key is strictly increasing, retaining causality.
+        chunks.sort(
+            key=lambda c: (Fraction(c[1] + c[2], self.recordings[c[0]].count), c[0])
+        )
+        self.windows = []
+        offset = 0
+        for count in slots:
+            chosen = chunks[offset : offset + count]
+            if sum(stop - start for _, start, stop in chosen) > effective_events:
+                raise ValueError(
+                    "interleaved chunks exceed the matched optimizer-window capacity"
+                )
+            self.windows.append([[chunk] for chunk in chosen])
+            offset += count
 
     def __len__(self):
         return len(self.windows)
@@ -400,6 +445,9 @@ class EventStreamWindows(Dataset):
                 for b in batches
                 if b.verified_normal and b.payload_length_verified
             ),
+            [self.reference_denominators[group[0]] for group in self.windows[index]]
+            if self.reference_denominators
+            else None,
         )
 
 
@@ -464,6 +512,7 @@ class CANEventDataModule(pl.LightningDataModule):
         chunk_events: int = defaults.CHUNK_EVENTS,
         stream_batch_size: int = defaults.STREAM_BATCH_SIZE,
         effective_batch_events: int = defaults.EFFECTIVE_BATCH_EVENTS,
+        training_schedule: str = "recording",
         max_microbatch_events: int = defaults.MAX_MICROBATCH_EVENTS,
         num_workers: int = defaults.NUM_WORKERS,
         pin_memory: bool = defaults.PIN_MEMORY,
@@ -480,6 +529,7 @@ class CANEventDataModule(pl.LightningDataModule):
             chunk_events=chunk_events,
             stream_batch_size=stream_batch_size,
             effective_batch_events=effective_batch_events,
+            training_schedule=training_schedule,
             max_microbatch_events=max_microbatch_events,
             num_workers=num_workers,
             pin_memory=pin_memory,
@@ -494,6 +544,7 @@ class CANEventDataModule(pl.LightningDataModule):
         self.chunk_events = cfg.chunk_events
         self.stream_batch_size = cfg.stream_batch_size
         self.effective_batch_events = cfg.effective_batch_events
+        self.training_schedule = cfg.training_schedule
         self.max_microbatch_events = cfg.max_microbatch_events
         self.num_workers = cfg.num_workers
         self.pin_memory = cfg.pin_memory
@@ -546,6 +597,7 @@ class CANEventDataModule(pl.LightningDataModule):
                 self.chunk_events,
                 self.stream_batch_size,
                 self.effective_batch_events,
+                training_schedule=self.training_schedule,
             )
             options["cuda_prefetch"] = self.cuda_prefetch and (
                 self.trainer is None or self.trainer.strategy.root_device.type == "cuda"

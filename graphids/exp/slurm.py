@@ -176,11 +176,12 @@ def build_experiment_job(
     log_dir: str | Path | None = None,
     preflight: Sequence[Sequence[str]] = (),
     modules: Sequence[str] = (),
+    run_dir: str | Path | None = None,
 ) -> SlurmJob:
     """Validate and render a complete single-node job without side effects."""
     cfg.build_run(name=cfg.experiment_name, stage=cfg.stage)
 
-    job_name = _slug(f"ray-{cfg.experiment_name}")
+    job_name = _slug(f"train-{cfg.experiment_name}")
     log_dir = Path(log_dir) if log_dir else slurm_log_dir()
     script_dir = log_dir / "scripts"
     yaml_abs, expanded = _submission_yaml(cfg, directory=script_dir)
@@ -201,8 +202,9 @@ def build_experiment_job(
             f"#SBATCH --error={stderr_path}",
         ]
     )
-    gpus = _gpus(cfg)
-    cpus = _cpus(cfg)
+    command = ["python", "-m", "graphids", "exp", "launch", str(yaml_abs)]
+    if run_dir is not None:
+        command.extend(["--run-dir", str(run_dir)])
     script = "\n".join(
         [
             "#!/usr/bin/env bash",
@@ -214,52 +216,7 @@ def build_experiment_job(
             'export PYTHONPATH="$PWD" PYTHONDONTWRITEBYTECODE=1',
             *([shlex.join(["module", "load", *modules])] if modules else []),
             *(shlex.join(command) for command in preflight),
-            "",
-            f"export SLURM_CPUS_PER_TASK={cpus}",
-            "RAY_BASE_PORT=${GRAPHIDS_RAY_BASE_PORT:-$((20000 + (SLURM_JOB_ID % 200) * 200))}",
-            "RAY_PORT=${GRAPHIDS_RAY_PORT:-${RAY_BASE_PORT}}",
-            'RAY_OBJECT_MANAGER_PORT="$((RAY_BASE_PORT + 1))"',
-            'RAY_NODE_MANAGER_PORT="$((RAY_BASE_PORT + 2))"',
-            'RAY_DASHBOARD_AGENT_PORT="$((RAY_BASE_PORT + 4))"',
-            'RAY_DASHBOARD_AGENT_GRPC_PORT="$((RAY_BASE_PORT + 5))"',
-            'RAY_RUNTIME_ENV_AGENT_PORT="$((RAY_BASE_PORT + 6))"',
-            'RAY_METRICS_EXPORT_PORT="$((RAY_BASE_PORT + 7))"',
-            'RAY_MIN_WORKER_PORT="$((RAY_BASE_PORT + 20))"',
-            'RAY_MAX_WORKER_PORT="$((RAY_BASE_PORT + 119))"',
-            f"RAY_LOG_DIR={shlex.quote(str(log_dir))}/ray_${{SLURM_JOB_ID}}",
-            'RAY_TMP_DIR="${TMPDIR:-/tmp}/graphids-ray-${SLURM_JOB_ID}"',
-            'mkdir -p "${RAY_LOG_DIR}" "${RAY_TMP_DIR}"',
-            "RAY_START_PID=",
-            "HEAD_IP=$(hostname --ip-address | awk '{print $1}')",
-            'RAY_ADDRESS="${HEAD_IP}:${RAY_PORT}"',
-            "export RAY_ADDRESS",
-            "cleanup_ray() {",
-            '  if [[ -n "${RAY_START_PID}" ]]; then',
-            '    kill "${RAY_START_PID}" >/dev/null 2>&1 || true',
-            '    wait "${RAY_START_PID}" >/dev/null 2>&1 || true',
-            "  fi",
-            '  rm -rf "${RAY_TMP_DIR}"',
-            "}",
-            "trap cleanup_ray EXIT",
-            "",
-            'mkdir -p "${RAY_LOG_DIR}" "${RAY_TMP_DIR}"',
-            "srun --nodes=1 --ntasks=1 \\",
-            '  ray start --head --node-ip-address="${HEAD_IP}" --port="${RAY_PORT}" \\',
-            "    --include-dashboard=false \\",
-            '    --object-manager-port="${RAY_OBJECT_MANAGER_PORT}" \\',
-            '    --node-manager-port="${RAY_NODE_MANAGER_PORT}" \\',
-            '    --dashboard-agent-listen-port="${RAY_DASHBOARD_AGENT_PORT}" \\',
-            '    --dashboard-agent-grpc-port="${RAY_DASHBOARD_AGENT_GRPC_PORT}" \\',
-            '    --runtime-env-agent-port="${RAY_RUNTIME_ENV_AGENT_PORT}" \\',
-            '    --metrics-export-port="${RAY_METRICS_EXPORT_PORT}" \\',
-            '    --min-worker-port="${RAY_MIN_WORKER_PORT}" \\',
-            '    --max-worker-port="${RAY_MAX_WORKER_PORT}" \\',
-            f'    --num-cpus={cpus} --num-gpus={gpus} --temp-dir="${{RAY_TMP_DIR}}/head" \\',
-            '    --block >"${RAY_LOG_DIR}/head.log" 2>&1 &',
-            "RAY_START_PID=$!",
-            "sleep 10",
-            "",
-            f'python -m graphids exp launch {shlex.quote(str(yaml_abs))} --address "${{RAY_ADDRESS}}"',
+            shlex.join(command),
             "source scripts/slurm/_epilog.sh",
             "",
         ]

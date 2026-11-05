@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
 import os
 import subprocess
 import time
@@ -47,6 +49,151 @@ class Sha256ModelCheckpoint(pl.callbacks.ModelCheckpoint):
         if trainer.is_global_zero:
             p = Path(filepath)
             p.with_suffix(p.suffix + ".sha256").write_text(file_hash(p) + "\n")
+
+
+class ObjectiveGradientLogger(pl.Callback):
+    """Observe normalized task gradients without modifying training or RNG state.
+
+    Sample shared-layer task gradients before backward; record the accumulated
+    global norm before clipping on every optimizer window. JSONL is flushed at
+    validation boundaries and remains readable if a run fails.
+    """
+
+    def __init__(self, every_n_steps: int = 8):
+        if every_n_steps < 1:
+            raise ValueError("every_n_steps must be positive")
+        self.every_n_steps = every_n_steps
+        self._stream = None
+
+    def on_fit_start(self, trainer, pl_module):
+        from graphids.models.event_graph_mamba import EventGraphMamba
+
+        if not isinstance(pl_module, EventGraphMamba) or trainer.world_size != 1:
+            raise ValueError(
+                "objective gradient logging requires a single-device event model"
+            )
+        self._parameters = tuple(
+            p
+            for name, p in pl_module.named_parameters()
+            if name.startswith(("input_proj.", "norms.", "temporal."))
+        )
+        path = (
+            Path(trainer.default_root_dir) / ".graphids" / "objective-gradients.jsonl"
+        )
+        path.parent.mkdir(parents=True, exist_ok=True)
+        self._stream = path.open("a", encoding="utf-8")
+        digest = hashlib.sha256()
+        for name, tensor in pl_module.state_dict().items():
+            digest.update(name.encode())
+            digest.update(str(tensor.dtype).encode())
+            digest.update(str(tuple(tensor.shape)).encode())
+            digest.update(tensor.detach().cpu().contiguous().numpy().tobytes())
+        atomic_write_json(
+            path.with_name("objective-gradient-metadata.json"),
+            dict(
+                initial_state_sha256=digest.hexdigest(),
+                every_n_steps=self.every_n_steps,
+                shared_parameters=[
+                    name
+                    for name, _ in pl_module.named_parameters()
+                    if name.startswith(("input_proj.", "norms.", "temporal."))
+                ],
+                loss_weighting="recording-window reference denominators; payload_weight applied before gradient measurement",
+            ),
+        )
+        pl_module._gradient_observer = self
+
+    def on_train_batch_start(self, trainer, pl_module, batch, batch_idx):
+        self._measure = (
+            batch_idx % self.every_n_steps == 0
+            or batch_idx + 1 == trainer.num_training_batches
+        )
+        self._classification = self._payload = None
+
+    def _gradient(self, loss):
+        gradients = torch.autograd.grad(
+            loss, self._parameters, retain_graph=True, allow_unused=True
+        )
+        return torch.cat(
+            [
+                (torch.zeros_like(p) if g is None else g).detach().flatten()
+                for p, g in zip(self._parameters, gradients, strict=True)
+            ]
+        )
+
+    def observe(self, classification, weighted_payload):
+        if self._measure:
+            c, p = self._gradient(classification), self._gradient(weighted_payload)
+            self._classification = (
+                c if self._classification is None else self._classification + c
+            )
+            self._payload = p if self._payload is None else self._payload + p
+
+    def finish(self, model, window, batch_idx, classification_loss, payload_loss):
+        norm = torch.linalg.vector_norm(
+            torch.stack(
+                [
+                    p.grad.detach().norm()
+                    for p in model.parameters()
+                    if p.grad is not None
+                ]
+            )
+        )
+        tensors = [classification_loss, payload_loss, norm]
+        if self._measure:
+            c, p = self._classification.double(), self._payload.double()
+            tensors += [c.norm(), p.norm(), torch.dot(c, p)]
+        values = torch.stack([v.double() for v in tensors]).cpu().tolist()
+        cl, pl, total = values[:3]
+        row = dict(
+            epoch=model.current_epoch + 1,
+            optimizer_step=model.global_step + 1,
+            window=batch_idx + 1,
+            classification_loss=cl,
+            payload_loss=pl,
+            payload_weight=model.hparams.payload_weight,
+            classification_targets=window.classification_targets,
+            payload_targets=window.payload_targets,
+            reference_denominators=window.loss_denominators,
+            chunks=[
+                dict(
+                    recording=b.recording,
+                    row_start=b.row_start,
+                    count=len(b.ids),
+                    verified_normal=b.verified_normal,
+                )
+                for g in window.groups
+                for b in g
+            ],
+            global_norm_before_clipping=total,
+            clipping_scale=min(1.0, 1.0 / (total + 1e-6)),
+            task_gradients_measured=self._measure,
+        )
+        if self._measure:
+            cn, pn, dot = values[3:]
+            row.update(
+                shared_classification_norm=cn,
+                shared_weighted_payload_norm=pn,
+                shared_cosine=dot / (cn * pn) if cn > 0 and pn > 0 else None,
+                shared_payload_to_classifier_ratio=pn / cn if cn > 0 else None,
+            )
+        self._stream.write(json.dumps(row, allow_nan=False) + "\n")
+
+    def on_validation_epoch_end(self, trainer, pl_module):
+        if self._stream is not None:
+            self._stream.flush()
+
+    def _close(self, model):
+        model._gradient_observer = None
+        if self._stream is not None:
+            self._stream.close()
+            self._stream = None
+
+    def on_fit_end(self, trainer, pl_module):
+        self._close(pl_module)
+
+    def on_exception(self, trainer, pl_module, exception):
+        self._close(pl_module)
 
 
 class MLflowSystemMetricsCallback(pl.Callback):

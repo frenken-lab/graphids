@@ -675,7 +675,7 @@ def summarize_trace(path):
 
 
 def public_smoke(output, *, selected_config=None):
-    """Exercise the public Ray launch with a complete tiny synthetic epoch."""
+    """Exercise the public Lightning launch with a complete tiny synthetic epoch."""
     from dataclasses import asdict
 
     import yaml
@@ -752,18 +752,22 @@ def public_smoke(output, *, selected_config=None):
             "persistent_workers",
             "cuda_prefetch",
             "pin_memory",
+            "training_schedule",
         ):
             if key not in selected.config["data"]:
                 continue
             config["config"]["data"][key] = selected.config["data"][key]
         config["config"]["trainer"]["precision"] = "32-true"
+        config["config"]["callbacks"] = selected.config.get("callbacks", {})
+        config["config"]["trainer"]["enable_checkpointing"] = bool(
+            config["config"]["callbacks"]
+        )
     path = output / "smoke.yml"
     path.write_text(yaml.safe_dump(config))
     env = dict(
         os.environ,
         GRAPHIDS_RUN_ROOT=str(output / "public-runs"),
         GRAPHIDS_MLFLOW_MODE="offline",
-        RAY_TMPDIR=str(Path(os.environ.get("TMPDIR", "/tmp")) / "event-ray"),
     )
     with (output / "public-smoke.log").open("w") as log:
         subprocess.run(
@@ -776,12 +780,12 @@ def public_smoke(output, *, selected_config=None):
         )
 
 
-def benchmark_options(args):
+def benchmark_options(args, config=None):
     """Use the same typed defaults and explicit overrides as public training."""
     from graphids.data.config import CANEventDataConfig
     from graphids.exp.config import ExperimentConfig
 
-    cfg = ExperimentConfig.from_yaml(args.config)
+    cfg = ExperimentConfig.from_yaml(config or args.config[0])
     data = CANEventDataConfig.model_validate(cfg.config["data"])
 
     def chosen(name, default):
@@ -811,7 +815,9 @@ def main():
     parser.add_argument("--mode", choices=("cpu", "gpu", "benchmark"), required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument(
-        "--config", default="configs/experiments/graph_mamba_events_source.yml"
+        "--config",
+        nargs="+",
+        default=["configs/experiments/graph_mamba_events_source.yml"],
     )
     parser.add_argument("--max-microbatch-events", type=int)
     parser.add_argument("--effective-events", type=int)
@@ -837,9 +843,17 @@ def main():
         with (args.output / "correctness.log").open("w") as log:
             subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, check=True)
         if args.mode in ("gpu", "benchmark"):
-            benchmark(args.config, args.output, **benchmark_options(args))
-            if args.mode == "gpu":
-                public_smoke(args.output, selected_config=args.config)
+            for index, config in enumerate(args.config):
+                output = (
+                    args.output
+                    if len(args.config) == 1
+                    else args.output / f"arm-{index}"
+                )
+                output.mkdir(parents=True, exist_ok=True)
+                benchmark(config, output, **benchmark_options(args, config))
+                if args.mode == "gpu":
+                    public_smoke(output, selected_config=config)
+            result["configs"] = args.config
         result["status"] = "passed"
     except Exception as exc:
         result.update(status="incomplete", error=repr(exc))

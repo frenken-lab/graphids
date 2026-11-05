@@ -13,7 +13,7 @@ raw CAN CSV rows
   -> add chronological train/validation/test split masks
   -> pack PyG TemporalData tensors
   -> serve batches with TemporalDataLoader
-  -> train temporal Lightning module through Ray Train
+  -> train temporal Lightning module directly
 ```
 
 Key invariants:

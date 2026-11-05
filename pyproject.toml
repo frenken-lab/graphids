@@ -21,7 +21,6 @@ dependencies = [
     "mlflow-skinny>=2.17",
     "filelock>=3.13",
     "structlog>=24.0",
-    "ray[train]>=2.55",
 ]
 
 [project.optional-dependencies]

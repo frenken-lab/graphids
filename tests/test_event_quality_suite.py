@@ -12,6 +12,7 @@ import yaml
 
 from graphids._fs import file_hash
 from graphids.data.recordings import CANRecordingManifest, Recording
+from graphids.exp.config import merge_config
 from scripts import event_quality_suite as quality
 
 
@@ -80,9 +81,15 @@ def source_fixture(tmp_path):
     return base
 
 
-def prepared_suite(tmp_path, monkeypatch, *, scope="pooled", epochs=25):
+def prepared_suite(
+    tmp_path, monkeypatch, *, scope="pooled", epochs=25, overrides=None, seed=43
+):
     base = source_fixture(tmp_path)
     base["config"]["trainer"]["max_epochs"] = epochs
+    if overrides:
+        base = quality.ExperimentConfig.model_validate(
+            merge_config(base, overrides)
+        ).model_dump(mode="json")
     if scope == "vehicle":
         base["config"]["model"].update(schema_version=3, timing_scope="vehicle")
     preset = tmp_path / "base.yml"
@@ -111,7 +118,7 @@ def prepared_suite(tmp_path, monkeypatch, *, scope="pooled", epochs=25):
     (repo / "graphids/untracked.py").write_text("new_feature = True\n")
     monkeypatch.setattr(quality, "PROJECT_ROOT", repo)
     root = tmp_path / "suite"
-    suite = quality.prepare(root, preset, seed=43)
+    suite = quality.prepare(root, preset, seed=seed)
     return root, suite, repo
 
 
@@ -215,3 +222,36 @@ def test_partial_submission_preserves_accepted_jobs_and_prevents_duplicate_retry
     with pytest.raises(ValueError, match="partially submitted"):
         quality.submit(root)
     assert len(calls) == 2
+
+
+def test_preparation_preserves_yaml_settings_and_seed(tmp_path, monkeypatch):
+    overrides = dict(
+        seed=91,
+        experiment_name="custom-recipe",
+        resources=dict(cluster="pitzer", partition="batch", gres="gpu:v100:1"),
+        config=dict(
+            model=dict(
+                positive_weight=2.5, payload_weight=0.25, max_graph_tokens=4194304
+            ),
+            data=dict(
+                chunk_events=1024,
+                stream_batch_size=2,
+                effective_batch_events=4096,
+                max_microbatch_events=2048,
+            ),
+        ),
+    )
+    root, suite, _ = prepared_suite(
+        tmp_path, monkeypatch, overrides=overrides, seed=None
+    )
+    cfg = yaml.safe_load(Path(suite["training_jobs"][0]["config"]).read_text())
+    assert cfg["seed"] == suite["seed"] == 91
+    assert cfg["experiment_name"] == "custom-recipe"
+    for section in ("model", "data"):
+        for key, value in overrides["config"][section].items():
+            assert cfg["config"][section][key] == value
+    report = Path(suite["reports"][0]["script"]).read_text()
+    assert "--clusters=pitzer" in report and "--partition=batch" in report
+    assert suite["gates"][0]["cluster"] == suite["reports"][0]["cluster"] == "pitzer"
+    assert "--gres" not in report
+    quality.verify(root)

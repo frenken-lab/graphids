@@ -3,9 +3,10 @@
 The live SLURM surface is `gx exp submit <experiment.yml>`.
 
 Implementation lives in `graphids.exp.slurm` and is exposed through
-`graphids.cli.exp.submit`. It validates an `ExperimentConfig`, renders a Ray
-allocation sbatch script under the configured SLURM log directory, and submits
-it with `sbatch`.
+`graphids.cli.exp.submit`. It validates an `ExperimentConfig`, renders a
+single-node sbatch script under the configured log directory and submits it with
+`sbatch`. The script runs Lightning directly in the allocation. Preflight checks
+run before training and failures propagate to the scheduler.
 
 Useful commands:
 

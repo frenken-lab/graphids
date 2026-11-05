@@ -1,0 +1,19 @@
+# Matched scheduling control: original chronological recording order and weights.
+extends: graph_mamba_events_source_100epochs.yml
+experiment_name: graph_mamba_events_schedule_recording_seed42
+config:
+  data:
+    training_schedule: recording
+  callbacks:
+    objective_gradients:
+      class_path: graphids.callbacks.ObjectiveGradientLogger
+      init_args:
+        every_n_steps: 8
+    payload_checkpoint:
+      class_path: graphids.callbacks.Sha256ModelCheckpoint
+      init_args:
+        dirpath: "{run_dir}/checkpoints/payload"
+        monitor: val/payload_frame_ap
+        mode: max
+        save_top_k: 1
+        save_last: false

@@ -1,5 +1,58 @@
 from __future__ import annotations
 
+import pytest
+
+
+@pytest.mark.parametrize("training_fails", [False, True])
+def test_generated_launcher_runs_python_directly_and_propagates_failure(
+    monkeypatch, tmp_path, training_fails
+):
+    import os
+    import subprocess
+
+    from graphids.exp.config import ExperimentConfig
+    from graphids.exp.slurm import build_experiment_job
+
+    source = tmp_path / "source"
+    scripts = source / "scripts/slurm"
+    scripts.mkdir(parents=True)
+    (scripts / "_preamble.sh").write_text(":\n")
+    (scripts / "_epilog.sh").write_text('touch "$TEST_EPILOG"\n')
+    commands = tmp_path / "bin"
+    commands.mkdir()
+    python = commands / "python"
+    python.write_text(
+        '#!/bin/bash\nprintf "%s\\n" "$@" > "$TEST_ARGUMENTS"\nexit '
+        + ("42" if training_fails else "0")
+        + "\n"
+    )
+    python.chmod(0o755)
+    monkeypatch.setenv("PATH", str(commands) + os.pathsep + os.environ["PATH"])
+    monkeypatch.setenv("TEST_ARGUMENTS", str(tmp_path / "arguments"))
+    monkeypatch.setenv("TEST_EPILOG", str(tmp_path / "epilog"))
+    output = tmp_path / "output space"
+    job = build_experiment_job(
+        ExperimentConfig(experiment_name="startup", dataset="fixture"),
+        source_root=source,
+        log_dir=tmp_path / "logs",
+        run_dir=output,
+    )
+    result = subprocess.run(
+        ["bash"], input=job.script, capture_output=True, text=True, timeout=10
+    )
+    assert result.returncode == (42 if training_fails else 0)
+    assert (tmp_path / "arguments").read_text().splitlines() == [
+        "-m",
+        "graphids",
+        "exp",
+        "launch",
+        str(job.config_path),
+        "--run-dir",
+        str(output),
+    ]
+    assert (tmp_path / "epilog").exists() is not training_fails
+    assert "ray" not in job.script.lower() and "srun" not in job.script
+
 
 def test_submission_freezes_expanded_yaml_and_dry_run_does_not_write(
     monkeypatch, tmp_path
@@ -53,7 +106,9 @@ def test_public_job_api_quotes_preflight_and_carries_dependencies(
         modules=["cuda/12.8.1"],
     )
     assert "python check.py 'literal; no shell'" in job.script
-    assert job.script.index("python check.py") < job.script.index("ray start --head")
+    assert job.script.index("python check.py") < job.script.index(
+        "python -m graphids exp launch"
+    )
     subprocess.run(["bash", "-n"], input=job.script, text=True, check=True)
     write_job(job)
     monkeypatch.setattr(

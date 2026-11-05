@@ -4,7 +4,7 @@ CAN bus intrusion detection with graph–Mamba models. New learning work uses
 [message-preserving inputs](reference/graph-mamba-events.md): individual CAN
 frames enter a bus-sequence Mamba encoder and learned causal graph readout.
 The [snapshot implementation](reference/graph-mamba.md) is archived for reproduction.
-The active Ray/Lightning/Slurm experiment path uses continuous event history and
+The active Lightning/Slurm experiment path uses continuous event history and
 independent recording streams on one GPU.
 
 ## Where to start

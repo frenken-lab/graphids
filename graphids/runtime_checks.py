@@ -8,6 +8,8 @@ from importlib import import_module
 def assert_mamba_backend() -> None:
     """Reject missing optimized kernels rather than silently selecting a loop."""
     try:
+        # Load libtorch before importing extensions linked against its libraries.
+        import_module("torch")
         import_module("selective_scan_cuda")
         convolution = import_module("causal_conv1d")
         if not callable(getattr(convolution, "causal_conv1d_fn", None)):

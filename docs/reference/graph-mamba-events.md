@@ -275,6 +275,38 @@ resume are rejected. Dropout and all existing model dimensions and objectives
 retain their defaults. Production uses the pinned official CUDA operators in
 FP32, without compilation or automatic precision changes.
 
+The experimental scheduling presets
+`graph_mamba_events_schedule_recording.yml` and
+`graph_mamba_events_schedule_interleaved.yml` define a matched 100-epoch pair.
+The interleaved schedule preserves per-recording chronological chunks, the
+control's optimizer-window chunk counts, and every chunk's original loss
+denominators. It distributes normal exposure without duplicating frames or
+changing cumulative objective weights. Checkpoint training identity records
+the experimental schedule and reference-weighting contract. The default
+recording schedule retains its historical checkpoint identity.
+
+Both presets enable `graphids.callbacks.ObjectiveGradientLogger`. It logs every
+optimizer window's normalized losses, target counts, recording/chunk identities,
+global norm before clipping and clipping scale to
+`.graphids/objective-gradients.jsonl`. Every eighth window and the final window
+also record separate weighted task-gradient norms and cosine on the shared input,
+normalization and temporal layers. Measurement reuses the same forward graph,
+retains no gradients on parameters and does not consume RNG draws. The associated
+`objective-gradient-metadata.json` records the initial model-state hash so paired
+runs can verify identical initialization and fitted buffers. Both presets also
+retain a separate full payload-AP-selected checkpoint under `checkpoints/payload/`;
+the classifier checkpoint rule is unchanged.
+
+Prepare the pair inside Slurm with `python -m scripts.event_schedule_pair prepare
+OUTPUT`, then submit with `python -m scripts.event_schedule_pair submit OUTPUT`.
+Preparation freezes one shared source snapshot and both YAML configs and audits
+identical chunks, coverage, steps and per-chunk loss weights. Submission queues
+four jobs: one shared CUDA gate that tests once and smoke-checks both schedules,
+two direct Lightning fits after the gate, and one CPU completeness/comparison
+job after both fits terminate. It checks initialization, complete gradient logs
+and selected/final source predictions, then reports family/non-DoS metrics and
+late-epoch stability. YAML training settings are preserved during preparation.
+
 
 ## Learned temporal and graph context
 
@@ -393,7 +425,7 @@ These are correctness and small learning smoke checks, not a new detection resul
 Run `python scripts/event_model_gate.py --mode cpu --output <directory>` in a CPU
 Slurm allocation. `sbatch scripts/slurm/event_model_gate.sh` requests one A100 for
 at most two hours and runs official/reference correctness, source-only benchmarks,
-and a tiny complete synthetic fit through `gx exp launch` and Ray/Lightning.
+and a tiny complete synthetic fit through `gx exp launch` and Lightning.
 It does not run a complete source learning epoch or target evaluation.
 
 The gate resolves defaults from the selected experiment YAML and measures only
@@ -424,7 +456,7 @@ record CUDA-event phases, CPU/CUDA operators, transfers and launch gaps for each
 successful requested configuration. The 32 GiB reserved-memory ceiling includes
 prefetched tensors. Graph attention uses 256 MiB temporary tiles and Mamba
 incoming-state correction retains its 64 MiB bound and official CUDA operators.
-The GPU mode also runs a bounded public Ray/Lightning fit using production
+The GPU mode also runs a bounded public Lightning fit using production
 settings and synthetic source data.
 
 The measured production defaults are 16,384-event chunks, one stream, a

@@ -52,6 +52,7 @@ config:
     devices: 1
     max_epochs: 25
     precision: 32-true
+    enable_checkpointing: true
     use_distributed_sampler: false
     num_sanity_val_steps: 2
     log_every_n_steps: 50

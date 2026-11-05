@@ -35,21 +35,24 @@ $GRAPHIDS_LAKE_ROOT/
   mlflow.db
   mlartifacts/{dataset}/{stage}/
   slurm_logs/
-    scripts/ray-{experiment_name}.sbatch
+    scripts/train-{experiment_name}.sbatch
     scripts/{experiment_name}-{config_hash}.yml
-    ray-{experiment_name}_{job_id}.out
-    ray-{experiment_name}_{job_id}.err
+    train-{experiment_name}_{job_id}.out
+    train-{experiment_name}_{job_id}.err
 
 $GRAPHIDS_RUN_ROOT/{dataset}/{experiment_name}/{run_name}/
   resolved-run.yml
   .graphids/
     manifest.json
     events.jsonl
+    objective-gradients.jsonl          # optional task-gradient observer
+    objective-gradient-metadata.json  # initial state hash and sampling recipe
   checkpoints/
     best_model.ckpt
     best_model.ckpt.sha256
     last.ckpt
     last.ckpt.sha256
+    payload/                          # optional separate payload-AP winner
   artifacts/
 ```
 
@@ -107,7 +110,7 @@ indented, sorted UTF-8 JSON with a final newline, written through a unique
 same-directory temporary file and atomic replacement. Failed serialization or
 replacement preserves the last published file and removes the temporary file.
 
-Ray Train workers run through `graphids.exp.run`, which writes:
+Direct Lightning runs execute through `graphids.exp.run`, which writes:
 
 | File | Purpose |
 |---|---|
@@ -156,26 +159,26 @@ in online mode.
 
 ## SLURM
 
-`gx exp submit <yaml>` writes one Ray allocation script per experiment name:
+`gx exp submit <yaml>` writes one single-node training script per experiment name:
 
 ```text
-{slurm_log_dir}/scripts/ray-{experiment_name}.sbatch
+{slurm_log_dir}/scripts/train-{experiment_name}.sbatch
 ```
 
-The script starts one Ray head inside the single-node Slurm allocation, then runs:
+The script runs directly inside the single-node Slurm allocation:
 
 ```bash
 cd /users/PAS2022/rf15/graphids
 source scripts/slurm/_preamble.sh
-python -m graphids exp launch /abs/path/to/config.yml --address "${RAY_ADDRESS}"
+python -m graphids exp launch /abs/path/to/config.yml
 source scripts/slurm/_epilog.sh
 ```
 
 Stdout/stderr go to:
 
 ```text
-{slurm_log_dir}/ray-{experiment_name}_%j.out
-{slurm_log_dir}/ray-{experiment_name}_%j.err
+{slurm_log_dir}/train-{experiment_name}_%j.out
+{slurm_log_dir}/train-{experiment_name}_%j.err
 ```
 
 ## Execution Order
@@ -189,8 +192,7 @@ gx exp submit <yaml>
 
 compute node:
   -> scripts/slurm/_preamble.sh
-  -> start one Ray head in the allocation
-  -> python -m graphids exp launch <yaml> --address ${RAY_ADDRESS}
+  -> python -m graphids exp launch <yaml>
   -> ExperimentConfig.from_yaml
   -> run.launch_run
   -> run.execute_run
@@ -198,3 +200,10 @@ compute node:
   -> authoritative manifest + lifecycle events
   -> scripts/slurm/_epilog.sh
 ```
+
+A scheduling study stores one shared `source/` snapshot, source/dependency hashes
+and two arm directories. Each arm's `source` and source-provenance files link to
+the common snapshot; its `runs/`, manifest, expanded config and receipts remain
+separate. The shared gate writes `candidate-gate/`; both arm gate paths link to
+that result. The final CPU job writes both `candidate-results.json` files and
+`comparison-results.json` at study level.

@@ -1,6 +1,6 @@
 # CAN event model: evidence and implementation plan
 
-Updated: 2026-11-04. Research reviewed through October 31.
+Updated: 2026-11-05. Research reviewed through October 31.
 
 The active candidate is **raw CAN frames plus normalized per-ID timing gap**, with
 one stream, ordinary BCE and the joint normal-payload objective. Keep this path
@@ -34,7 +34,7 @@ support and first-seen indicators supplement the raw observations.
 - [x] Replace the control/context generators with one candidate workflow.
 - [x] Complete A100 verification of the October 31 cleanup; job 8238137 passed.
 
-Each newly prepared candidate uses **three jobs**: one CUDA gate, one fit after a
+Each newly prepared standalone candidate uses **three jobs**: one CUDA gate, one fit after a
 successful gate, and one completeness report after the fit terminates. Nothing is
 submitted by preparation alone:
 
@@ -687,6 +687,194 @@ It retains the standalone `probe.py`, `probe.log`, frozen `source/` snapshot wit
 provenance, complete per-window `report.json` and compact `summary.json`.
 Report SHA256: `8ff1246b4381e0d589b3c021dc248f43228e9bffb73175df35835133ea0adfc2`.
 The audit changes no training recipe, checkpoint or production detector.
+
+#### November 5 matched scheduling pair: implemented and submitted
+
+The next experiment isolates recording scheduling on the unchanged pooled
+schema-2 model. The control retains original recording order; treatment orders
+chronological chunks by midpoint progress through their independent recordings.
+Both use seed 42, ordinary BCE, payload weight 1, one stream, 100 epochs and the
+same source cohort, architecture, initialization recipe and optimizer settings.
+
+Crucially, every treatment chunk retains the **classification and payload loss
+denominators of its original control optimizer window**. This preserves every
+frame's cumulative objective weight while distributing normal exposure, rather
+than increasing the payload objective merely by making it active more often.
+The control's chunk boundaries and number of chunks in every optimizer window
+also remain fixed. State is separate per recording and chronology is preserved;
+no frames are replayed, padded, dropped or relabeled.
+
+The preparation audit verifies both arms have **8,526,701 frames, 526 chunks and
+132 optimizer updates per epoch**, with identical per-recording coverage and
+canonical per-chunk weight hash
+`9b6b21e25a4db016fe3db0190cd34ddba04ab1a72bb76317ef12a489f2782dfe`.
+
+| Schedule property | Recording control | Interleaved treatment |
+| --- | ---: | ---: |
+| Payload-active updates per epoch | 47 | 125 |
+| Longest classifier-only streak | 84 | 1 |
+| Classifier-only tail | 84 | 0 |
+
+Both presets enable observational gradient logging: every update records losses,
+target counts and the global norm/clipping scale; every eighth window and the
+last window additionally record separately normalized shared-task gradients.
+Logs include chunk identities and original denominators. Initial model/fitted
+buffer hashes are saved for comparison. Full classifier-AP and payload-AP winners
+are saved separately; classifier selection remains maximum aggregate AP with
+earliest tie. No fusion or optimizer/loss-weight intervention is introduced.
+
+Cardinal preparation **16191148** passed **143 CPU tests** (15 CUDA cases
+deselected), including unchanged logging updates/optimizer/RNG, interleaved exact
+resume, worker delivery, full/tail chunk coverage and frozen-model weighted-loss
+and gradient equivalence. Ruff, formatting, documentation lint and strict build
+pass. Each frozen CUDA gate runs the full suite and the public Ray smoke using
+the selected callbacks and schedule; fits depend on successful gates.
+
+While the study gates waited for priority, independent debug verification
+**Ascend 8341004** completed with exit code zero in **3m26s**: all **158 tests**,
+including the official-CUDA gradient logging regression, passed. The bounded
+source output/cache/gradient comparison and public Ray smoke with interleaving,
+gradient logging and both checkpoint callbacks also passed. Its receipts are
+under `validation/cuda-debug/`; it does not replace either study gate dependency.
+
+| Arm | CUDA gate | 100-epoch fit | Completeness report |
+| --- | --- | --- | --- |
+| Recording | 8340984 | 8340985 | 8340986 |
+| Interleaved | 8340987 | 8340988 | 8340989 |
+
+Comparison **8340990** depends on both completeness reports. It verifies identical
+initial states, complete optimizer-step gradient logs, selected/final prediction
+coverage and source identities, plus the separate payload checkpoint. It reports
+family, non-DoS and recording AP at each arm's aggregate-selected epoch, full
+learning curves and last-20-epoch stability. The source-selection cohort is reused;
+this single-seed experiment makes no independent confirmation or promotion claim.
+Scheduler state at submission: gates pending, fits/reports/comparison dependency
+pending. No learning result is available yet.
+
+Presets: `configs/experiments/graph_mamba_events_schedule_recording.yml` and
+`graph_mamba_events_schedule_interleaved.yml`. Maintained orchestration:
+`scripts/event_schedule_pair.py` (`prepare`, `submit`, `report`). Evidence root:
+`/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/event-schedule-pair-20261105T055059Z/`.
+It retains `protocol.json`, `schedule-audit.json`, `pair.json`, CPU validation and
+both frozen source/config/dependency snapshots. Final results are written to
+`comparison-results.json`; failures remain explicit rather than yielding a
+complete comparison.
+
+#### November 5 launcher correction and fresh scheduling retry
+
+The original fits **8340985/8340988** failed before completing an epoch. Their
+`ray_JOB/head.log` files show Slurm rejecting the `srun` CPU binding as outside
+the allocated CPU set. Ray never started; the driver subsequently timed out
+connecting to GCS. Both arm reports and the pair comparison correctly remain
+incomplete. The original evidence root and frozen snapshots are preserved.
+
+The maintained launcher now passes `srun --cpu-bind=none` and checks Ray
+readiness for up to 120 seconds. An exited startup prints its head log and
+fails immediately; a live but unresponsive startup also fails with its log.
+Two shell execution regressions cover successful startup and a failed Slurm
+step that must never launch training. Cardinal **16200609** passed **134 CPU
+tests**, with 26 CUDA/allocation cases deselected, then prepared the fresh pair.
+Ruff, formatting, diff checks and documentation lint pass.
+
+Retry evidence root:
+`/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/event-schedule-retry-20261105T171640Z/`.
+Both expanded experimental configs, reviewed manifests and complete schedule
+audits match the original pair after accounting for manifest relocation.
+Frame coverage, per-chunk objective weights, seed and optimizer budgets remain
+identical. `retry.json` records the failed predecessor and correction.
+
+| Arm | CUDA gate | 100-epoch fit | Completeness report |
+| --- | --- | --- | --- |
+| Recording | 8347258 | 8347259 | 8347260 |
+| Interleaved | 8347261 | 8347262 | 8347263 |
+
+Comparison **8347264** depends on both completeness reports. Additional
+debug-nextgen job **8347267** exercises the actual generated Slurm/Ray launcher
+on a tiny synthetic epoch with the selected callbacks and interleaving, using
+the same requested CPU/memory resources as the full fits. At submission all
+jobs were pending. The actual launcher smoke **8347267** subsequently completed
+with exit **0:0** in **47 seconds** on A100 node **a0138**. It trained/scored all
+three synthetic frames, recorded the optimizer-step gradient observation and
+saved verified classification/last/payload checkpoint SHA sidecars.
+`validation/launcher-smoke/result.json` retains the audit. The two full-study
+gates remain pending scheduler priority; fits and reports retain their gate
+dependencies. No retry model-quality result is available yet.
+
+#### November 5 execution and study consolidation
+
+New launches execute Lightning directly in the Slurm allocation. Ray startup,
+ports, distributed wrappers, reporting callbacks and the Ray dependency were
+removed from the active runner. The submitted historical studies retain their
+frozen sources and installed environment. Model/data/checkpoint contracts and
+the training objectives remain the same.
+
+New scheduling studies freeze one shared source snapshot and submit four jobs:
+one shared CUDA gate (tests once, bounded checks and smoke fits for both configs),
+two fits after that gate and one CPU-only completeness/comparison report
+after both fits terminate. Each arm retains separate outputs and links to the
+common source/provenance and gate result. Per-job submission receipts survive
+partial submission; independently submitting an arm of a shared study is rejected.
+
+Preparation preserves YAML model/data/trainer/callback settings and the YAML
+seed unless explicitly overridden. It relocates the reviewed manifest and binds
+source/output identity. Custom scheduling presets can be passed with
+`--recording-preset` and `--interleaved-preset` during preparation.
+
+Final CPU validation **16201666** passed **136 tests**, with 27 allocation/CUDA
+cases deselected. Ruff, documentation lint, strict documentation build, locked
+dependency verification and wheel build pass.
+Evidence root:
+`/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/pipeline-consolidation-20261105T181324Z/`.
+
+Actual four-job two-epoch integration completed successfully: shared gate
+**8348360** passed **163 tests**, bounded official-CUDA output/cache/gradient
+checks and public launcher smoke fits for both schedules; fits **8348361/8348362**
+completed two epochs each; CPU report **8348363** completed with no GPU allocation.
+The synthetic cohort has 20 training and nine validation frames across two
+vehicles, normal/attack training captures and normal/attack validation exposure.
+`end-to-end-study/comparison-results.json` is complete, verifies identical fitted
+initial states and audits all ten optimizer-window gradient observations per arm,
+selected/final predictions and both classifier/payload checkpoints.
+
+The runtime check now imports Torch before its linked CUDA extensions. A fresh
+process regression covers the direct-launch import order previously supplied by
+Ray. Source-snapshot tests create their own miniature Git repository so the full
+gate also works from a Git-free frozen checkout. Gate/report resource cluster,
+partition and account come from the experiment resources. The report remains
+CPU-only on the fits' cluster: a development probe showed that Cardinal dropped
+dependencies referring to Ascend job IDs. Earlier failed/cancelled validation
+attempts remain separate evidence and do not replace the completed integration.
+
+The saved two-epoch execution audit has bitwise-identical initial model/fitted
+buffer hashes across Ray, direct runs and the direct repeat. Ray-to-direct frame
+score differences are at most **4.47e-8**, versus **8.94e-8** for the direct
+repeat; saved classification/payload metrics are identical. Trained tensors are
+not bitwise identical: maximum model difference is **5.31e-6** across backends,
+versus **4.46e-6** for the direct repeat. Resume from Ray and direct checkpoints
+preserves the saved RNG states and metrics, with similarly small numerical
+differences. Fresh Ray/direct CPU Torch RNG states differ; their CUDA RNG states
+match. `numerical-audit/inventory.json` retains all comparisons. These bounded
+checks do not prove equal full-cohort trajectories or a detector-quality gain;
+historical and direct runs must not be pooled as controlled seed repeats.
+
+The pending seven-job Ray study was replaced only after full configuration,
+manifest and schedule-weight comparisons passed. All seven predecessor jobs
+were pending, held during replacement submission and then cancelled; original
+frozen evidence remains intact. The fresh full study is
+`/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/event-schedule-direct-20261105T183632Z/`.
+Shared gate **8348441**, 100-epoch recording/interleaved fits **8348442/8348443**
+and CPU comparison **8348444** are submitted with explicit dependencies.
+`replacement.json` records identical scientific recipes, source manifests,
+coverage and per-chunk objective weights; only execution and output identity
+change. No full retry learning result is available yet.
+
+**Next session's first task:** inspect this existing four-job study and determine
+whether interleaving improves weak-group detection and training stability versus
+the recording-order control. The core architecture has already been retained;
+neither schedule has earned selection yet. Interleaving is a motivated hypothesis,
+not a demonstrated winner or a higher-capacity model. Start with the job IDs,
+result files and comparison checklist in [NEXT_STEPS.md](NEXT_STEPS.md), without
+submitting another copy of the experiment.
 
 ### P1. Establish how much timing and payload scores explain without new architecture
 
