@@ -78,7 +78,7 @@ def model(backend="reference", **kwargs):
         d_state=3,
         d_conv=3,
         expand=1,
-        dropout=0,
+        dropout=kwargs.pop("dropout", 0),
         backend=backend,
         **kwargs,
     )

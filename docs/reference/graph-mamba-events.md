@@ -5,28 +5,150 @@ CAN frame enters the temporal encoder in physical recording order. This follows
 the requirement to preserve raw observations and let the model learn its own
 representations. The snapshot implementation is retired to the verified [source archive](snapshot-archive.md).
 
-The active preset is `configs/experiments/graph_mamba_events_source.yml`.
+The historical source preset is `configs/experiments/graph_mamba_events_source.yml`.
 It selects the per-ID timing-gap model from the October 30 matched ablations:
 source-validation classification AP 0.9257 at epoch 25, compared with 0.0478
 for the one-stream baseline. This is one seed and a source-validation comparison;
 weak attack-family coverage and independent operating-point evaluation remain open.
 Snapshot weights and calibration use a separate architecture and cannot load here.
 
-## Experiment status — November 3, 2026
+## Experiment status — December 2, 2026
 
-Retain pooled normalization and the selected checkpoint. The fresh paired control
-reached aggregate AP **0.947571**, versus **0.925308** with vehicle-scoped timing;
-scoped timing remains experimental. Fresh pooled non-DoS AP is **0.596181**,
-versus **0.598165** for the historical selected checkpoint, so the aggregate
-increase does not establish broader attack coverage.
+The November 23 weight screen and graph controls are complete. Weight 0.1 failed
+all three relative selection criteria; weight 1 remains the joint reference.
+Joint graph context improved selected non-DoS/family AP across seeds 42/43/44,
+while no-graph training had better late stability. These are descriptive reused-
+source results, not independent generalization. The completed reports are
+`event-payload-weight01-20261123T171416Z/weight-results.json` and
+`event-publication-controls-20261123T171416Z/component-results.json` under the
+experiment-runs root. Earlier queued/pending descriptions are superseded.
 
-Pooled seeds **43/44** are submitted. Both **200-test CUDA gates** passed; fits
-**8290196/8290199** remain queued for scheduler priority, with comparison
-**8290269** dependent on their completeness reports. The source audit and full
-historical-winner report are complete, and the final CPU suite passed **179 tests**.
-Independent confirmation/calibration captures and trusted incident intervals
-remain unavailable. The [dated status note](../empirical-notes/2026-11-03-pooled-repeatability.md)
-records job IDs, evidence, subgroup results and reproduction commands.
+The active classifier core retains raw payload inputs, pooled per-ID timing,
+the temporal encoder and causal graph.
+Do not submit new full fits. The new preset is
+`configs/experiments/graph_mamba_events_classifier_core.yml`; the historical source
+preset remains available for reproduction and is not silently changed.
+
+The classifier implementation and five-suite preparation completed December 1.
+December 2 readout consolidation passed 172 CPU and 197 A100 tests, before/after
+seeded parity and bounded/public checks for core and joint execution. The five
+frozen suites remain unchanged and unsubmitted. These are implementation checks;
+component-training results and independent assessment remain pending. Receipts
+are in the [publication record](../empirical-notes/2026-11-23-ctat-publication-controls.md).
+
+## Classifier-core execution
+
+Optional saved-score ID-novelty evaluation and parameter averaging are described
+in [ID novelty and EMA research](event-novelty-and-ema.md), including primary
+citations, configuration, checkpoint behavior and evidence limits. Existing
+presets keep EMA disabled; the novelty rule remains a separate diagnostic.
+
+`execution_mode` is `full` by default, preserving historical behavior and
+checkpoint loading. Explicit `classifier_only` requires objective weights 1/0.
+It allocates no payload head and performs no payload forecast, byte loss, task-
+conflict gradient measurement or payload checkpointing. It does not carry the
+forecast-only previous-bus state or gather previous-ID forecast features. Graph
+nodes, temporal caches, raw payload inputs and train-fitted timing remain.
+
+Core outputs contain only `classification_logits`. Score indices explicitly
+list `heads: [classification]`. The six-column FP64 binary layout is preserved;
+unavailable payload NLL is NaN and payload support is false. Payload metrics and
+cross-head comparisons are omitted, not interpreted as detector failures. Legacy
+indices without `heads` retain their original two-head interpretation. Score
+retention keeps classifier winner/latest predictions and every epoch summary.
+
+The readout keeps the classifier sequence explicit: temporal states → causal
+graph aggregate → gated residual and normalization → classifier. Private helpers
+contain tiled graph aggregation and historical payload forecasting. Classifier
+execution does not transfer forecast-only routing indices; graph-disabled
+execution skips the combined projection bank. Per-stream history and routing
+capacity checks remain active in both settings. This organization preserves the
+model/configuration interfaces and checkpoint parameter names.
+
+Checkpoint configuration binds execution mode. Cross-mode resume is rejected;
+old full-mode weight-zero checkpoints are not silently converted. Bounded tests
+compare common initial tensors, classifier logits, gradients, optimizer updates
+and graph/temporal state with explicit RNG. Removing payload-head construction
+changes RNG draws, so identical full-training trajectories are not claimed.
+Parameter counts, peak memory and timings are reported by the bounded gate.
+
+`python -m scripts.event_core_study prepare NEW_ROOT` inside a CPU Slurm allocation
+freezes five missing comparisons: classifier-core graph-on seeds 43/44 and graph-
+off seeds 42/43/44, using recording/1e-4, 100 epochs and the historical earliest
+aggregate-AP winner rule. Each suite has its own frozen source and CUDA gate.
+`verify NEW_ROOT` checks hashes and prepared-only status; there is no study submit
+command. Existing classifier-only seed 42 is a historical anchor, not a fresh core
+replication. Component attribution must disclose implementation differences;
+fresh matched implementations are required before stronger training-causality
+claims. No target loading, calibration or full training occurs in this phase.
+
+## Independent training objectives
+
+The model accepts finite nonnegative `classification_weight` and `payload_weight`,
+both defaulting to 1; at least one must be positive. Zero weights omit that loss
+branch from backward, leaving its private parameters without gradients or AdamW
+weight decay. Windows with no active targets advance chronological coverage and
+state but skip the optimizer. Observational logs record `optimizer_update` and
+the actual cumulative `optimizer_step`; traversed windows can outnumber updates.
+Historical checkpoints without `classification_weight` restore with value 1.
+
+The `graph_mamba_events_classification_only.yml` and
+`graph_mamba_events_payload_only.yml` presets are experimental controls using
+the recording schedule and constant 1e-4 learning rate for 100 epochs.
+This recording/1e-4 recipe was selected after the completed scheduling screen.
+They retain the full source cohort; payload training uses verified-normal captures
+only. Payload-only attack windows do not update parameters, so effective update
+budgets differ. The payload preset selects by `val/payload_frame_ap`, using source
+validation labels for model selection. Standalone suite reports expose
+`selection_metric`, `classification_trained` and `payload_trained`; recording macro
+AP and weakest-recording ordering use that selected head. Scores from a disabled
+head remain diagnostic outputs and must be excluded from detector comparisons.
+Classifier repeat diagnostics reject payload-only runs.
+
+The matched 1e-4 scheduling presets extend the original recording/interleaved
+presets without changing exposure or per-chunk denominators. The shared scheduling
+workflow accepts them through `--recording-preset` and `--interleaved-preset`.
+Encoder separation and state refresh remain later experiments. The fixed novelty
+OR rule is evaluated separately using saved scores; independent confirmation and
+calibration remain open. Prepared component controls are optional and deferred.
+
+## Graph-context component control
+
+`use_graph_context` defaults to true. The experimental false setting replaces
+classifier graph attention/gating with the same pointwise layer normalization
+of the temporal hidden state. It retains the temporal encoder, per-ID state,
+normal-payload predictor, source normalizers and causal state boundaries. Query,
+key, value and graph-gate parameters remain allocated to preserve initialization
+order but receive no gradients or AdamW updates when disabled. Active parameter
+counts must therefore distinguish allocated and trained parameters.
+
+`graph_mamba_events_no_graph_context.yml` extends recording/1e-4 for 100 epochs.
+Its completed weight-1 seeds 42/43/44 are recorded in component report 8756827;
+all fits and reports completed November 23. Legacy checkpoints without the switch
+default to true; loading with a different setting is rejected. Bounded validation
+passed 150 CPU and 182 CUDA tests (jobs 17102655/8751688). The completed comparison
+supports classifier graph context under the joint objective; graph contribution
+under BCE alone remains an explicit missing control. See the
+[publication-control record](../empirical-notes/2026-11-23-ctat-publication-controls.md).
+
+## Prediction storage retention
+
+New 1e-4 presets enable `graphids.callbacks.RetainSelectedEventScores`. Every epoch
+keeps its full `index.json`, aggregate/recording metrics, physical coverage and
+chunk provenance. Full float64 predictions remain for each active head's earliest
+best-AP epoch and the latest epoch. Raw files from other completed epochs are
+retired after the new epoch publishes its exact metrics. Their indices explicitly
+record `storage.retained: false`; readers distinguish intentional retirement from
+missing/corrupt predictions. Selected/final diagnostics still require raw scores.
+
+For 12,758,965 validation frames, the pair's peak raw prediction storage falls
+from 114.07 GiB to 4.56 GiB. The preparation guard includes prior latest and the
+newly written epoch, 20 percent headroom and 2 GiB extra: **7.48 GiB** in total.
+Metric scratch space remains local to the compute allocation. Old presets retain
+all epoch predictions unless the callback is explicitly added. Disable the
+callback with `score_retention: null` to keep arbitrary epoch frame diagnostics;
+preparation then applies the full-history storage estimate. Existing artifacts
+are not rewritten by enabling retention on a new experiment.
 
 ## Selected per-ID timing gap
 
@@ -70,7 +192,7 @@ their original pooled path; cross-schema resume is rejected. Scoped fits start
 fresh, and neither a loaded pooled checkpoint nor query observations implicitly
 create an approved vehicle profile. The selected default remains schema 2.
 
-The active preset uses one stream, unweighted BCE, a joint payload objective,
+The historical source preset uses one stream, unweighted BCE, a joint payload objective,
 25 epochs, 16,384-event chunks and a 65,536-event optimizer window.
 `python -m scripts.event_quality_suite prepare OUTPUT --seed 42` freezes one
 candidate. `submit OUTPUT` creates three jobs: a CUDA gate, the fit after a

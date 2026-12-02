@@ -1,0 +1,13 @@
+# Independent normal-payload control; validation attack labels select the epoch.
+# Recording/1e-4 matches the selected joint control; compare effective updates too.
+extends: graph_mamba_events_schedule_recording_lr1e4.yml
+experiment_name: graph_mamba_events_payload_only_seed42
+config:
+  model:
+    classification_weight: 0.0
+    payload_weight: 1.0
+  callbacks:
+    checkpoint:
+      init_args:
+        monitor: val/payload_frame_ap
+    payload_checkpoint: null

@@ -1,67 +1,147 @@
-# Next session: choose the training schedule to develop
+# Current work: classifier core, ID novelty and EMA
 
-Updated: 2026-11-05. **First check the existing 100-epoch recording-order versus
-interleaved comparison. Do not prepare or submit another copy.**
+Updated: 2026-12-02. The November 23 payload-weight screen, joint seed repeats,
+and graph-context controls are **complete**. No historical study needs resubmission.
+The structurally classifier-only graph–Mamba path and five prepared comparisons
+are in place. Readout consolidation is verified. The component studies remain
+optional and deferred; completing that matrix is not the default next task.
+**Do not submit new full fits.**
 
-The retained architecture is raw CAN frames plus pooled normalized per-ID timing
-gap. Both arms use that same architecture, initialization recipe, source cohort,
-loss weights, exposure and update budget. **No scheduling winner is established.**
-Interleaving is the more promising hypothesis because it reduces the longest
-classifier-only streak from 84 updates to one and distributes payload-active
-updates across the epoch (47 to 125), preserving per-chunk objective weights.
-This is a training-schedule hypothesis, not evidence of greater model capacity or
-a demonstrated detection gain. The completed two-epoch synthetic study verifies
-execution only.
+## December 2 ID novelty and EMA
 
-Full study root:
-`/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/event-schedule-direct-20261105T183632Z/`.
+The [research reference](docs/reference/event-novelty-and-ema.md) records primary
+citations, implementation choices, reproduction and evidence limits. A saved-score
+novelty report and optional classifier EMA are implemented independently. Default
+presets retain live weights; the EMA preset maintains decay 0.999 shadow parameters
+after actual optimizer steps, separate causal evaluation states, scores and best/
+latest selection. Checkpoints preserve live training state plus the shadow.
 
-| Job | Purpose |
-| --- | --- |
-| 8348441 | Shared CUDA gate; both fits require success |
-| 8348442 | Original recording-order control, 100 epochs |
-| 8348443 | Interleaved treatment, 100 epochs |
-| 8348444 | CPU-only completeness and comparison report after both fits terminate |
+Saved-score CPU study **17499088** completed both historical seed-42 comparisons.
+At the 0.01% empirical normal-frame FPR budget, classifier-only fuzzing detections
+increase **12/172 → 164/172** and joint detections **1/172 → 164/172**. Novelty adds
+zero FP across all 12,722,481 validation negatives; the normal-selection FP count
+remains 324 in both comparisons. Profiles use only verified-normal training IDs
+for the same vehicle. This is reused-source evidence, not independent confirmation,
+zero-shot transfer, new core training or an installed production rule.
 
-At the last check, the gate was pending scheduler priority and the remaining
-jobs were pending dependencies. Check current status rather than assuming they
-have completed:
+Final verification: CPU **17499207** passed **181 tests**, static/docs checks,
+an independent saved-score recount and verification of the unchanged five frozen
+suites. A100 **8848247** passed **208 tests** and bounded/public checks for EMA
+and plain core, including the test-to-training device lifecycle. Independent
+recounting reproduced per-recording/aggregate decisions, budgets and artifact
+hashes for both saved-score comparisons.
+No EMA learning-quality result is available without a new training run. Local
+memory, focal loss and normal-data expansion remain documented proposals.
 
-```bash
-squeue -M ascend -j 8348441,8348442,8348443,8348444
-sacct -M ascend -j 8348441,8348442,8348443,8348444 -X \
-  --format=JobID,State,ExitCode,Elapsed
-```
+Evidence:
+`/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/event-novelty-ema-20261202T184751Z/`.
+Prioritize independent novelty confirmation and evaluation/calibration protocol
+work. EMA can accompany the next separately justified fit; do not launch another
+full run solely to complete the prepared ablation matrix.
 
-When available, read `comparison-results.json` at the study root, each arm's
-`candidate-results.json`, and the gradient/learning-curve summaries. The automatic
-report must say `complete`; an absent or incomplete result is not a model result.
-If a job failed, inspect its saved Slurm log and receipts before deciding how to
-recover it. Reporting or prediction rescoring belongs in a Slurm allocation.
+## December 2 consolidation
 
-The next decision is which schedule deserves further development:
+The existing model class now keeps classifier readout separate from tiled graph
+aggregation and historical payload forecasting. Forecast-only routing indices
+are transferred only for full execution; the combined graph projection bank is
+packed only with graph context enabled. Per-stream history, capacity checks,
+parameter initialization, public interfaces and checkpoint identities remain.
 
-1. Verify both fits completed all 100 epochs, with identical initialization,
-   8,526,701 training frames, 12,758,965 validation frames and 132 updates per epoch.
-2. Compare non-DoS AP, recording/family macro AP and the weak Silverado double,
-   force-neutral, fuzzing and Impala RPM groups. Use each arm's single
-   aggregate-AP-selected epoch for all subgroup metrics; DoS dominates aggregate
-   AP, so a higher pooled peak alone does not settle the choice.
-3. Compare full learning curves and last-20-epoch stability, payload AP at the
-   classifier-selected and separately retained payload-selected checkpoints,
-   and actual gradient conflicts/clipping. Check whether interleaving improves
-   the instability and weak-group failures that motivated it.
-4. Record the result and its tradeoffs before changing architecture or objectives.
-   A promising single-seed result on reused selection data needs matched repeats
-   before promotion. Historical Ray and new direct runs are not controlled seed
-   repeats: the backend transition is not bitwise equivalent. Both current arms
-   deliberately use the same direct-Lightning runner.
+CPU **17496654** passed **172 tests**, Ruff, documentation lint/build and frozen
+study verification. A100 **8847057** passed **197 tests**, bounded serial/optimized
+checks with one/two streams and public launches for both core and joint presets.
+Before/after parity against December 1's immutable source passed eight CPU and
+sixteen CUDA cases (execution modes × graph settings × dropout 0/0.1, both CUDA
+temporal backends). CPU outputs/gradients/updates matched exactly; maximum CUDA
+output/gradient/parameter differences were 1.49e-7 / 2.38e-7 / 5.22e-8. Initial
+tensors and RNG states matched exactly. This is bounded implementation evidence,
+not full-training reproducibility, throughput or detection-quality evidence.
 
-The seven-job predecessor was cancelled while entirely pending; its frozen
-evidence is retained. `replacement.json` under the current root records the
-replacement and verifies unchanged scientific configs, manifests and schedules.
-Implementation, validation and previous diagnoses are in
-[MODEL_IMPROVEMENT_PLAN.md](MODEL_IMPROVEMENT_PLAN.md).
+Receipts and validated source:
+`/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/event-core-readout-20261202T174151Z/`.
+The original five frozen suites verified unchanged. No full fit, target scoring
+or calibration was submitted; the component comparisons remain optional, with
+independent assessment still required.
+
+## Completed evidence
+
+All six previously pending training fits and their reports exited successfully:
+
+| Experiment | Ascend fit jobs | Result |
+| --- | --- | --- |
+| Payload weight 0.1, seed 42 | 8751577 | Complete; retain weight 1.0 |
+| Joint weight 1, seeds 43/44 | 8756811 / 8756814 | Complete, 100 epochs each |
+| No graph, weight 1, seeds 42/43/44 | 8756818 / 8756821 / 8756824 | Complete, 100 epochs each |
+
+Weight report **8751606** rejected 0.1 under the frozen rule. Selected aggregate,
+non-DoS and family macro AP were 0.973980 / 0.728127 / 0.547097, versus
+0.977915 / 0.748073 / 0.562426 for weight 1. Last-20 mean AP fell from
+0.912145 to 0.862543. Only the aggregate floor passed.
+
+Conditional follow-up **8751732** completed. Repeat reports **8756816/8756826**
+and paired component report **8756827** completed November 23 by 20:46:48 EST.
+Graph context improved selected non-DoS, family and recording macro AP for all
+three seeds. Removing graph reduced these by means of 0.075369, 0.061023 and
+0.043499, while improving last-20 mean AP by 0.094535. These are descriptive
+source-selection differences; they do not establish independent generalization.
+The joint seed-44 final AP was 0.706012 despite selected AP 0.979666.
+
+Evidence under `/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/`:
+
+- `event-payload-weight01-20261123T171416Z/weight-results.json`
+- `event-publication-controls-20261123T171416Z/component-results.json`
+- The latter study's `weight1-repeats/` and `no-graph-repeats/` reports.
+
+## Minimal active model
+
+Raw frames (including payload bytes) and the existing pooled per-ID timing
+features → input projection → two Mamba blocks → causal graph attention/gating
+→ normalization → one classifier → ordinary BCE.
+
+`graph_mamba_events_classifier_core.yml` selects `execution_mode: classifier_only`
+with weights 1/0. It omits the payload head, forecast computation, byte loss and
+payload-specific previous-bus history. Graph history and routing remain. Historical
+configs default to `execution_mode: full`, including the old classifier-only
+weight control, which still computes untrained payload predictions. Cross-mode
+resume is rejected. This reduction is an explanatory baseline, not a promotion.
+
+Keep recording order, 1e-4, 100 epochs, width 128, two layers, dropout 0.1,
+16,384-frame chunks, 65,536-frame optimizer windows, seed identities and the
+historical aggregate-AP checkpoint rule fixed. No learning-rate, graph, input,
+capacity or clipping intervention is bundled into this reduction.
+
+## Prepared optional component comparisons; no full submission
+
+Use `python -m scripts.event_core_study prepare NEW_ROOT` inside a CPU Slurm
+allocation. It freezes classifier-core graph-on seeds 43/44 and graph-off seeds
+42/43/44, each with its own source/config hashes and gate/fit/report scripts.
+`verify NEW_ROOT` checks preparation and historical report hashes. There is no
+study submit command. Existing classifier-only seed 42 remains a historical
+anchor, not a new core replication: shared tensors match, but omitting head
+initialization changes RNG draws, so full training trajectories are not asserted
+identical. Fresh matched implementation runs are needed before stronger causal
+claims. Every later fit requires its own CUDA gate.
+
+Compare graph on/off × payload objective on/off at each seed's own earliest
+aggregate-AP winner; report non-DoS/family/recording AP, full curves, late stability,
+exposure, actual updates and compute. Preserve implementation provenance when
+using completed controls. Retain Mamba and timing features; this matrix does not
+establish their necessity. Encoder splitting, gradient surgery, fusion and further
+hyperparameter screens remain deferred.
+
+Independent captures, explicit calibration exposure/roles, simpler baselines and
+reserved-vehicle assessment remain separate requirements. CTAT sets reuse captures;
+12 vehicle-identity conflicts remain excluded and earlier target inspections stay
+disclosed. See the [publication record](docs/empirical-notes/2026-11-23-ctat-publication-controls.md)
+and [model plan](MODEL_IMPROVEMENT_PLAN.md).
+
+Implementation verification and preparation completed December 1: CPU **17445477**
+passed 169 tests plus docs lint/build; A100 **8834903** passed 191 tests and both
+bounded/public controls. All five suites are prepared with no full-fit job IDs.
+Receipts and the prepared-study path are in the publication record.
+Frozen-history parity **8834930** passed on reference and official backends;
+shared initial tensors match, and allocated parameters fall from 624,513 to
+322,945. Full-training RNG trajectories remain explicitly unverified.
 
 ---
 

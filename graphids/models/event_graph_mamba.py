@@ -54,10 +54,14 @@ class EventGraphMamba(pl.LightningModule):
         backend: str = "official",
         learning_rate: float = 1e-3,
         weight_decay: float = 0.01,
+        classification_weight: float = 1.0,
         payload_weight: float = 1.0,
+        execution_mode: str = "full",
+        ema_decay: float | None = None,
         positive_weight: float = 1.0,
         node_capacity: int = 512,
         max_graph_tokens: int = defaults.MAX_GRAPH_TOKENS,
+        use_graph_context: bool = True,
         use_id_gap: bool | None = None,
         timing_min_support: int = 32,
         timing_scope: str = "pooled",
@@ -75,10 +79,14 @@ class EventGraphMamba(pl.LightningModule):
             backend=backend,
             learning_rate=learning_rate,
             weight_decay=weight_decay,
+            classification_weight=classification_weight,
             payload_weight=payload_weight,
+            execution_mode=execution_mode,
+            ema_decay=ema_decay,
             positive_weight=positive_weight,
             node_capacity=node_capacity,
             max_graph_tokens=max_graph_tokens,
+            use_graph_context=use_graph_context,
             use_id_gap=schema_version >= 2 if use_id_gap is None else use_id_gap,
             timing_min_support=timing_min_support,
             timing_scope=timing_scope,
@@ -123,11 +131,12 @@ class EventGraphMamba(pl.LightningModule):
         self.classifier = nn.Linear(cfg.width, 1)
         # Header/current arrival are known; current payload is absent from every
         # path feeding this forecast. Predictions precede the frame-state update.
-        self.payload_head = nn.Sequential(
-            nn.Linear(cfg.width * 2 + header_width, cfg.width),
-            nn.SiLU(),
-            nn.Linear(cfg.width, 8 * 256),
-        )
+        if cfg.execution_mode == "full":
+            self.payload_head = nn.Sequential(
+                nn.Linear(cfg.width * 2 + header_width, cfg.width),
+                nn.SiLU(),
+                nn.Linear(cfg.width, 8 * 256),
+            )
         if cfg.use_id_gap:
             self.register_buffer("timing_ids", torch.empty(0, dtype=torch.long))
             self.register_buffer(
@@ -153,6 +162,9 @@ class EventGraphMamba(pl.LightningModule):
         self._epoch_complete = True
         self._stream_state = None
         self._scores = None
+        self._ema = None
+        self._ema_stream_state = None
+        self._ema_scores = None
         self._source_manifest_digest = None
         self._resume_contract = None
         self._resume_rng = None
@@ -412,29 +424,19 @@ class EventGraphMamba(pl.LightningModule):
             *index.shape, bank.shape[-1]
         )
 
-    def _readout_batched(self, h, header, states, routes):
-        """Project packed banks once; attend within each stream under 256 MiB."""
+    def _graph_aggregate(self, h, banks, routes):
+        """Attend to preceding per-ID states, tiled under 256 MiB per stream."""
         width = h.shape[-1]
-        banks = [
-            torch.cat(
-                (s.nodes if s.nodes is not None else h.new_empty((0, width)), current)
-            )
-            for s, current in zip(states, h, strict=True)
-        ]
         bank = torch.cat(banks)
         lengths = [len(b) for b in banks]
         # Each tile gathers from its own bank. Its backward therefore zeros only
         # that stream's gradient buffer, while projections remain batched.
         keys, values = self.key(bank).split(lengths), self.value(bank).split(lengths)
-        aggregates, previous_ids, nodes = [], [], []
-        for query, key, value, history, route in zip(
-            self.query(h), keys, values, banks, routes, strict=True
-        ):
-            ids, previous, own, final = route
-            previous, own, final = (
-                torch.as_tensor(index, device=h.device)
-                for index in (previous, own, final)
-            )
+        queries = self.query(h)
+        aggregates = []
+        for query, key, value, route in zip(queries, keys, values, routes, strict=True):
+            ids, previous, _, _ = route
+            previous = torch.as_tensor(previous, device=h.device)
             # Two gathered banks plus attention/backward workspace per tile.
             bytes_per_node = 4 * width * h.element_size()
             tile = max(1, _GRAPH_WORKSPACE_BYTES // (len(ids) * bytes_per_node))
@@ -454,18 +456,21 @@ class EventGraphMamba(pl.LightningModule):
                 v = self._gather_rows(value, index)
                 tiles.append(torch.bmm(weights[:, None], v).squeeze(1))
             aggregates.append(torch.cat(tiles))
+        return torch.stack(aggregates)
+
+    def _forecast_payload(self, h, header, states, banks, routes):
+        """Forecast bytes using only preceding bus/ID states and current headers."""
+        previous_ids = []
+        for history, route in zip(banks, routes, strict=True):
+            own = torch.as_tensor(route[2], device=h.device)
             previous_ids.append(
                 self._gather_rows(history, own.clamp_min(0)) * (own >= 0)[:, None]
             )
-            nodes.append(self._gather_rows(history, final))
-        aggregate = torch.stack(aggregates)
-        z = self.graph_norm(
-            h
-            + torch.sigmoid(self.graph_gate(torch.cat((h, aggregate), -1))) * aggregate
-        )
         preceding = torch.stack(
             [
-                s.previous_bus if s.previous_bus is not None else h.new_zeros(width)
+                s.previous_bus
+                if s.previous_bus is not None
+                else h.new_zeros(h.shape[-1])
                 for s in states
             ]
         )
@@ -473,11 +478,37 @@ class EventGraphMamba(pl.LightningModule):
         payload = self.payload_head(
             torch.cat((previous_bus, torch.stack(previous_ids), header), -1)
         )
-        payload = payload.reshape(*h.shape[:2], 8, 256)
+        return payload.reshape(*h.shape[:2], 8, 256)
+
+    def _readout_batched(self, h, header, states, routes):
+        """Classify temporal states with optional causal graph context."""
+        banks = [
+            torch.cat(
+                (
+                    s.nodes if s.nodes is not None else h.new_empty((0, h.shape[-1])),
+                    current,
+                )
+            )
+            for s, current in zip(states, h, strict=True)
+        ]
+        if self.hparams.use_graph_context:
+            aggregate = self._graph_aggregate(h, banks, routes)
+            z = self.graph_norm(
+                h
+                + torch.sigmoid(self.graph_gate(torch.cat((h, aggregate), -1)))
+                * aggregate
+            )
+        else:
+            z = self.graph_norm(h)
         classification = self.classifier(z).squeeze(-1)
-        outputs = [
-            dict(classification_logits=classification[i], payload_logits=payload[i])
-            for i in range(len(states))
+        outputs = [dict(classification_logits=c) for c in classification]
+        if self.hparams.execution_mode == "full":
+            payload = self._forecast_payload(h, header, states, banks, routes)
+            for output, logits in zip(outputs, payload, strict=True):
+                output["payload_logits"] = logits
+        nodes = [
+            self._gather_rows(history, torch.as_tensor(route[3], device=h.device))
+            for history, route in zip(banks, routes, strict=True)
         ]
         return outputs, nodes
 
@@ -605,7 +636,7 @@ class EventGraphMamba(pl.LightningModule):
                     [(learn(c[i : i + 1]), learn(m[i : i + 1])) for c, m in caches],
                     ids,
                     learn(nodes),
-                    learn(h[i, -1]),
+                    learn(h[i, -1]) if self.hparams.execution_mode == "full" else None,
                     batch.vehicle if self.hparams.timing_scope == "vehicle" else "",
                 )
             )
@@ -649,6 +680,13 @@ class EventGraphMamba(pl.LightningModule):
             )
             * known
         ).sum()
+        if self.hparams.execution_mode == "classifier_only":
+            return (
+                cls,
+                known.sum(),
+                logits.new_zeros(()),
+                known.new_zeros((), dtype=torch.long),
+            )
         eligible = [
             (i, o, b)
             for i, (o, b) in enumerate(zip(outputs, batches, strict=True))
@@ -683,12 +721,31 @@ class EventGraphMamba(pl.LightningModule):
     def _normalize_loss_sums(self, sums):
         cls, nc, payload, npayload = sums
         cls, payload = cls / nc.clamp_min(1), payload / npayload.clamp_min(1)
-        return cls + self.hparams.payload_weight * payload, dict(
-            classification=cls, payload=payload
-        )
+        parts = dict(classification=cls)
+        if self.hparams.execution_mode == "full":
+            parts["payload"] = payload
+        return self._objective_loss(cls, payload), parts
+
+    def _objective_loss(self, classification, payload):
+        # Omit disabled branches entirely so AdamW receives no gradients for
+        # their private parameters and cannot decay or update those heads.
+        if self.hparams.classification_weight == 0:
+            return self.hparams.payload_weight * payload
+        loss = self.hparams.classification_weight * classification
+        if self.hparams.payload_weight > 0:
+            loss = loss + self.hparams.payload_weight * payload
+        return loss
 
     def transfer_batch_to_device(self, batch, device, dataloader_idx):
         return batch.to(device, non_blocking=True)
+
+    def on_fit_start(self):
+        if self.hparams.ema_decay is not None:
+            if self._ema is None:
+                from .ema import ParameterEMA
+
+                self._ema = ParameterEMA(self, self.hparams.ema_decay)
+            self._ema.to_model(self)
 
     def on_train_epoch_start(self):
         if self.trainer.accumulate_grad_batches != 1:
@@ -709,7 +766,10 @@ class EventGraphMamba(pl.LightningModule):
 
     def training_step(self, window, batch_idx):
         optimizer = self.optimizers()
-        optimizer.zero_grad()
+        optimizer.zero_grad(set_to_none=True)
+        update = (
+            self.hparams.classification_weight > 0 and window.classification_targets > 0
+        ) or (self.hparams.payload_weight > 0 and window.payload_targets > 0)
         cls_total = next(self.parameters()).new_zeros(())
         payload_total = cls_total.clone()
         for group_index, batches in enumerate(window.groups):
@@ -742,17 +802,24 @@ class EventGraphMamba(pl.LightningModule):
             payload_total += payload.detach()
             if self._gradient_observer is not None:
                 self._gradient_observer.observe(
-                    cls, self.hparams.payload_weight * payload
+                    self.hparams.classification_weight * cls,
+                    self.hparams.payload_weight * payload,
                 )
-            self.manual_backward(cls + self.hparams.payload_weight * payload)
+            if update:
+                self.manual_backward(self._objective_loss(cls, payload))
         if self._gradient_observer is not None:
             self._gradient_observer.finish(
                 self, window, batch_idx, cls_total, payload_total
             )
-        self.clip_gradients(
-            optimizer, gradient_clip_val=1.0, gradient_clip_algorithm="norm"
-        )
-        optimizer.step()
+        # Preserve coverage/state traversal even on windows with no active
+        # targets, without advancing Adam momentum or applying weight decay.
+        if update:
+            self.clip_gradients(
+                optimizer, gradient_clip_val=1.0, gradient_clip_algorithm="norm"
+            )
+            optimizer.step()
+            if self._ema is not None:
+                self._ema.update(self)
         self._epoch_complete = (
             batch_idx + 1 == self.trainer.num_training_batches
             and self._training_coverage == self._expected_training_coverage
@@ -761,18 +828,24 @@ class EventGraphMamba(pl.LightningModule):
         # Publish before epoch-end checkpoint and reporting callbacks.
         if self._epoch_complete:
             cls, nc, payload, npayload = self._training_totals
+            totals = {
+                "train/classification": cls / nc.clamp_min(1),
+                "train/classification_targets": nc,
+            }
+            if self.hparams.execution_mode == "full":
+                totals.update(
+                    {
+                        "train/payload": payload / npayload.clamp_min(1),
+                        "train/payload_targets": npayload,
+                    }
+                )
             self.log_dict(
-                {
-                    "train/classification": cls / nc.clamp_min(1),
-                    "train/payload": payload / npayload.clamp_min(1),
-                    "train/classification_targets": nc,
-                    "train/payload_targets": npayload,
-                },
+                totals,
                 on_step=False,
                 on_epoch=True,
                 batch_size=1,
             )
-        return cls_total + self.hparams.payload_weight * payload_total
+        return self._objective_loss(cls_total, payload_total)
 
     def on_train_epoch_end(self):
         if not self._epoch_complete:
@@ -783,6 +856,7 @@ class EventGraphMamba(pl.LightningModule):
 
     def _start_scores(self):
         self._stream_state, self._scores = None, None
+        self._ema_stream_state, self._ema_scores = None, None
 
     def on_validation_epoch_start(self):
         self._start_scores()
@@ -794,29 +868,59 @@ class EventGraphMamba(pl.LightningModule):
         if batch.row_start == 0:
             self._stream_state = None
         output, self._stream_state = self.stream(batch, self._stream_state)
+        self._publish_output(batch, output, prefix)
+        if self.hparams.ema_decay is not None:
+            if self._ema is None:
+                raise ValueError("EMA evaluation requires fitted or restored EMA state")
+            if batch.row_start == 0:
+                self._ema_stream_state = None
+            with self._ema.applied(self):
+                output, self._ema_stream_state = self.stream(
+                    batch, self._ema_stream_state
+                )
+            self._publish_output(batch, output, prefix, ema=True)
+
+    def _publish_output(self, batch, output, prefix, *, ema=False):
+        metric_prefix = f"{prefix}_ema" if ema else prefix
         publish = not self.trainer.sanity_checking and self.trainer.is_global_zero
         byte_losses = (
             [self._payload_nll(output["payload_logits"], batch.payload)]
-            if publish
+            if publish and self.hparams.execution_mode == "full"
             else None
         )
         _, parts = self._normalize_loss_sums(
             self._loss_sums([output], [batch], payload_nll=byte_losses)
         )
         self.log_dict(
-            {f"{prefix}/{k}": v for k, v in parts.items()}, batch_size=len(batch.ids)
+            {f"{metric_prefix}/{k}": v for k, v in parts.items()},
+            batch_size=len(batch.ids),
         )
         if not publish:
             return
-        if self._scores is None:
-            self._scores = EventScores(
-                Path(self.trainer.default_root_dir)
-                / "artifacts"
-                / f"{prefix}-events-epoch{self.current_epoch:04d}"
+        scores = self._ema_scores if ema else self._scores
+        if scores is None:
+            artifacts = Path(self.trainer.default_root_dir) / "artifacts"
+            scores = EventScores(
+                (artifacts / "ema" if ema else artifacts)
+                / f"{prefix}-events-epoch{self.current_epoch:04d}",
+                heads=("classification",)
+                if self.hparams.execution_mode == "classifier_only"
+                else ("classification", "payload"),
             )
-        mask = torch.arange(8, device=batch.ids.device)[None] < batch.lengths[:, None]
-        mask &= batch.payload_length_verified
-        anomaly = (byte_losses[0] * mask).sum(-1) / mask.sum(-1).clamp_min(1)
+            if ema:
+                self._ema_scores = scores
+            else:
+                self._scores = scores
+        if byte_losses is None:
+            anomaly = torch.full_like(output["classification_logits"], float("nan"))
+            supported = torch.zeros_like(batch.ids, dtype=torch.bool)
+        else:
+            mask = (
+                torch.arange(8, device=batch.ids.device)[None] < batch.lengths[:, None]
+            )
+            mask &= batch.payload_length_verified
+            anomaly = (byte_losses[0] * mask).sum(-1) / mask.sum(-1).clamp_min(1)
+            supported = mask.any(-1)
         values = (
             torch.stack(
                 (
@@ -825,7 +929,7 @@ class EventGraphMamba(pl.LightningModule):
                     batch.labels,
                     output["classification_logits"].sigmoid(),
                     anomaly,
-                    mask.any(-1),
+                    supported,
                 ),
                 -1,
             )
@@ -833,7 +937,7 @@ class EventGraphMamba(pl.LightningModule):
             .cpu()
             .numpy()
         )
-        self._scores.write(
+        scores.write(
             values,
             recording=batch.recording,
             source_digest=batch.source_digest,
@@ -847,16 +951,25 @@ class EventGraphMamba(pl.LightningModule):
         self._evaluate(batch, "test")
 
     def _finish_scores(self, prefix):
-        if self._scores is None:
+        if self._scores is None and self._ema_scores is None:
             return
         expected = {
             key: recording.count
             for key, recording in self.trainer.datamodule.event_recordings.items()
             if recording.recording.role == "val_query"
         }
-        for name, value in self._scores.finish(expected).items():
-            self.log(f"{prefix}/{name}", float("nan") if value is None else value)
-        self._scores = None
+        for attribute, metric_prefix in (
+            ("_scores", prefix),
+            ("_ema_scores", f"{prefix}_ema"),
+        ):
+            scores = getattr(self, attribute)
+            if scores is not None:
+                for name, value in scores.finish(expected).items():
+                    self.log(
+                        f"{metric_prefix}/{name}",
+                        float("nan") if value is None else value,
+                    )
+                setattr(self, attribute, None)
 
     def on_validation_epoch_end(self):
         self._finish_scores("val")
@@ -866,6 +979,11 @@ class EventGraphMamba(pl.LightningModule):
 
     def on_save_checkpoint(self, checkpoint):
         import random
+
+        if self.hparams.ema_decay is not None:
+            if self._ema is None:
+                raise ValueError("cannot checkpoint missing EMA state")
+            checkpoint["event_ema_state"] = self._ema.state_dict()
 
         if self.hparams.use_id_gap and not len(self.timing_statistics):
             raise ValueError("cannot checkpoint unfitted timing statistics")
@@ -948,11 +1066,24 @@ class EventGraphMamba(pl.LightningModule):
                 "mid-epoch/legacy resume unsupported; use an epoch-boundary event checkpoint"
             )
         saved_config = dict(contract.get("model_config", {}))
+        if saved_config.get("execution_mode", "full") != self.hparams.execution_mode:
+            raise ValueError(
+                "checkpoint execution mode differs; cross-mode resume is unsupported"
+            )
         saved_config = EventGraphMambaConfig.model_validate(saved_config).model_dump(
             exclude={"type"}
         )
         if saved_config != dict(self.hparams):
             raise ValueError("checkpoint model configuration differs")
+        if self.hparams.ema_decay is not None:
+            from .ema import ParameterEMA
+
+            self._ema = ParameterEMA(self, self.hparams.ema_decay)
+            self._ema.load_state_dict(checkpoint.get("event_ema_state"))
+            if self._ema.updates != checkpoint.get("global_step"):
+                raise ValueError("EMA update count differs from optimizer steps")
+        elif "event_ema_state" in checkpoint:
+            raise ValueError("EMA state supplied to EMA-disabled model")
         if self.hparams.timing_scope == "vehicle":
             digest = contract.get("timing_vehicle_vocabulary_sha256")
             if not isinstance(digest, str) or len(digest) != 64:

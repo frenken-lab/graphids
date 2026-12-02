@@ -22,10 +22,14 @@ class EventGraphMambaConfig(BaseModel):
     backend: Literal["official", "reference"] = "official"
     learning_rate: float = Field(default=0.001, ge=0)
     weight_decay: float = Field(default=0.01, ge=0)
+    classification_weight: float = Field(default=1.0, ge=0, allow_inf_nan=False)
     payload_weight: float = Field(default=1.0, ge=0, allow_inf_nan=False)
+    execution_mode: Literal["full", "classifier_only"] = "full"
+    ema_decay: float | None = Field(default=None, gt=0, lt=1, allow_inf_nan=False)
     positive_weight: float = Field(default=1.0, gt=0, allow_inf_nan=False)
     node_capacity: int = Field(default=512, ge=1)
     max_graph_tokens: int = Field(default=defaults.MAX_GRAPH_TOKENS, ge=1)
+    use_graph_context: bool = True
     use_id_gap: bool = True
     timing_min_support: int = Field(default=32, ge=1)
     timing_scope: Literal["pooled", "vehicle"] = "pooled"
@@ -56,6 +60,16 @@ class EventGraphMambaConfig(BaseModel):
 
     @model_validator(mode="after")
     def validate_feature_schema(self):
+        if self.ema_decay is not None and self.execution_mode != "classifier_only":
+            raise ValueError("EMA requires classifier_only execution")
+        if self.execution_mode == "classifier_only" and (
+            self.classification_weight != 1 or self.payload_weight != 0
+        ):
+            raise ValueError("classifier_only execution requires objective weights 1/0")
+        if self.classification_weight == 0 and self.payload_weight == 0:
+            raise ValueError(
+                "at least one training objective must have positive weight"
+            )
         if self.use_id_gap != (self.schema_version >= 2):
             raise ValueError(
                 "per-ID gap requires model schema_version=2 or 3; legacy baseline uses schema_version=1"

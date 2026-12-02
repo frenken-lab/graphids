@@ -11,9 +11,11 @@ import json
 import os
 import shlex
 import shutil
+import statistics
 from pathlib import Path
 
 from graphids._fs import atomic_write_json, file_hash
+from graphids.evaluation import prediction_storage_bytes
 from graphids.exp.config import ExperimentConfig
 from graphids.exp.slurm import submit_script
 from graphids.paths import PROJECT_ROOT
@@ -89,7 +91,9 @@ def prepare(root, *, presets=None):
     base = ExperimentConfig.from_yaml(presets["recording"])
     population = quality.cohort(base.model_dump(mode="json"))
     epochs = base.config["trainer"]["max_epochs"]
-    required = 2 * population["validation_rows"] * 6 * 8 * epochs
+    required = 2 * prediction_storage_bytes(
+        base.model_dump(mode="json"), population["validation_rows"]
+    )
     if shutil.disk_usage(root).free < required * 1.2 + 2 * 1024**3:
         raise ValueError("insufficient space for both complete prediction histories")
     pair = dict(status="preparing", root=str(root), arms={})
@@ -310,6 +314,14 @@ def gradient_report(run_dir, epochs, steps):
     return dict(
         metadata=metadata,
         optimizer_windows=len(rows),
+        clipping=(
+            dict(
+                fraction=sum(r["clipping_scale"] < 1 for r in rows) / len(rows),
+                median_scale=statistics.median(r["clipping_scale"] for r in rows),
+            )
+            if rows and all("clipping_scale" in r for r in rows)
+            else None
+        ),
         joint_gradient_observations=len(measured),
         conflicting_joint_observations=sum(r["shared_cosine"] < 0 for r in measured),
         epochs=[
@@ -384,6 +396,8 @@ def report(root):
             e["metrics"]["classification_frame_ap"]
             for e in arm_report["learning_curve"][-20:]
         ]
+        curve = arm_report["learning_curve"]
+        payload_best = max(curve, key=lambda e: e["metrics"]["payload_frame_ap"])
         result["arms"][arm] = dict(
             diagnostics=diagnostic,
             gradients=gradients,
@@ -393,6 +407,23 @@ def report(root):
             learning_curve=arm_report["learning_curve"],
             last_20_epoch_classifier_ap=dict(
                 mean=sum(tail) / len(tail), minimum=min(tail), maximum=max(tail)
+            ),
+            best_payload_ap=dict(
+                epoch=payload_best["epoch"] + 1,
+                value=payload_best["metrics"]["payload_frame_ap"],
+            ),
+            adjacent_epoch_classifier_ap_change=dict(
+                median=(
+                    statistics.median(
+                        abs(
+                            b["metrics"]["classification_frame_ap"]
+                            - a["metrics"]["classification_frame_ap"]
+                        )
+                        for a, b in zip(curve, curve[1:])
+                    )
+                    if len(curve) > 1
+                    else None
+                ),
             ),
         )
     initial = [

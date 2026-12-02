@@ -275,13 +275,18 @@ def benchmark(
             c, _, p, _ = serial_loss_sums(
                 output, batch, positive_weight=model.hparams.positive_weight
             )
-            return c / max(1, nc) + model.hparams.payload_weight * p / max(1, npayload)
+            cls = model.hparams.classification_weight * c / max(1, nc)
+            payload = model.hparams.payload_weight * p / max(1, npayload)
+            if model.hparams.classification_weight == 0:
+                return payload
+            return cls + payload if model.hparams.payload_weight > 0 else cls
 
         c, _, p, _ = model.batched_loss_sums(outputs, current)
-        (
-            c / max(1, nc) + model.hparams.payload_weight * p / max(1, npayload)
-        ).backward()
-        gradients = {n: p.grad.clone() for n, p in model.named_parameters()}
+        model._objective_loss(c / max(1, nc), p / max(1, npayload)).backward()
+        gradients = {
+            n: p.grad.clone() if p.grad is not None else None
+            for n, p in model.named_parameters()
+        }
         outputs = [
             {name: value.detach().cpu() for name, value in output.items()}
             for output in outputs
@@ -318,6 +323,10 @@ def benchmark(
                     torch.testing.assert_close(x, y, rtol=5e-4, atol=5e-5)
             objective(serial[0], batch).backward()
         for name, parameter in model.named_parameters():
+            if gradients[name] is None:
+                if parameter.grad is not None:
+                    raise ValueError(f"serial gradient on inactive parameter: {name}")
+                continue
             torch.testing.assert_close(
                 gradients[name], parameter.grad, rtol=1e-2, atol=1e-4, msg=name
             )
@@ -387,7 +396,9 @@ def benchmark(
                 state,
                 caches=[(c.clone(), m.clone()) for c, m in state.caches],
                 nodes=state.nodes.clone(),
-                previous_bus=state.previous_bus.clone(),
+                previous_bus=state.previous_bus.clone()
+                if state.previous_bus is not None
+                else None,
             )
             for key, state in history_cache.items()
         }
@@ -484,6 +495,10 @@ def benchmark(
             window = window.to("cuda", non_blocking=True)
             phase_end("host_to_device_s", begin, step)
             optimizer.zero_grad(set_to_none=True)
+            update = (
+                model.hparams.classification_weight > 0
+                and window.classification_targets > 0
+            ) or (model.hparams.payload_weight > 0 and window.payload_targets > 0)
             for batches in window.groups:
                 begin = phase_start()
                 outputs, following = model.scan(
@@ -492,12 +507,14 @@ def benchmark(
                     detach=True,
                 )
                 c, _, p, _ = model.batched_loss_sums(outputs, batches)
-                loss = c / max(
-                    1, window.classification_targets
-                ) + model.hparams.payload_weight * p / max(1, window.payload_targets)
+                loss = model._objective_loss(
+                    c / max(1, window.classification_targets),
+                    p / max(1, window.payload_targets),
+                )
                 phase_end("forward_s", begin, step)
                 begin = phase_start()
-                loss.backward()
+                if update:
+                    loss.backward()
                 phase_end("backward_s", begin, step)
                 for batch, state in zip(batches, following, strict=True):
                     if step:
@@ -516,12 +533,13 @@ def benchmark(
                 if trace and step:
                     trace.step()
             begin = phase_start()
-            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-            optimizer.step()
+            if update:
+                torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+                optimizer.step()
             phase_end("optimizer_s", begin, step)
             if step:
                 counted += sum(len(b.ids) for g in window.groups for b in g)
-                optimizer_steps += 1
+                optimizer_steps += int(update)
             if torch.cuda.max_memory_reserved() > 32 * 1024**3:
                 raise RuntimeError("32 GiB reserved memory ceiling exceeded")
         torch.cuda.synchronize()
@@ -545,6 +563,10 @@ def benchmark(
             optimizer_step_s=elapsed / optimizer_steps,
             peak_allocated_bytes=torch.cuda.max_memory_allocated(),
             peak_reserved_bytes=torch.cuda.max_memory_reserved(),
+            allocated_parameters=sum(p.numel() for p in model.parameters()),
+            trained_parameters=sum(
+                p.numel() for p in model.parameters() if p in optimizer.state
+            ),
             breakdown=timings
             if profile
             else {"cpu_preparation_enqueue_s": timings["cpu_preparation_s"]},

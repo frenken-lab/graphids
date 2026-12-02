@@ -229,3 +229,76 @@ def test_bad_legacy_shard_cannot_replace_index_or_delete_evidence(tmp_path, scor
     assert json.loads((tmp_path / "index.json").read_text()) == original
     assert len(list(tmp_path.glob("*.npz"))) == 3
     assert not (tmp_path / "scores.bin").exists()
+
+
+def test_selected_retention_preserves_exact_winners_latest_and_every_summary(tmp_path):
+    from graphids.evaluation import retain_selected_event_scores
+
+    indices, originals = {}, {}
+    for epoch in range(4):
+        directory = tmp_path / f"val-events-epoch{epoch:04d}"
+        # Classification ties choose epoch 0; payload wins at epoch 1.
+        values = np.array(
+            [
+                [1, 1, 0, 0.1 if epoch < 2 else 0.9, 0.1 if epoch == 1 else 0.9, 1],
+                [2, 1, 1, 0.9 if epoch < 2 else 0.1, 0.9 if epoch == 1 else 0.1, 1],
+            ]
+        )
+        writer = EventScores(directory)
+        writer.write(values, recording="a", source_digest="source", row_start=0)
+        writer.finish({"a": 2})
+        originals[epoch] = (directory / "scores.bin").read_bytes()
+        indices[epoch] = json.loads((directory / "index.json").read_text())
+        result = retain_selected_event_scores(
+            tmp_path, heads=["classification", "payload"]
+        )
+        if epoch == 3:
+            assert result["removed"] == 1
+    for epoch, original in indices.items():
+        directory = tmp_path / f"val-events-epoch{epoch:04d}"
+        current = json.loads((directory / "index.json").read_text())
+        assert current["metrics"] == original["metrics"]
+        assert current["by_recording"] == original["by_recording"]
+        assert current["coverage"] == original["coverage"]
+        if epoch in (0, 1, 3):
+            assert (directory / "scores.bin").read_bytes() == originals[epoch]
+            assert len(list(iter_score_chunks(directory))) == 1
+        else:
+            assert not (directory / "scores.bin").exists()
+            with pytest.raises(ValueError, match="intentionally retired"):
+                list(iter_score_chunks(directory))
+    assert (
+        retain_selected_event_scores(tmp_path, heads=["classification", "payload"])[
+            "removed"
+        ]
+        == 0
+    )
+
+
+def test_missing_winner_blocks_retention_before_any_other_file_is_removed(
+    tmp_path, scores
+):
+    from graphids.evaluation import retain_selected_event_scores
+
+    for epoch in range(3):
+        directory = tmp_path / f"val-events-epoch{epoch:04d}"
+        writer = EventScores(directory)
+        writer.write(scores, recording="a", source_digest="source", row_start=0)
+        writer.finish({"a": len(scores)})
+    (tmp_path / "val-events-epoch0000/scores.bin").unlink()
+    with pytest.raises(ValueError, match="selected/latest"):
+        retain_selected_event_scores(tmp_path, heads=["classification", "payload"])
+    assert (tmp_path / "val-events-epoch0001/scores.bin").exists()
+
+
+def test_storage_guard_tracks_peak_live_epochs_and_keeps_legacy_default():
+    from graphids.evaluation import prediction_storage_bytes
+
+    config = dict(config=dict(model={}, trainer=dict(max_epochs=100), callbacks={}))
+    assert prediction_storage_bytes(config, 10) == 10 * 48 * 100
+    config["config"]["callbacks"]["retention"] = dict(
+        class_path="graphids.callbacks.RetainSelectedEventScores"
+    )
+    assert prediction_storage_bytes(config, 10) == 10 * 48 * 4
+    config["config"]["model"]["classification_weight"] = 0
+    assert prediction_storage_bytes(config, 10) == 10 * 48 * 3

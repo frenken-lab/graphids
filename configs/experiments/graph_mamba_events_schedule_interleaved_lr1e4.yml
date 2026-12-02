@@ -1,0 +1,9 @@
+# Matched lower-learning-rate treatment, retaining original chunk denominators.
+extends: graph_mamba_events_schedule_interleaved.yml
+experiment_name: graph_mamba_events_schedule_interleaved_lr1e4_seed42
+config:
+  model:
+    learning_rate: 0.0001
+  callbacks:
+    score_retention:
+      class_path: graphids.callbacks.RetainSelectedEventScores

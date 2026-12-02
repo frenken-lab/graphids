@@ -1,0 +1,7 @@
+# Structural classifier baseline. Preparation never submits training.
+extends: graph_mamba_events_classification_only.yml
+experiment_name: graph_mamba_events_classifier_core_seed42
+config:
+  model:
+    execution_mode: classifier_only
+    use_graph_context: true

@@ -91,6 +91,29 @@ def test_failed_fit_with_all_epoch_indices_is_incomplete(tmp_path):
     assert suite_report(path)["status"] == "incomplete"
 
 
+def test_payload_only_selects_payload_epoch_and_marks_classifier_untrained(tmp_path):
+    job = write_arm(tmp_path, "payload")
+    cfg = yaml.safe_load((tmp_path / "payload.yml").read_text())
+    cfg["config"]["model"]["classification_weight"] = 0
+    (tmp_path / "payload.yml").write_text(yaml.safe_dump(cfg))
+    for epoch, index in enumerate(sorted((tmp_path / "runs").rglob("index.json"))):
+        data = json.loads(index.read_text())
+        data["metrics"]["payload_frame_ap"] = 0.8 + epoch * 0.1
+        data["by_recording"]["recording"].update(
+            payload_positives=1, payload_negatives=8
+        )
+        index.write_text(json.dumps(data))
+    path = tmp_path / "suite.json"
+    path.write_text(json.dumps(dict(root=str(tmp_path), training_jobs=[job])))
+    report = suite_report(path)
+    assert report["status"] == "complete"
+    arm = report["arms"][0]
+    assert arm["selection_metric"] == "payload_frame_ap"
+    assert arm["best"]["epoch"] == 1
+    assert arm["best"]["recording_macro_ap"] == 0.9
+    assert not arm["classification_trained"] and arm["payload_trained"]
+
+
 def test_missing_epoch_cannot_be_reported_as_complete(tmp_path):
     job = write_arm(tmp_path, "joint")
     (

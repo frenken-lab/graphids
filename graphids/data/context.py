@@ -3,6 +3,39 @@
 import numpy as np
 
 
+def fit_normal_id_profiles(recordings):
+    """Vehicle-local ID sets from verified-normal training queries only."""
+    profiles = {}
+    for events in recordings:
+        rec = events.recording
+        if rec.role != "train_query" or not rec.verified_normal:
+            continue
+        if not rec.vehicle:
+            raise ValueError("normal ID profiles need explicit vehicle identity")
+        if not np.all(events.arrays["labels"] == 0):
+            raise ValueError("verified-normal training contains nonnormal labels")
+        profile = profiles.setdefault(
+            rec.vehicle, dict(recordings=[], rows=0, ids=set())
+        )
+        profile["recordings"].append(rec.key)
+        profile["rows"] += len(events.arrays["ids"])
+        profile["ids"].update(map(int, np.unique(events.arrays["ids"])))
+    if not profiles:
+        raise ValueError("verified-normal training required")
+    return {
+        vehicle: profile | dict(ids=sorted(profile["ids"]))
+        for vehicle, profile in profiles.items()
+    }
+
+
+def id_novelty(ids, vehicle, profiles):
+    """Fixed novelty rule; an unprofiled vehicle abstains on every frame."""
+    profile = profiles.get(vehicle)
+    supported = np.full(len(ids), profile is not None, dtype=bool)
+    novel = supported & ~np.isin(ids, profile["ids"] if profile is not None else [])
+    return novel, supported
+
+
 def previous_rows(ids):
     """Previous physical row of each ID, independent of chunk boundaries."""
     order = np.argsort(ids, kind="stable")

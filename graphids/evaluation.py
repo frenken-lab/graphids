@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import json
+import math
 import tempfile
 from pathlib import Path
 
 import numpy as np
 
+from ._fs import atomic_write_json
 from .metrics import frame_metrics
 
 SCORE_COLUMNS = (
@@ -22,6 +24,98 @@ SCORE_DTYPE = np.dtype("<f8")
 SCORE_FILE = "scores.bin"
 
 
+def score_heads(index):
+    """Historical indices contain both heads; new indices declare availability."""
+    heads = tuple(index.get("heads", ("classification", "payload")))
+    if (
+        not heads
+        or len(set(heads)) != len(heads)
+        or set(heads) - {"classification", "payload"}
+    ):
+        raise ValueError("invalid event score heads")
+    return heads
+
+
+def prediction_storage_bytes(config, validation_rows):
+    """Peak packed-score bytes, including the current epoch before pruning."""
+    epochs = config["config"]["trainer"]["max_epochs"]
+    callbacks = config["config"].get("callbacks", {})
+    selected = any(
+        spec
+        and spec.get("class_path") == "graphids.callbacks.RetainSelectedEventScores"
+        for spec in callbacks.values()
+    )
+    if selected:
+        model = config["config"]["model"]
+        heads = sum(
+            model.get(f"{head}_weight", 1.0) > 0
+            for head in ("classification", "payload")
+        )
+        # Winners plus previous latest plus the epoch currently being written.
+        epochs = min(epochs, heads + 2)
+    variants = 2 if config["config"]["model"].get("ema_decay") is not None else 1
+    return (
+        validation_rows * len(SCORE_COLUMNS) * SCORE_DTYPE.itemsize * epochs * variants
+    )
+
+
+def retain_selected_event_scores(artifacts, *, heads):
+    """Keep exact winner/latest scores and every epoch's published summaries.
+
+    Called only by an explicitly configured callback on a new run's artifacts.
+    Retired binaries are marked in their index before unlinking; interrupted
+    cleanup can be retried without touching a winner or an incomplete epoch.
+    """
+    paths = sorted(Path(artifacts).glob("val-events-epoch*/index.json"))
+    if not paths or not heads:
+        raise ValueError("retention requires published epochs and active heads")
+    indices = [(path, json.loads(path.read_text())) for path in paths]
+    if any(index["coverage"] != indices[-1][1]["coverage"] for _, index in indices):
+        raise ValueError("retention requires unchanged validation coverage")
+    keep = {paths[-1]}
+    for head in heads:
+        metric = f"{head}_frame_ap"
+        if any(
+            not math.isfinite(index["metrics"].get(metric, float("nan")))
+            for _, index in indices
+        ):
+            raise ValueError(f"retention requires finite {metric} for every epoch")
+        keep.add(max(indices, key=lambda row: row[1]["metrics"][metric])[0])
+    # Validate every retained file before changing any index or removing a file.
+    for path, index in indices:
+        storage = index["storage"]
+        if (
+            index["schema_version"] != 2
+            or storage["file"] != SCORE_FILE
+            or storage["dtype"] != SCORE_DTYPE.str
+        ):
+            raise ValueError("retention requires packed float64 event scores")
+        if path in keep:
+            binary = path.parent / SCORE_FILE
+            if (
+                storage.get("retained", True) is False
+                or not binary.is_file()
+                or binary.stat().st_size
+                != math.prod(storage["shape"]) * SCORE_DTYPE.itemsize
+            ):
+                raise ValueError(
+                    "selected/latest event predictions are missing or incomplete"
+                )
+    removed = 0
+    for path, index in indices:
+        if path in keep:
+            continue
+        binary = path.parent / SCORE_FILE
+        storage = index["storage"]
+        if storage.get("retained", True):
+            storage.update(retained=False, retention="selected_and_latest")
+            atomic_write_json(path, index, allow_nan=False)
+        if binary.exists():
+            binary.unlink()
+            removed += 1
+    return dict(retained=[str(p.parent) for p in sorted(keep)], removed=removed)
+
+
 class EventScores:
     """Append bounded chunks to one file; publish only after exact coverage checks.
 
@@ -30,8 +124,9 @@ class EventScores:
     Chunk boundaries are metadata, not separate filesystem objects.
     """
 
-    def __init__(self, directory: Path):
+    def __init__(self, directory: Path, *, heads=("classification", "payload")):
         self.directory = Path(directory)
+        self.heads = score_heads(dict(heads=heads))
         self.chunks: list[dict] = []
         self.coverage: dict[str, int] = {}
         self.by_recording: dict[str, dict] = {}
@@ -50,6 +145,12 @@ class EventScores:
             raise ValueError("duplicate/missing event evaluation rows")
         if recording in self._sources and self._sources[recording] != source_digest:
             raise ValueError("event recording source changed")
+        if "payload" not in self.heads and (
+            not np.isnan(values[:, 4]).all() or (values[:, 5] != 0).any()
+        ):
+            raise ValueError(
+                "unavailable payload requires NaN scores and false support"
+            )
         self.directory.mkdir(parents=True, exist_ok=True)
         # Exclusive creation prevents mixing an old/partial epoch into a new run.
         mode = "ab" if self.chunks else "xb"
@@ -94,6 +195,7 @@ class EventScores:
                 dict(
                     schema_version=2,
                     prediction_unit="observed_frame",
+                    heads=self.heads,
                     metrics=metrics,
                     by_recording=self.by_recording,
                     coverage=self.coverage,
@@ -133,16 +235,18 @@ class EventScores:
                 values[offset : offset + len(block)] = block
             self.by_recording = {
                 recording: self._summarize(
-                    values[start : start + self.coverage[recording]]
+                    values[start : start + self.coverage[recording]], heads=self.heads
                 )
                 for recording, start in starts.items()
             }
-            return self._summarize(values)
+            return self._summarize(values, heads=self.heads)
 
     @staticmethod
-    def _summarize(values):
+    def _summarize(values, *, heads=("classification", "payload")):
         metrics = {}
         for head, column in (("classification", 1), ("payload", 2)):
+            if head not in heads:
+                continue
             eligible = values[:, 0] >= 0
             if head == "payload":
                 eligible &= values[:, 3].astype(bool)
@@ -170,6 +274,10 @@ def iter_score_chunks(directory: Path):
     if index["schema_version"] != 2:
         raise ValueError("unsupported event score schema")
     storage = index["storage"]
+    if storage.get("retained", True) is False:
+        raise ValueError(
+            "event predictions intentionally retired; epoch metrics remain in index.json"
+        )
     shape = tuple(storage["shape"])
     if (
         storage["file"] != SCORE_FILE

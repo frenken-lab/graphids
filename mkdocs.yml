@@ -114,6 +114,7 @@ nav:
   - Home: index.md
   - Architecture:
       - Message-preserving graph-Mamba: reference/graph-mamba-events.md
+      - ID novelty and EMA research: reference/event-novelty-and-ema.md
       - Module responsibilities: responsibilities.md
       - Research code style: reference/research-code-style.md
       - Config system: reference/config-architecture.md

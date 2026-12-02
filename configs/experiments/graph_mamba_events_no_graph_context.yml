@@ -1,0 +1,8 @@
+# Component control: remove graph context while retaining the temporal encoder,
+# input fields, per-ID payload history and classifier's pointwise normalization.
+# Set the frozen finalist's payload weight explicitly when preparing the study.
+extends: graph_mamba_events_schedule_recording_lr1e4.yml
+experiment_name: graph_mamba_events_no_graph_context_seed42
+config:
+  model:
+    use_graph_context: false

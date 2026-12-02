@@ -1,0 +1,9 @@
+# Lower-learning-rate recording control; all other scientific settings inherited.
+extends: graph_mamba_events_schedule_recording.yml
+experiment_name: graph_mamba_events_schedule_recording_lr1e4_seed42
+config:
+  model:
+    learning_rate: 0.0001
+  callbacks:
+    score_retention:
+      class_path: graphids.callbacks.RetainSelectedEventScores

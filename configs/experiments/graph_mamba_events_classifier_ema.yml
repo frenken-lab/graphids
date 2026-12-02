@@ -1,0 +1,15 @@
+# Optional parameter averaging; no new full fits are submitted by this preset.
+extends: graph_mamba_events_classifier_core.yml
+experiment_name: graph_mamba_events_classifier_ema_seed42
+config:
+  model:
+    ema_decay: 0.999
+  callbacks:
+    ema_checkpoint:
+      class_path: graphids.callbacks.Sha256ModelCheckpoint
+      init_args:
+        dirpath: "{run_dir}/checkpoints/ema"
+        monitor: val_ema/classification_frame_ap
+        mode: max
+        save_top_k: 1
+        save_last: true

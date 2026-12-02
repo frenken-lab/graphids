@@ -21,7 +21,7 @@ import yaml
 
 from graphids._fs import file_hash
 from graphids.data.recordings import CANRecordingManifest
-from graphids.evaluation import iter_score_chunks
+from graphids.evaluation import iter_score_chunks, score_heads
 from graphids.metrics import frame_metrics
 from scripts.event_failure_report import BUDGETS, budget_point, decisions, quantiles
 from scripts.event_suite_report import suite_report
@@ -94,6 +94,7 @@ def source_caches(config):
 
 
 def read_predictions(directory, records):
+    heads = score_heads(json.loads((directory / "index.json").read_text()))
     validation = {
         k: r for k, r in records.items() if r["recording"].role == "val_query"
     }
@@ -115,16 +116,20 @@ def read_predictions(directory, records):
         support = (arrays["lengths"][lo:hi] > 0) & rec[
             "recording"
         ].payload_length_verified
+        if "payload" not in heads:
+            support = np.zeros(count, dtype=bool)
         if not np.array_equal(values[:, :3], expected) or not np.array_equal(
             values[:, 5], support
         ):
             raise ValueError(
                 "prediction rows differ from source timestamps/IDs/labels/support"
             )
-        if (
-            not np.isfinite(values).all()
-            or ((values[:, 3] < 0) | (values[:, 3] > 1)).any()
-        ):
+        valid_scores = (
+            np.isfinite(values).all()
+            if "payload" in heads
+            else (np.isfinite(values[:, :4]).all() and np.isnan(values[:, 4]).all())
+        )
+        if not valid_scores or ((values[:, 3] < 0) | (values[:, 3] > 1)).any():
             raise ValueError("invalid prediction scores")
         scores[key][lo:hi] = values[:, 2:]
         coverage[key] = hi
@@ -133,36 +138,44 @@ def read_predictions(directory, records):
     return scores
 
 
-def summarize(values):
+def summarize(values, *, heads=("classification", "payload")):
     labels, classifier, payload, support = values.T
     support = support.astype(bool)
-    return dict(
+    result = dict(
         physical_rows=len(values),
         unknown=int((labels < 0).sum()),
         classification=frame_metrics(classifier, labels, threshold=0.5),
-        payload=frame_metrics(payload[support], labels[support]),
-        classification_on_payload_support=frame_metrics(
-            classifier[support], labels[support]
-        ),
-        unsupported_payload_positives=int(((labels == 1) & ~support).sum()),
     )
+    if "payload" in heads:
+        result.update(
+            payload=frame_metrics(payload[support], labels[support]),
+            classification_on_payload_support=frame_metrics(
+                classifier[support], labels[support]
+            ),
+            unsupported_payload_positives=int(((labels == 1) & ~support).sum()),
+        )
+    return result
 
 
 def check_saved_metrics(summary, expected):
     for head in ("classification", "payload"):
+        if head not in summary:
+            continue
         for metric, value in summary[head].items():
             key = f"{head}_{metric}"
             if key not in expected or value != expected[key]:
                 raise ValueError(f"saved metrics do not reproduce: {key}")
 
 
-def grouped_report(scores, families, normals):
+def grouped_report(scores, families, normals, *, heads=("classification", "payload")):
     if set(families) != set(scores) or not set(normals) <= set(scores) or not normals:
         raise ValueError("explicit reviewed families and normal exposure required")
     normal_values = np.concatenate([scores[k] for k in normals])
     normal_values = normal_values[normal_values[:, 0] == 0]
     points = {}
     for name, column in (("classification", 1), ("payload", 2)):
+        if name not in heads:
+            continue
         support = (
             normal_values[:, 3].astype(bool)
             if name == "payload"
@@ -175,11 +188,15 @@ def grouped_report(scores, families, normals):
     for key, values in scores.items():
         labels, classifier, payload, support = values.T
         support = support.astype(bool)
-        entry = summarize(values)
+        entry = summarize(values, heads=heads)
         entry["score_quantiles"] = {
             name: dict(
                 classification=quantiles(classifier[mask]),
-                payload=quantiles(payload[mask & support]),
+                **(
+                    {"payload": quantiles(payload[mask & support])}
+                    if "payload" in heads
+                    else {}
+                ),
             )
             for name, mask in (
                 ("positive", labels == 1),
@@ -198,9 +215,10 @@ def grouped_report(scores, families, normals):
                 for point in points[name]
             ]
             for name, column in (("classification", 1), ("payload", 2))
+            if name in heads
         }
         entry["head_disagreement"] = []
-        for j, rate in enumerate(BUDGETS):
+        for j, rate in enumerate(BUDGETS if "payload" in heads else ()):
             c = classifier >= points["classification"][j]["threshold"]
             p = support & (payload >= points["payload"][j]["threshold"])
             entry["head_disagreement"].append(
@@ -226,7 +244,8 @@ def grouped_report(scores, families, normals):
         family: dict(
             recordings=[k for k in scores if families[k] == family],
             **summarize(
-                np.concatenate([v for k, v in scores.items() if families[k] == family])
+                np.concatenate([v for k, v in scores.items() if families[k] == family]),
+                heads=heads,
             ),
         )
         for family in sorted(set(families.values()))
@@ -243,12 +262,12 @@ def grouped_report(scores, families, normals):
         if "frame_ap" in v["classification"]
     ]
     return dict(
-        aggregate=summarize(np.concatenate(list(scores.values()))),
+        aggregate=summarize(np.concatenate(list(scores.values())), heads=heads),
         by_recording=by_recording,
         by_family=by_family,
         non_dos=dict(
             recordings=non_dos,
-            **summarize(np.concatenate([scores[k] for k in non_dos])),
+            **summarize(np.concatenate([scores[k] for k in non_dos]), heads=heads),
         )
         if non_dos
         else None,
@@ -311,6 +330,10 @@ def repeat_report(suites):
         if report["status"] != "complete" or len(report["arms"]) != 1:
             raise ValueError(f"repeat suite incomplete: {root}")
         run = report["arms"][0]
+        if not run.get("classification_trained", True):
+            raise ValueError(
+                "repeat classifier diagnostics require a trained classifier"
+            )
         config = yaml.safe_load(Path(run["config"]).read_text())
         if config["seed"] != seed or config["config"].get("ckpt_path"):
             raise ValueError("repeat seed/fresh-fit configuration differs")
@@ -340,6 +363,24 @@ def repeat_report(suites):
             metadata = json.loads(index.read_text())
             storage = metadata["storage"]
             binary = index.parent / storage["file"]
+            if metadata["coverage"] != run["coverage"]:
+                raise ValueError("incomplete epoch prediction coverage")
+            if storage.get("retained", True) is False:
+                callbacks = config["config"].get("callbacks", {})
+                retention_enabled = any(
+                    spec
+                    and spec.get("class_path")
+                    == "graphids.callbacks.RetainSelectedEventScores"
+                    for spec in callbacks.values()
+                )
+                if not retention_enabled or str(index) in (
+                    run["best"]["index"],
+                    run["final"]["index"],
+                ):
+                    raise ValueError(
+                        "selected/final predictions missing or retention not configured"
+                    )
+                continue
             if (
                 metadata["coverage"] != run["coverage"]
                 or binary.stat().st_size != math.prod(storage["shape"]) * 8
@@ -349,10 +390,12 @@ def repeat_report(suites):
                 prediction_hashes[str(binary)] = file_hash(binary)
         directory = Path(run["best"]["index"]).parent
         scores = read_predictions(directory, records)
+        heads = score_heads(json.loads((directory / "index.json").read_text()))
         detail = grouped_report(
             scores,
             {k: r["family"] for k, r in validation.items()},
             [k for k, r in validation.items() if r["recording"].verified_normal],
+            heads=heads,
         )
         check_saved_metrics(detail["aggregate"], run["best"]["metrics"])
         for key, item in detail["by_recording"].items():
@@ -460,12 +503,12 @@ def markdown(report):
             s["recording_macro_ap"],
             s["non_dos"]["classification"]["frame_ap"],
             s["family_macro_ap"],
-            s["aggregate"]["payload"]["frame_ap"],
+            s["aggregate"].get("payload", {}).get("frame_ap"),
             run["final_metrics"]["classification_frame_ap"],
         ]
         lines.append(
             f"| {run['seed']} | {run['selected_epoch']} | "
-            + " | ".join(f"{v:.6f}" for v in values)
+            + " | ".join("unavailable" if v is None else f"{v:.6f}" for v in values)
             + " |"
         )
     for grouping in ("by_family", "by_recording"):

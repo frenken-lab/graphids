@@ -1,0 +1,9 @@
+# Independent classifier control: recording/1e-4 selected for the task-sharing screen.
+extends: graph_mamba_events_schedule_recording_lr1e4.yml
+experiment_name: graph_mamba_events_classification_only_seed42
+config:
+  model:
+    classification_weight: 1.0
+    payload_weight: 0.0
+  callbacks:
+    payload_checkpoint: null

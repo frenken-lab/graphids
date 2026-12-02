@@ -1,0 +1,6 @@
+# Final source-screening intervention: reduce only the joint payload loss weight.
+extends: graph_mamba_events_schedule_recording_lr1e4.yml
+experiment_name: graph_mamba_events_payload_weight01_seed42
+config:
+  model:
+    payload_weight: 0.1

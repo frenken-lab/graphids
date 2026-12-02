@@ -36,24 +36,35 @@ def serial_readout(model, h, header, batch, state):
     past = state.nodes if state.nodes is not None else h.new_empty((0, h.shape[-1]))
     bank = torch.cat((past, h))
     keys, values, query = model.key(bank), model.value(bank), model.query(h)
-    # Serial multiply/reduce formula, independently tiled to fit large checks.
-    bytes_per_node = 4 * h.shape[-1] * h.element_size()
-    tile = max(1, (256 * 1024**2) // (len(ids) * bytes_per_node))
-    aggregates = []
-    for lo in range(0, len(h), tile):
-        ix = previous[lo : lo + tile]
-        mask = ix >= 0
-        logits = (query[lo : lo + tile, None] * keys[ix.clamp_min(0)]).sum(
-            -1
-        ) / math.sqrt(h.shape[-1])
-        weights = (
-            logits.masked_fill(~mask, torch.finfo(logits.dtype).min).softmax(-1) * mask
+    if model.hparams.use_graph_context:
+        # Serial multiply/reduce formula, independently tiled to fit large checks.
+        bytes_per_node = 4 * h.shape[-1] * h.element_size()
+        tile = max(1, (256 * 1024**2) // (len(ids) * bytes_per_node))
+        aggregates = []
+        for lo in range(0, len(h), tile):
+            ix = previous[lo : lo + tile]
+            mask = ix >= 0
+            logits = (query[lo : lo + tile, None] * keys[ix.clamp_min(0)]).sum(
+                -1
+            ) / math.sqrt(h.shape[-1])
+            weights = (
+                logits.masked_fill(~mask, torch.finfo(logits.dtype).min).softmax(-1)
+                * mask
+            )
+            aggregates.append((weights[..., None] * values[ix.clamp_min(0)]).sum(1))
+        aggregate = torch.cat(aggregates)
+        z = model.graph_norm(
+            h
+            + torch.sigmoid(model.graph_gate(torch.cat((h, aggregate), -1))) * aggregate
         )
-        aggregates.append((weights[..., None] * values[ix.clamp_min(0)]).sum(1))
-    aggregate = torch.cat(aggregates)
-    z = model.graph_norm(
-        h + torch.sigmoid(model.graph_gate(torch.cat((h, aggregate), -1))) * aggregate
-    )
+    else:
+        z = model.graph_norm(h)
+    if model.hparams.execution_mode == "classifier_only":
+        return (
+            dict(classification_logits=model.classifier(z).squeeze(-1)),
+            ids,
+            bank[final],
+        )
     previous_id = bank[own.clamp_min(0)] * (own >= 0)[:, None]
     preceding = (
         state.previous_bus
@@ -140,7 +151,7 @@ def serial_scan(model, batches, states=None, *, detach=False):
                 [(learn(c), learn(m)) for c, m in caches],
                 ids,
                 learn(nodes),
-                learn(h[0, -1]),
+                learn(h[0, -1]) if model.hparams.execution_mode == "full" else None,
                 batch.vehicle if model.hparams.timing_scope == "vehicle" else "",
             )
         )
@@ -156,6 +167,13 @@ def serial_loss_sums(output, batch, *, positive_weight=1.0):
         reduction="none",
         pos_weight=output["classification_logits"].new_tensor(positive_weight),
     )
+    if "payload_logits" not in output:
+        return (
+            (classification * known).sum(),
+            known.sum(),
+            classification.new_zeros(()),
+            known.new_zeros((), dtype=torch.long),
+        )
     valid = (
         (torch.arange(8, device=batch.ids.device)[None] < batch.lengths[:, None])
         & batch.scored[:, None]

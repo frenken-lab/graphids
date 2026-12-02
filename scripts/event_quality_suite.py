@@ -27,6 +27,7 @@ import yaml
 
 from graphids._fs import file_hash
 from graphids.data.recordings import CANRecordingManifest
+from graphids.evaluation import prediction_storage_bytes
 from graphids.exp.config import ExperimentConfig
 from graphids.exp.slurm import (
     build_experiment_job,
@@ -197,7 +198,7 @@ def prepare(root, preset, *, seed=None, shared_root=None):
     if cfg["config"]["trainer"].get("enable_checkpointing", True) is False:
         raise ValueError("candidate reports require checkpointing")
     population = cohort(cfg)
-    prediction_bytes = population["validation_rows"] * 6 * 8 * epochs
+    prediction_bytes = prediction_storage_bytes(cfg, population["validation_rows"])
     free = shutil.disk_usage(root.parent).free
     if free < prediction_bytes * 1.2 + 2 * 1024**3:
         raise ValueError("insufficient space for complete candidate score artifacts")

@@ -15,7 +15,11 @@ from pathlib import Path
 
 import numpy as np
 
-from graphids.data.context import fit_timing_statistics
+from graphids.data.context import (
+    fit_normal_id_profiles,
+    fit_timing_statistics,
+    id_novelty,
+)
 from graphids.metrics import frame_metrics
 from scripts.event_failure_report import (
     BUDGETS,
@@ -31,6 +35,8 @@ def fit_controls(recordings, *, min_support=32):
     """Freeze vehicle-local ID sets and robust gap tables on trusted training only."""
     if min_support < 1:
         raise ValueError("min_support must be positive")
+    recordings = tuple(recordings)
+    id_profiles = fit_normal_id_profiles(recordings)
     vehicles = {}
     for events in recordings:
         rec = events.recording
@@ -44,7 +50,7 @@ def fit_controls(recordings, *, min_support=32):
         vehicle: dict(
             recordings=[r.recording.key for r in records],
             rows=sum(r.count for r in records),
-            ids=np.unique(np.concatenate([r.arrays["ids"] for r in records])).tolist(),
+            ids=id_profiles[vehicle]["ids"],
             timing_ids=keys.tolist(),
             timing_statistics=statistics.tolist(),
         )
@@ -69,7 +75,9 @@ def control_scores(events, profiles):
         if profile
         else np.zeros(events.count, bool)
     )
-    novelty_support = np.full(events.count, profile is not None, dtype=bool)
+    novelty, novelty_support = id_novelty(
+        events.arrays["ids"], events.recording.vehicle, profiles
+    )
     gap_support = np.zeros(events.count, bool)
     gap = np.zeros(events.count)
     if profile:
@@ -81,7 +89,7 @@ def control_scores(events, profiles):
         gap_support = timing["timing_supported"]
         gap[gap_support] = np.abs(timing["normalized_gap"][gap_support])
     return dict(
-        id_novelty=(~known & novelty_support).astype(float),
+        id_novelty=novelty.astype(float),
         id_novelty_supported=novelty_support,
         gap=gap,
         gap_supported=gap_support,

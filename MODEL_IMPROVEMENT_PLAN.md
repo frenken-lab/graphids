@@ -1,14 +1,238 @@
 # CAN event model: evidence and implementation plan
 
-Updated: 2026-11-05. Research reviewed through October 31.
+Updated: 2026-12-02. Novelty/EMA research and implementation reviewed December 2;
+completed November 23 results reconciled December 1. No new full fits are
+authorized for this phase.
 
-The active candidate is **raw CAN frames plus normalized per-ID timing gap**, with
+The established comparison candidate is **raw CAN frames plus normalized per-ID timing gap**, with
 one stream, ordinary BCE and the joint normal-payload objective. Keep this path
 small. The October 30 comparison is complete; weaker feature branches and their
 generators were retired on October 31. The paired frozen-classifier pilot,
 source-only failure report and causal diagnostic controls below are implemented
 separately; other future improvements remain proposals. A pilot implementation
 is not evidence of a model-quality gain.
+
+## Current decision: reduce active execution to one classifier
+
+Keep raw frames and pooled per-ID timing, Mamba, causal graph attention/gating,
+normalization and BCE. Remove auxiliary payload forecasting from the new active
+execution path, retaining raw payload bytes as classifier inputs. This is a
+component-explanation baseline; joint weight 1 remains a quality reference.
+
+`execution_mode: classifier_only` requires weights 1/0 and omits the payload head,
+byte loss and forecast-only state. Historical full execution remains available,
+including old zero-payload-weight runs. Cross-mode training resume is rejected.
+Preparation never submits fits. The implementation/protocol is described in
+[the event reference](docs/reference/graph-mamba-events.md).
+
+December 2 consolidation separates tiled graph aggregation and historical payload
+forecasting into private helpers, leaving the classifier readout explicit. Unused
+forecast-index transfers and graph-disabled projection-bank packing are omitted;
+public interfaces and parameter initialization are preserved. CPU **17496654**
+passed 172 tests and static/docs checks; A100 **8847057** passed 197 tests plus
+bounded/public checks for core and joint presets. Before/after seeded parity
+passed on reference and official backends, including carried multi-stream states
+and optimizer updates. The five existing frozen suites verified unchanged. See
+the [publication record](docs/empirical-notes/2026-11-23-ctat-publication-controls.md)
+for receipts and numerical limits. These checks add no model-quality evidence.
+
+## Current additions: saved-score novelty study and optional EMA
+
+See the [cited research reference](docs/reference/event-novelty-and-ema.md) for
+mechanisms, defaults, limits and reproduction. EMA is opt-in for classifier-only
+execution and maintains independently scored live/averaged weights with resumable
+shadow state. No EMA detection-quality result is claimed from implementation tests.
+The separate fixed novelty rule uses verified-normal training IDs per vehicle,
+abstains on unprofiled vehicles and is not installed as a classifier fallback.
+
+CPU study **17499088** confirms the existing novelty mechanism against later saved
+seed-42 classifiers: at the 0.01% empirical normal-frame FPR budget, fuzzing
+detections rise **12/172 to 164/172** for historical classifier-only execution and
+**1/172 to 164/172** for the joint reference, with zero additional validation FP.
+This reuses source selection and known-vehicle profiles; independent confirmation
+and operational calibration remain open. The five prepared component studies are
+optional and deferred. Local recurrent memory, focal loss and new normal captures
+remain proposals, not bundled interventions.
+
+Final CPU **17499207** passed 181 tests, static/docs checks, the independent
+saved-score recount and frozen-study verification. A100 **8848247** passed 208
+tests and bounded/public checks for EMA and plain core. Evidence is under
+`/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/event-novelty-ema-20261202T184751Z/`.
+
+## Completed November 23 follow-up
+
+Weight-0.1 fit **8751577**, report **8751578** and comparison **8751606** completed
+successfully. Its selected epoch was 64; aggregate/non-DoS/family AP were
+**0.973980 / 0.728127 / 0.547097**, final AP **0.771106**, last-20 mean **0.862543**.
+It failed all three relative criteria; retain joint weight **1.0**.
+
+Conditional follow-up **8751732** completed and submitted joint weight-1 seeds
+43/44 (**8756811/8756814**) and no-graph seeds 42/43/44
+(**8756818/8756821/8756824**). All fits completed 100 epochs with exit 0, as did
+their gates/reports and final reports **8756816/8756826/8756827**.
+
+| Seed | Graph selected AP | No-graph selected AP | Graph non-DoS AP | No-graph non-DoS AP | Graph family AP | No-graph family AP |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 42 | 0.977915 | 0.977958 | 0.748073 | 0.621667 | 0.562426 | 0.460090 |
+| 43 | 0.978994 | 0.980301 | 0.702885 | 0.697617 | 0.490383 | 0.479757 |
+| 44 | 0.979666 | 0.974075 | 0.716900 | 0.622468 | 0.522079 | 0.451973 |
+
+Each matched pair has identical initial states and complete per-epoch physical
+exposure/update counts: 8,526,701 training frames, 132 updates, 100 epochs.
+Removing graph reduced non-DoS and family AP in every seed, with mean differences
+-0.075369/-0.061023, but improved last-20 mean AP in every seed (mean +0.094535).
+Joint seed-44 final AP was 0.706012 and last-20 mean 0.751849; stable aggregate
+winners do not establish stable training. These are reused-source, descriptive
+three-seed results, not independent-capture confirmation or calibrated rates.
+
+The source evidence is `event-payload-weight01-20261123T171416Z/weight-results.json`
+and `event-publication-controls-20261123T171416Z/component-results.json` under
+`/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/`. Repeat input hashes reproduce.
+The publication record preserves inventory limits and receipts.
+
+## Completed bounded phase; comparisons prepared
+
+The stripped classifier path is validated on CPU and official CUDA. The five
+missing graph-on/off × objective-on/off comparisons are prepared without full
+fit submission: classifier-core graph-on seeds 43/44 and graph-off seeds 42/43/44. Existing
+classifier-only seed 42 is a historical anchor, not a fresh core replication.
+Omitted payload-head initialization changes RNG draws; bounded mathematical parity
+does not assert identical training trajectories. Preserve this implementation
+qualification and require fresh matched runs before claiming controlled training
+causation. Keep 100 epochs, recording order, 1e-4 and earliest aggregate-AP winner
+selection fixed. Report groups, curves, stability, exposure and compute, rather
+than promoting on aggregate AP alone. Mamba and timing necessity are not tested by
+this matrix. These optional comparisons do not block bounded implementation of
+the separately documented novelty study and EMA path; no full fit is submitted.
+
+Implementation receipts: CPU **17445477** passed 169 tests and docs lint/strict
+build; A100 **8834903** passed all 191 tests, bounded source checks and public
+launch. All five missing suites are frozen, with no full fits submitted. See the
+[publication record](docs/empirical-notes/2026-11-23-ctat-publication-controls.md)
+for immutable source, reports, preparation hashes and resource estimates.
+Frozen-history parity **8834930** also passed: identical shared initial tensors,
+reference outputs/gradients exact, official CUDA maximum logit/gradient differences
+8.94e-8/1.19e-7. Allocated parameters fell from 624,513 to 322,945, retaining the
+same 322,945 trained classifier parameters. This is bounded equivalence only.
+
+## Historical independent-task controls: complete
+
+Both independent fits completed all 100 epochs on November 23. Classifier
+**8749095** exited 0 in **1h31m19s**; payload **8749098** exited 0 in
+**1h09m09s**. Completeness reports **8749096/8749099** and final comparison
+**8749114** completed with exit 0. This supersedes the running/pending status
+in the preparation record below. Evidence is
+`event-task-sharing-20261123T145455Z/task-sharing-results.json` under the same
+experiment-runs root. The final comparison took 1m29s on CPU.
+
+| Trained-head measurement at that head's own selected epoch | Joint recording/1e-4 | Independent |
+| --- | ---: | ---: |
+| Classifier-selected epoch, one based | 75 | 74 |
+| Classifier AP | 0.977915 | 0.981063 |
+| Classifier non-DoS AP | 0.748073 | 0.737780 |
+| Classifier family macro AP | 0.562426 | 0.557570 |
+| Classifier recording macro AP | 0.568355 | 0.558587 |
+| Final classifier AP | 0.947504 | 0.980096 |
+| Last-20-epoch classifier mean AP | 0.912145 | 0.970881 |
+| Median adjacent-epoch classifier AP change | 0.007238 | 0.005600 |
+| Payload-selected epoch, one based | 92 | 98 |
+| Payload AP | 0.113552 | 0.017656 |
+| Payload non-DoS AP | 0.178285 | 0.127046 |
+| Payload family macro AP | 0.246556 | 0.097488 |
+| Payload recording macro AP | 0.288024 | 0.080390 |
+
+Classifier-only improves aggregate AP and late stability, but its broad-group
+scores slightly regress. The last-20-epoch classifier ranges are
+0.834646–0.961942 joint and 0.881866–0.980824 independent; earlier large swings
+still occur in the independent curve. Double/RPM AP falls from
+0.122044/0.300590 to 0.114496/0.252650, while triple improves from 0.662453 to
+0.707796. Fuzzing remains weak (0.000837 joint, 0.000887 independent).
+Payload-only regresses in aggregate and macro ranking; its selected AUROC is
+0.226160 versus 0.523960 joint. A lower normal training loss cannot establish
+useful anomaly ranking. No single-task model is promoted as a broad winner.
+
+The report reproduces selected aggregate/recording AP and AUC from exact source-
+aligned predictions, computes family/non-DoS groups from reviewed annotations,
+verifies selected/final checkpoint hashes, and checks initial states plus every
+epoch's complete physical/normal-byte exposure. Classifier-only has 13,200
+updates; payload-only has 4,700, skipping 8,500 inactive windows. Equal normal
+target exposure does not match Adam history or weight-decay updates. Twelve
+unsupported payload positives remain explicit. No thresholds or targets are used
+for this report. Plot job **8750468** exports the full curves as PNG/PDF/CSV.
+
+## Recording 1e-4 recipe and independent-task preparation
+
+The lower-learning-rate scheduling pair completed November 7. Gate **8368161**,
+recording/interleaved fits **8368162/8368163** and report **8368164** all exited 0.
+The report verifies 100 epochs, 13,200 updates and identical initialization in
+both arms. Its root is
+`/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/event-score-retention-20261106T151541Z/full-study/`.
+This supersedes the pending learning status in the November 6 sections below.
+
+| Measurement | Recording 1e-3 | Interleaved 1e-3 | Recording 1e-4 | Interleaved 1e-4 |
+| --- | ---: | ---: | ---: | ---: |
+| Selected epoch, one based | 49 | 37 | 75 | 49 |
+| Selected classifier AP | 0.980453 | 0.975507 | 0.977915 | 0.967355 |
+| Selected non-DoS AP | 0.613016 | 0.739008 | 0.748073 | 0.545061 |
+| Selected family macro AP | 0.511287 | 0.506326 | 0.562426 | 0.483723 |
+| Selected recording macro AP | 0.522919 | 0.525300 | 0.568355 | 0.510245 |
+| Final classifier AP | 0.068690 | 0.276460 | 0.947504 | 0.229860 |
+| Last-20-epoch mean classifier AP | 0.600568 | 0.345612 | 0.912145 | 0.522169 |
+| Payload AP at classifier winner | 0.694936 | 0.838438 | 0.023836 | 0.053560 |
+| Highest payload AP over all epochs | 0.854781 | 0.838438 | 0.113552 | 0.079152 |
+
+Recording/1e-4 has the strongest late classifier stability and selected
+non-DoS/family AP in this screen. Its last-20-epoch classifier range is
+0.834646–0.961942 and median adjacent-epoch AP change is 0.007238, versus
+0.046293 for interleaved/1e-4. Lower-rate recording still has weak double/RPM/
+fuzzing family AP (0.122044/0.300590/0.000837), and its payload AP regresses.
+No joint detector is promoted. All four arms share initial tensor/buffer hash
+`8ba6b1a78b8ee5f2042fc8823f65a32956e8bb9681098b07e00f0c71af99402b`.
+Schedules, exposure and per-chunk denominators match across learning rates;
+the lower-rate source additionally contains the validated objective controls
+and prediction-retention implementation. Cross-rate comparison is not a
+same-source bitwise trajectory experiment. Current runtime matches the frozen
+lower-rate control, which is the reference for the next objective intervention.
+
+Use recording/1e-4, seed 42 and 100 epochs for the independent classifier and
+normal-payload controls. Keep architecture, initialization, chronology, loss
+denominators, full cohort and trained-head checkpoint selection fixed. Classifier
+updates remain 132 per epoch; payload-only has 47 eligible updates and skips
+85 inactive windows. Equal epochs do not imply equal optimizer budgets. Retain
+actual updates and compute alongside normal-target exposure. Payload selection
+still uses source attack labels. Disabled-head scores are untrained.
+
+Preparation **Cardinal 17097447** audits the completed evidence and freezes the
+standalone controls under
+`/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/event-task-sharing-20261123T145455Z/`.
+Its `learning-rate-review.json` retains exact values and source-report hashes;
+`protocol.json` retains the comparison rule and config/cohort checks. Each arm
+uses its own existing CUDA gate → fit → completeness-report workflow. Inspect
+existing receipts before any retry. Partial encoder sharing, weighting changes,
+state refresh and fusion remain conditional follow-ups. Independent captures,
+calibration and matched seed confirmation remain open.
+
+Preparation completed with exit 0 in 19 seconds. Cardinal baseline analysis
+**17097547** completed with exit 0 in 36 seconds: all selected source prediction
+rows align and both joint heads reproduce exactly. The joint payload comparator
+uses its own epoch **92**, not the classifier-selected epoch 75; its non-DoS AP
+is **0.178285** and payload family macro AP is **0.246556**. Supported-frame AP
+excludes unsupported frames; the report retains unsupported positive counts.
+
+Both standalone suites are submitted. Classifier gate/fit/report are Ascend
+**8749094/8749095/8749096**; payload gate/fit/report are
+**8749097/8749098/8749099**. Each fit requires its own gate. CPU comparison
+**8749114** depends on both completeness reports and writes
+`task-sharing-results.json`, with each trained head compared against its own
+joint-head winner, source-row/metric reproduction, family/non-DoS AP, initial
+state and checkpoint hashes, actual target exposure and optimizer updates.
+One-off analysis scripts and their hashes are retained outside Git in the
+study root; frozen runtime/configs/manifests use the existing suite workflow.
+`submission.json` retains all receipts. Both CUDA gates subsequently completed
+with exit 0 in 3m02s each, passing **176 tests**, bounded output/cache/gradient
+checks and public-launch smoke fits. Both full fits are running; their reports
+and comparison remain dependent. No independent-model quality result is claimed
+before those reports complete.
 
 ## 1. Current implementation and operating constraints
 
@@ -876,6 +1100,88 @@ not a demonstrated winner or a higher-capacity model. Start with the job IDs,
 result files and comparison checklist in [NEXT_STEPS.md](NEXT_STEPS.md), without
 submitting another copy of the experiment.
 
+#### November 6 completed scheduling results and training controls
+
+The direct scheduling study is complete. Gate **8348441**, recording fit
+**8348442**, interleaved fit **8348443** and comparison **8348444** all exited
+successfully. Both fits completed 100 epochs and 13,200 updates. This supersedes
+the pending status and next-session instruction above.
+
+Recording/interleaved selected classifier AP is **0.980453/0.975507**; non-DoS AP
+is **0.613016/0.739008** and family macro AP **0.511287/0.506326**. Interleaving
+improves gear/standstill but regresses double/RPM. Final classifier AP falls to
+**0.068690/0.276460**. The highest payload AP over all epochs is actually higher
+in recording (**0.854781**, epoch 24) than interleaving (**0.838438**, epoch 37).
+Sampled joint-window conflict rates remain about 47.4%; clipping occurs on
+38.568% versus 83.992% of updates. Neither schedule is promoted.
+
+The [dated findings and implementation sequence](docs/empirical-notes/2026-11-06-training-stability-and-task-sharing.md)
+records complete metrics, state-staleness hypotheses, detector complementarity,
+research and experimental decision criteria. The first implementation provides:
+
+- Matched constant-1e-4 scheduling presets, preserving the existing architecture,
+  exposure, chunk weights, callbacks and 100-epoch budget.
+- Independent objective controls through `classification_weight` (default 1)
+  and the existing `payload_weight`. Disabled private branches receive no
+  backward/AdamW updates. Windows without active targets preserve coverage but
+  skip momentum/weight decay and log `optimizer_update: false`.
+- Classifier-only and payload-only presets with the correct checkpoint monitor;
+  suite reports select and rank by the trained head and label disabled heads.
+  Historical model configs default classification weight to 1 on restore.
+- Scheduling reports with clipping summaries, best payload AP/epoch and median
+  adjacent-epoch classifier-AP change.
+
+Next compare both schedules at 1e-4, then independent objectives using the screened
+recipe. Partial encoder separation, causal state refresh, GradNorm/PCGrad,
+fusion/calibration and family-sensitive checkpoint selection remain subsequent
+interventions. At the capacity check, the shared filesystem had **114 GiB** free;
+preparing the full pair requires about **139 GiB** including the storage guard.
+No existing evidence is deleted to make room.
+
+Validation is complete: Cardinal **16228514** exited 0 in 1m30s with **154 CPU
+tests**, documentation lint and strict documentation build passing. Ascend
+**8367756** passed **171 tests**, including official-CUDA independent-objective
+resume/empty-window checks, then bounded output/cache/gradient equivalence and
+public-launch smoke fits for all four presets. Ruff and changed-file formatting
+pass. Evidence, frozen source, all four benchmark/smoke receipts and
+`implementation.json` are under
+`/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/event-training-controls-20261106T150343Z/`.
+The CUDA gate says `passed`; no new full learning fits were submitted because
+the existing storage guard cannot be met at the checked capacity.
+
+#### November 6 prediction storage efficiency
+
+The new lower-learning-rate presets enable `RetainSelectedEventScores`: retain
+all epoch metric/coverage/provenance indices and exact prediction files for the
+classifier winner, payload winner and latest epoch. Earliest ties match the
+checkpoint callbacks. Inactive heads do not retain an extra winner. Original
+presets and historical evidence are unchanged.
+
+The preparation guards now use the enabled retention policy. The full pair needs
+at most four raw epoch files per arm during evaluation, rather than 100 retained
+epochs: **4.56 GiB peak raw predictions**, **7.48 GiB with headroom/allowance**,
+and at most 3.42 GiB after cleanup. This supersedes the 139 GiB requirement above
+for the new presets. It is a disk optimization; GPU memory and score precision
+are unchanged. Epoch summaries still contain the full learning curves, while
+arbitrary retrospective frame analyses of retired epochs require all-history
+retention. The repeat report accepts explicit retirement only in configured runs
+and continues to require selected/final predictions.
+
+Retention validation passed: Cardinal **16228630** ran **158 CPU tests**; Ascend
+gate **8368009** ran **176 tests** and both public/bounded checks. Five-epoch
+synthetic fits **8368010/8368011** and final comparison **8368012** completed with
+exit code zero, identical initial states and exactly reproduced selected metrics.
+Each arm keeps five epoch summaries but only two complete score binaries. Strict
+documentation build, documentation lint and Ruff pass.
+
+Evidence and receipts:
+`/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/event-score-retention-20261106T151541Z/`.
+Its `full-study/` contains the newly frozen 100-epoch seed-42 lower-learning-rate
+pair, prepared by Cardinal **16228635**. Ascend gate **8368161**, recording fit
+**8368162**, interleaved fit **8368163** and comparison **8368164** are submitted.
+Fits depend on successful completion of their shared gate. The storage blocker
+is resolved for these presets; new learning results remain pending.
+
 ### P1. Establish how much timing and payload scores explain without new architecture
 
 - [x] Fit a lightweight same-ID-gap detector on verified-normal training data,
@@ -1102,7 +1408,7 @@ credits an entire attack interval after one detected frame.
 Before another full fit:
 
 - [x] Complete cleanup CUDA verification, including historical checkpoint parity.
-- [ ] Complete the saved-winner diagnostic report.
+- [x] Complete the saved-winner diagnostic report (November 3 source audit).
 - [ ] Freeze selection/calibration/confirmation grouping and the metric rule.
 - [ ] Reuse the verified winner as the reference; confirm seeds before promoting
   a new mechanism. Keep each mechanism a separate, reviewable experiment.
@@ -1115,10 +1421,13 @@ weak-group recall at a frozen operating point, aggregate metrics and runtime.
 Only claim improved recall at a common false-alert budget after calibration and
 independent assessment exist. Do not invent a universal improvement percentage.
 
-The next order is: **complete known-ID payload/timing controls and saved-score
-diagnosis; establish independent confirmation grouping and repeat the retained
-candidate; then select one neural intervention if the evidence warrants it.**
-The completed frozen-head balance pilot has not earned an end-to-end weighted
+The classifier core and optional EMA implementation are validated. Saved-score
+novelty evaluation is complete; independent confirmation remains open. Saved
+component evidence is reconciled and the five optional comparisons remain frozen
+without full training submission. The December 2 readout refactor is also
+verified. The completed weight screen retained weight 1; the graph-context
+comparison is complete under that joint objective. See the current decision at
+the top of this document. The completed frozen-head balance pilot has not earned an end-to-end weighted
 fit. Calibration design and normal-data collection can proceed alongside
 diagnosis. Keep larger models,
 more epochs, bidirectional windows, synthetic attacks, target adaptation and

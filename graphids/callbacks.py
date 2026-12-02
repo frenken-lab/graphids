@@ -107,7 +107,7 @@ class ObjectiveGradientLogger(pl.Callback):
         self._measure = (
             batch_idx % self.every_n_steps == 0
             or batch_idx + 1 == trainer.num_training_batches
-        )
+        ) and pl_module.hparams.execution_mode == "full"
         self._classification = self._payload = None
 
     def _gradient(self, loss):
@@ -130,14 +130,13 @@ class ObjectiveGradientLogger(pl.Callback):
             self._payload = p if self._payload is None else self._payload + p
 
     def finish(self, model, window, batch_idx, classification_loss, payload_loss):
-        norm = torch.linalg.vector_norm(
-            torch.stack(
-                [
-                    p.grad.detach().norm()
-                    for p in model.parameters()
-                    if p.grad is not None
-                ]
-            )
+        norms = [
+            p.grad.detach().norm() for p in model.parameters() if p.grad is not None
+        ]
+        norm = (
+            torch.linalg.vector_norm(torch.stack(norms))
+            if norms
+            else classification_loss.new_zeros(())
         )
         tensors = [classification_loss, payload_loss, norm]
         if self._measure:
@@ -145,11 +144,17 @@ class ObjectiveGradientLogger(pl.Callback):
             tensors += [c.norm(), p.norm(), torch.dot(c, p)]
         values = torch.stack([v.double() for v in tensors]).cpu().tolist()
         cl, pl, total = values[:3]
+        update = (
+            model.hparams.classification_weight > 0
+            and window.classification_targets > 0
+        ) or (model.hparams.payload_weight > 0 and window.payload_targets > 0)
         row = dict(
             epoch=model.current_epoch + 1,
-            optimizer_step=model.global_step + 1,
+            optimizer_step=model.global_step + int(update),
+            optimizer_update=update,
             window=batch_idx + 1,
             classification_loss=cl,
+            classification_weight=model.hparams.classification_weight,
             payload_loss=pl,
             payload_weight=model.hparams.payload_weight,
             classification_targets=window.classification_targets,
@@ -169,6 +174,10 @@ class ObjectiveGradientLogger(pl.Callback):
             clipping_scale=min(1.0, 1.0 / (total + 1e-6)),
             task_gradients_measured=self._measure,
         )
+        if model.hparams.execution_mode == "classifier_only":
+            # Keep physical exposure/update/clipping receipts without task-conflict work.
+            for key in ("payload_loss", "payload_weight"):
+                row.pop(key)
         if self._measure:
             cn, pn, dot = values[3:]
             row.update(
@@ -194,6 +203,28 @@ class ObjectiveGradientLogger(pl.Callback):
 
     def on_exception(self, trainer, pl_module, exception):
         self._close(pl_module)
+
+
+class RetainSelectedEventScores(pl.Callback):
+    """Keep exact classifier/payload winners and latest, plus every epoch index."""
+
+    def on_validation_end(self, trainer, pl_module):
+        if trainer.sanity_checking or not trainer.is_global_zero:
+            return
+        from graphids.evaluation import retain_selected_event_scores
+
+        heads = [
+            name
+            for name in ("classification", "payload")
+            if getattr(pl_module.hparams, f"{name}_weight") > 0
+        ]
+        retain_selected_event_scores(
+            Path(trainer.default_root_dir) / "artifacts", heads=heads
+        )
+        if pl_module.hparams.get("ema_decay") is not None:
+            retain_selected_event_scores(
+                Path(trainer.default_root_dir) / "artifacts" / "ema", heads=heads
+            )
 
 
 class MLflowSystemMetricsCallback(pl.Callback):

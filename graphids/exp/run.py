@@ -125,6 +125,7 @@ def trainer_components(cfg: RunPayload) -> dict[str, Any]:
     kwargs["callbacks"] = [
         build_component(spec)
         for spec in (specs.values() if isinstance(specs, Mapping) else specs)
+        if spec is not None
     ]
     return kwargs
 
