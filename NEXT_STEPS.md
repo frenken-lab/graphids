@@ -1,6 +1,6 @@
 # Current work: independent detector research
 
-Updated: 2026-12-06. The independent detector research pipeline is implemented.
+Updated: 2026-12-07. The independent detector research pipeline is implemented.
 The classifier core remains the implementation baseline. **Do not submit new full fits.**
 
 ## Next deliverables
@@ -21,21 +21,32 @@ The classifier core remains the implementation baseline. **Do not submit new ful
    retains its distinct conservative zero-allocation semantics. The new bundle
    is available for review; freeze its identity and assessment protocol only
    after choosing acceptance constraints and approving independent acquisitions.
-3. Review the completed [adjacent-byte context experiment](docs/empirical-notes/2026-12-06-payload-context.md).
-   Neither it nor its temporal-byte control adds any alert at the fixed global
-   zero-standalone-normal-FP threshold. Both preserve all 44,332 additive-detector
-   alerts. A single-byte verified-normal `0x1A3` frame sets the threshold at
-   22.4599; the largest remaining-miss context score is 16.9575. Keep this negative
-   finding and the normal frame's label. Before another source run, specify one
-   normal-only score-calibration hypothesis across IDs/payload lengths, including
-   minimum exposure and total normal-FP accounting. Do not tune cutoffs from the
-   observed misses or add another model without addressing the global normal tail.
-   RPM remains 213/374, Silverado force-neutral 13/56, triple 781/941 and double
-   354/356 under the additive detector. The earlier conservative parallel candidate
-   has 181, 11, 805 and 354 respectively, with fewer all-negative FP (7,045).
-4. Continue acquisition/provenance review, then freeze the candidate and
-   assessment protocol before independent confirmation. A new neural fit cannot
-   resolve the missing independent population. No new full fit is authorized.
+3. Preserve the completed [normal-only payload calibration experiment](docs/empirical-notes/2026-12-07-payload-calibration.md)
+   and the [earlier raw-score negative finding](docs/empirical-notes/2026-12-06-payload-context.md).
+   One predeclared per-vehicle/ID/length mean/SD transform, with 1,024 training
+   frames, 128 normal-calibration frames and a 0.25-nat scale floor, adds zero TP
+   and zero FP in both temporal and adjacent-byte arms. All 44,332 additive
+   alerts and every family/recording count remain identical. Combined normal FP
+   remains 303 under one total allowance of 324; added branches each spend zero.
+   The same verified-normal `0x1A3` frame sets the normalized threshold at
+   89.8394, above the maximum remaining-miss context score of 42.7182. Its group
+   meets both exposure requirements. Preserve its normal label and keep the
+   schema-3 detector unchanged; nothing was exported or promoted.
+   Before further source work, specify normal-tail/shift handling and one total
+   normal-FP accounting rule; do not tune scales/cutoffs from these misses or
+   add another model to bypass this negative result. RPM remains 213/374,
+   Silverado force-neutral 13/56, triple 781/941 and double 354/356.
+4. Prioritize acquisition/provenance review: zero independent evaluation
+   recordings are approved. The December 7 read-only follow-up found all 99
+   historical CTAT evaluation artifact roots inaccessible at their recorded
+   locations and no file-level input parameters. Recover those manifests or
+   equivalent cache/acquisition evidence; absence does not clear prior use.
+   Trace the 16 upstream normal leads and proposed injection captures to original
+   acquisition/session and replay bases, keeping fitting, calibration and
+   evaluation groups separate. This remains the publication blocker. Set
+   explicit all-negative FP and family/recording/DoS retention requirements
+   before freezing a candidate and independent assessment protocol. No new full
+   neural fit or automatic promotion is authorized.
 
 The [earlier retention audit](docs/empirical-notes/2026-12-05-detector-retention.md)
 found no family-retaining alternative among its 36 source candidates. The new
@@ -51,8 +62,9 @@ attack frames. This retrospective proximity is diagnostic, not an incident label
 or model input. The follow-up support audit found 713 physical normal-training
 pairs for `0x140`, but only 24 retained by the historical global stride. A bounded
 per-ID extension adds 19 sampling-limited IDs while preserving existing statistics.
-Separate gap thresholds retain the conservative rule's detections. The full CPU
-suite passes (241 tests), with a separate prior passing CUDA additive assessment fixture.
+Separate gap thresholds retain the conservative rule's detections. The isolated
+December 7 CPU suite passes 226 tests (45 GPU/Slurm cases deselected), with a
+separate prior passing CUDA additive assessment fixture.
 The additive source replay and candidate export verify all 12,758,965
 statistical rows and original alerts, reusing historical classifier evidence.
 Classifier verification remains bounded to the documented prefixes. The original

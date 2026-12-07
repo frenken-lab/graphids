@@ -1,0 +1,113 @@
+{
+  "baseline_commit": "9d7de66",
+  "predeclared_code_commit": "284d8c9",
+  "branch": "experiment/payload-calibration-20261207",
+  "report": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/payload-calibration-20261207T162010Z/source-report/report.json",
+    "sha256": "61a0ce6ab35ed9108685de0e2b64b186745993666c878c0e20a6024a0fda9418"
+  },
+  "protocol": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/payload-calibration-20261207T162010Z/source-report/protocol.json",
+    "sha256": "28f6102518f901de02de4d40ab65e4d1ed3dd5aa32a814d767be8370ae465ed6"
+  },
+  "normalization": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/payload-calibration-20261207T162010Z/source-report/normalization.json",
+    "sha256": "2004f5220e6e8d45028db0f750b827f690fee5778a427f8808accec21d87c4d4"
+  },
+  "verification": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/payload-calibration-20261207T162010Z/verification.json",
+    "sha256": "90daffa02f991846ef42057fe4de116c381b919d2fa779f0c1284a2375c92954"
+  },
+  "source_identities": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/payload-calibration-20261207T162010Z/source-report/source-sha256.json",
+    "sha256": "03f12f95d0bdb000eec9088904d331a8bf9849bae3c0668452badd70b02c8bc6"
+  },
+  "output_artifacts": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/payload-calibration-20261207T162010Z/source-report/artifact-sha256.json",
+    "sha256": "5148640791484d014e19ef80345ae9df359c2170da971659e0bcba191fef510d"
+  },
+  "history_followup": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/payload-calibration-20261207T162010Z/history-locations.json",
+    "sha256": "f351718a7638d836d1210570cae355c3638e8694e2b27bd898dc10f7b8373815"
+  },
+  "acquisition_input_snapshots": {
+    "historical-inspection-summary.json": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/payload-calibration-20261207T162010Z/acquisition-inputs/historical-inspection-summary.json",
+      "sha256": "f9b9ffec9932f6c94b4613c63684ff91384afb06e34a8d827d11079521ffdf2f"
+    },
+    "review.json": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/payload-calibration-20261207T162010Z/acquisition-inputs/review.json",
+      "sha256": "5993e54a71dd834f1c517495654b6ac4a9e3dad04de0320409b5d2d80e93bf6e"
+    },
+    "remote-identities.json": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/payload-calibration-20261207T162010Z/acquisition-inputs/remote-identities.json",
+      "sha256": "f7f873f068eb44ca3dab2ae56419aed5b5b661d157b2357222b4ee02ed68d026"
+    }
+  },
+  "reproduction_files": {
+    "tests.sh": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/payload-calibration-20261207T162010Z/tests.sh",
+      "sha256": "b96d93ea539b3251f00d88873d8950e3c740c6fd541cd1d1d5101c562c38ac83"
+    },
+    "source.sh": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/payload-calibration-20261207T162010Z/source.sh",
+      "sha256": "36a4ff5e092827ee49128b817a68e9268f363a5578761619fe220d8ccdb4c7a9"
+    },
+    "history.sh": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/payload-calibration-20261207T162010Z/history.sh",
+      "sha256": "accaacd608829507c925f8231c37a0267234539aa5175def1422aecaeab5b056"
+    },
+    "history-locations.py": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/payload-calibration-20261207T162010Z/history-locations.py",
+      "sha256": "c57657c31b7955223550ede3133507ebc951dfd172f8bcf1dc1df7dad21e69d3"
+    },
+    "verify.sh": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/payload-calibration-20261207T162010Z/verify.sh",
+      "sha256": "e43115ce24beef769ea00d39fad2d52597fca3490a418640203c530d2e0e6ef8"
+    },
+    "verify.py": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/payload-calibration-20261207T162010Z/verify.py",
+      "sha256": "2dd76b40b4755568c4d76b95371f162949757656a61777b1a762f6dc0bab1561"
+    },
+    "original-worktree-before.json": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/payload-calibration-20261207T162010Z/original-worktree-before.json",
+      "sha256": "caa8bf778c97e3597d541687fa7d605dce157f0d3f72b84d5f925735b88310fa"
+    }
+  },
+  "cpu_job": "58231667",
+  "source_job": "58231668",
+  "history_job": "58231674",
+  "initial_verify_job": "58231691",
+  "final_verify_job": "58231712",
+  "cpu_tests_passed": 226,
+  "cpu_tests_deselected": 45,
+  "source_frames": 12758965,
+  "added_tp": 0,
+  "added_all_negative_fp": 0,
+  "added_normal_fp": 0,
+  "non_dos_tp": 4234,
+  "non_dos_positives": 4606,
+  "all_negative_fp": 8231,
+  "all_negative_frames": 12722481,
+  "normal_fp": 303,
+  "normal_frames": 3248139,
+  "total_normal_fp_allowance": 324,
+  "dos_tp": 31867,
+  "dos_positives": 31878,
+  "base_alerts_retained": 44332,
+  "normalized_threshold": 89.83941800529678,
+  "maximum_remaining_miss_context_score": 42.718167276445676,
+  "all_family_and_recording_counts_unchanged": true,
+  "artifacts_verified": 130,
+  "implementation_files_verified": 148,
+  "original_worktree_files_unchanged": 319,
+  "publication_and_provenance_artifacts_unchanged": 19,
+  "historical_evaluation_runs_reviewed": 99,
+  "accessible_recorded_artifact_roots": 0,
+  "independent_evaluation_recordings_approved": 0,
+  "independent_evaluation": false,
+  "new_neural_fit": false,
+  "system_exported": false,
+  "policy_promoted": false,
+  "acceptance_constraints_adopted": false
+}

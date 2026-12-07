@@ -380,6 +380,50 @@ attribution, provenance and hashes. No neural inference, system export, target
 access, acceptance-limit adoption or promotion occurs. This source diagnostic
 does not change the schema-3 assessment contract or establish independent gain.
 
+## Fixed normal-only payload-score calibration
+
+The [December 7 experiment](../empirical-notes/2026-12-07-payload-calibration.md)
+addresses the global raw-score normal tail before adding another payload model.
+Run its single declared source comparison inside a CPU Slurm allocation:
+
+```bash
+python -m scripts.event_detection_calibration \
+  --context-report /path/to/payload-context/report.json \
+  --context-report-sha256 EXPECTED_CONTEXT_REPORT_SHA256 \
+  --output /new/path/payload-calibration
+```
+
+The input is the complete, hash-bound context comparison and its uncalibrated
+schema-3 source candidate. Both frozen byte models, classifier scores, additive
+policy and recording identities remain fixed. The command records the hypothesis
+and constants before source-cache access. Only verified-normal `train_query`
+scores fit the mean and population standard deviation for each
+`(vehicle, CAN ID, physical payload length)` group and byte arm. These are
+resubstitution scores under the existing frozen normal-byte models. The fixed
+transform is `(NLL - mean) / max(sd, 0.25)`; NLL and the scale floor use nats per
+byte, and the normalized score is dimensionless.
+
+A group needs at least 1,024 supported normal-training frames and 128 supported
+verified-normal validation frames. Missing or insufficient groups abstain,
+without pooling across IDs, lengths or vehicles. Calibration exposure qualifies
+support but never changes location or scale. Payload provenance and current-byte
+support remain required. Scoring does not use labels or update fitted tables;
+the existing byte scorer resets history at recording boundaries.
+
+Each normalized arm gets one global threshold strictly above its maximum
+supported verified-normal validation score. Each standalone branch must produce
+zero normal alerts, including on frames already flagged by the base. The base's
+normal allowance applies once to the complete normal-frame population, including
+unsupported frames. Composed normal decisions must exactly match the base and
+retain all original alerts. Attack-capture negatives enter all-negative FP
+reporting, never normal calibration exposure.
+
+The bounded comparison reproduces both archived raw arms and reports their two
+normalized versions with training statistics, support, thresholds, normal maxima,
+added detections and family/recording retention. It performs no threshold grid,
+neural fit/inference, target scoring, system export or promotion. This source
+experiment does not change the approved-assessment calibration contract below.
+
 ## Approved assessment roster
 
 Copy `configs/recording_reviews/detector_assessment_v1.json` to a new reviewed
