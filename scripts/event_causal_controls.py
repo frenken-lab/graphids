@@ -15,87 +15,15 @@ from pathlib import Path
 
 import numpy as np
 
-from graphids.data.context import (
-    fit_normal_id_profiles,
-    fit_timing_statistics,
-    id_novelty,
-)
+from graphids.detection_profiles import control_scores, fit_controls
 from graphids.metrics import frame_metrics
 from scripts.event_failure_report import (
     BUDGETS,
     budget_point,
     decisions,
     read_scores,
-    timing_features,
 )
 from scripts.event_report import load_pilot, write_report
-
-
-def fit_controls(recordings, *, min_support=32):
-    """Freeze vehicle-local ID sets and robust gap tables on trusted training only."""
-    if min_support < 1:
-        raise ValueError("min_support must be positive")
-    recordings = tuple(recordings)
-    id_profiles = fit_normal_id_profiles(recordings)
-    vehicles = {}
-    for events in recordings:
-        rec = events.recording
-        if rec.role == "train_query" and rec.verified_normal:
-            if not np.all(events.arrays["labels"] == 0):
-                raise ValueError("verified-normal training contains nonnormal labels")
-            vehicles.setdefault(rec.vehicle, []).append(events)
-    if not vehicles:
-        raise ValueError("verified-normal training required")
-    return {
-        vehicle: dict(
-            recordings=[r.recording.key for r in records],
-            rows=sum(r.count for r in records),
-            ids=id_profiles[vehicle]["ids"],
-            timing_ids=keys.tolist(),
-            timing_statistics=statistics.tolist(),
-        )
-        for vehicle, records in vehicles.items()
-        for keys, statistics in [
-            fit_timing_statistics(records, min_support=min_support)
-        ]
-    }
-
-
-def control_scores(events, profiles):
-    """Read preceding same-ID times; never update normal profiles from query rows.
-
-    Unprofiled vehicles abstain. Gap control also abstains on first occurrences
-    and IDs with fewer than min_support sampled training pairs. No pooled-ID
-    fallback is used. Unsupported scores are zero and cannot raise an alarm.
-    """
-    profile = profiles.get(events.recording.vehicle)
-    first = events.previous_rows < 0
-    known = (
-        np.isin(events.arrays["ids"], profile["ids"])
-        if profile
-        else np.zeros(events.count, bool)
-    )
-    novelty, novelty_support = id_novelty(
-        events.arrays["ids"], events.recording.vehicle, profiles
-    )
-    gap_support = np.zeros(events.count, bool)
-    gap = np.zeros(events.count)
-    if profile:
-        timing = timing_features(
-            events,
-            np.asarray(profile["timing_ids"], dtype=np.int64),
-            np.asarray(profile["timing_statistics"]),
-        )
-        gap_support = timing["timing_supported"]
-        gap[gap_support] = np.abs(timing["normalized_gap"][gap_support])
-    return dict(
-        id_novelty=novelty.astype(float),
-        id_novelty_supported=novelty_support,
-        gap=gap,
-        gap_supported=gap_support,
-        known_id=known,
-        first_seen=first,
-    )
 
 
 def summarize(values, supports, labels, points):

@@ -18,6 +18,7 @@ from pathlib import Path
 
 import numpy as np
 
+from graphids.detection_profiles import byte_keys, timing_features
 from graphids.evaluation import iter_score_chunks
 from graphids.metrics import frame_metrics
 from scripts.event_report import load_pilot, write_report
@@ -84,23 +85,6 @@ def decisions(scores, supported, labels, point):
         recall=tp / positive.sum() if positive.any() else None,
         fpr=fp / negative.sum() if negative.any() else None,
     )
-
-
-def byte_keys(events, lo, hi, *, transition=False):
-    arrays = events.arrays
-    ids, payload = arrays["ids"][lo:hi], arrays["payload"][lo:hi]
-    positions = np.arange(8)[None]
-    valid = positions < arrays["lengths"][lo:hi, None]
-    valid &= events.recording.payload_length_verified
-    keys = (ids[:, None] * 8 + positions) * 256 + payload
-    if transition:
-        previous = events.previous_rows[lo:hi]
-        prior = previous.clip(0)
-        valid &= (previous >= 0)[:, None] & (positions < arrays["lengths"][prior, None])
-        keys = (
-            (ids[:, None] * 8 + positions) * 256 + arrays["payload"][prior]
-        ) * 256 + payload
-    return keys, valid
 
 
 def fit_profiles(recordings):
@@ -174,33 +158,6 @@ def payload_features(events, profile):
         for name, value in values.items():
             result[name][lo:hi] = value
     return result
-
-
-def timing_features(events, ids, statistics):
-    previous = events.previous_rows
-    seen = previous >= 0
-    gaps = np.where(
-        seen, events.arrays["times"] - events.arrays["times"][previous.clip(0)], 0
-    )
-    position = np.searchsorted(ids, events.arrays["ids"]).clip(0, max(0, len(ids) - 1))
-    supported = (
-        seen & (ids[position] == events.arrays["ids"])
-        if len(ids)
-        else np.zeros_like(seen)
-    )
-    index = np.where(supported, position + 2, 1)
-    scale, center, spread, clip = statistics[index].T
-    normalized = np.where(
-        seen, (np.log1p(np.minimum(gaps, clip) / scale) - center) / spread, 0
-    )
-    return dict(
-        first_seen=~seen,
-        timing_supported=supported,
-        timing_fallback=seen & ~supported,
-        timing_clipped=seen & (gaps > clip),
-        gap_seconds=gaps,
-        normalized_gap=normalized,
-    )
 
 
 def read_scores(directory, events, keep):

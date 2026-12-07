@@ -1,0 +1,27 @@
+{
+  "initial_refinement": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/detector-refinement-20261205T202809Z/source-refinement/report.json",
+    "sha256": "375a4626702fe97bb97a947c313ed5181549debd01a06a96ef63062629051524"
+  },
+  "parallel_followup": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/detector-refinement-20261205T202809Z/source-parallel-followup/report.json",
+    "sha256": "7015fa28a3ee7528822e03a939032ddda47a563aa081929f3cbe1a5600cc7a42"
+  },
+  "source_report": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/detector-system-implementation-20261205T173904Z/source-report-final/report.json",
+    "sha256": "55c5136a440941704a6ee9fd1d6b431027983ea905a611d5a6c409b3d802d4e6"
+  },
+  "system": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/detector-system-implementation-20261205T173904Z/source-report-final/system.json",
+    "sha256": "62a9edf6e147163492d30782ce4aa76d66226b51964aa6370f7a9ce7b4ebf849"
+  },
+  "audit_job": "17610625",
+  "initial_test_job": "17610957",
+  "initial_refinement_job": "17610958",
+  "final_test_job": "17611029",
+  "parallel_followup_job": "17611030",
+  "cpu_tests_passed": 213,
+  "independent_evaluation": false,
+  "policy_promoted": false,
+  "full_neural_fit_submitted": false
+}

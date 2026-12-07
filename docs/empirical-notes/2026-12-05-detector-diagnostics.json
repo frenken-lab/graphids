@@ -1,0 +1,24 @@
+{
+  "diagnostic_report": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/detector-diagnostics-20261205T190221Z/diagnostics/report.json",
+    "sha256": "549a958c43268ac2d6bae7804ad9e2127958e5309c4cdb2b8c0b03299e4f8fd9"
+  },
+  "figure": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/detector-diagnostics-20261205T190221Z/diagnostics/frontier.svg",
+    "sha256": "59c91b92b98ec7d01cf4f617743e7b5a4e48b0701d5f81665a5cf71a4a81d283"
+  },
+  "source_report": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/detector-system-implementation-20261205T173904Z/source-report-final/report.json",
+    "sha256": "55c5136a440941704a6ee9fd1d6b431027983ea905a611d5a6c409b3d802d4e6"
+  },
+  "system": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/detector-system-implementation-20261205T173904Z/source-report-final/system.json",
+    "sha256": "62a9edf6e147163492d30782ce4aa76d66226b51964aa6370f7a9ce7b4ebf849"
+  },
+  "test_job": "17608799",
+  "diagnostic_job": "17608800",
+  "cpu_tests_passed": 209,
+  "independent_evaluation": false,
+  "policy_promoted": false,
+  "full_fit_submitted": false
+}

@@ -1,4 +1,65 @@
-# Current work: classifier core, ID novelty and EMA
+# Current work: independent detector research
+
+Updated: 2026-12-06. The independent detector research pipeline is implemented.
+The classifier core remains the implementation baseline. **Do not submit new full fits.**
+
+## Next deliverables
+
+1. Review the completed [original-selection + missing-ID experiment](docs/empirical-notes/2026-12-06-additive-timing.md).
+   It retains all 44,151 original alerts and adds 177 non-DoS TP for four FP:
+   4,234/4,606 non-DoS TP, 8,231 all-negative FP, 303 normal FP and 31,867 DoS TP.
+   Every family's original TP count is preserved. Set an explicit all-negative
+   FP cap, its reference baseline and family/recording/DoS retention requirements
+   before selecting another operating point. A strict zero-FP-increase rule
+   relative to the original selection excludes this composition.
+2. Review the completed [schema-3 additive research bundle](docs/empirical-notes/2026-12-06-additive-bundle.md).
+   Export reproduces all 12,758,965 source statistical rows, retains original
+   alerts and verifies 1,408 classifier-prefix frames. Approved-normal calibration
+   fits the original allocated base and a separately thresholded zero-allowance
+   missing-ID branch, under one total normal budget. Branch exposure, frozen
+   profiles and calibrated evidence/decision publication are enforced. Schema 2
+   retains its distinct conservative zero-allocation semantics. The new bundle
+   is available for review; freeze its identity and assessment protocol only
+   after choosing acceptance constraints and approving independent acquisitions.
+3. Review the completed [adjacent-byte context experiment](docs/empirical-notes/2026-12-06-payload-context.md).
+   Neither it nor its temporal-byte control adds any alert at the fixed global
+   zero-standalone-normal-FP threshold. Both preserve all 44,332 additive-detector
+   alerts. A single-byte verified-normal `0x1A3` frame sets the threshold at
+   22.4599; the largest remaining-miss context score is 16.9575. Keep this negative
+   finding and the normal frame's label. Before another source run, specify one
+   normal-only score-calibration hypothesis across IDs/payload lengths, including
+   minimum exposure and total normal-FP accounting. Do not tune cutoffs from the
+   observed misses or add another model without addressing the global normal tail.
+   RPM remains 213/374, Silverado force-neutral 13/56, triple 781/941 and double
+   354/356 under the additive detector. The earlier conservative parallel candidate
+   has 181, 11, 805 and 354 respectively, with fewer all-negative FP (7,045).
+4. Continue acquisition/provenance review, then freeze the candidate and
+   assessment protocol before independent confirmation. A new neural fit cannot
+   resolve the missing independent population. No new full fit is authorized.
+
+The [earlier retention audit](docs/empirical-notes/2026-12-05-detector-retention.md)
+found no family-retaining alternative among its 36 source candidates. The new
+additive experiment now preserves original frame alerts, at the cost of four FP.
+The [conservative parallel bundle](docs/empirical-notes/2026-12-05-parallel-bundle.md)
+remains a separate research candidate. Both executable bundles have streaming
+assessment scorers and bounded real-checkpoint verification. Neither is promoted;
+both require approved independent data and an explicit acceptance decision.
+
+The diagnostic implementation groups changed detections and remaining misses by
+recording, CAN ID, signed timing deviation, profile support and distance to labeled
+attack frames. This retrospective proximity is diagnostic, not an incident label
+or model input. The follow-up support audit found 713 physical normal-training
+pairs for `0x140`, but only 24 retained by the historical global stride. A bounded
+per-ID extension adds 19 sampling-limited IDs while preserving existing statistics.
+Separate gap thresholds retain the conservative rule's detections. The full CPU
+suite passes (241 tests), with a separate prior passing CUDA additive assessment fixture.
+The additive source replay and candidate export verify all 12,758,965
+statistical rows and original alerts, reusing historical classifier evidence.
+Classifier verification remains bounded to the documented prefixes. The original
+selected system and all 19 publication/provenance
+artifact hashes are preserved.
+
+## Prior classifier, novelty and EMA handoff
 
 Updated: 2026-12-02. The November 23 payload-weight screen, joint seed repeats,
 and graph-context controls are **complete**. No historical study needs resubmission.

@@ -1,0 +1,34 @@
+{
+  "report": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/payload-context-20261206T162244Z/source-report/report.json",
+    "sha256": "f8e369192ac596f9f34d9bf8809882fb0c011776c6d3abd419a7ff99ca304007"
+  },
+  "score_separation": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/payload-context-20261206T162244Z/score-separation.json",
+    "sha256": "c8485b8cbb8ba11e946a1e498905e53109fd03e5644dfeba4d3aea434a20d693"
+  },
+  "validation": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/payload-context-20261206T162244Z/validation.json",
+    "sha256": "acf45976ae5caa7f56e4e94a11c954e372d7136988f10ba5e99275222199a3a4"
+  },
+  "parent_report": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/additive-bundle-20261206T160611Z/candidate/report.json",
+    "sha256": "c4f9091705171c485f007a4613f4771b04dfa710e576fe005019ad4823dea96c"
+  },
+  "cpu_job": "17638027",
+  "source_job": "17638028",
+  "audit_job": "17638235",
+  "cpu_tests_passed": 241,
+  "source_frames_verified": 12758965,
+  "base_alerts_retained": 44332,
+  "added_context_tp": 0,
+  "added_context_fp": 0,
+  "normal_threshold": 22.459854547638272,
+  "maximum_remaining_miss_context_score": 16.95753681028421,
+  "source_artifacts_verified": 88,
+  "acceptance_constraints_adopted": false,
+  "system_exported": false,
+  "policy_promoted": false,
+  "independent_evaluation": false,
+  "new_neural_fit": false
+}

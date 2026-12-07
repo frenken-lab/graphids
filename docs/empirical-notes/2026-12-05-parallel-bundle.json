@@ -1,0 +1,42 @@
+{
+  "candidate_system": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/parallel-bundle-20261205T215657Z/candidate/system.json",
+    "sha256": "c8d830f04cbc9643a6f85c477b88ee0de7dcdbc1ead7654bcbcf79fa97564654"
+  },
+  "source_verification": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/parallel-bundle-20261205T215657Z/candidate/report.json",
+    "sha256": "f762abf275dbeb15de8c9eb89530da7aa9a3f18c9bc962733c5724346adb8d25"
+  },
+  "source_replay": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/parallel-bundle-20261205T215657Z/source-replay.json",
+    "sha256": "82a387fbf62bbce3090211281e834cd85dce9af9803ae2afd3ca2fa5a678f89f"
+  },
+  "residual_audit": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/parallel-bundle-20261205T215657Z/residual-audit.json",
+    "sha256": "88d454af0935940b1057051bbb9c4c3e37fdee83bd80cf97267390146888d03f"
+  },
+  "readiness": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/parallel-bundle-20261205T215657Z/readiness/readiness.json",
+    "sha256": "dd90668ccda88418da4a3d38edd7d803f76def25abfb2c42f875bf9d1e28530c"
+  },
+  "parent_system": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/detector-system-implementation-20261205T173904Z/source-report-final/system.json",
+    "sha256": "62a9edf6e147163492d30782ce4aa76d66226b51964aa6370f7a9ce7b4ebf849"
+  },
+  "parent_refinement": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/detector-refinement-20261205T202809Z/source-parallel-followup/report.json",
+    "sha256": "7015fa28a3ee7528822e03a939032ddda47a563aa081929f3cbe1a5600cc7a42"
+  },
+  "cpu_tests_passed": 218,
+  "cpu_job": "17613187",
+  "final_export_fixture_job": "17613232",
+  "cuda_verification_job": "17613255",
+  "source_replay_job": "17613256",
+  "residual_audit_job": "17613375",
+  "full_statistical_replay_frames": 12758965,
+  "classifier_prefix_frames": 1408,
+  "maximum_saved_probability_difference": 1.862645149230957e-09,
+  "independent_evaluation": false,
+  "policy_promoted": false,
+  "new_neural_fit": false
+}

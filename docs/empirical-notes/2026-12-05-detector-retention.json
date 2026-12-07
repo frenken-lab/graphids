@@ -1,0 +1,23 @@
+{
+  "report": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/detector-retention-20261205T233626Z/analysis/report.json",
+    "sha256": "7b20b08f2d27dbdcc2648a3ec249bc784a9c905cee6b999063a7179af2555fd6"
+  },
+  "parent_report": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/detector-system-implementation-20261205T173904Z/source-report-final/report.json",
+    "sha256": "55c5136a440941704a6ee9fd1d6b431027983ea905a611d5a6c409b3d802d4e6"
+  },
+  "parent_refinement": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/detector-refinement-20261205T202809Z/source-parallel-followup/report.json",
+    "sha256": "7015fa28a3ee7528822e03a939032ddda47a563aa081929f3cbe1a5600cc7a42"
+  },
+  "cpu_job": "17616513",
+  "cpu_tests_passed": 227,
+  "unique_primary_budget_candidates": 36,
+  "family_retaining_improvements": [],
+  "recording_retaining_improvements": [],
+  "acceptance_constraints_adopted": false,
+  "policy_promoted": false,
+  "independent_evaluation": false,
+  "new_neural_fit": false
+}

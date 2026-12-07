@@ -84,7 +84,7 @@ def model(backend="reference", **kwargs):
     )
 
 
-def source_dm(tmp_path, *, representation_cfg=None):
+def source_dm(tmp_path, *, representation_cfg=None, train_rows=None):
     """Reviewed source fixtures with an inaccessible reserved target recording."""
     import json
     from dataclasses import asdict, replace
@@ -92,7 +92,10 @@ def source_dm(tmp_path, *, representation_cfg=None):
     from graphids.data.events import CANEventDataModule
     from graphids.data.recordings import CANRecordingManifest
 
-    train, _ = event_record(tmp_path, key="train", normal=True)
+    if train_rows is None:
+        train, _ = event_record(tmp_path, key="train", normal=True)
+    else:
+        train = write_record(tmp_path, key="train", normal=True, rows=train_rows)
     val, _ = event_record(tmp_path, key="validation", role="val_query")
     # Distinct content/provenance, independent source sessions.
     path = tmp_path / "manifest.json"
@@ -122,6 +125,180 @@ def source_dm(tmp_path, *, representation_cfg=None):
     assert len(dm.event_recordings) == 2
     assert all(not r.role.startswith("target") for r in dm.manifest.records)
     return dm
+
+
+def detection_bundle(tmp_path, *, backend="reference", parallel=False, additive=False):
+    """Untrained tiny checkpoint and explicitly synthetic approved assessment."""
+    import json
+    from dataclasses import asdict
+
+    import lightning.pytorch as pl
+    import torch
+
+    from graphids.data.representation import CANEventRepresentationConfig
+    from graphids.detection import Policy
+    from graphids.detection_io import link, save_normal_profiles, write_json
+    from graphids.detection_profiles import (
+        extend_timing_support,
+        fit_controls,
+        fit_payload_profiles,
+    )
+
+    parallel = parallel or additive
+    dm = source_dm(
+        tmp_path, representation_cfg=CANEventRepresentationConfig(schema_version=2)
+    )
+    net = model(
+        backend,
+        schema_version=2,
+        use_id_gap=True,
+        timing_min_support=1,
+        payload_weight=0,
+        execution_mode="classifier_only",
+    )
+    net.prepare_from_datamodule(dm)
+    saved = dict(
+        state_dict=net.state_dict(),
+        hyper_parameters=dict(net.hparams),
+        epoch=0,
+        global_step=0,
+        **{"pytorch-lightning_version": pl.__version__},
+    )
+    net.on_save_checkpoint(saved)
+    checkpoint = tmp_path / "tiny.ckpt"
+    torch.save(saved, checkpoint)
+    config = tmp_path / "configuration.yml"
+    config.write_text("# Synthetic fixture, not a training-quality result.\n")
+    source = tmp_path / "source-manifest.json"
+    write_json(source, asdict(dm.manifest))
+    timing = fit_controls(
+        dm.event_recordings.values(), min_support=2 if parallel else 1
+    )
+    profiles = save_normal_profiles(
+        tmp_path / "profiles",
+        timing,
+        fit_payload_profiles(dm.event_recordings.values()),
+    )
+    system = dict(
+        schema_version=1,
+        stage="source_diagnostic",
+        classifier=link(checkpoint)
+        | dict(configuration=link(config), source_manifest_digest=dm.manifest.digest),
+        neural={},
+        profiles=profiles,
+        source_manifest=link(source),
+        source_manifest_digest=dm.manifest.digest,
+        policy=asdict(Policy(classifier_threshold=0.5, novelty=True)),
+        comparisons=dict(
+            classifier=asdict(Policy(classifier_threshold=0.5)),
+            classifier_novelty=asdict(Policy(classifier_threshold=0.5, novelty=True)),
+        ),
+        inputs=[],
+    )
+    if parallel:
+        from graphids.detection_parallel import ParallelGapSpec
+
+        extended = extend_timing_support(
+            dm.event_recordings.values(), timing, min_support=1
+        )
+        extension = tmp_path / "extended-timing.json"
+        write_json(extension, extended)
+        spec = ParallelGapSpec(
+            extended_profiles=link(extension),
+            added_ids={
+                v: p["timing_support_extension"]["added_ids"]
+                for v, p in extended.items()
+            },
+            legacy_threshold=1,
+            missing_threshold=1,
+        )
+        system.update(
+            schema_version=2,
+            stage="source_candidate",
+            policy=asdict(
+                Policy(
+                    classifier_threshold=0.5,
+                    novelty=True,
+                    specialist="gap_parallel",
+                    specialist_threshold=1,
+                )
+            ),
+            parallel_gap=spec.model_dump(mode="json"),
+        )
+        system["comparisons"]["legacy_gap"] = asdict(
+            Policy(
+                classifier_threshold=0.5,
+                novelty=True,
+                specialist="gap",
+                specialist_threshold=1,
+            )
+        )
+        if additive:
+            from dataclasses import replace
+
+            base = Policy(
+                novelty=True,
+                specialist="gap",
+                fraction=0.25,
+                classifier_threshold=0.5,
+                specialist_threshold=1,
+            )
+            system.update(
+                schema_version=3,
+                base_policy=asdict(base),
+                policy=asdict(
+                    replace(base, specialist="gap_additive", specialist_threshold=1)
+                ),
+            )
+            system["comparisons"]["original_gap"] = asdict(base)
+    path = tmp_path / "system.json"
+    write_json(path, system)
+    review = tmp_path / "review.txt"
+    review.write_text("Synthetic independent acquisition review for a test fixture.\n")
+    entries = []
+    for key, role, normal, clock in (
+        ("calibration", "calibration", True, 1000),
+        ("evaluation", "evaluation", False, 2000),
+    ):
+        rows = [
+            (clock, "0C9", "00", 0),
+            (clock + 0.01, "0C9", "FF", 0 if normal else 1),
+            (clock + 0.02, "1F5", "01", 0),
+        ]
+        if parallel:
+            rows.append((clock + 0.03, "1F5", "02", 0))
+        rec = write_record(
+            tmp_path,
+            key=key,
+            role="target_calibration" if normal else "target_attack_test",
+            normal=normal,
+            rows=rows,
+        )
+        entries.append(
+            dict(
+                recording=asdict(rec),
+                family="normal" if normal else "spoofing",
+                modality="normal" if normal else "injection",
+                role=role,
+                relationship="known_vehicle",
+                acquisition_groups=[key],
+                approved=True,
+                ingestion_reviewed=True,
+                prior_use_disclosed=True,
+                untouched=True,
+            )
+        )
+    roster = dict(
+        schema_version=1,
+        source_manifest_digest=dm.manifest.digest,
+        reviewer="synthetic reviewer",
+        review_evidence=[link(review)],
+        source_groups={r.key: [f"source-{r.session}"] for r in dm.manifest.records},
+        records=entries,
+    )
+    roster_path = tmp_path / "roster.json"
+    roster_path.write_text(json.dumps(roster))
+    return net, dm, path, roster_path
 
 
 def schedule_dm(tmp_path):

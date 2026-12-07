@@ -20,22 +20,12 @@ import yaml
 
 from graphids._fs import atomic_write_json, file_hash
 from graphids.data.context import fit_normal_id_profiles, id_novelty
+from graphids.detection import classifier_threshold
 from graphids.metrics import frame_metrics
 from scripts.event_failure_report import BUDGETS
 from scripts.event_repeat_report import read_predictions, source_caches, summarize
 from scripts.event_report import write_report
 from scripts.event_suite_report import suite_report
-
-
-def classifier_threshold(scores, allowance):
-    """Conservative >= threshold for an integer FP allowance; None means never."""
-    scores = np.asarray(scores)
-    if not len(scores):
-        return None
-    if allowance >= len(scores):
-        return float(scores.min())
-    index = len(scores) - allowance - 1
-    return float(np.nextafter(np.partition(scores, index)[index], np.inf))
 
 
 def fit_budget_points(classifier, novel, labels, normal, *, rates=BUDGETS):

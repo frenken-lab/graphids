@@ -1,0 +1,35 @@
+{
+  "candidate_system": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/additive-bundle-20261206T160611Z/candidate/system.json",
+    "sha256": "84ca56b1d81358a94356038b00fc9d67848c1436b831df149733a815ee5cac95"
+  },
+  "source_verification": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/additive-bundle-20261206T160611Z/candidate/report.json",
+    "sha256": "c4f9091705171c485f007a4613f4771b04dfa710e576fe005019ad4823dea96c"
+  },
+  "validation": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/additive-bundle-20261206T160611Z/validation.json",
+    "sha256": "f4aa14f15a92d401743e5faa120c25169f5aad3282e4e3b7e3c6a742a60fffd3"
+  },
+  "readiness": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/additive-bundle-20261206T160611Z/readiness/readiness.json",
+    "sha256": "a986fe7a6d75bf6ba110eb29c2fd2f3aac39bfc68ee0833b7e81a4e4083bbd86"
+  },
+  "parent_additive_report": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/detector-additive-20261206T154645Z/source-report/report.json",
+    "sha256": "b74e74c048a17879e7b49b53620e819b4d99426de4ee45e27da5b658b19ee965"
+  },
+  "cpu_job": "17637522",
+  "cuda_verification_export_job": "17637538",
+  "cpu_tests_passed": 237,
+  "cuda_tests_passed": 1,
+  "source_frames_verified": 12758965,
+  "classifier_prefix_frames": 1408,
+  "maximum_saved_probability_difference": 1.862645149230957e-09,
+  "candidate_artifacts_verified": 130,
+  "assessment_readiness": "not_ready",
+  "acceptance_constraints_adopted": false,
+  "policy_promoted": false,
+  "independent_evaluation": false,
+  "new_neural_fit": false
+}
