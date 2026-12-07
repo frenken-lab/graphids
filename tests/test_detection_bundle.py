@@ -111,7 +111,7 @@ def test_export_replays_source_and_checkpoint_prefixes_without_refitting(
         coverage[key] = events.count
     metrics = writer.finish(coverage)
     monkeypatch.setattr(
-        "scripts.event_detection_report.selected_suite",
+        "graphids.detection.workflows.studies.selected_suite",
         lambda root, head: (
             config,
             dm.manifest,
@@ -220,6 +220,34 @@ def test_export_replays_source_and_checkpoint_prefixes_without_refitting(
         ).items():
             assert link(context_dir / name)["sha256"] == expected
         assert not (context_dir / "system.json").exists()
+        # Both declared-hypothesis workflows must publish their protocol before
+        # the shared loader can touch source traffic or cache arrays.
+        from graphids.detection.workflows import studies
+
+        original_loader = studies.load_source
+        for function, parent, name in (
+            (studies.context_report, tmp_path / "bundle/report.json", "context-order"),
+            (
+                studies.calibration_report,
+                context_dir / "report.json",
+                "calibration-order",
+            ),
+        ):
+            destination = tmp_path / name
+
+            def stop_after_protocol(config, destination=destination, **kwargs):
+                assert (
+                    json.loads((destination / "protocol.json").read_text())[
+                        "policy_promotion"
+                    ]
+                    is False
+                )
+                raise RuntimeError("protocol verified before cache access")
+
+            monkeypatch.setattr(studies, "load_source", stop_after_protocol)
+            with pytest.raises(RuntimeError, match="protocol verified"):
+                function(parent, destination, report_sha256=link(parent)["sha256"])
+        monkeypatch.setattr(studies, "load_source", original_loader)
     # A matching top-level report hash cannot hide a changed evidence sidecar.
     report = json.loads((refine / "report.json").read_text())
     evidence_index = json.loads(verify_link(report["added_evidence"]).read_text())

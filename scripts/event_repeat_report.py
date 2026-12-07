@@ -8,11 +8,9 @@ captures and retains normal captures. Threshold budgets are selection diagnostic
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import math
 import os
-from dataclasses import asdict
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -20,7 +18,8 @@ import numpy as np
 import yaml
 
 from graphids._fs import file_hash
-from graphids.data.recordings import CANRecordingManifest
+from graphids.detection.source import checkpoint_manifest as checkpoint_manifest
+from graphids.detection.source import source_caches as source_caches
 from graphids.evaluation import iter_score_chunks, score_heads
 from graphids.metrics import frame_metrics
 from scripts.event_failure_report import BUDGETS, budget_point, decisions, quantiles
@@ -33,64 +32,6 @@ def comparable_config(config):
         config.pop(key, None)
     config["config"]["data"].pop("manifest_path", None)
     return config
-
-
-def checkpoint_manifest(config):
-    """Match the datamodule's source-only checkpoint identity, including references."""
-    data = config["config"]["data"]
-    raw = CANRecordingManifest.load(data["manifest_path"], verify_files=False)
-    return CANRecordingManifest(
-        tuple(
-            r
-            for r in raw.records
-            if r.role.startswith(("train_", "val_")) and r.dataset in data["datasets"]
-        ),
-        provenance_reviewed=True,
-    )
-
-
-def source_caches(config):
-    data = config["config"]["data"]
-    manifest_path = Path(data["manifest_path"])
-    manifest = CANRecordingManifest.load(manifest_path, verify_files=False)
-    families = json.loads(manifest_path.read_text())["attack_families"]
-    result = {}
-    for rec in manifest.records:
-        if rec.dataset not in data["datasets"] or rec.role not in (
-            "train_query",
-            "val_query",
-        ):
-            continue
-        if file_hash(Path(rec.path)) != rec.sha256:
-            raise ValueError(f"source recording changed: {rec.key}")
-        digest = hashlib.sha256(
-            json.dumps(asdict(rec), sort_keys=True).encode()
-        ).hexdigest()
-        root = Path(data["cache_root"]) / f"event-v1-{digest}"
-        metadata = json.loads((root / "metadata.json").read_text())
-        # JSON represents interval tuples as lists.
-        if metadata["digest"] != digest or metadata["recording"] != json.loads(
-            json.dumps(asdict(rec))
-        ):
-            raise ValueError("source cache metadata differs")
-        arrays = {
-            name: np.load(root / f"{name}.npy", mmap_mode="r", allow_pickle=False)
-            for name in ("times", "ids", "labels", "lengths")
-        }
-        if any(len(a) != metadata["count"] for a in arrays.values()):
-            raise ValueError("source cache is incomplete")
-        times, labels = arrays["times"], arrays["labels"]
-        if (
-            not np.isfinite(times).all()
-            or (np.diff(times) < 0).any()
-            or not np.isin(labels, [-1, 0, 1]).all()
-            or (rec.verified_normal and (labels != 0).any())
-        ):
-            raise ValueError("invalid source clocks/labels")
-        result[rec.key] = dict(
-            recording=rec, digest=digest, family=families[rec.key], arrays=arrays
-        )
-    return result
 
 
 def read_predictions(directory, records):

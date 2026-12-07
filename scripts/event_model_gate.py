@@ -17,40 +17,13 @@ import sys
 import time
 from pathlib import Path
 
-from graphids._fs import file_hash
+from graphids.provenance import source_provenance as source_provenance
 
 
 def persist(path, value):
     temporary = path.with_suffix(".tmp")
     temporary.write_text(json.dumps(value, indent=2) + "\n")
     temporary.replace(path)
-
-
-def source_provenance(root):
-    """Identify either a working checkout or a frozen, Git-free runtime copy."""
-    receipt = root / "source-provenance.json"
-    if receipt.exists():
-        saved = json.loads(receipt.read_text())
-        git_head = saved["git_head"]
-        diff = saved["working_tree_diff"].encode()
-        names = saved["files"]
-    else:
-        git_head = subprocess.check_output(
-            ["git", "rev-parse", "HEAD"], cwd=root, text=True
-        ).strip()
-        diff = subprocess.check_output(["git", "diff", "HEAD", "--binary"], cwd=root)
-        names = subprocess.check_output(
-            ["git", "ls-files", "--cached", "--others", "--exclude-standard"],
-            cwd=root,
-            text=True,
-        ).splitlines()
-    hashes = {
-        name: file_hash(root / name)
-        for name in names
-        if name.startswith(("graphids/", "tests/", "scripts/", "configs/"))
-        and (root / name).is_file()
-    }
-    return git_head, diff, hashes
 
 
 def benchmark(

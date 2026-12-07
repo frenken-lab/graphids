@@ -29,7 +29,7 @@ def main():
         raise RuntimeError("run calibration/evaluation inside a Slurm allocation")
     if args.command != "prepare" and args.cache_root is None:
         parser.error("--cache-root required for calibration/evaluation")
-    from graphids.detection_assessment import assessment
+    from graphids.detection.assessment import assessment
 
     report = assessment(
         args.system.resolve(),

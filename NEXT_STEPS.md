@@ -3,6 +3,21 @@
 Updated: 2026-12-07. The independent detector research pipeline is implemented.
 The classifier core remains the implementation baseline. **Do not submit new full fits.**
 
+Detection code is consolidated under `graphids.detection`; existing commands and
+Python imports remain compatibility entrypoints. The [dataset selection audit](docs/reference/dataset-selection.md)
+explains all six registered datasets and the 333 local CSV paths. Only ten
+reviewed `set_01`/`set_03` recordings train the existing classifier. HCRL's 23
+paths lack entries in the supplied CTAT review inventory; no HCRL incompatibility
+or model-quality rejection was established. Traverse remains reserved, and the
+current protocol excludes previously inspected Forester data. Future training
+use would require a new reviewed split; the audit changes no roles or datasets.
+The [consolidation receipt](docs/empirical-notes/2026-12-07-detection-consolidation.md)
+records 244 passing CPU tests and a bitwise replay of all 12,758,965 source rows,
+including timing/novelty and frozen normalized payload evidence. Existing alerts,
+family/recording counts, historical artifacts and the original dirty working
+tree are preserved. No additional training population or operating point was
+selected.
+
 ## Next deliverables
 
 1. Review the completed [original-selection + missing-ID experiment](docs/empirical-notes/2026-12-06-additive-timing.md).
@@ -63,7 +78,7 @@ or model input. The follow-up support audit found 713 physical normal-training
 pairs for `0x140`, but only 24 retained by the historical global stride. A bounded
 per-ID extension adds 19 sampling-limited IDs while preserving existing statistics.
 Separate gap thresholds retain the conservative rule's detections. The isolated
-December 7 CPU suite passes 226 tests (45 GPU/Slurm cases deselected), with a
+December 7 consolidated CPU suite passes 244 tests (45 GPU/Slurm cases deselected), with a
 separate prior passing CUDA additive assessment fixture.
 The additive source replay and candidate export verify all 12,758,965
 statistical rows and original alerts, reusing historical classifier evidence.

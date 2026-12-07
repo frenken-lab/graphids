@@ -10,6 +10,35 @@ policy produces binary frame decisions and component reason flags. Its output is
 not a calibrated attack probability. Historical joint and single-task models
 remain comparators with their original implementation and checkpoint identities.
 
+## Implementation and compatibility
+
+The implementation lives in the `graphids.detection` package. The public
+`Evidence`, `Policy`, threshold, decision and report functions retain their
+existing imports and signatures. Legacy `graphids.detection_*` modules forward
+to this package; they contain no duplicate detector implementation.
+
+| Package area | Responsibility |
+| --- | --- |
+| `core` | Evidence, policies, thresholds and OR decisions |
+| `profiles` | Frozen ID/timing/byte profiles, adjacent-byte context, normalization and recording-local timing streams |
+| `artifacts` | Profile/evidence/decision serialization, hashes and exact row coverage |
+| `analysis` | Population reports, error attribution, tradeoffs and retention |
+| `assessment` | Reviewed rosters and prospective calibration/evaluation |
+| `source` | Metadata-only configuration/lineage checks, source loading, normal-only thresholds and common publication |
+| `workflows` | Source studies, diagnostic reports and bundle export |
+
+The existing `python -m scripts.event_detection_*` commands remain available as
+thin argument-parsing wrappers. Source studies no longer import another
+detection command for reusable helpers. Hypothesis workflows record their
+protocol before the shared loader opens source caches. Experiment-specific
+schema, profile-lineage and acceptance checks remain explicit. Schemas 1–3,
+policy identifiers, component names, causal scoring, normal-FP accounting and
+the existing statistical definitions remain unchanged.
+
+The [dataset selection audit](dataset-selection.md) explains why registered data
+may be present locally without belonging to a training manifest. Consolidating
+detector code does not retrain the classifier or expand its training population.
+
 ## Components and selection
 
 | Component | Training/profile source | Abstention |

@@ -84,7 +84,7 @@ def test_source_report_reproduces_metrics_and_freezes_policy(tmp_path, monkeypat
         source_manifest_digest=manifest.digest, configuration=link(configuration)
     )
     monkeypatch.setattr(
-        "scripts.event_detection_report.selected_suite",
+        "graphids.detection.workflows.studies.selected_suite",
         lambda root, head: (
             config,
             manifest,

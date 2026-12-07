@@ -1,0 +1,119 @@
+{
+  "baseline_commit": "1bb1bbe",
+  "branch": "refactor/detection-consolidation",
+  "full_cpu_job": "58235876",
+  "focused_cpu_job": "58235835",
+  "audit_job": "58235901",
+  "replay_job": "58235916",
+  "cpu_tests_passed": 244,
+  "cpu_tests_deselected": 45,
+  "focused_tests_passed": 89,
+  "audit": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/detection-consolidation-20261207T181056Z/dataset-audit/report.json",
+    "sha256": "64b117bb892793c17a27b9df9bd20f894fab995364f76863ced3452d835d4964"
+  },
+  "audit_artifacts": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/detection-consolidation-20261207T181056Z/dataset-audit/artifact-sha256.json",
+    "sha256": "f5e7a8f3c30f2b8208cdefed489302a93b53f7e41f44b9a67de883b51143bdba"
+  },
+  "replay": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/detection-consolidation-20261207T181056Z/frozen-replay/report.json",
+    "sha256": "dbd14cad486c8bc1acd08a72ce898293830dfd5372ad1d35241055c0e8080157"
+  },
+  "replay_artifacts": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/detection-consolidation-20261207T181056Z/frozen-replay/artifact-sha256.json",
+    "sha256": "a08d0cce99f545fc61aefaea4febc48b44d6a69202d978dc5f303034dfd2d247"
+  },
+  "implementation_identities": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/detection-consolidation-20261207T181056Z/frozen-replay/source-sha256.json",
+    "sha256": "e030e6f4997e736cdba3ecac2d72d3a4588dda9f82fa6f796cd3ee1a03655145"
+  },
+  "reproduction": {
+    "full-tests.sh": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/detection-consolidation-20261207T181056Z/full-tests.sh",
+      "sha256": "8ea524de0ae5beae3006fbc8f1209d784eeff3ba8196e7e3e24f67fbedbe017f"
+    },
+    "audit.sh": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/detection-consolidation-20261207T181056Z/audit.sh",
+      "sha256": "c2c0eccaabd525ed29882b8780f4c7e8e370ec020054ec2969a3221bb4a51f54"
+    },
+    "replay.sh": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/detection-consolidation-20261207T181056Z/replay.sh",
+      "sha256": "3d0a46fab3a17041cd54ebd68faca7accaf7665b3d4792b3e9713409d74c7e54"
+    },
+    "replay.py": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/detection-consolidation-20261207T181056Z/replay.py",
+      "sha256": "15120f3690edc0f7ff575d7f5b81d3fe550eca224b4fe38820153511ab99c1f0"
+    },
+    "original-worktree-before.json": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/detection-consolidation-20261207T181056Z/original-worktree-before.json",
+      "sha256": "caa8bf778c97e3597d541687fa7d605dce157f0d3f72b84d5f925735b88310fa"
+    },
+    "full-tests-58235876.log": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/detection-consolidation-20261207T181056Z/full-tests-58235876.log",
+      "sha256": "074ec3825adc730f6896721fae1974e37d730f05d16f08ddc2fc57f0eb779bcf"
+    },
+    "tests-58235835.log": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/detection-consolidation-20261207T181056Z/tests-58235835.log",
+      "sha256": "ac187c8f9e69d8e316721f89e59319d09d121e830ec85fb0845dbd6d2214820e"
+    }
+  },
+  "audit_input_snapshots": {
+    "identity-corrected-inventory.json": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/detection-consolidation-20261207T181056Z/audit-inputs/identity-corrected-inventory.json",
+      "sha256": "06a76e27ce30fb9416f04d92b89f6b9850bdb987451649bc268c32d327bf83ec"
+    },
+    "ctat_multiattack_v1.json": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/detection-consolidation-20261207T181056Z/audit-inputs/ctat_multiattack_v1.json",
+      "sha256": "9a04d26c4de97b62cf8c64653f32829795c5f394fa90560156ddb231d2c1a336"
+    }
+  },
+  "datasets": {
+    "hcrl_ch": {
+      "csv_paths": 10,
+      "prepared_training_recordings": 0,
+      "historical_training_recordings": 0
+    },
+    "hcrl_sa": {
+      "csv_paths": 13,
+      "prepared_training_recordings": 0,
+      "historical_training_recordings": 0
+    },
+    "set_01": {
+      "csv_paths": 70,
+      "prepared_training_recordings": 5,
+      "historical_training_recordings": 5
+    },
+    "set_02": {
+      "csv_paths": 74,
+      "prepared_training_recordings": 0,
+      "historical_training_recordings": 0
+    },
+    "set_03": {
+      "csv_paths": 80,
+      "prepared_training_recordings": 5,
+      "historical_training_recordings": 5
+    },
+    "set_04": {
+      "csv_paths": 86,
+      "prepared_training_recordings": 0,
+      "historical_training_recordings": 0
+    }
+  },
+  "source_frames_verified": 12758965,
+  "base_alerts_retained": 44332,
+  "all_negative_fp": 8231,
+  "normal_fp": 303,
+  "all_decisions_bitwise_equal": true,
+  "all_family_and_recording_counts_unchanged": true,
+  "archived_artifacts_verified": 348,
+  "publication_provenance_artifacts_unchanged": 19,
+  "original_worktree_files_unchanged": 319,
+  "neural_fit": false,
+  "neural_inference": false,
+  "threshold_fitting": false,
+  "dataset_roles_changed": false,
+  "policy_promoted": false,
+  "independent_evaluation_recordings_approved": 0,
+  "implementation_identities_verified": 163
+}
