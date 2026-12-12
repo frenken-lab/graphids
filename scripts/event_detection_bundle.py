@@ -16,17 +16,16 @@ from pathlib import Path
 import numpy as np
 import yaml
 
+from graphids.artifacts import link, verify_link
 from graphids.data.events import EventRecording
 from graphids.detection import PRIMARY_RATE, Policy, apply_policy, describe_policy
 from graphids.detection_assessment import load_models, score_models, verify_system
 from graphids.detection_io import (
     flatten,
-    link,
     load_normal_profiles,
     read_evidence,
     save_decisions,
     save_evidence,
-    verify_link,
     write_json,
 )
 from graphids.detection_parallel import ParallelGapSpec, load_parallel, score_parallel

@@ -10,9 +10,10 @@ import json
 import os
 from pathlib import Path
 
+from graphids.artifacts import link, verify_link
 from graphids.detection import PRIMARY_RATE
 from graphids.detection_diagnostics import retention_report
-from graphids.detection_io import link, verify_link, write_json
+from graphids.detection_io import write_json
 
 
 def retention_analysis(source, output, *, refinement=None, rate=PRIMARY_RATE):

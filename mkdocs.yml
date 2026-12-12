@@ -116,6 +116,7 @@ nav:
       - Message-preserving graph-Mamba: reference/graph-mamba-events.md
       - ID novelty and EMA research: reference/event-novelty-and-ema.md
       - Independent detector pipeline: reference/independent-detection.md
+      - Shared models across vehicles: reference/shared-vehicle-comparison.md
       - Module responsibilities: responsibilities.md
       - Research code style: reference/research-code-style.md
       - Config system: reference/config-architecture.md

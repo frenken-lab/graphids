@@ -10,11 +10,12 @@ import pytest
 import torch
 import yaml
 
+from graphids.artifacts import link, verify_link
 from graphids.data.events import EventRecording, materialize_events
 from graphids.data.recordings import CANRecordingManifest
 from graphids.data.representation import CANEventRepresentationConfig
 from graphids.detection_assessment import verify_system
-from graphids.detection_io import link, read_evidence, verify_link
+from graphids.detection_io import read_evidence
 from graphids.evaluation import EventScores
 from scripts.event_detection_additive import additive_report
 from scripts.event_detection_bundle import export_bundle

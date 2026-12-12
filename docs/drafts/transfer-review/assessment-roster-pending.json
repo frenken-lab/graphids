@@ -1,0 +1,84 @@
+{
+  "records": [],
+  "review_evidence": [],
+  "reviewer": "",
+  "schema_version": 1,
+  "source_groups": {
+    "2011-chevrolet-impala/accessory-1": [
+      "capture-group:set_01/train_01_attack_free/accessory-1.csv"
+    ],
+    "2011-chevrolet-impala/attack-free-1": [
+      "capture-group:set_01/train_01_attack_free/attack-free-1.csv"
+    ],
+    "2011-chevrolet-impala/DoS-1": [
+      "capture-group:set_01/train_02_with_attacks/DoS-1.csv"
+    ],
+    "2011-chevrolet-impala/accessory-2": [
+      "capture-group:set_01/train_01_attack_free/accessory-2.csv"
+    ],
+    "2011-chevrolet-impala/attack-free-2": [
+      "capture-group:set_01/test_06_masquerade/masquerade-timed-3.csv"
+    ],
+    "2011-chevrolet-impala/DoS-2": [
+      "capture-group:set_01/train_02_with_attacks/DoS-2.csv"
+    ],
+    "2016-chevrolet-silverado/accessory-3": [
+      "capture-group:set_03/train_01_attack_free/accessory-3.csv"
+    ],
+    "2016-chevrolet-silverado/attack-free-3": [
+      "capture-group:set_03/test_06_masquerade/masquerade-timed-3.csv"
+    ],
+    "2016-chevrolet-silverado/DoS-3": [
+      "capture-group:set_01/test_02_unknown_vehicle_known_attack/DoS-3.csv"
+    ],
+    "2016-chevrolet-silverado/accessory-4": [
+      "capture-group:set_03/train_01_attack_free/accessory-4.csv"
+    ],
+    "2016-chevrolet-silverado/attack-free-4": [
+      "capture-group:set_03/test_06_masquerade/masquerade-timed-4.csv"
+    ],
+    "2016-chevrolet-silverado/DoS-4": [
+      "capture-group:set_01/test_02_unknown_vehicle_known_attack/DoS-4.csv"
+    ],
+    "2011-chevrolet-impala/force-neutral-1": [
+      "capture-group:set_01/train_02_with_attacks/force-neutral-1.csv"
+    ],
+    "2011-chevrolet-impala/rpm-1": [
+      "capture-group:set_01/train_02_with_attacks/rpm-1.csv"
+    ],
+    "2011-chevrolet-impala/force-neutral-2": [
+      "capture-group:set_01/test_05_suppress/suppress-2.csv"
+    ],
+    "2011-chevrolet-impala/rpm-2": [
+      "capture-group:set_01/train_02_with_attacks/rpm-2.csv"
+    ],
+    "2011-chevrolet-impala/standstill-1": [
+      "capture-group:set_01/train_01_attack_free/attack-free-1.csv"
+    ],
+    "2011-chevrolet-impala/standstill-2": [
+      "capture-group:set_01/test_06_masquerade/masquerade-timed-3.csv"
+    ],
+    "2016-chevrolet-silverado/force-neutral-3": [
+      "capture-group:set_01/test_02_unknown_vehicle_known_attack/force-neutral-3.csv"
+    ],
+    "2016-chevrolet-silverado/double-3": [
+      "capture-group:set_01/test_02_unknown_vehicle_known_attack/force-neutral-3.csv"
+    ],
+    "2016-chevrolet-silverado/triple-3": [
+      "capture-group:set_01/test_02_unknown_vehicle_known_attack/rpm-3.csv"
+    ],
+    "2016-chevrolet-silverado/force-neutral-4": [
+      "capture-group:set_01/test_02_unknown_vehicle_known_attack/force-neutral-4.csv"
+    ],
+    "2016-chevrolet-silverado/double-4": [
+      "capture-group:set_01/test_02_unknown_vehicle_known_attack/force-neutral-4.csv"
+    ],
+    "2016-chevrolet-silverado/triple-4": [
+      "capture-group:set_01/test_02_unknown_vehicle_known_attack/rpm-4.csv"
+    ],
+    "2016-chevrolet-silverado/fuzzing-4": [
+      "capture-group:set_03/train_02_with_attacks/fuzzing-4.csv"
+    ]
+  },
+  "source_manifest_digest": "efabe26bb686c5976bf8a37d205735bf2f353ba3dadf5d919c3b8d333ad747e5"
+}

@@ -5,9 +5,10 @@ from dataclasses import asdict
 
 import pytest
 
+from graphids.artifacts import link
 from graphids.detection import Policy
 from graphids.detection_diagnostics import retention_report
-from graphids.detection_io import link, write_json
+from graphids.detection_io import write_json
 from scripts.event_detection_retention import retention_analysis
 
 

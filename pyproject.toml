@@ -24,6 +24,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+comparison = ["scikit-learn==1.8.0"]
 mamba = [
     "mamba-ssm @ git+https://github.com/state-spaces/mamba.git@10b5d6358f27966f6a40e4bf0baa17a460688128",
     "causal-conv1d==1.6.1",

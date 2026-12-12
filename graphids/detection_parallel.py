@@ -9,6 +9,7 @@ from typing import Annotated, Literal
 import numpy as np
 from pydantic import BaseModel, ConfigDict, Field
 
+from graphids.artifacts import Artifact, verify_link
 from graphids.data.context import id_novelty, previous_rows
 from graphids.detection import (
     Evidence,
@@ -18,7 +19,6 @@ from graphids.detection import (
     fit_policy,
     parallel_gap_evidence,
 )
-from graphids.detection_io import Artifact, verify_link
 from graphids.detection_profiles import normalize_gaps
 
 CANID = Annotated[int, Field(ge=0, lt=2**29, strict=True)]

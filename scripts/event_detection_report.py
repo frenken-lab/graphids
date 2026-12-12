@@ -16,10 +16,10 @@ from pathlib import Path
 import numpy as np
 import yaml
 
+from graphids.artifacts import link
 from graphids.detection import PRIMARY_RATE, Policy, ranking_report, study
 from graphids.detection_io import (
     flatten,
-    link,
     read_saved_evidence,
     save_decisions,
     save_evidence,

@@ -8,9 +8,10 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from graphids.artifacts import link
 from graphids.detection import Evidence, Policy, apply_policy, parallel_gap_evidence
 from graphids.detection_assessment import assessment, verify_system
-from graphids.detection_io import link, load_normal_profiles, read_evidence, write_json
+from graphids.detection_io import load_normal_profiles, read_evidence, write_json
 from graphids.detection_parallel import ParallelGapStream, load_parallel, score_parallel
 from graphids.detection_profiles import control_scores
 from tests.event_fixtures import detection_bundle, event_record

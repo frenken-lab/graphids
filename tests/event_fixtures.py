@@ -135,9 +135,10 @@ def detection_bundle(tmp_path, *, backend="reference", parallel=False, additive=
     import lightning.pytorch as pl
     import torch
 
+    from graphids.artifacts import link
     from graphids.data.representation import CANEventRepresentationConfig
     from graphids.detection import Policy
-    from graphids.detection_io import link, save_normal_profiles, write_json
+    from graphids.detection_io import save_normal_profiles, write_json
     from graphids.detection_profiles import (
         extend_timing_support,
         fit_controls,

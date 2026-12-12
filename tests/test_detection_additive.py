@@ -8,16 +8,15 @@ import numpy as np
 import pytest
 import yaml
 
+from graphids.artifacts import link, verify_link
 from graphids.data.events import EventRecording, materialize_events
 from graphids.data.recordings import CANRecordingManifest
 from graphids.detection import Evidence, Policy, describe_policy, parallel_gap_evidence
 from graphids.detection_io import (
     flatten,
-    link,
     save_evidence,
     save_normal_profiles,
     statistical_evidence,
-    verify_link,
     write_json,
 )
 from graphids.detection_profiles import (

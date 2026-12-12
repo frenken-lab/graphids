@@ -13,19 +13,14 @@ from pathlib import Path
 
 import yaml
 
+from graphids.artifacts import link, verify_link
 from graphids.detection import PRIMARY_RATE, Policy, apply_policy
 from graphids.detection_diagnostics import (
     TradeoffConstraints,
     attribute_recording,
     tradeoff_report,
 )
-from graphids.detection_io import (
-    link,
-    load_normal_profiles,
-    read_evidence,
-    verify_link,
-    write_json,
-)
+from graphids.detection_io import load_normal_profiles, read_evidence, write_json
 
 
 def plot_frontier(frontier, output):

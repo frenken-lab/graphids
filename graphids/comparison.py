@@ -1,0 +1,180 @@
+"""Shared causal execution, row-aligned scores and population measurements."""
+
+from __future__ import annotations
+
+import numpy as np
+
+from graphids.artifacts import link
+from graphids.data.frame_features import frame_features
+from graphids.metrics import frame_metrics
+
+
+def forward_chunk(
+    method,
+    net,
+    events,
+    start,
+    stop,
+    timing_ids,
+    statistics,
+    device,
+    state=None,
+    *,
+    detach=False,
+):
+    """Return neural logits and continuation state for one physical frame slice.
+
+    Both training and inference carry state to recording end. Training detaches
+    the continuation at chunk boundaries; inference uses the caller's no-grad
+    context. The graph and GRU retain their distinct state representations.
+    """
+    import torch
+
+    if method == "graph_mamba":
+        batch = events.batch(start, stop).to(device)
+        outputs, states = net.scan(
+            [batch], None if state is None else [state], detach=detach
+        )
+        return outputs[0]["classification_logits"], states[0]
+    features = frame_features(events, start, stop, timing_ids, statistics)
+    logits, state = net(torch.from_numpy(features)[None].to(device), state)
+    return logits[0], state.detach() if detach else state
+
+
+def save_scores(directory, events, scores):
+    """Publish physical-row score vectors and their exact recording coverage."""
+    directory.mkdir(exist_ok=True)
+    coverage = []
+    for number, (key, event) in enumerate(events.items()):
+        path = directory / f"{number:03d}.npy"
+        np.save(path, scores[key], allow_pickle=False)
+        coverage.append(
+            dict(
+                recording=key,
+                digest=event.digest,
+                row_start=0,
+                count=event.count,
+                artifact=link(path),
+            )
+        )
+    return coverage
+
+
+def score_recording(method, net, events, cfg, timing_ids, statistics, device):
+    import torch
+
+    score = np.empty(events.count, dtype=np.float32)
+    state = None
+    if method != "histogram":
+        net.eval()
+    with torch.no_grad():
+        for start in range(0, events.count, cfg.chunk_events):
+            stop = min(start + cfg.chunk_events, events.count)
+            if method == "histogram":
+                features = frame_features(events, start, stop, timing_ids, statistics)
+                score[start:stop] = net.predict_proba(features)[:, 1]
+            else:
+                logits, state = forward_chunk(
+                    method,
+                    net,
+                    events,
+                    start,
+                    stop,
+                    timing_ids,
+                    statistics,
+                    device,
+                    state,
+                )
+                score[start:stop] = logits.sigmoid().cpu().numpy()
+    return score
+
+
+def population_metrics(records, scores, families, *, thresholds=None):
+    labels = np.concatenate([e.arrays["labels"] for e in records.values()])
+    values = np.concatenate([scores[k] for k in records])
+    normal = np.concatenate(
+        [np.full(e.count, e.recording.verified_normal) for e in records.values()]
+    )
+    family = np.concatenate(
+        [np.full(e.count, families[k], dtype=object) for k, e in records.items()]
+    )
+    result = dict(
+        aggregate=frame_metrics(values, labels),
+        non_dos=frame_metrics(values[family != "dos"], labels[family != "dos"]),
+        by_recording={},
+        by_vehicle={},
+        by_family={},
+        normal_frames=int(normal.sum()),
+    )
+    for key, events in records.items():
+        result["by_recording"][key] = frame_metrics(
+            scores[key], events.arrays["labels"]
+        )
+    for name, grouping in (
+        ("by_vehicle", [e.recording.vehicle for e in records.values()]),
+        ("by_family", [families[k] for k in records]),
+    ):
+        for group in sorted(set(grouping)):
+            selected = [k for k, g in zip(records, grouping, strict=True) if g == group]
+            result[name][group] = frame_metrics(
+                np.concatenate([scores[k] for k in selected]),
+                np.concatenate([records[k].arrays["labels"] for k in selected]),
+            )
+    if thresholds is not None:
+        decisions = np.concatenate(
+            [scores[k] >= thresholds[e.recording.vehicle] for k, e in records.items()]
+        )
+        for key in ("aggregate", "non_dos", "verified_normal"):
+            mask = (
+                np.ones(len(labels), bool)
+                if key == "aggregate"
+                else (family != "dos" if key == "non_dos" else normal)
+            )
+            result[key + "_operating_point"] = frame_metrics(
+                decisions[mask].astype(float), labels[mask], threshold=0.5
+            )
+        for key, events in records.items():
+            result["by_recording"][key].update(
+                frame_metrics(
+                    scores[key],
+                    events.arrays["labels"],
+                    threshold=thresholds[events.recording.vehicle],
+                )
+            )
+        for name, grouping in (
+            ("by_vehicle", [e.recording.vehicle for e in records.values()]),
+            ("by_family", [families[k] for k in records]),
+        ):
+            groups = np.concatenate(
+                [
+                    np.full(e.count, g, dtype=object)
+                    for e, g in zip(records.values(), grouping, strict=True)
+                ]
+            )
+            for group in sorted(set(grouping)):
+                mask = groups == group
+                counts = frame_metrics(
+                    decisions[mask].astype(float), labels[mask], threshold=0.5
+                )
+                result[name][group]["operating_point"] = {
+                    k: v
+                    for k, v in counts.items()
+                    if k not in ("frame_ap", "frame_auroc")
+                }
+    for name in ("by_recording", "by_vehicle", "by_family"):
+        values = [v["frame_ap"] for v in result[name].values() if "frame_ap" in v]
+        result[name.removeprefix("by_") + "_macro_ap"] = (
+            float(np.mean(values)) if values else None
+        )
+    result["normal_exposure_hours"] = (
+        sum(
+            float(e.arrays["times"][-1] - e.arrays["times"][0])
+            for e in records.values()
+            if e.recording.verified_normal
+        )
+        / 3600
+    )
+    result["exposure_limit"] = (
+        "Summed recording spans, not independent driving hours or incident alarm rates."
+    )
+    return result

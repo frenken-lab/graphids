@@ -12,6 +12,7 @@ import json
 import math
 from dataclasses import dataclass, field, replace
 from pathlib import Path
+from typing import TYPE_CHECKING, NamedTuple
 
 import lightning.pytorch as pl
 import numpy as np
@@ -25,16 +26,51 @@ from graphids.models.config import EventGraphMambaConfig
 
 from .mamba_chunk import mamba_chunk
 
+if TYPE_CHECKING:
+    from graphids.data.events import CANEventBatch, EventLocalContext
+
 _GRAPH_WORKSPACE_BYTES = 256 * 1024**2
 
 
 @dataclass
+class _FrameFields:
+    """Only the input tensors needed to encode packed independent streams."""
+
+    ids: torch.Tensor
+    lengths: torch.Tensor
+    times: torch.Tensor
+    payload: torch.Tensor
+    context: EventLocalContext | None = None
+
+
+class _ReadoutRouting(NamedTuple):
+    """Indices into a bank of incoming ID states followed by current states.
+
+    For T frames and N encountered IDs, previous is [T, N], own is [T],
+    and final is [N]. A negative index denotes absent preceding history.
+    """
+
+    ids: tuple[int, ...]
+    previous: torch.Tensor
+    own: torch.Tensor
+    final: torch.Tensor
+
+
+@dataclass
 class EventGraphMambaState:
+    """One recording's numerical history, independent of execution chunks.
+
+    Each layer cache holds convolution [1, inner, d_conv] and SSM
+    [1, inner, d_state] tensors. nodes is [N, width], aligned with ids.
+    previous_bus is forecast-only history; classifier-core state leaves it None.
+    next_row binds a continuation to the next unconsumed physical frame.
+    """
+
     recording: str = ""
     source_digest: str = ""
     next_row: int = 0
     last_timestamp: float = -math.inf
-    caches: list = field(default_factory=list)
+    caches: list[tuple[torch.Tensor, torch.Tensor]] = field(default_factory=list)
     ids: tuple[int, ...] = ()
     nodes: torch.Tensor | None = None
     previous_bus: torch.Tensor | None = None
@@ -356,7 +392,14 @@ class EventGraphMamba(pl.LightningModule):
             (gap * context.seen, supported.float(), (~context.seen).float()), -1
         )
 
-    def fields(self, batch):
+    def fields(
+        self, batch: CANEventBatch | _FrameFields
+    ) -> tuple[torch.Tensor, torch.Tensor]:
+        """Encode T frames as observations [T, 51] and headers [T, 35].
+
+        Schema 1 omits the three same-ID timing fields, giving widths 48/32.
+        Headers exclude payload and byte masks for the historical forecaster.
+        """
         local = self.hparams.use_id_gap
         if local and batch.context is None:
             raise ValueError("batch lacks representation-v2 per-ID context")
@@ -376,7 +419,9 @@ class EventGraphMamba(pl.LightningModule):
         fields = [batch.payload.float() / 255, mask.float(), header]
         return torch.cat(fields, -1), header
 
-    def _routing(self, batch, state):
+    def _routing(
+        self, batch: CANEventBatch, state: EventGraphMambaState
+    ) -> _ReadoutRouting:
         from graphids.data.events import prepare_routing
 
         route = batch.routing
@@ -414,7 +459,7 @@ class EventGraphMamba(pl.LightningModule):
                 batch.routing_ids,
                 state.ids,
             )
-        return route.ids, route.previous, route.own, route.final
+        return _ReadoutRouting(route.ids, route.previous, route.own, route.final)
 
     @staticmethod
     def _gather_rows(bank, index):
@@ -435,11 +480,10 @@ class EventGraphMamba(pl.LightningModule):
         queries = self.query(h)
         aggregates = []
         for query, key, value, route in zip(queries, keys, values, routes, strict=True):
-            ids, previous, _, _ = route
-            previous = torch.as_tensor(previous, device=h.device)
+            previous = torch.as_tensor(route.previous, device=h.device)
             # Two gathered banks plus attention/backward workspace per tile.
             bytes_per_node = 4 * width * h.element_size()
-            tile = max(1, _GRAPH_WORKSPACE_BYTES // (len(ids) * bytes_per_node))
+            tile = max(1, _GRAPH_WORKSPACE_BYTES // (len(route.ids) * bytes_per_node))
             tiles = []
             for lo in range(0, len(query), tile):
                 index = previous[lo : lo + tile]
@@ -462,7 +506,7 @@ class EventGraphMamba(pl.LightningModule):
         """Forecast bytes using only preceding bus/ID states and current headers."""
         previous_ids = []
         for history, route in zip(banks, routes, strict=True):
-            own = torch.as_tensor(route[2], device=h.device)
+            own = torch.as_tensor(route.own, device=h.device)
             previous_ids.append(
                 self._gather_rows(history, own.clamp_min(0)) * (own >= 0)[:, None]
             )
@@ -507,7 +551,7 @@ class EventGraphMamba(pl.LightningModule):
             for output, logits in zip(outputs, payload, strict=True):
                 output["payload_logits"] = logits
         nodes = [
-            self._gather_rows(history, torch.as_tensor(route[3], device=h.device))
+            self._gather_rows(history, torch.as_tensor(route.final, device=h.device))
             for history, route in zip(banks, routes, strict=True)
         ]
         return outputs, nodes
@@ -546,9 +590,17 @@ class EventGraphMamba(pl.LightningModule):
         if first_timestamp < state.last_timestamp:
             raise ValueError("event stream clock decreased")
 
-    def scan(self, batches, states=None, *, detach=False):
+    def scan(
+        self,
+        batches: list[CANEventBatch],
+        states: list[EventGraphMambaState] | None = None,
+        *,
+        detach: bool = False,
+    ) -> tuple[list[dict[str, torch.Tensor]], list[EventGraphMambaState]]:
         """Differentiable equal-length independent streams, with explicit state.
 
+        B batches of T frames produce B classification-logit tensors [T].
+        Full execution also returns payload logits [T, 8, 256] per stream.
         Detach only returned learned history for truncated backpropagation;
         current chunk outputs retain their complete parameter gradients.
         """
@@ -571,25 +623,20 @@ class EventGraphMamba(pl.LightningModule):
     def _execute(self, batches, states, *, detach):
         routes = [self._routing(b, s) for b, s in zip(batches, states, strict=True)]
         # Encode all independent frames in a single field/projection operation.
-        from types import SimpleNamespace
-
-        packed = SimpleNamespace(
-            **{
-                name: torch.cat([getattr(b, name) for b in batches])
-                for name in ("ids", "lengths", "times", "payload")
-            }
+        packed = _FrameFields(
+            ids=torch.cat([b.ids for b in batches]),
+            lengths=torch.cat([b.lengths for b in batches]),
+            times=torch.cat([b.times for b in batches]),
+            payload=torch.cat([b.payload for b in batches]),
         )
-        packed.context = None
         if self.hparams.use_id_gap:
             from graphids.data.events import EventLocalContext
 
             if any(b.context is None for b in batches):
                 raise ValueError("batch lacks representation-v2 per-ID context")
             packed.context = EventLocalContext(
-                **{
-                    name: torch.cat([getattr(b.context, name) for b in batches])
-                    for name in ("gaps", "seen")
-                }
+                gaps=torch.cat([b.context.gaps for b in batches]),
+                seen=torch.cat([b.context.seen for b in batches]),
             )
         if self.hparams.timing_scope == "vehicle":
             pieces = [self.fields(b) for b in batches]
@@ -620,7 +667,7 @@ class EventGraphMamba(pl.LightningModule):
         outputs, nodes_by_stream = self._readout_batched(h, header, states, routes)
         following = []
         for i, batch in enumerate(batches):
-            ids, nodes = routes[i][0], nodes_by_stream[i]
+            ids, nodes = routes[i].ids, nodes_by_stream[i]
 
             def learn(x):
                 return x.detach() if detach else x
@@ -643,7 +690,10 @@ class EventGraphMamba(pl.LightningModule):
         return outputs, following
 
     @torch.no_grad()
-    def stream(self, batch, state=None):
+    def stream(
+        self, batch: CANEventBatch, state: EventGraphMambaState | None = None
+    ) -> tuple[dict[str, torch.Tensor], EventGraphMambaState]:
+        """Score one chronological stream in eval mode without gradients."""
         if self.training:
             raise ValueError("stream requires eval mode")
         outputs, states = self.scan(

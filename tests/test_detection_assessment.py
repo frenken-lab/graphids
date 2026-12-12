@@ -8,13 +8,13 @@ import numpy as np
 import pytest
 import torch
 
+from graphids.artifacts import link
 from graphids.detection_assessment import (
     AssessmentRoster,
     assessment,
     roster_readiness,
     score_models,
 )
-from graphids.detection_io import link
 from tests.event_fixtures import detection_bundle, event_record
 
 

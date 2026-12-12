@@ -30,8 +30,7 @@ Supported stages are currently `fit` and `test`.
 
 `graphids.exp.config.ExperimentConfig.from_yaml(path)` loads YAML and validates
 it with Pydantic. Optional `extends` selects one base YAML relative to the
-experiment file. Shared partial configs live in `configs/experiments/_base/`;
-launch a leaf experiment rather than a base.
+experiment file. Launch the leaf preset for the intended variant.
 
 ```yaml
 experiment_name: graph_mamba_events_id_gap_seed42
@@ -77,6 +76,49 @@ Use `load_experiment_yaml(path)` when a runner needs an expanded dictionary;
 use `ExperimentConfig.from_yaml(path)` for validation. Benchmark variants are
 written as expanded standalone YAML. Every executed run saves
 `resolved-run.yml`, loadable as `RunConfig`, with concrete output paths.
+
+### Inspect the classifier core
+
+```bash
+gx exp config configs/experiments/graph_mamba_events_classifier_core.yml
+```
+
+This read-only command prints validated JSON with inherited experiment settings.
+It does not open recordings, fit normalizers, submit work or construct the model.
+Omitted component defaults remain in `graphids/models/config.py` and
+`graphids/data/config.py`; `RunPayload` validates these dictionaries without
+replacing them with expanded default-filled component models.
+
+The core's inheritance chain, from leaf to root, is:
+
+```text
+graph_mamba_events_classifier_core.yml
+  → graph_mamba_events_classification_only.yml
+  → graph_mamba_events_schedule_recording_lr1e4.yml
+  → graph_mamba_events_schedule_recording.yml
+  → graph_mamba_events_source_100epochs.yml
+  → graph_mamba_events_source.yml
+```
+
+Key effective settings are shown together here; the validated CLI output and
+owning configuration classes are authoritative.
+
+| Setting | Classifier core |
+| --- | --- |
+| Execution / objective | `classifier_only`; classification/payload weights 1/0 |
+| Inputs | Representation schema 2; 51 fields; pooled per-ID gap timing |
+| Encoder | Width 128, two layers, dropout 0.1, official Mamba backend |
+| Readout | Graph context enabled; node capacity 512 |
+| Training | Recording schedule; 100 epochs; AdamW at 1e-4 |
+| Chunk / optimizer window | 16,384 / 65,536 frames; one stream |
+| Device / precision | One GPU; FP32 |
+| Selection | Earliest maximum aggregate validation classifier AP |
+| EMA | Disabled by default |
+
+Use a child YAML to override approved manifest/cache paths; keep the source
+presets and historical frozen experiments unchanged. Execution saves a
+run-specific `resolved-run.yml`. Historical classifier-only objective results
+use full execution with zero payload weight, rather than this stripped core.
 
 Important classes:
 

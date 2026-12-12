@@ -16,6 +16,7 @@ from pathlib import Path
 import numpy as np
 import yaml
 
+from graphids.artifacts import link, verify_link
 from graphids.data.events import EventRecording
 from graphids.detection import (
     PRIMARY_RATE,
@@ -28,12 +29,10 @@ from graphids.detection import (
 from graphids.detection_diagnostics import retention_report
 from graphids.detection_io import (
     flatten,
-    link,
     load_normal_profiles,
     read_evidence,
     save_decisions,
     save_evidence,
-    verify_link,
     write_json,
 )
 from graphids.detection_parallel import ParallelGapSpec, load_parallel, score_parallel

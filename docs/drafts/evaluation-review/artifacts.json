@@ -1,0 +1,16 @@
+{
+  "README.md": "153c3e06fce80962a7b5b35342617dd278d56b38df714f81fc9651b8236aff52",
+  "historical-inspection-summary.json": "f9b9ffec9932f6c94b4613c63684ff91384afb06e34a8d827d11079521ffdf2f",
+  "identity-corrected-inventory.json": "06a76e27ce30fb9416f04d92b89f6b9850bdb987451649bc268c32d327bf83ec",
+  "remote-identities.json": "f7f873f068eb44ca3dab2ae56419aed5b5b661d157b2357222b4ee02ed68d026",
+  "review.json": "5993e54a71dd834f1c517495654b6ac4a9e3dad04de0320409b5d2d80e93bf6e",
+  "upstream-metadata/can-dataset-2011-chevrolet-impala-normal-listing": "a7d7e3b6f38192f240d9b81493a28568776f2716a34996034290faf968e38f77",
+  "upstream-metadata/can-dataset-2011-chevrolet-traverse-normal-listing": "3ccf8e2058bf0aa14d61729870e5ff0d5be1642dc30b92ad3a42c6b08dd3b43a",
+  "upstream-metadata/can-dataset-2016-chevrolet-silverado-normal-listing": "6844a0a061a9be87cf47793a4bf20b47308785f7d55f4c8176f4b4c1713171c5",
+  "upstream-metadata/can-dataset-2017-subaru-forester-normal-listing": "6bd980c7bf53813ad5d99f30a7900492f80b661cbe1a6c554b3398d4d455431e",
+  "upstream-metadata/ctat-readme": "49903d1ab6856cb0033d7f74b3aa97cd2dceda587468f41dd6b2fa730d9392a4",
+  "upstream-metadata/figshare-v1": "5bfbc022b8eec38ff52e2478748d20e3c30e958348e0b395fe770d655dd8ab2b",
+  "upstream-metadata/figshare-v2": "0bf6e2a106ece5903cff5a34dc3c6da3234fab07f49190276a3aa2cd7969e7d9",
+  "upstream-metadata/index.json": "f2a90941b7032ec20aa4e8cf2736248b209fb60f7dc93ea9312b1eafd88907cc",
+  "validation.json": "dcaad708e3e775ae2f5d3090b06a07c79a2dafec8b385a000290ef8741dbca0d"
+}

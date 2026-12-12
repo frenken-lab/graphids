@@ -25,3 +25,9 @@ tar -xzf archives/snapshot-2026-10-16.tar.gz -C snapshot-reproduction
 Use that directory's configuration, lockfile, tests and scripts. Snapshot weights
 and calibration are incompatible with the active event model. The active runtime
 supports only current primitives; restore historical configurations with their archived source.
+
+The [December 11 cleanup](../empirical-notes/2026-12-11-storage-cleanup.md)
+removed retired `cache/v10.0.0` data tensors and completion markers, retaining
+their metadata, hash sidecars, scalers and discovery artifacts. Reproduction now
+requires rebuilding these derived tensors from raw inputs with archived source.
+Active event caches, historical checkpoints and results remain in place.

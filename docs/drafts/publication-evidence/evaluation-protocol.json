@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "status": "specification_frozen_roster_unapproved",
+  "historical_checkpoint_anchors": {
+    "historical_joint": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/event-score-retention-20261106T151541Z/full-study/recording/runs/pooled_can/graph_mamba_events_schedule_recording_lr1e4_seed42/graph_mamba_events_schedule_recording_lr1e4_seed42/checkpoints/epoch=74-step=9900.ckpt",
+      "sha256": "35a0f1a4a1420357bc3aa4230bed7bc41ed106ba1f4175f95509de30360b78fa",
+      "epoch": 74,
+      "global_step": 9900,
+      "seed": 42
+    },
+    "historical_classifier_only": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/event-task-sharing-20261123T145455Z/classification/runs/pooled_can/graph_mamba_events_classification_only_seed42/graph_mamba_events_classification_only_seed42/checkpoints/epoch=73-step=9768.ckpt",
+      "sha256": "fe5ec1bc8d88f299f6f1b239a37ad9dc9a31584cb162803b2175669d5d4770e6",
+      "epoch": 73,
+      "global_step": 9768,
+      "seed": 42
+    }
+  },
+  "use_existing_checkpoint_normalizers": true,
+  "target_adaptation": false,
+  "neural_refitting": false,
+  "primary_endpoint": "Non-DoS frame AP on a prospectively approved injection cohort, reported per recording and vehicle with aggregate and family macro AP.",
+  "secondary_endpoints": [
+    "Aggregate AP",
+    "Recording macro AP",
+    "Family macro AP",
+    "Recall and FP counts at source-frozen thresholds",
+    "Normal frame FP / normal frames and explicit exposure hours"
+  ],
+  "source_diagnostic_operating_points": [
+    {
+      "model": "Joint objective",
+      "allowed_fp": 324,
+      "classifier_threshold": 0.07765535265207292,
+      "combined_classifier_threshold": 0.07765535265207292,
+      "combined_feasible": true,
+      "normal_frames": 3248139,
+      "novelty_fp": 0,
+      "requested_fpr": 0.0001
+    },
+    {
+      "model": "Classifier-only objective",
+      "allowed_fp": 324,
+      "classifier_threshold": 0.014309106394648554,
+      "combined_classifier_threshold": 0.014309106394648554,
+      "combined_feasible": true,
+      "normal_frames": 3248139,
+      "novelty_fp": 0,
+      "requested_fpr": 0.0001
+    }
+  ],
+  "operating_point_limit": "Thresholds reuse source validation and are not independent calibration. No target-based threshold selection or error-rate certification.",
+  "zero_shot_vehicle_transfer": "Checkpoint parameters and timing buffers stay frozen; no target normal ID profile is fit. Novelty abstains for an unprofiled vehicle.",
+  "known_vehicle_novelty": "Use only the existing verified-normal training profile for that same vehicle; report separately from unknown-vehicle transfer.",
+  "split_unit": "Upstream acquisition/session and all derived attack/reuse variants; never random frames or folders.",
+  "reuse_audit": "All known group, exact-hash and alias links are closed transitively. Absence of a known link is not proof of independence.",
+  "roster_requirements": [
+    "Commit-pinned upstream acquisition identity and vehicle proof for every candidate.",
+    "Prove no shared driving acquisition or attack-generation base across fitting, model selection, calibration and evaluation roles.",
+    "Disclose all historical data/model/label inspection; previously inspected cohorts cannot be described as untouched.",
+    "Resolve timestamp, payload and label defects using a documented provenance review before ingestion.",
+    "Supply independent approved normal exposure for operational false-alarm claims; no original normal file remains an uninspected candidate in this inventory.",
+    "Freeze the reviewed roster and evaluator source/checkpoint hashes before reading target scores."
+  ],
+  "modality_policy": "Injection supports attacker-frame attribution. Suppression and masquerade are separate stress cases; all-zero suppression labels do not create verified-normal exposure.",
+  "uncertainty": "If enough independent acquisitions exist, resample acquisitions/reuse groups, paired between methods; do not treat correlated frames or repeated seeds as independent captures.",
+  "missing_comparators": "ID novelty and frozen timing/byte controls are available diagnostics. Mamba-specific superiority still needs a matched simpler temporal/non-temporal baseline before making that claim.",
+  "approved_roster": [],
+  "ready_for_evaluation": false
+}

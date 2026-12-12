@@ -7,9 +7,10 @@ from dataclasses import replace
 import numpy as np
 import pytest
 
+from graphids.artifacts import link
 from graphids.data.events import EventRecording, materialize_events
 from graphids.detection_context import context_scores, fit_context_profiles
-from graphids.detection_io import link, write_json
+from graphids.detection_io import write_json
 from graphids.detection_profiles import fit_payload_profiles, payload_scores
 from scripts.event_detection_context import context_report
 from tests.event_fixtures import write_record

@@ -11,6 +11,7 @@ from typing import Literal
 import numpy as np
 from pydantic import BaseModel, ConfigDict, Field
 
+from graphids.artifacts import Artifact, link, verify_link
 from graphids.data.recordings import Recording
 from graphids.detection import (
     Evidence,
@@ -21,14 +22,11 @@ from graphids.detection import (
     ranking_report,
 )
 from graphids.detection_io import (
-    Artifact,
     flatten,
-    link,
     load_normal_profiles,
     save_decisions,
     save_evidence,
     statistical_evidence,
-    verify_link,
     write_json,
 )
 from graphids.detection_parallel import (

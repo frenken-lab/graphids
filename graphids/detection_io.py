@@ -7,30 +7,12 @@ from dataclasses import asdict
 from pathlib import Path
 
 import numpy as np
-from pydantic import BaseModel, ConfigDict, Field
 
-from graphids._fs import atomic_write_json, file_hash
+from graphids._fs import atomic_write_json
+from graphids.artifacts import link, verify_link
 from graphids.detection import Evidence, apply_policy
 from graphids.detection_profiles import control_scores, payload_scores, save_profiles
 from graphids.evaluation import iter_score_chunks, score_heads
-
-
-class Artifact(BaseModel):
-    model_config = ConfigDict(extra="forbid", frozen=True)
-    path: str
-    sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
-
-
-def link(path):
-    path = Path(path).resolve()
-    return dict(path=str(path), sha256=file_hash(path))
-
-
-def verify_link(entry):
-    path = Path(entry["path"])
-    if file_hash(path) != entry["sha256"]:
-        raise ValueError(f"artifact hash differs: {path}")
-    return path
 
 
 def write_json(path, value):

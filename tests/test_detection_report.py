@@ -7,9 +7,9 @@ from pathlib import Path
 import numpy as np
 import yaml
 
+from graphids.artifacts import link, verify_link
 from graphids.data.events import EventRecording, materialize_events
 from graphids.data.recordings import CANRecordingManifest
-from graphids.detection_io import link, verify_link
 from graphids.evaluation import EventScores
 from scripts.event_detection_diagnostics import diagnostics
 from scripts.event_detection_refinement import refinement_report

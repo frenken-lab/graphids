@@ -16,6 +16,7 @@ from pathlib import Path
 import numpy as np
 import yaml
 
+from graphids.artifacts import link, verify_link
 from graphids.data.events import EventRecording
 from graphids.detection import (
     Evidence,
@@ -30,12 +31,10 @@ from graphids.detection_context import context_scores, fit_context_profiles
 from graphids.detection_diagnostics import retention_report
 from graphids.detection_io import (
     flatten,
-    link,
     load_normal_profiles,
     read_evidence,
     save_decisions,
     save_evidence,
-    verify_link,
     write_json,
 )
 from graphids.detection_parallel import load_parallel, validate_additive

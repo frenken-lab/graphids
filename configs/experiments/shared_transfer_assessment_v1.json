@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "status": "models_and_endpoints_locked_roster_unapproved",
+  "created_at": "2026-12-12T14:14:21.128921+00:00",
+  "study": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/shared-comparison-20261211T172048Z/study/study.json",
+    "sha256": "95d55b265fcb22da9aea18778efe2974d60de9f033246415c936cf82894ced86"
+  },
+  "source_manifest": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/shared-comparison-20261211T172048Z/study/source-manifest.json",
+    "sha256": "44f23e28eaa2fba23f6c7c15b7e480a083c0d1ebaea07cf24e7f1278536a06eb"
+  },
+  "source_manifest_digest": "efabe26bb686c5976bf8a37d205735bf2f353ba3dadf5d919c3b8d333ad747e5",
+  "primary_model": "graph_mamba",
+  "primary_model_basis": "Best non-DoS source-development AP among the three already completed models; source observations disclosed. Both controls remain in every assessment.",
+  "models": [
+    {
+      "method": "graph_mamba",
+      "seed": 42,
+      "report": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/shared-comparison-20261211T172048Z/study/graph_mamba-seed42/report.json",
+        "sha256": "70395ddaaa47f37deb3cea88f4992f0db8a58ac26e5bde1913c09c8e169e1fcb"
+      },
+      "model": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/shared-comparison-20261211T172048Z/study/graph_mamba-seed42/best.pt",
+        "sha256": "a8b1e9985e639cef9bffa80dff48ab7987703e539186368a556371c134daeafd"
+      },
+      "timing": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/shared-comparison-20261211T172048Z/study/graph_mamba-seed42/timing.npz",
+        "sha256": "7f734a02d73994901d5c6c5cb950af946ab2924f0b011fe8b01b3ab82febed8f"
+      },
+      "source_threshold": 0.03892927244305611,
+      "best_epoch_zero_based": 98
+    },
+    {
+      "method": "gru",
+      "seed": 42,
+      "report": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/shared-comparison-20261211T172048Z/study/gru-seed42/report.json",
+        "sha256": "43d5528669c18a0bce1481d6c5cce4f957678f55b09eeab6f7fb7767e0c1ba98"
+      },
+      "model": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/shared-comparison-20261211T172048Z/study/gru-seed42/best.pt",
+        "sha256": "d29bcd6bb1aafdbe962f78d02b9fda100ca253c449e3a42f8d2ea7938ab6da25"
+      },
+      "timing": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/shared-comparison-20261211T172048Z/study/gru-seed42/timing.npz",
+        "sha256": "7f734a02d73994901d5c6c5cb950af946ab2924f0b011fe8b01b3ab82febed8f"
+      },
+      "source_threshold": 0.003639811649918556,
+      "best_epoch_zero_based": 95
+    },
+    {
+      "method": "histogram",
+      "seed": 42,
+      "report": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/shared-comparison-20261211T172048Z/study/histogram-seed42/report.json",
+        "sha256": "3a4db5cd231da8d8b82dad7ed46978064fae56bad7e437ac7adacb6ed6d9b5c8"
+      },
+      "model": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/shared-comparison-20261211T172048Z/study/histogram-seed42/model.pkl",
+        "sha256": "c888577fc46c5c73a2782495246ddbf18c2d13f4bf6737542ec225f1ca8bddfd"
+      },
+      "timing": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/shared-comparison-20261211T172048Z/study/histogram-seed42/timing.npz",
+        "sha256": "a31f48aa594fce44ee93f664cc621b24bdb6593ca0517bbd94c4dfcda3f7f342"
+      },
+      "source_threshold": 2.5871786419884302e-05,
+      "best_epoch_zero_based": 0
+    }
+  ],
+  "primary_endpoint": "Continuous-score non-DoS frame average precision on all approved injection acquisitions; no target model selection.",
+  "secondary_endpoints": [
+    "Aggregate, per-family, per-recording and per-vehicle AP; family and recording macro AP",
+    "Non-DoS and DoS TP/positives at each predeclared threshold condition",
+    "All-negative FP/negative frames and verified-normal FP/normal frames",
+    "Acquisition-level normal exposure; no incident/operational false-alarm claim from frame counts"
+  ],
+  "modes": {
+    "frozen": "Use each stored source_threshold; no target calibration traffic read.",
+    "normal_calibrated": "Use separate approved normal acquisitions for a threshold per model and target vehicle at empirical 0.01% frame FPR. Weights and pooled source timing stay fixed."
+  },
+  "axes": [
+    "held-out vehicle",
+    "held-out corpus and vehicle"
+  ],
+  "prohibited_adaptation": [
+    "No weight refitting",
+    "No target-fitted timing profiles",
+    "No specialist or novelty branch added to these individual models",
+    "No checkpoint, method, family, recording or threshold selection from target attack outcomes"
+  ],
+  "uncertainty": {
+    "unit": "independent acquisition; paired across models; all related variants share a unit",
+    "bootstrap_seed": 20261212,
+    "resamples": 10000,
+    "minimum_acquisitions_for_ci": 5,
+    "comparisons": [
+      "graph_mamba minus gru non-DoS AP",
+      "graph_mamba minus histogram non-DoS AP"
+    ],
+    "interval": "97.5% percentile interval per paired difference; Bonferroni familywise 95% for two declared contrasts",
+    "procedure": "Resample acquisition groups jointly, stratified by vehicle; recompute aggregate AP from their frame scores. Groups containing no non-DoS rows are excluded from the non-DoS endpoint, not from secondary reporting. Replicates without both classes are invalid and counted. If fewer than five independent non-DoS acquisitions, any vehicle stratum has fewer than two groups, or fewer than 95% of resamples are valid, report insufficient acquisition-level support without an interval."
+  },
+  "claim_requirements": [
+    "Superior non-DoS ranking requires positive lower bounds for both declared AP-difference intervals. Otherwise report mixed/inconclusive results.",
+    "Report every attack-family regression, DoS miss count, recall/FP tradeoff and every declared transfer condition, regardless of significance.",
+    "No universal detection, operational FP, novelty or publication-readiness claim follows from this comparison alone.",
+    "Prepared files and absent historical references never certify untouched acquisitions."
+  ],
+  "acquisition_requirements": [
+    "Reviewer evidence of original collection/session and every replay/derived variant",
+    "All source, selection, calibration and evaluation acquisition groups separated",
+    "Prior training/selection/inspection history disclosed; prospective untouched claims require explicit disclosure",
+    "Canonical frame payload/clock/label verification without inspecting model outcomes",
+    "Calibration and normal evaluation use different acquisitions for each assessed vehicle"
+  ],
+  "approved_roster": []
+}
