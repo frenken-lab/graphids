@@ -1,6 +1,64 @@
 # Current work
 
-Updated: 2026-12-15. The [publication completion](docs/empirical-notes/2026-12-15-publication-completion.md)
+Updated: 2026-12-16.
+
+## Next-session handoff
+
+Completed work is committed as **`a454ac4`**: source repeats, CTAT + HCRL
+training, frozen CAN-MIRGU assessment, implementation/tests and the full
+19-page [paper draft](docs/drafts/paper.typ). The manuscript includes the
+abstract, introduction, related work, methods, source and external results,
+discussion, conclusion and appendices. It remains a research draft; author
+metadata, venue formatting and submission preparation are unfinished.
+
+Resume in this order:
+
+1. **Audit the poor frozen transfer before proposing another experiment.** Read
+   the [assessment record](docs/empirical-notes/2026-12-15-mirgu-frozen-assessment.md)
+   and its per-family/per-recording reports, then trace source and target data
+   through timestamp units, CAN identifiers, payload lengths, frame order,
+   feature construction, timing transforms, label polarity and score direction.
+   Record concrete checks and findings in an empirical note. Do not assume the
+   negative result is an implementation bug or alter publisher labels to improve
+   metrics. Any discovered correction must preserve the original assessment
+   and disclose the reason and revised execution separately.
+2. **Resolve the evidence needed for a stronger external claim.** Check retained
+   publisher material for original acquisition/replay groups and independently
+   collected normal calibration/evaluation traffic. All current CAN-MIRGU
+   recordings remain one conservative uncertainty group; 37 files do not supply
+   37 independent acquisitions. If the retained material cannot establish these
+   facts, document the exact missing evidence for the owner. The owner's earlier
+   datasets were HCRL and CAN-Train-and-Test; reconstructing another paper's
+   implementation is not a prerequisite for this disclosure.
+3. **Review the paper's claim and submission requirements.** Keep the negative
+   transfer result and mixed source-repeat ranking prominent. Do not claim
+   statistical superiority, identifiable make/model generalization or incident
+   alarms per hour. Published related systems have not been reproduced as
+   matched baselines. Identify the target venue and required additions before
+   treating the manuscript as ready for submission.
+
+Further model development or normal calibration needs a prospectively specified
+selection/evaluation boundary and a new locked plan. CAN-MIRGU outcomes are now
+observed: do not tune on them and later describe them as untouched confirmation.
+ROAD remains unapproved and unscored. Historical detector-composition experiments
+below remain optional and separate from this paper's three-model assessment.
+
+Validation already completed: **290 CPU tests passed**, exact source checkpoint
+guard equivalence on 65,536 frames, complete three-method target coverage and
+paired identity/AP audit, strict documentation checks and all three manuscript
+builds. All **121 local evidence artifact hashes** were rechecked at commit time.
+No Slurm jobs remain active, and no full-study rerun is needed to resume the
+audit. Compute and data-heavy work must continue inside Slurm allocations.
+Frozen scores, raw data, checkpoints, job receipts and generated PDFs remain
+outside Git. Start from the frozen assessment archive, which links its inputs:
+
+```text
+/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/
+```
+
+## Completed paper and assessment state
+
+The [publication completion](docs/empirical-notes/2026-12-15-publication-completion.md)
 assembles a full [paper draft](docs/drafts/paper.typ), incorporates completed
 source studies and resolves the repeat replay failure without changing its
 exact-score acceptance rule. All 12 CTAT method/seed fits and all four CTAT + HCRL
@@ -41,7 +99,7 @@ The user has authorized the [shared-model comparison](docs/reference/shared-vehi
 Its histogram/GRU/GraphIDS source fits completed after comparison gates. The earlier
 prepared component matrix remains optional and unsubmitted.
 
-## Active shared-model comparison
+## Original shared-model comparison and review history
 
 Compare one pooled histogram model, one causal GRU and one GraphIDS core on
 identical reviewed frame inputs. The initial cohort is CTAT Impala/Silverado.
@@ -49,11 +107,13 @@ The [December 11 run record](docs/empirical-notes/2026-12-11-shared-model-compar
 contains all three completed results. GraphIDS has the highest non-DoS AP
 (0.742905) and fewest all-negative FP (2,804); GRU has higher non-DoS recall
 (84.24% versus 79.01%) with 8,051 FP. Each uses the same source-normal FP budget.
-Review the per-family weaknesses before choosing a candidate; double spoofing
-and fuzzing remain poor for both neural models. These are single-seed results.
+Double spoofing and fuzzing remain poor for both neural models. These are the
+original single-seed results; the completed repeats and external assessment above
+supersede any candidate choice based only on that ranking.
 Keep source-development results separate from held-out-vehicle/corpus assessment.
 The assessment path supports frozen and independent-normal-calibrated thresholds;
-its initial roster is empty. Preparation approves no new corpus or independent data.
+its initial roster was empty. That initial preparation approved no new corpus
+or independent data; the later bounded CAN-MIRGU admission is documented above.
 The [December 12 transfer review](docs/empirical-notes/2026-12-12-transfer-assessment-review.md)
 locks all three checkpoints and endpoints, reconciles retained input metadata and
 checks 25,845,582 ROAD frames. At that review, no target was scored or approved; exact sender labels,
