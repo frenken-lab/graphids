@@ -24,12 +24,13 @@
 ]
 #v(0.7em)
 #text(size: 9pt)[
-  Manuscript draft · Revised 4 December 2026 · Implementation basis
+  Manuscript draft · Revised 15 December 2026 · Historical implementation basis
   #link("https://github.com/frenken-lab/graphids/tree/bd0ba66784d8f43c3a7dbd9030ff9edf33cac687")[`bd0ba66`].
-  The main method describes the classifier core. Completed quality measurements
-  belong to historical variants, distinguished in the evidence table below.
+  The main method describes the classifier core. Historical objective controls
+  and current-core source comparisons are distinguished in the evidence table.
 ]
 
+#let methodology-main() = [
 = Method overview and evidence
 
 Each CAN frame becomes a vector of payload, identifier and timing features.
@@ -66,10 +67,12 @@ frame scores alone do not define incident detection or detection during silence.
 
 #include "model-variants.typ"
 
-The stripped core is the current implementation baseline. A separate December 11,
-2026 single-seed pooled source fit compares it with a GRU and boosted trees; its
-run record is retained in the repository. The companion results manuscript's
-numerical evidence remains the frozen historical training controls.
+The stripped core is the current implementation baseline. Completed studies
+compare it with a GRU, boosted trees and a graph-disabled core, including three
+optimizer seeds on CTAT and a separate single-seed CTAT + HCRL training study.
+The companion results manuscript distinguishes these from the frozen historical
+training controls. Source-selected measurements and the later bounded frozen
+CAN-MIRGU external-dataset assessment are reported separately.
 Optional parameter averaging and ID novelty are specified in the appendices.
 
 = Problem formulation and observation protocol
@@ -335,9 +338,9 @@ are rejected. Live and averaged variants retain separate selected/latest scores.
   suppression or missing-arrival detection is outside this prediction unit.
 ]
 
-#pagebreak()
-#set heading(numbering: none)
+]
 
+#let methodology-appendices() = [
 = Appendix A. Fitted timing tables
 
 For each supported numeric ID, a frozen timing table is fitted to sampled
@@ -517,4 +520,10 @@ validation are implementation contracts described in the repository reference.
   kind: table,
 )
 
+]
+
+#methodology-main()
+#pagebreak()
+#set heading(numbering: none)
+#methodology-appendices()
 #bibliography("model-methodology.bib", style: "ieee", title: "References")

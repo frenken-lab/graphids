@@ -1,0 +1,52 @@
+{
+  "checked_methods": [
+    "graph_mamba",
+    "graph_mamba_no_graph"
+  ],
+  "declared_methods": [
+    "histogram",
+    "gru",
+    "graph_mamba",
+    "graph_mamba_no_graph"
+  ],
+  "implementation": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/replay_source.py",
+    "sha256": "3156560242fcac2fab188b41edb399a26ad6fa486d72d19734ae94887c64d920"
+  },
+  "plan": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/replay-plan.json",
+    "sha256": "5483402975d51f3b3e9f5c37b0df3bed038c5ac6f0d484b0f92af9df6ffea3e4"
+  },
+  "runs": [
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/replay-graph-controls/graph_mamba-seed42.json",
+      "sha256": "a47bd0f3eb1ecbadd3ae59d9bf264d0ea31efd08335c9fad2499888331a8dd04"
+    },
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/replay-graph-controls/graph_mamba-seed43.json",
+      "sha256": "540062fe46cc643e9bd4d592de66f35f636c99c4383c93307a497d2439c1ba20"
+    },
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/replay-graph-controls/graph_mamba-seed44.json",
+      "sha256": "e074b3b3b27063617cb9f13e182fc719b77fb889d3aef53b0a3a1f2a5a89dfd7"
+    },
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/replay-graph-controls/graph_mamba_no_graph-seed42.json",
+      "sha256": "cc532aaab3796cac14fc6eee35cbda1a7587287f48bcb2fd86e6a77aea724910"
+    },
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/replay-graph-controls/graph_mamba_no_graph-seed43.json",
+      "sha256": "47e86d005c10d3468458a5e3f92d36286c8fd5fc7da5fed4a70be735c11ac16c"
+    },
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/replay-graph-controls/graph_mamba_no_graph-seed44.json",
+      "sha256": "a48a94b48c69d48243350bf0a20017174e745c8c22899567f8be8b7e2402b653"
+    }
+  ],
+  "status": "partial_passed",
+  "study": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/repeats/study.json",
+    "sha256": "5caba8f9a52e6a441899af61a1dbf091ad254593fe1797f2066c3bd08fa1bd81"
+  },
+  "target_predictions": 0
+}

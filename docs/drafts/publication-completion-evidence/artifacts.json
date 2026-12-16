@@ -1,0 +1,21 @@
+{
+  "README.md": "a536540a1e95fe41295104fc37f21e30bef8784b45f14b1559fbd640aea0c460",
+  "analysis-identity.json": "32e05560c2725b021e67a490d15b589f2ff3fcc5b13c388b1ec0562ea07727fd",
+  "gru-replay.json": "ebd6d007d14d4a44f60f233843f7289c7a62fa2c5e007e4a4d7ab0996ad51ec2",
+  "gru-seed42.json": "e18d09f4baff11eb469eae7e382bd47fe496401cf8da8c895f6907cf1d6cf296",
+  "gru-seed43.json": "594cc7943159df7439cf8fcbb16f6d523a7626a5033493c9302958c150bc7271",
+  "gru-seed44.json": "8a0c118f520278017521fdf92e9418262ac501ae56e66bed9e0d1641a027874b",
+  "independent-readiness.json": "aee6fe0a32c429ae408c20e99e27af9344719d24a5920be1b71a6178074bba71",
+  "manuscript-sources.json": "e05bfc523c30804246b89bd64d7dd87a982314331b5b42c5356384783eba4ca5",
+  "original-replay-failure.json": "4b3010f215249e8ba42d0a0bd45a47fed3ca25e6af098c5b408d2a30f318c5c7",
+  "pooled-replay.json": "e2a98d1f1180564bd606e24612513321b1cea601f3f41754709f9b8e15a02c3c",
+  "pooled-summary.json": "8a386cd3506955443356b77def66c3a42383cd6eeb7bfa66b059c4112ad15619",
+  "repeats-replay.json": "3ed86a2b3fa15372e742de1527893f10a05f59c0dc28f8fe006cf0a60b9b2bde",
+  "repeats-summary.json": "5ecd3a67889bb351542aa3093700df2a37f51cc30af442f6cfa837bca6f35a09",
+  "replay-gru-seed42.json": "82ad04ea167f86775542a2e807233d22078f20e45f6b9f5d34c64528f7b54a05",
+  "replay-gru-seed43.json": "59954970214ba1680456803d621a3f3f0d08468916795dcc5a5512b390a47c05",
+  "replay-gru-seed44.json": "6a624723103dbb23a9a7b2fc35d0c6ef2d12315920bd9b53b54f333dcfa8de30",
+  "timing-cpu.json": "50141dde6032aef9635958f84c86cb360ab006f469fbd7565b3f894347fde64b",
+  "timing-gpu.json": "9a236075d39405d8d6901caf4ab2b51a331aa9ab98a990e3eebe717e052602fa",
+  "validation.json": "38f99c80b1595e6e3f46b82a27c0ee8ded20c6a8f0be8ef73db8c455c3bb1484"
+}

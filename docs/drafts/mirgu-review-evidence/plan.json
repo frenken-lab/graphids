@@ -1,0 +1,490 @@
+{
+  "declared_raw_bytes": 5661056525,
+  "download_workers": 2,
+  "files": [
+    {
+      "bytes": 23674812,
+      "identity": "1peZYBrYoFdzS-ohKUrrIJG7Mg1IDBwA3",
+      "listing": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+        "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+      },
+      "mime": "text/plain",
+      "name": "Break_and_fog_light_attack.log",
+      "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+      "path": "CAN-MIRGU/Attack/Real_attacks/Break_and_fog_light_attack.log"
+    },
+    {
+      "bytes": 27438042,
+      "identity": "1AZ2_OaFcWM4knfQ6Cjb_8Paq0flEmSrL",
+      "listing": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+        "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+      },
+      "mime": "text/plain",
+      "name": "Break_warning_attack.log",
+      "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+      "path": "CAN-MIRGU/Attack/Real_attacks/Break_warning_attack.log"
+    },
+    {
+      "bytes": 18966934,
+      "identity": "1pmMaSeipjtdI19X1wxqImYkJoDqHnK-t",
+      "listing": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+        "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+      },
+      "mime": "text/plain",
+      "name": "Door_open_warning_attack.log",
+      "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+      "path": "CAN-MIRGU/Attack/Real_attacks/Door_open_warning_attack.log"
+    },
+    {
+      "bytes": 15948046,
+      "identity": "1Q6oYClbhFJIt3BCjy-T424S0tnOR_kzy",
+      "listing": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+        "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+      },
+      "mime": "text/plain",
+      "name": "DoS_attack.log",
+      "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+      "path": "CAN-MIRGU/Attack/Real_attacks/DoS_attack.log"
+    },
+    {
+      "bytes": 11133264,
+      "identity": "1xu4fgL2rmXrrGB9LZ6MJ-1ynBqTFpq8j",
+      "listing": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+        "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+      },
+      "mime": "text/plain",
+      "name": "Drive_mode_changing_attack.log",
+      "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+      "path": "CAN-MIRGU/Attack/Real_attacks/Drive_mode_changing_attack.log"
+    },
+    {
+      "bytes": 15184462,
+      "identity": "1ozrTxKKMyyh_ZwfjV7-YZFTTROAB8GwA",
+      "listing": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+        "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+      },
+      "mime": "text/plain",
+      "name": "EMS_attack.log",
+      "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+      "path": "CAN-MIRGU/Attack/Real_attacks/EMS_attack.log"
+    },
+    {
+      "bytes": 15111032,
+      "identity": "1mpqhD_DPQF8eBf_aOxfCewfDki_Tc6hW",
+      "listing": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+        "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+      },
+      "mime": "text/plain",
+      "name": "EMS_replay_attack.log",
+      "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+      "path": "CAN-MIRGU/Attack/Real_attacks/EMS_replay_attack.log"
+    },
+    {
+      "bytes": 95664740,
+      "identity": "1FacAvgJ1Ae6KLNaWsGLDjZLQz2oNr5L9",
+      "listing": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+        "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+      },
+      "mime": "text/plain",
+      "name": "EMS_replay_long_attack.log",
+      "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+      "path": "CAN-MIRGU/Attack/Real_attacks/EMS_replay_long_attack.log"
+    },
+    {
+      "bytes": 27114400,
+      "identity": "1FMi9LW3_H7uVVdbUzw-AXOrVmgLCc2pk",
+      "listing": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+        "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+      },
+      "mime": "text/plain",
+      "name": "FCA_warning_attack.log",
+      "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+      "path": "CAN-MIRGU/Attack/Real_attacks/FCA_warning_attack.log"
+    },
+    {
+      "bytes": 33975488,
+      "identity": "1Z64eq-IPHxV6-hY8Qgx_0v42vicMl-iN",
+      "listing": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+        "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+      },
+      "mime": "text/plain",
+      "name": "Fuzzing_random_IDs.log",
+      "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+      "path": "CAN-MIRGU/Attack/Real_attacks/Fuzzing_random_IDs.log"
+    },
+    {
+      "bytes": 20572898,
+      "identity": "1M6gtokRpOw0ruYY4Ut9P5XF3slydNAgJ",
+      "listing": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+        "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+      },
+      "mime": "text/plain",
+      "name": "Fuzzing_valid_IDs_DoS.log",
+      "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+      "path": "CAN-MIRGU/Attack/Real_attacks/Fuzzing_valid_IDs_DoS.log"
+    },
+    {
+      "bytes": 11996794,
+      "identity": "1WVSMPL1yuWCxaqjI3qwynfexCcoa48Jn",
+      "listing": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+        "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+      },
+      "mime": "text/plain",
+      "name": "Fuzzing_valid_IDs.log",
+      "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+      "path": "CAN-MIRGU/Attack/Real_attacks/Fuzzing_valid_IDs.log"
+    },
+    {
+      "bytes": 20450944,
+      "identity": "16Q0woxJrp8uMmjK5kzBvBMOx2kpt0t0Q",
+      "listing": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+        "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+      },
+      "mime": "text/plain",
+      "name": "Gear_shifter_attack_1.log",
+      "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+      "path": "CAN-MIRGU/Attack/Real_attacks/Gear_shifter_attack_1.log"
+    },
+    {
+      "bytes": 18960648,
+      "identity": "1Ru8MhYkd5B-gclwvdIQNKAeYxAIyqx9w",
+      "listing": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+        "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+      },
+      "mime": "text/plain",
+      "name": "Gear_shifter_attack_2.log",
+      "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+      "path": "CAN-MIRGU/Attack/Real_attacks/Gear_shifter_attack_2.log"
+    },
+    {
+      "bytes": 19437684,
+      "identity": "1HUI7-jGfv5Moqq9EvWdAwKSjwAeXJFYj",
+      "listing": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+        "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+      },
+      "mime": "text/plain",
+      "name": "Max_speedometer_attack.log",
+      "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+      "path": "CAN-MIRGU/Attack/Real_attacks/Max_speedometer_attack.log"
+    },
+    {
+      "bytes": 25442982,
+      "identity": "1DygDoNdcWAKwm81Px-L7MCi46st4YbOD",
+      "listing": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+        "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+      },
+      "mime": "text/plain",
+      "name": "Min_speedometer_attack_1.log",
+      "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+      "path": "CAN-MIRGU/Attack/Real_attacks/Min_speedometer_attack_1.log"
+    },
+    {
+      "bytes": 26981582,
+      "identity": "1GTxHuViYrTBlt1rjAp1PyEb2Keg-Q460",
+      "listing": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+        "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+      },
+      "mime": "text/plain",
+      "name": "Min_speedometer_attack_2.log",
+      "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+      "path": "CAN-MIRGU/Attack/Real_attacks/Min_speedometer_attack_2.log"
+    },
+    {
+      "bytes": 13031788,
+      "identity": "1bcY6z_4HUcvpLCTgyPIL1-IEDcqOW7us",
+      "listing": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+        "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+      },
+      "mime": "text/plain",
+      "name": "Min_speedometer_attack_3.log",
+      "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+      "path": "CAN-MIRGU/Attack/Real_attacks/Min_speedometer_attack_3.log"
+    },
+    {
+      "bytes": 77991447,
+      "identity": "1yjUxMMvn4gQBJU2qwJ3uoZaisBi9QBI_",
+      "listing": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+        "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+      },
+      "mime": "text/plain",
+      "name": "Multiple_attacks_1.log",
+      "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+      "path": "CAN-MIRGU/Attack/Real_attacks/Multiple_attacks_1.log"
+    },
+    {
+      "bytes": 97640946,
+      "identity": "1JN13jfxxWss-cMGDD5WqO9K_EwcqugvT",
+      "listing": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+        "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+      },
+      "mime": "text/plain",
+      "name": "Multiple_attacks_2.log",
+      "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+      "path": "CAN-MIRGU/Attack/Real_attacks/Multiple_attacks_2.log"
+    },
+    {
+      "bytes": 6834566,
+      "existing_raw": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/Parking_break_attack.log",
+        "sha256": "d21a36ef6dda8b1da4b49c5125f060eff2f781f57a2865ef2497ab8e6ec36d71"
+      },
+      "identity": "1MGgapZNHFUrvC9EU4z2s6N8gL1sD9yJz",
+      "listing": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+        "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+      },
+      "mime": "text/plain",
+      "name": "Parking_break_attack.log",
+      "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+      "path": "CAN-MIRGU/Attack/Real_attacks/Parking_break_attack.log"
+    },
+    {
+      "bytes": 16832640,
+      "identity": "1aicCy_ukX1imwcBAQDv_u2zsdiu5csjP",
+      "listing": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+        "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+      },
+      "mime": "text/plain",
+      "name": "Power_steering_attack.log",
+      "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+      "path": "CAN-MIRGU/Attack/Real_attacks/Power_steering_attack.log"
+    },
+    {
+      "bytes": 8258680,
+      "identity": "1fKzlB9IYqUha7yNa3tCJa6R77IJiGcUP",
+      "listing": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+        "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+      },
+      "mime": "text/plain",
+      "name": "Reverse_speedometer_fuzzing_attack.log",
+      "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+      "path": "CAN-MIRGU/Attack/Real_attacks/Reverse_speedometer_fuzzing_attack.log"
+    },
+    {
+      "bytes": 17192242,
+      "identity": "1OvXNMqVjGl18tw4O33BY0CxfX8bf-Ffr",
+      "listing": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+        "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+      },
+      "mime": "text/plain",
+      "name": "Steering_angle_attack.log",
+      "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+      "path": "CAN-MIRGU/Attack/Real_attacks/Steering_angle_attack.log"
+    },
+    {
+      "bytes": 22121606,
+      "identity": "1s61OurYqYGtx163T0YiOYHKOIjKvNPKk",
+      "listing": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+        "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+      },
+      "mime": "text/plain",
+      "name": "Steering_angle_replay.log",
+      "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+      "path": "CAN-MIRGU/Attack/Real_attacks/Steering_angle_replay.log"
+    },
+    {
+      "bytes": 10881822,
+      "identity": "1ffmbI7Nk6Z712AS71Fy7gOHlMNrfNvsf",
+      "listing": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+        "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+      },
+      "mime": "text/plain",
+      "name": "Wiper_warning_attack.log",
+      "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+      "path": "CAN-MIRGU/Attack/Real_attacks/Wiper_warning_attack.log"
+    },
+    {
+      "bytes": 465938466,
+      "identity": "1DIPT8SIn5w4CzHmjV3tZbxtmFweT92Pw",
+      "listing": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1LbKrIQBe7EQelZJT_eYoAnB-m_Ws6Rld.html",
+        "sha256": "60489a33627b3e696a5eb8ccd014561afb6a312a24b3013b1b84250f93dbfa69"
+      },
+      "mime": "text/plain",
+      "name": "Benign_day1_file1.log",
+      "parent": "1LbKrIQBe7EQelZJT_eYoAnB-m_Ws6Rld",
+      "path": "CAN-MIRGU/Benign/Day_1/Benign_day1_file1.log"
+    },
+    {
+      "bytes": 465976892,
+      "identity": "1eoOWGUKQIixKEXqa0bCBig2Dy2VUsMQc",
+      "listing": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1LbKrIQBe7EQelZJT_eYoAnB-m_Ws6Rld.html",
+        "sha256": "60489a33627b3e696a5eb8ccd014561afb6a312a24b3013b1b84250f93dbfa69"
+      },
+      "mime": "text/plain",
+      "name": "Benign_day1_file2.log",
+      "parent": "1LbKrIQBe7EQelZJT_eYoAnB-m_Ws6Rld",
+      "path": "CAN-MIRGU/Benign/Day_1/Benign_day1_file2.log"
+    },
+    {
+      "bytes": 395883836,
+      "identity": "1OWwz6DKPjJK-SqFLYiH0_6WoNQS1nFpa",
+      "listing": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1LbKrIQBe7EQelZJT_eYoAnB-m_Ws6Rld.html",
+        "sha256": "60489a33627b3e696a5eb8ccd014561afb6a312a24b3013b1b84250f93dbfa69"
+      },
+      "mime": "text/plain",
+      "name": "Benign_day1_file3.log",
+      "parent": "1LbKrIQBe7EQelZJT_eYoAnB-m_Ws6Rld",
+      "path": "CAN-MIRGU/Benign/Day_1/Benign_day1_file3.log"
+    },
+    {
+      "bytes": 466031766,
+      "identity": "1nIC87nPGTqzbxoBki-oBjRCf8leoGWKU",
+      "listing": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1LbKrIQBe7EQelZJT_eYoAnB-m_Ws6Rld.html",
+        "sha256": "60489a33627b3e696a5eb8ccd014561afb6a312a24b3013b1b84250f93dbfa69"
+      },
+      "mime": "text/plain",
+      "name": "Benign_day1_file4.log",
+      "parent": "1LbKrIQBe7EQelZJT_eYoAnB-m_Ws6Rld",
+      "path": "CAN-MIRGU/Benign/Day_1/Benign_day1_file4.log"
+    },
+    {
+      "bytes": 326261582,
+      "identity": "11-mrNwJ3KvwqThzs-U2E0zOFummO_iw6",
+      "listing": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1LbKrIQBe7EQelZJT_eYoAnB-m_Ws6Rld.html",
+        "sha256": "60489a33627b3e696a5eb8ccd014561afb6a312a24b3013b1b84250f93dbfa69"
+      },
+      "mime": "text/plain",
+      "name": "Benign_day1_file5.log",
+      "parent": "1LbKrIQBe7EQelZJT_eYoAnB-m_Ws6Rld",
+      "path": "CAN-MIRGU/Benign/Day_1/Benign_day1_file5.log"
+    },
+    {
+      "bytes": 27520644,
+      "existing_raw": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/Benign_day1_file6.log",
+        "sha256": "206c7d727a847804e415efe1e9bcc581463351e890541791ad901c94e2be5266"
+      },
+      "identity": "1k81mBAefglDun26GlU9w-J8IZcOZxFj8",
+      "listing": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1LbKrIQBe7EQelZJT_eYoAnB-m_Ws6Rld.html",
+        "sha256": "60489a33627b3e696a5eb8ccd014561afb6a312a24b3013b1b84250f93dbfa69"
+      },
+      "mime": "text/plain",
+      "name": "Benign_day1_file6.log",
+      "parent": "1LbKrIQBe7EQelZJT_eYoAnB-m_Ws6Rld",
+      "path": "CAN-MIRGU/Benign/Day_1/Benign_day1_file6.log"
+    },
+    {
+      "bytes": 471026626,
+      "identity": "1ZHoZyt50kAFb3UsS2hObAr6JiXs7ydio",
+      "listing": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1TF90VNpaj8rekxLN0b5oQq_qfu8WprgH.html",
+        "sha256": "d0b4fc8a5172e5c279bd6085247698556551c6bb9b550c7e7919925ada0e0a69"
+      },
+      "mime": "text/plain",
+      "name": "Benign_day2_file1.log",
+      "parent": "1TF90VNpaj8rekxLN0b5oQq_qfu8WprgH",
+      "path": "CAN-MIRGU/Benign/Day_2/Benign_day2_file1.log"
+    },
+    {
+      "bytes": 470469230,
+      "identity": "1S8AmnQ-WoRnICdgMD0jf7NZbIOibriSi",
+      "listing": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1TF90VNpaj8rekxLN0b5oQq_qfu8WprgH.html",
+        "sha256": "d0b4fc8a5172e5c279bd6085247698556551c6bb9b550c7e7919925ada0e0a69"
+      },
+      "mime": "text/plain",
+      "name": "Benign_day2_file2.log",
+      "parent": "1TF90VNpaj8rekxLN0b5oQq_qfu8WprgH",
+      "path": "CAN-MIRGU/Benign/Day_2/Benign_day2_file2.log"
+    },
+    {
+      "bytes": 456957030,
+      "identity": "13aWF80Yu7Gbo2JqRw_IYP__U5IuTDbN_",
+      "listing": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1nzFLzYvz6ylBxdnkPPwl9IJUOrr8sIs-.html",
+        "sha256": "aea033944ec15ffa2b05029c96c304a9b7704ce1154c25e17026fe8a3c85aecc"
+      },
+      "mime": "text/plain",
+      "name": "Benign_day3_file1.log",
+      "parent": "1nzFLzYvz6ylBxdnkPPwl9IJUOrr8sIs-",
+      "path": "CAN-MIRGU/Benign/Day_3/Benign_day3_file1.log"
+    },
+    {
+      "bytes": 450689950,
+      "identity": "1BN49E-IU0bK63lYS_Zz76h0px9BFxeeK",
+      "listing": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1zXevaLJLw71y4IMxRIZD6ob9Lsx1McMW.html",
+        "sha256": "1817a31823a5474668fc3210af46d0f0b03e59141ad1c0b8b135d2cb77167357"
+      },
+      "mime": "text/plain",
+      "name": "Benign_day4_file1.log",
+      "parent": "1zXevaLJLw71y4IMxRIZD6ob9Lsx1McMW",
+      "path": "CAN-MIRGU/Benign/Day_4/Benign_day4_file1.log"
+    },
+    {
+      "bytes": 486447368,
+      "identity": "1LRslbkIqC5ZQU7orp5gRwgwy0JcfqQdV",
+      "listing": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1zmtN0YnF9yGchRxPsFvH0mXnbefx0fx8.html",
+        "sha256": "da1efbeb358da20d2413cdd3f3b7a2260c2fb599c142e0f6b64e0fc1758529dd"
+      },
+      "mime": "text/plain",
+      "name": "Benign_day5_file1.log",
+      "parent": "1zmtN0YnF9yGchRxPsFvH0mXnbefx0fx8",
+      "path": "CAN-MIRGU/Benign/Day_5/Benign_day5_file1.log"
+    },
+    {
+      "bytes": 479012646,
+      "identity": "1etLTQpXopEJTcOh5kVX-VZLlzoVOPoi4",
+      "listing": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/17fMRcInRElYHP1uDZpu5w9VTU9qr4LID.html",
+        "sha256": "5200e0b721554dee46ec1382700c3f386744f4830d02f27c87ea7975179681fb"
+      },
+      "mime": "text/plain",
+      "name": "Benign_day6_file1.log",
+      "parent": "17fMRcInRElYHP1uDZpu5w9VTU9qr4LID",
+      "path": "CAN-MIRGU/Benign/Day_6/Benign_day6_file1.log"
+    }
+  ],
+  "frame_contract": "Preserve every physical row, six-decimal timestamp, identifier, serialized bytes and direct publisher binary label. Infer length from bytes; no independent DLC claim. Reject malformed rows or clock regressions without repair.",
+  "group_policy": "No day/session independence inference from names or clocks. Publish temporal overlaps and exact identities. Candidate roles remain unapproved; conservative whole-corpus grouping may support a separately reviewed frozen-threshold assessment without acquisition intervals, but is not automatic approval.",
+  "inventory": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/author-inventory.json",
+    "sha256": "303942a2ccf892a5b02a85282102177c7447456c173746e26980edfeb0183700"
+  },
+  "locked_models": {
+    "path": "/users/PAS2022/rf15/projects/lab/graphids/configs/experiments/shared_transfer_assessment_v1.json",
+    "sha256": "7c6cdf44d2122dabfb9e515336dc5a1b9b40a277a5f61ca561e9db3c0bc562a1"
+  },
+  "maximum_total_raw_bytes": 6442450944,
+  "metadata_policy": "Keep publisher bytes unchanged. A lexical audit may enumerate trailing commas and retain duplicate field occurrences; never synthesize labels, missing intervals or disambiguate duplicate keys. Record uncertainties explicitly.",
+  "prior_use": "Awaiting project/team disclosure. Metadata searches cannot establish absence of prior use.",
+  "publisher_metadata": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/Attacks_metadata.publisher.txt",
+    "sha256": "a9cbb4b4482f31331a6847374e67f3f6021093c0fe673de155023735df0c4d6a"
+  },
+  "selection": "All 26 original injection and 12 benign logs in the retained publisher inventory. Derived masquerade/suspension excluded before results. No performance-based capture selection.",
+  "status": "declared_before_whole_corpus_ingestion_no_scoring",
+  "target_predictions": 0
+}

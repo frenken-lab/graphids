@@ -1,0 +1,28 @@
+{
+  "axis": "corpus",
+  "corpus_by_dataset": {
+    "can_mirgu_original_v1": "can-mirgu",
+    "set_01": "ctat",
+    "set_02": "ctat",
+    "set_03": "ctat",
+    "set_04": "ctat"
+  },
+  "graph_execution_limits": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/graph-execution-limits.json",
+    "sha256": "27631ee2d003d23b59d1f16f14220a84bdaf919074e3c6f0287a28edbc033196"
+  },
+  "mode": "frozen",
+  "model": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/shared-comparison-20261211T172048Z/study/histogram-seed42/model.pkl",
+    "sha256": "c888577fc46c5c73a2782495246ddbf18c2d13f4bf6737542ec225f1ca8bddfd"
+  },
+  "roster": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-roster.json",
+    "sha256": "250ed2999076e5e9dc8a8471a82390b079d849e36abe4ccf2703ca16610daa47"
+  },
+  "source_threshold": 2.5871786419884302e-05,
+  "timing": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/shared-comparison-20261211T172048Z/study/histogram-seed42/timing.npz",
+    "sha256": "a31f48aa594fce44ee93f664cc621b24bdb6593ca0517bbd94c4dfcda3f7f342"
+  }
+}

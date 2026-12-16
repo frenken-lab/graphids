@@ -29,6 +29,26 @@ early stopping. Its fixed capacity is not selected from a neural epoch grid;
 disclose that difference. The initial study has seed 42; repeatability requires
 additional independently declared seeds.
 
+`configs/experiments/shared_vehicle_repeats_v1.json` declares seeds 42, 43 and 44
+and adds `graph_mamba_no_graph`. That control uses the same initial parameter
+tensors, inputs, BCE, optimizer, recording schedule and checkpoint rule as
+GraphIDS. Only graph aggregation/gating is disabled; the temporal readout still
+uses layer normalization. Allocated graph parameters remain present but unused
+in that control, so equal allocated counts do not imply equal active capacity.
+The original three-method configuration remains valid and unchanged.
+
+`configs/experiments/shared_multicorpus_v1.json` declares a separate seed-42
+CTAT + HCRL Car-Hacking source study. It uses whole original HCRL captures,
+publisher T/R labels and exact DLCs; curated train/test pieces cannot cross
+roles. HCRL normal/DoS/gear train alongside the unchanged CTAT roles.
+All four original attack files reuse an identical 891,068-frame tail, so
+the predeclared overlap rule excludes HCRL RPM/fuzzing from source selection.
+Selection measures CTAT only; HCRL effectiveness is unmeasured in this study.
+The duplicated tail remains disclosed within HCRL training. Pooled normal timing includes both corpora's training;
+the normal selection threshold has CTAT exposure only. Corpus-specific AP,
+non-DoS AP and operating counts are reported. This is pooled source development;
+held-out-corpus assessment still needs a separate eligible corpus and roster.
+
 Report aggregate/non-DoS AP, family/recording/vehicle AP, macro averages, recall,
 all-negative FP and verified-normal FP. Source thresholds use verified-normal
 source selection at 0.01% empirical frame FPR. This is development calibration,
@@ -57,6 +77,8 @@ python -m scripts.shared_vehicle_comparison train /new/path/study --method histo
 python -m scripts.shared_vehicle_comparison train /new/path/study --method gru --device cuda
 python -m scripts.shared_vehicle_comparison train /new/path/study --method graph_mamba --device cuda
 python -m scripts.shared_vehicle_comparison report /new/path/study
+python -m scripts.shared_vehicle_comparison summary /new/path/study \
+  --output /new/path/source-summary.json
 ```
 
 Preparation freezes source, dependencies, configuration, source-only manifest and
@@ -66,6 +88,43 @@ includes an independent serial graph output/state/gradient oracle. CPU checks
 cover feature parity, causality and a complete synthetic three-method assessment.
 Tree feature matrices are temporary. Neural fits retain selected scores and
 checkpoint, the latest checkpoint and small epoch summaries; event caches are shared.
+
+The `summary` command uses `graphids/comparison_reporting.py` to verify completed
+reports against the frozen study, data and artifact hashes. It checks physical-row
+coverage, the earliest-maximum-AP checkpoint rule, complete epoch exposure and
+the source-normal threshold, then recomputes every saved metric from selected
+scores and reviewed labels. It publishes seed means, sample standard deviations,
+ranges and paired GraphIDS-minus-control differences only for complete declared
+seed sets. Missing fits remain explicit; no best partial seed is substituted.
+These are descriptive source-development statistics, not acquisition confidence
+intervals. Recomputing saved scores is separate from replaying inference from
+the selected checkpoint; the [source-result review](../empirical-notes/2026-12-12-source-results-review.md)
+records the latter's exact-value and exact-decision checks.
+
+Selected-checkpoint replay must also preserve the original execution platform.
+The December 15 audit finds a one-cell float64 timing spread difference of
+`1.1102230246251565e-16` between CPU and GPU compute hosts, despite exact ID and
+source identities. The CPU tree and GPU neural workers each reconstruct their
+own fitted timing profile exactly. This does not justify accepting a tolerance
+or replacing the saved profile. Preserve the failed cross-platform receipt.
+
+The `replay-summary` command closes complete method/seed coverage across those
+workers. It verifies the original plan/worker and study identities, all source
+report/model/score hashes, exact physical-row coverage, zero score/decision
+differences and hashes of replayed float32 values. Missing, failed, duplicate or
+different-plan workers cannot certify a complete study:
+
+```bash
+python -m scripts.shared_vehicle_comparison replay-summary /path/study \
+  --receipt /path/cpu-tree/replay.json \
+  --receipt /path/gpu-graph/replay.json \
+  --receipt /path/gpu-gru/replay.json \
+  --output /new/path/complete-replay.json
+```
+
+This command aggregates successful inference receipts; `summary` separately
+recomputes metrics and checkpoint-selection rules. Neither performs target
+assessment or proves deterministic refitting.
 
 ## Independent transfer
 
@@ -100,9 +159,70 @@ The [December 12 review](../empirical-notes/2026-12-12-transfer-assessment-revie
 locks all three completed checkpoints and source thresholds under
 `configs/experiments/shared_transfer_assessment_v1.json`. It specifies the paired
 acquisition-level analysis before any target scores. Those uncertainty calculations
-have not run. The accompanying ROAD proposal is not an approved roster: full
+have not run on real targets. The accompanying ROAD proposal is not an approved roster: full
 frame-format QC passes, but sender-label evidence, original acquisition groups
 and project prior-use disclosure remain unresolved.
+
+The acquisition bootstrap is implemented in `graphids/comparison_uncertainty.py`
+and checked against literal acquisition resampling and an independent weighted-AP
+implementation. It closes overlapping replay/derivation groups transitively,
+pairs draws across all three locked methods, stratifies by vehicle, recomputes
+pooled non-DoS AP, and reports insufficient support without intervals when the
+protocol's minimum support is absent.
+
+The [CAN-MIRGU preparation](../empirical-notes/2026-12-15-mirgu-evaluation-preparation.md)
+checks all 38 original injection/benign files without scoring models. Its strict
+parser preserves publisher binary labels, physical order, equal timestamps and
+serialized payload lengths. Clock regressions, malformed frames, mixed interfaces
+and positive labels in a declared benign capture reject canonical publication.
+Metadata inspection preserves raw bytes and every duplicate key occurrence;
+it does not reconstruct missing labels or intervals.
+
+```bash
+python -m scripts.can_mirgu_review /frozen/plan.json \
+  /completed/download-receipt.json /new/path/ingestion --workers 4
+```
+
+The 37-record assessment proposal is unapproved. It excludes the mixed
+DoS/fuzzing capture from the main non-DoS endpoint before any model predictions.
+A conservative single target unit is a proposal for frozen-threshold review,
+not proof of multiple independent sessions. It cannot support acquisition
+intervals or a separate normal-calibrated condition. Project/team history and
+acquisition admission must be resolved before invoking assessment; the original
+model/timing/threshold locks remain unchanged.
+
+The [December 15 frozen assessment review](../empirical-notes/2026-12-15-mirgu-frozen-assessment.md)
+records the owner's disclosure of earlier HCRL/CTAT use and no earlier CAN-MIRGU
+use. It admits a bounded external-dataset point assessment using the conservative
+union group; prior ingestion inspection stays disclosed and `untouched=false`.
+Original session identities remain unresolved, so there is no acquisition
+interval or independent-normal calibration.
+
+For a declared execution-capacity increase, `assess --execution-limits limits.json`
+accepts only integer `node_capacity` and `max_graph_tokens` values at least as
+large as the original 512 / 8,388,608 guards. The file must already appear in the
+roster's hash-bound review evidence. These values change rejection guards,
+not learned dimensions or routing arithmetic. The assessment protocol records
+the declaration, and paired analysis requires the same declaration across all
+methods. Original defaults, model bytes, timing profiles, thresholds and chunk
+length stay fixed. Declare and verify such a resource amendment before target
+scoring, rather than dropping identifiers or incompatible recordings.
+
+After three eligible assessments of the same roster and condition exist:
+
+```bash
+python -m scripts.shared_vehicle_comparison uncertainty /original/locked/study \
+  --protocol configs/experiments/shared_transfer_assessment_v1.json \
+  --roster /reviewed/roster.json \
+  --graph-mamba /assessment/graph --gru /assessment/gru \
+  --histogram /assessment/tree --output /new/path/uncertainty.json
+```
+
+For a corpus assessment, supply the same `--corpus-map` used in scoring.
+Analysis verifies eligibility, locked model/timing identities, reviewer evidence,
+recording hashes and exact paired physical-row score coverage. It cannot turn
+source reuse into independent confirmation. The selected checkpoint/threshold
+locks remain the original seed-42 three-method protocol.
 
 Reconcile retained historical metadata inside Slurm without reading target scores:
 

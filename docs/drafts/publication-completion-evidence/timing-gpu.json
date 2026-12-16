@@ -1,0 +1,73 @@
+{
+  "comparisons": [
+    {
+      "differences": [
+        {
+          "index": [
+            1,
+            2
+          ],
+          "reconstructed": 0.3878465270910243,
+          "stored": 0.3878465270910244
+        }
+      ],
+      "differing_cells": 1,
+      "exact_ids": true,
+      "exact_statistics": false,
+      "max_absolute_difference": 1.1102230246251565e-16,
+      "method": "histogram",
+      "timing": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/repeats/histogram-seed42/timing.npz",
+        "sha256": "a31f48aa594fce44ee93f664cc621b24bdb6593ca0517bbd94c4dfcda3f7f342"
+      }
+    },
+    {
+      "differences": [],
+      "differing_cells": 0,
+      "exact_ids": true,
+      "exact_statistics": true,
+      "max_absolute_difference": 0.0,
+      "method": "gru",
+      "timing": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/repeats/gru-seed42/timing.npz",
+        "sha256": "7f734a02d73994901d5c6c5cb950af946ab2924f0b011fe8b01b3ab82febed8f"
+      }
+    },
+    {
+      "differences": [],
+      "differing_cells": 0,
+      "exact_ids": true,
+      "exact_statistics": true,
+      "max_absolute_difference": 0.0,
+      "method": "graph_mamba",
+      "timing": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/repeats/graph_mamba-seed42/timing.npz",
+        "sha256": "7f734a02d73994901d5c6c5cb950af946ab2924f0b011fe8b01b3ab82febed8f"
+      }
+    },
+    {
+      "differences": [],
+      "differing_cells": 0,
+      "exact_ids": true,
+      "exact_statistics": true,
+      "max_absolute_difference": 0.0,
+      "method": "graph_mamba_no_graph",
+      "timing": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/repeats/graph_mamba_no_graph-seed42/timing.npz",
+        "sha256": "7f734a02d73994901d5c6c5cb950af946ab2924f0b011fe8b01b3ab82febed8f"
+      }
+    }
+  ],
+  "implementation": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-completion-20261215T173140Z/diagnose_timing.py",
+    "sha256": "eddf951cfacb621f3a4556e86e66f2121c692338e8053716dc49a83fb5e97cac"
+  },
+  "numpy": "2.2.6",
+  "platform": "Linux-5.14.0-570.154.1.el9_6.x86_64-x86_64-with-glibc2.34",
+  "processor": "x86_64",
+  "study": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/repeats/study.json",
+    "sha256": "5caba8f9a52e6a441899af61a1dbf091ad254593fe1797f2066c3bd08fa1bd81"
+  },
+  "target_predictions": 0
+}

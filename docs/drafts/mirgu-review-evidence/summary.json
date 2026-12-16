@@ -1,0 +1,40 @@
+{
+  "adjacent_duplicate_physical_frames": 0,
+  "approved_recordings": 0,
+  "canonical_bytes": 4810676696,
+  "clock_regressions": 0,
+  "corrected_rows": 0,
+  "download": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/download-receipt.json",
+    "sha256": "7a1925004b7bc0bd67a0719e6934652626f1847a530bab2f992aaf0603fe0627"
+  },
+  "download_implementation": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/download.py",
+    "sha256": "d6a538f16898da4f59967b17b72f4b0156192e9194ffef6a0f304797f6ad81cf"
+  },
+  "equal_timestamp_rows": 1558685,
+  "frames": 121469621,
+  "frozen_implementation": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/implementation.json",
+    "sha256": "992b177522896c43463504301fc6bf54045859a45212119cdc8cb3211047bc93"
+  },
+  "ingestion": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/review.json",
+    "sha256": "8ec33181b7d2bb566e72095a63362a3f0d7ec0afe41cc1e91e383a32197624c2"
+  },
+  "injection_capture_frames": 14990199,
+  "injection_capture_span_seconds": 7756.804325,
+  "limits": "Sender labels are preserved publisher annotations, not authenticated sender identities. Zero whole-sequence matches/clock overlaps do not rule out partial replay or establish independent sessions; prior project/team use remains unknown.",
+  "normal_frames": 106479422,
+  "normal_span_seconds": 60950.612199,
+  "overlapping_clock_spans": 0,
+  "positive_labels": 227735,
+  "proposal_implementation": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/prepare_proposal.py",
+    "sha256": "1b966fe6562ddaef94929e5ba2c0e2fdeab73d9092229f4dd3cf4681bb8c8978"
+  },
+  "raw_bytes": 5661056525,
+  "status": "ingestion_complete_assessment_unapproved",
+  "target_predictions": 0,
+  "whole_sequence_matches": 0
+}

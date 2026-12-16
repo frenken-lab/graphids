@@ -1,0 +1,1090 @@
+{
+  "complete_method_summaries": {
+    "graph_mamba": {
+      "endpoints": {
+        "aggregate_ap": {
+          "maximum": 0.941289063441307,
+          "mean": 0.941289063441307,
+          "minimum": 0.941289063441307,
+          "sample_sd": null
+        },
+        "all_negative_fp": {
+          "maximum": 15088.0,
+          "mean": 15088.0,
+          "minimum": 15088.0,
+          "sample_sd": null
+        },
+        "dos_tp": {
+          "maximum": 31865.0,
+          "mean": 31865.0,
+          "minimum": 31865.0,
+          "sample_sd": null
+        },
+        "family_macro_ap": {
+          "maximum": 0.5129757351763112,
+          "mean": 0.5129757351763112,
+          "minimum": 0.5129757351763112,
+          "sample_sd": null
+        },
+        "non_dos_ap": {
+          "maximum": 0.6720585330386416,
+          "mean": 0.6720585330386416,
+          "minimum": 0.6720585330386416,
+          "sample_sd": null
+        },
+        "non_dos_recall": {
+          "maximum": 0.7961354754667824,
+          "mean": 0.7961354754667824,
+          "minimum": 0.7961354754667824,
+          "sample_sd": null
+        },
+        "non_dos_tp": {
+          "maximum": 3667.0,
+          "mean": 3667.0,
+          "minimum": 3667.0,
+          "sample_sd": null
+        },
+        "recording_macro_ap": {
+          "maximum": 0.516516951416081,
+          "mean": 0.516516951416081,
+          "minimum": 0.516516951416081,
+          "sample_sd": null
+        },
+        "verified_normal_fp": {
+          "maximum": 324.0,
+          "mean": 324.0,
+          "minimum": 324.0,
+          "sample_sd": null
+        }
+      },
+      "seeds": [
+        42
+      ]
+    },
+    "graph_mamba_no_graph": {
+      "endpoints": {
+        "aggregate_ap": {
+          "maximum": 0.9184673551980307,
+          "mean": 0.9184673551980307,
+          "minimum": 0.9184673551980307,
+          "sample_sd": null
+        },
+        "all_negative_fp": {
+          "maximum": 4671.0,
+          "mean": 4671.0,
+          "minimum": 4671.0,
+          "sample_sd": null
+        },
+        "dos_tp": {
+          "maximum": 31297.0,
+          "mean": 31297.0,
+          "minimum": 31297.0,
+          "sample_sd": null
+        },
+        "family_macro_ap": {
+          "maximum": 0.4417719679357101,
+          "mean": 0.4417719679357101,
+          "minimum": 0.4417719679357101,
+          "sample_sd": null
+        },
+        "non_dos_ap": {
+          "maximum": 0.590920891026039,
+          "mean": 0.590920891026039,
+          "minimum": 0.590920891026039,
+          "sample_sd": null
+        },
+        "non_dos_recall": {
+          "maximum": 0.7618323925314807,
+          "mean": 0.7618323925314807,
+          "minimum": 0.7618323925314807,
+          "sample_sd": null
+        },
+        "non_dos_tp": {
+          "maximum": 3509.0,
+          "mean": 3509.0,
+          "minimum": 3509.0,
+          "sample_sd": null
+        },
+        "recording_macro_ap": {
+          "maximum": 0.4746756348833015,
+          "mean": 0.4746756348833015,
+          "minimum": 0.4746756348833015,
+          "sample_sd": null
+        },
+        "verified_normal_fp": {
+          "maximum": 324.0,
+          "mean": 324.0,
+          "minimum": 324.0,
+          "sample_sd": null
+        }
+      },
+      "seeds": [
+        42
+      ]
+    },
+    "gru": {
+      "endpoints": {
+        "aggregate_ap": {
+          "maximum": 0.9673795803437016,
+          "mean": 0.9673795803437016,
+          "minimum": 0.9673795803437016,
+          "sample_sd": null
+        },
+        "all_negative_fp": {
+          "maximum": 40424.0,
+          "mean": 40424.0,
+          "minimum": 40424.0,
+          "sample_sd": null
+        },
+        "dos_tp": {
+          "maximum": 31875.0,
+          "mean": 31875.0,
+          "minimum": 31875.0,
+          "sample_sd": null
+        },
+        "family_macro_ap": {
+          "maximum": 0.48053353771993557,
+          "mean": 0.48053353771993557,
+          "minimum": 0.48053353771993557,
+          "sample_sd": null
+        },
+        "non_dos_ap": {
+          "maximum": 0.6442653238102871,
+          "mean": 0.6442653238102871,
+          "minimum": 0.6442653238102871,
+          "sample_sd": null
+        },
+        "non_dos_recall": {
+          "maximum": 0.8339122883195832,
+          "mean": 0.8339122883195832,
+          "minimum": 0.8339122883195832,
+          "sample_sd": null
+        },
+        "non_dos_tp": {
+          "maximum": 3841.0,
+          "mean": 3841.0,
+          "minimum": 3841.0,
+          "sample_sd": null
+        },
+        "recording_macro_ap": {
+          "maximum": 0.49120931346357566,
+          "mean": 0.49120931346357566,
+          "minimum": 0.49120931346357566,
+          "sample_sd": null
+        },
+        "verified_normal_fp": {
+          "maximum": 324.0,
+          "mean": 324.0,
+          "minimum": 324.0,
+          "sample_sd": null
+        }
+      },
+      "seeds": [
+        42
+      ]
+    },
+    "histogram": {
+      "endpoints": {
+        "aggregate_ap": {
+          "maximum": 0.2540926386633613,
+          "mean": 0.2540926386633613,
+          "minimum": 0.2540926386633613,
+          "sample_sd": null
+        },
+        "all_negative_fp": {
+          "maximum": 0.0,
+          "mean": 0.0,
+          "minimum": 0.0,
+          "sample_sd": null
+        },
+        "dos_tp": {
+          "maximum": 0.0,
+          "mean": 0.0,
+          "minimum": 0.0,
+          "sample_sd": null
+        },
+        "family_macro_ap": {
+          "maximum": 0.3875162073671034,
+          "mean": 0.3875162073671034,
+          "minimum": 0.3875162073671034,
+          "sample_sd": null
+        },
+        "non_dos_ap": {
+          "maximum": 0.29520587810304666,
+          "mean": 0.29520587810304666,
+          "minimum": 0.29520587810304666,
+          "sample_sd": null
+        },
+        "non_dos_recall": {
+          "maximum": 0.0,
+          "mean": 0.0,
+          "minimum": 0.0,
+          "sample_sd": null
+        },
+        "non_dos_tp": {
+          "maximum": 0.0,
+          "mean": 0.0,
+          "minimum": 0.0,
+          "sample_sd": null
+        },
+        "recording_macro_ap": {
+          "maximum": 0.517420430756832,
+          "mean": 0.517420430756832,
+          "minimum": 0.517420430756832,
+          "sample_sd": null
+        },
+        "verified_normal_fp": {
+          "maximum": 0.0,
+          "mean": 0.0,
+          "minimum": 0.0,
+          "sample_sd": null
+        }
+      },
+      "seeds": [
+        42
+      ]
+    }
+  },
+  "declared_seeds": [
+    42
+  ],
+  "interpretation": "All declared methods/seeds retained; no seed, checkpoint or threshold selected from this summary. Reused source selection; no statistical superiority, HCRL selection or independent assessment claim.",
+  "missing": [],
+  "paired_graph_differences": {
+    "graph_mamba_no_graph": {
+      "descriptive": {
+        "aggregate_ap": {
+          "maximum": 0.02282170824327634,
+          "mean": 0.02282170824327634,
+          "minimum": 0.02282170824327634,
+          "sample_sd": null
+        },
+        "all_negative_fp": {
+          "maximum": 10417.0,
+          "mean": 10417.0,
+          "minimum": 10417.0,
+          "sample_sd": null
+        },
+        "dos_tp": {
+          "maximum": 568.0,
+          "mean": 568.0,
+          "minimum": 568.0,
+          "sample_sd": null
+        },
+        "family_macro_ap": {
+          "maximum": 0.07120376724060112,
+          "mean": 0.07120376724060112,
+          "minimum": 0.07120376724060112,
+          "sample_sd": null
+        },
+        "non_dos_ap": {
+          "maximum": 0.08113764201260265,
+          "mean": 0.08113764201260265,
+          "minimum": 0.08113764201260265,
+          "sample_sd": null
+        },
+        "non_dos_recall": {
+          "maximum": 0.03430308293530171,
+          "mean": 0.03430308293530171,
+          "minimum": 0.03430308293530171,
+          "sample_sd": null
+        },
+        "non_dos_tp": {
+          "maximum": 158.0,
+          "mean": 158.0,
+          "minimum": 158.0,
+          "sample_sd": null
+        },
+        "recording_macro_ap": {
+          "maximum": 0.041841316532779504,
+          "mean": 0.041841316532779504,
+          "minimum": 0.041841316532779504,
+          "sample_sd": null
+        },
+        "verified_normal_fp": {
+          "maximum": 0.0,
+          "mean": 0.0,
+          "minimum": 0.0,
+          "sample_sd": null
+        }
+      },
+      "interpretation": "GraphIDS minus control. Seed variability is descriptive, not acquisition uncertainty or independent confirmation.",
+      "per_seed": [
+        {
+          "aggregate_ap": 0.02282170824327634,
+          "all_negative_fp": 10417,
+          "dos_tp": 568,
+          "family_macro_ap": 0.07120376724060112,
+          "non_dos_ap": 0.08113764201260265,
+          "non_dos_recall": 0.03430308293530171,
+          "non_dos_tp": 158,
+          "recording_macro_ap": 0.041841316532779504,
+          "verified_normal_fp": 0
+        }
+      ],
+      "per_seed_family_tp_changes": [
+        {
+          "seed": 42,
+          "tp_difference": {
+            "dos": 568,
+            "double_spoofing": 62,
+            "gear_spoofing": -9,
+            "random_id_fuzzing": -1,
+            "rpm_spoofing": 100,
+            "standstill": 1,
+            "triple_spoofing": 5
+          }
+        }
+      ],
+      "seeds": [
+        42
+      ]
+    },
+    "gru": {
+      "descriptive": {
+        "aggregate_ap": {
+          "maximum": -0.02609051690239461,
+          "mean": -0.02609051690239461,
+          "minimum": -0.02609051690239461,
+          "sample_sd": null
+        },
+        "all_negative_fp": {
+          "maximum": -25336.0,
+          "mean": -25336.0,
+          "minimum": -25336.0,
+          "sample_sd": null
+        },
+        "dos_tp": {
+          "maximum": -10.0,
+          "mean": -10.0,
+          "minimum": -10.0,
+          "sample_sd": null
+        },
+        "family_macro_ap": {
+          "maximum": 0.032442197456375665,
+          "mean": 0.032442197456375665,
+          "minimum": 0.032442197456375665,
+          "sample_sd": null
+        },
+        "non_dos_ap": {
+          "maximum": 0.027793209228354487,
+          "mean": 0.027793209228354487,
+          "minimum": 0.027793209228354487,
+          "sample_sd": null
+        },
+        "non_dos_recall": {
+          "maximum": -0.03777681285280077,
+          "mean": -0.03777681285280077,
+          "minimum": -0.03777681285280077,
+          "sample_sd": null
+        },
+        "non_dos_tp": {
+          "maximum": -174.0,
+          "mean": -174.0,
+          "minimum": -174.0,
+          "sample_sd": null
+        },
+        "recording_macro_ap": {
+          "maximum": 0.025307637952505346,
+          "mean": 0.025307637952505346,
+          "minimum": 0.025307637952505346,
+          "sample_sd": null
+        },
+        "verified_normal_fp": {
+          "maximum": 0.0,
+          "mean": 0.0,
+          "minimum": 0.0,
+          "sample_sd": null
+        }
+      },
+      "interpretation": "GraphIDS minus control. Seed variability is descriptive, not acquisition uncertainty or independent confirmation.",
+      "per_seed": [
+        {
+          "aggregate_ap": -0.02609051690239461,
+          "all_negative_fp": -25336,
+          "dos_tp": -10,
+          "family_macro_ap": 0.032442197456375665,
+          "non_dos_ap": 0.027793209228354487,
+          "non_dos_recall": -0.03777681285280077,
+          "non_dos_tp": -174,
+          "recording_macro_ap": 0.025307637952505346,
+          "verified_normal_fp": 0
+        }
+      ],
+      "per_seed_family_tp_changes": [
+        {
+          "seed": 42,
+          "tp_difference": {
+            "dos": -10,
+            "double_spoofing": -115,
+            "gear_spoofing": 7,
+            "random_id_fuzzing": 1,
+            "rpm_spoofing": 15,
+            "standstill": 0,
+            "triple_spoofing": -82
+          }
+        }
+      ],
+      "seeds": [
+        42
+      ]
+    },
+    "histogram": {
+      "descriptive": {
+        "aggregate_ap": {
+          "maximum": 0.6871964247779457,
+          "mean": 0.6871964247779457,
+          "minimum": 0.6871964247779457,
+          "sample_sd": null
+        },
+        "all_negative_fp": {
+          "maximum": 15088.0,
+          "mean": 15088.0,
+          "minimum": 15088.0,
+          "sample_sd": null
+        },
+        "dos_tp": {
+          "maximum": 31865.0,
+          "mean": 31865.0,
+          "minimum": 31865.0,
+          "sample_sd": null
+        },
+        "family_macro_ap": {
+          "maximum": 0.12545952780920783,
+          "mean": 0.12545952780920783,
+          "minimum": 0.12545952780920783,
+          "sample_sd": null
+        },
+        "non_dos_ap": {
+          "maximum": 0.37685265493559494,
+          "mean": 0.37685265493559494,
+          "minimum": 0.37685265493559494,
+          "sample_sd": null
+        },
+        "non_dos_recall": {
+          "maximum": 0.7961354754667824,
+          "mean": 0.7961354754667824,
+          "minimum": 0.7961354754667824,
+          "sample_sd": null
+        },
+        "non_dos_tp": {
+          "maximum": 3667.0,
+          "mean": 3667.0,
+          "minimum": 3667.0,
+          "sample_sd": null
+        },
+        "recording_macro_ap": {
+          "maximum": -0.0009034793407509678,
+          "mean": -0.0009034793407509678,
+          "minimum": -0.0009034793407509678,
+          "sample_sd": null
+        },
+        "verified_normal_fp": {
+          "maximum": 324.0,
+          "mean": 324.0,
+          "minimum": 324.0,
+          "sample_sd": null
+        }
+      },
+      "interpretation": "GraphIDS minus control. Seed variability is descriptive, not acquisition uncertainty or independent confirmation.",
+      "per_seed": [
+        {
+          "aggregate_ap": 0.6871964247779457,
+          "all_negative_fp": 15088,
+          "dos_tp": 31865,
+          "family_macro_ap": 0.12545952780920783,
+          "non_dos_ap": 0.37685265493559494,
+          "non_dos_recall": 0.7961354754667824,
+          "non_dos_tp": 3667,
+          "recording_macro_ap": -0.0009034793407509678,
+          "verified_normal_fp": 324
+        }
+      ],
+      "per_seed_family_tp_changes": [
+        {
+          "seed": 42,
+          "tp_difference": {
+            "dos": 31865,
+            "double_spoofing": 62,
+            "gear_spoofing": 507,
+            "random_id_fuzzing": 3,
+            "rpm_spoofing": 248,
+            "standstill": 2214,
+            "triple_spoofing": 633
+          }
+        }
+      ],
+      "seeds": [
+        42
+      ]
+    }
+  },
+  "phase": "source_development",
+  "runs": [
+    {
+      "endpoints": {
+        "aggregate_ap": 0.2540926386633613,
+        "all_negative_fp": 0,
+        "dos_tp": 0,
+        "family_macro_ap": 0.3875162073671034,
+        "non_dos_ap": 0.29520587810304666,
+        "non_dos_recall": 0.0,
+        "non_dos_tp": 0,
+        "recording_macro_ap": 0.517420430756832,
+        "verified_normal_fp": 0
+      },
+      "family_counts": {
+        "dos": {
+          "accuracy": 0.9681243269241345,
+          "f1": 0.0,
+          "fn": 31878,
+          "fp": 0,
+          "fpr": 0.0,
+          "frames": 1000073,
+          "negatives": 968195,
+          "positives": 31878,
+          "precision": null,
+          "recall": 0.0,
+          "tn": 968195,
+          "tp": 0
+        },
+        "double_spoofing": {
+          "accuracy": 0.9997837887737787,
+          "f1": 0.0,
+          "fn": 356,
+          "fp": 0,
+          "fpr": 0.0,
+          "frames": 1646538,
+          "negatives": 1646182,
+          "positives": 356,
+          "precision": null,
+          "recall": 0.0,
+          "tn": 1646182,
+          "tp": 0
+        },
+        "gear_spoofing": {
+          "accuracy": 0.9997927949354243,
+          "f1": 0.0,
+          "fn": 548,
+          "fp": 0,
+          "fpr": 0.0,
+          "frames": 2644723,
+          "negatives": 2644175,
+          "positives": 548,
+          "precision": null,
+          "recall": 0.0,
+          "tn": 2644175,
+          "tp": 0
+        },
+        "normal": {
+          "accuracy": 1.0,
+          "f1": null,
+          "fn": 0,
+          "fp": 0,
+          "fpr": 0.0,
+          "frames": 3248139,
+          "negatives": 3248139,
+          "positives": 0,
+          "precision": null,
+          "recall": null,
+          "tn": 3248139,
+          "tp": 0
+        },
+        "random_id_fuzzing": {
+          "accuracy": 0.999783772095789,
+          "f1": 0.0,
+          "fn": 172,
+          "fp": 0,
+          "fpr": 0.0,
+          "frames": 795457,
+          "negatives": 795285,
+          "positives": 172,
+          "precision": null,
+          "recall": 0.0,
+          "tn": 795285,
+          "tp": 0
+        },
+        "rpm_spoofing": {
+          "accuracy": 0.9995452660862122,
+          "f1": 0.0,
+          "fn": 374,
+          "fp": 0,
+          "fpr": 0.0,
+          "frames": 822459,
+          "negatives": 822085,
+          "positives": 374,
+          "precision": null,
+          "recall": 0.0,
+          "tn": 822085,
+          "tp": 0
+        },
+        "standstill": {
+          "accuracy": 0.9988670354896657,
+          "f1": 0.0,
+          "fn": 2215,
+          "fp": 0,
+          "fpr": 0.0,
+          "frames": 1955048,
+          "negatives": 1952833,
+          "positives": 2215,
+          "precision": null,
+          "recall": 0.0,
+          "tn": 1952833,
+          "tp": 0
+        },
+        "triple_spoofing": {
+          "accuracy": 0.9985445332607404,
+          "f1": 0.0,
+          "fn": 941,
+          "fp": 0,
+          "fpr": 0.0,
+          "frames": 646528,
+          "negatives": 645587,
+          "positives": 941,
+          "precision": null,
+          "recall": 0.0,
+          "tn": 645587,
+          "tp": 0
+        }
+      },
+      "method": "histogram",
+      "neural_parameters": null,
+      "report": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/multicorpus-reviewed/histogram-seed42/report.json",
+        "sha256": "e01058b822570ef4c92e8535494d04c599d09ea8b3a343e19362cf073d548fb6"
+      },
+      "runtime_seconds": 608.8325912407599,
+      "seed": 42,
+      "selected_epoch_zero_based": 0,
+      "source_threshold": 1.0000001192092896,
+      "verification": "Study/data/model/history/score hashes, row coverage, epoch rule, normal budget and all saved metrics verified. Checkpoint inference replay is a separate check."
+    },
+    {
+      "endpoints": {
+        "aggregate_ap": 0.9673795803437016,
+        "all_negative_fp": 40424,
+        "dos_tp": 31875,
+        "family_macro_ap": 0.48053353771993557,
+        "non_dos_ap": 0.6442653238102871,
+        "non_dos_recall": 0.8339122883195832,
+        "non_dos_tp": 3841,
+        "recording_macro_ap": 0.49120931346357566,
+        "verified_normal_fp": 324
+      },
+      "family_counts": {
+        "dos": {
+          "accuracy": 0.973803912314401,
+          "f1": 0.7087428291901988,
+          "fn": 3,
+          "fp": 26195,
+          "fpr": 0.027055500183330836,
+          "frames": 1000073,
+          "negatives": 968195,
+          "positives": 31878,
+          "precision": 0.548906492164629,
+          "recall": 0.999905891210239,
+          "tn": 942000,
+          "tp": 31875
+        },
+        "double_spoofing": {
+          "accuracy": 0.9991096470290999,
+          "f1": 0.1945054945054945,
+          "fn": 179,
+          "fp": 1287,
+          "fpr": 0.000781809058779649,
+          "frames": 1646538,
+          "negatives": 1646182,
+          "positives": 356,
+          "precision": 0.12090163934426229,
+          "recall": 0.49719101123595505,
+          "tn": 1644895,
+          "tp": 177
+        },
+        "gear_spoofing": {
+          "accuracy": 0.9993957779321313,
+          "f1": 0.3849114703618168,
+          "fn": 48,
+          "fp": 1550,
+          "fpr": 0.0005861941815500109,
+          "frames": 2644723,
+          "negatives": 2644175,
+          "positives": 548,
+          "precision": 0.24390243902439024,
+          "recall": 0.9124087591240876,
+          "tn": 2642625,
+          "tp": 500
+        },
+        "normal": {
+          "accuracy": 0.9999002505742519,
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 324,
+          "fpr": 9.974942574809761e-05,
+          "frames": 3248139,
+          "negatives": 3248139,
+          "positives": 0,
+          "precision": 0.0,
+          "recall": null,
+          "tn": 3247815,
+          "tp": 0
+        },
+        "random_id_fuzzing": {
+          "accuracy": 0.9993500591483889,
+          "f1": 0.007677543186180422,
+          "fn": 170,
+          "fp": 347,
+          "fpr": 0.00043632157025468856,
+          "frames": 795457,
+          "negatives": 795285,
+          "positives": 172,
+          "precision": 0.0057306590257879654,
+          "recall": 0.011627906976744186,
+          "tn": 794938,
+          "tp": 2
+        },
+        "rpm_spoofing": {
+          "accuracy": 0.9990273071362827,
+          "f1": 0.36808846761453395,
+          "fn": 141,
+          "fp": 659,
+          "fpr": 0.000801620270409994,
+          "frames": 822459,
+          "negatives": 822085,
+          "positives": 374,
+          "precision": 0.26121076233183854,
+          "recall": 0.6229946524064172,
+          "tn": 821426,
+          "tp": 233
+        },
+        "standstill": {
+          "accuracy": 0.9963387088194254,
+          "f1": 0.38218539616778874,
+          "fn": 1,
+          "fp": 7157,
+          "fpr": 0.003664931921982064,
+          "frames": 1955048,
+          "negatives": 1952833,
+          "positives": 2215,
+          "precision": 0.23626080460996693,
+          "recall": 0.999548532731377,
+          "tn": 1945676,
+          "tp": 2214
+        },
+        "triple_spoofing": {
+          "accuracy": 0.9951572089685211,
+          "f1": 0.31352773514580135,
+          "fn": 226,
+          "fp": 2905,
+          "fpr": 0.00449978081962617,
+          "frames": 646528,
+          "negatives": 645587,
+          "positives": 941,
+          "precision": 0.19751381215469613,
+          "recall": 0.7598299681190224,
+          "tn": 642682,
+          "tp": 715
+        }
+      },
+      "method": "gru",
+      "neural_parameters": 205185,
+      "report": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/multicorpus-reviewed/gru-seed42/report.json",
+        "sha256": "0b8109a1d47e54abbb02881c29db402d05b168c9102a970a22c684bf3ab7f84c"
+      },
+      "runtime_seconds": 12898.67385117797,
+      "seed": 42,
+      "selected_epoch_zero_based": 33,
+      "source_threshold": 0.006302913650870323,
+      "verification": "Study/data/model/history/score hashes, row coverage, epoch rule, normal budget and all saved metrics verified. Checkpoint inference replay is a separate check."
+    },
+    {
+      "endpoints": {
+        "aggregate_ap": 0.941289063441307,
+        "all_negative_fp": 15088,
+        "dos_tp": 31865,
+        "family_macro_ap": 0.5129757351763112,
+        "non_dos_ap": 0.6720585330386416,
+        "non_dos_recall": 0.7961354754667824,
+        "non_dos_tp": 3667,
+        "recording_macro_ap": 0.516516951416081,
+        "verified_normal_fp": 324
+      },
+      "family_counts": {
+        "dos": {
+          "accuracy": 0.9968602292032681,
+          "f1": 0.9530432181845372,
+          "fn": 13,
+          "fp": 3127,
+          "fpr": 0.0032297212854848455,
+          "frames": 1000073,
+          "negatives": 968195,
+          "positives": 31878,
+          "precision": 0.9106367169638775,
+          "recall": 0.9995921952443692,
+          "tn": 965068,
+          "tp": 31865
+        },
+        "double_spoofing": {
+          "accuracy": 0.9996550337738941,
+          "f1": 0.1791907514450867,
+          "fn": 294,
+          "fp": 274,
+          "fpr": 0.00016644575144182113,
+          "frames": 1646538,
+          "negatives": 1646182,
+          "positives": 356,
+          "precision": 0.18452380952380953,
+          "recall": 0.17415730337078653,
+          "tn": 1645908,
+          "tp": 62
+        },
+        "gear_spoofing": {
+          "accuracy": 0.9996604559343266,
+          "f1": 0.5303347280334728,
+          "fn": 41,
+          "fp": 857,
+          "fpr": 0.00032410865392797376,
+          "frames": 2644723,
+          "negatives": 2644175,
+          "positives": 548,
+          "precision": 0.3717008797653959,
+          "recall": 0.9251824817518248,
+          "tn": 2643318,
+          "tp": 507
+        },
+        "normal": {
+          "accuracy": 0.9999002505742519,
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 324,
+          "fpr": 9.974942574809761e-05,
+          "frames": 3248139,
+          "negatives": 3248139,
+          "positives": 0,
+          "precision": 0.0,
+          "recall": null,
+          "tn": 3247815,
+          "tp": 0
+        },
+        "random_id_fuzzing": {
+          "accuracy": 0.9992696022537988,
+          "f1": 0.010221465076660987,
+          "fn": 169,
+          "fp": 412,
+          "fpr": 0.0005180532764983623,
+          "frames": 795457,
+          "negatives": 795285,
+          "positives": 172,
+          "precision": 0.007228915662650603,
+          "recall": 0.01744186046511628,
+          "tn": 794873,
+          "tp": 3
+        },
+        "rpm_spoofing": {
+          "accuracy": 0.9992449471645395,
+          "f1": 0.4440465532676813,
+          "fn": 126,
+          "fp": 495,
+          "fpr": 0.0006021275172275373,
+          "frames": 822459,
+          "negatives": 822085,
+          "positives": 374,
+          "precision": 0.33378196500672946,
+          "recall": 0.6631016042780749,
+          "tn": 821590,
+          "tp": 248
+        },
+        "standstill": {
+          "accuracy": 0.9952845147536019,
+          "f1": 0.32446691580567155,
+          "fn": 1,
+          "fp": 9218,
+          "fpr": 0.0047203217069764795,
+          "frames": 1955048,
+          "negatives": 1952833,
+          "positives": 2215,
+          "precision": 0.19366689993002098,
+          "recall": 0.999548532731377,
+          "tn": 1943615,
+          "tp": 2214
+        },
+        "triple_spoofing": {
+          "accuracy": 0.9989343075628588,
+          "f1": 0.6475703324808184,
+          "fn": 308,
+          "fp": 381,
+          "fpr": 0.0005901605825396112,
+          "frames": 646528,
+          "negatives": 645587,
+          "positives": 941,
+          "precision": 0.6242603550295858,
+          "recall": 0.6726886291179596,
+          "tn": 645206,
+          "tp": 633
+        }
+      },
+      "method": "graph_mamba",
+      "neural_parameters": 322945,
+      "report": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/multicorpus-reviewed/graph_mamba-seed42/report.json",
+        "sha256": "dec76ebe78733f22d9fe944deabcceb7d206633cf9574e9fcc7532c6ee204049"
+      },
+      "runtime_seconds": 9192.194840853103,
+      "seed": 42,
+      "selected_epoch_zero_based": 42,
+      "source_threshold": 0.012345412746071815,
+      "verification": "Study/data/model/history/score hashes, row coverage, epoch rule, normal budget and all saved metrics verified. Checkpoint inference replay is a separate check."
+    },
+    {
+      "endpoints": {
+        "aggregate_ap": 0.9184673551980307,
+        "all_negative_fp": 4671,
+        "dos_tp": 31297,
+        "family_macro_ap": 0.4417719679357101,
+        "non_dos_ap": 0.590920891026039,
+        "non_dos_recall": 0.7618323925314807,
+        "non_dos_tp": 3509,
+        "recording_macro_ap": 0.4746756348833015,
+        "verified_normal_fp": 324
+      },
+      "family_counts": {
+        "dos": {
+          "accuracy": 0.9970342165021954,
+          "f1": 0.9547589993898719,
+          "fn": 581,
+          "fp": 2385,
+          "fpr": 0.0024633467431664077,
+          "frames": 1000073,
+          "negatives": 968195,
+          "positives": 31878,
+          "precision": 0.9291906656374325,
+          "recall": 0.98177426438296,
+          "tn": 965810,
+          "tp": 31297
+        },
+        "double_spoofing": {
+          "accuracy": 0.9996975472172522,
+          "f1": 0.0,
+          "fn": 356,
+          "fp": 142,
+          "fpr": 8.626020695160073e-05,
+          "frames": 1646538,
+          "negatives": 1646182,
+          "positives": 356,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tn": 1646040,
+          "tp": 0
+        },
+        "gear_spoofing": {
+          "accuracy": 0.9998298498557315,
+          "f1": 0.6963562753036437,
+          "fn": 32,
+          "fp": 418,
+          "fpr": 0.00015808333412122873,
+          "frames": 2644723,
+          "negatives": 2644175,
+          "positives": 548,
+          "precision": 0.5524625267665952,
+          "recall": 0.9416058394160584,
+          "tn": 2643757,
+          "tp": 516
+        },
+        "normal": {
+          "accuracy": 0.9999002505742519,
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 324,
+          "fpr": 9.974942574809761e-05,
+          "frames": 3248139,
+          "negatives": 3248139,
+          "positives": 0,
+          "precision": 0.0,
+          "recall": null,
+          "tn": 3247815,
+          "tp": 0
+        },
+        "random_id_fuzzing": {
+          "accuracy": 0.9992934878943802,
+          "f1": 0.014035087719298246,
+          "fn": 168,
+          "fp": 394,
+          "fpr": 0.000495419880923191,
+          "frames": 795457,
+          "negatives": 795285,
+          "positives": 172,
+          "precision": 0.010050251256281407,
+          "recall": 0.023255813953488372,
+          "tn": 794891,
+          "tp": 4
+        },
+        "rpm_spoofing": {
+          "accuracy": 0.9994759617196723,
+          "f1": 0.40715268225584594,
+          "fn": 226,
+          "fp": 205,
+          "fpr": 0.000249365941478071,
+          "frames": 822459,
+          "negatives": 822085,
+          "positives": 374,
+          "precision": 0.4192634560906516,
+          "recall": 0.39572192513368987,
+          "tn": 821880,
+          "tp": 148
+        },
+        "standstill": {
+          "accuracy": 0.9997350448684635,
+          "f1": 0.8952265372168284,
+          "fn": 2,
+          "fp": 516,
+          "fpr": 0.0002642315036667242,
+          "frames": 1955048,
+          "negatives": 1952833,
+          "positives": 2215,
+          "precision": 0.8109197508244779,
+          "recall": 0.9990970654627539,
+          "tn": 1952317,
+          "tp": 2213
+        },
+        "triple_spoofing": {
+          "accuracy": 0.9990719659473372,
+          "f1": 0.6767241379310345,
+          "fn": 313,
+          "fp": 287,
+          "fpr": 0.00044455665928836856,
+          "frames": 646528,
+          "negatives": 645587,
+          "positives": 941,
+          "precision": 0.6863387978142077,
+          "recall": 0.667375132837407,
+          "tn": 645300,
+          "tp": 628
+        }
+      },
+      "method": "graph_mamba_no_graph",
+      "neural_parameters": 322945,
+      "report": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/multicorpus-reviewed/graph_mamba_no_graph-seed42/report.json",
+        "sha256": "9bd8fd6e796b59cc6aa408dc04c8619e75ea3ccce27e93f48b9d935b0a2cd871"
+      },
+      "runtime_seconds": 7950.247274843045,
+      "seed": 42,
+      "selected_epoch_zero_based": 24,
+      "source_threshold": 0.7754288911819458,
+      "verification": "Study/data/model/history/score hashes, row coverage, epoch rule, normal budget and all saved metrics verified. Checkpoint inference replay is a separate check."
+    }
+  ],
+  "selection_corpora": [
+    "ctat"
+  ],
+  "source_manifest_digest": "22adf160dcaf9306d6deda5ee60c18ed3eaa9884b52fbd12c6910c7455b56a4f",
+  "status": "complete",
+  "study": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/multicorpus-reviewed/study.json",
+    "sha256": "2750b63ae98854278e00d35d054f3506db5378c27eb9a5e764f70545e3991e1c"
+  },
+  "training_corpora": [
+    "ctat",
+    "hcrl_car_hacking"
+  ]
+}

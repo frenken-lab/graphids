@@ -22,7 +22,7 @@ from graphids.comparison import (
 )
 from graphids.data.frame_features import frame_features
 from graphids.detection import classifier_threshold
-from graphids.exp.comparison import METHODS, build_neural, load_study, source_events
+from graphids.exp.comparison import build_neural, load_study, source_events
 
 
 def benchmark(root, device):
@@ -52,7 +52,7 @@ def benchmark(root, device):
                 )
             )
     results = {}
-    for method in ("gru", "graph_mamba"):
+    for method in (m for m in cfg.methods if m != "histogram"):
         torch.manual_seed(cfg.seeds[0])
         net = build_neural(method, cfg, ids, statistics, device)
         optimizer = torch.optim.AdamW(net.parameters(), lr=cfg.learning_rate)
@@ -212,7 +212,7 @@ def train(root, method, seed, device):
 
     started = time.perf_counter()
     cfg, source, protocol = load_study(root, verify_data=True)
-    if method not in METHODS or seed not in cfg.seeds:
+    if method not in cfg.methods or seed not in cfg.seeds:
         raise ValueError("method/seed absent from frozen study")
     output = root / f"{method}-seed{seed}"
     output.mkdir(exist_ok=False)
@@ -269,7 +269,9 @@ def train(root, method, seed, device):
             k: score_recording(method, net, e, cfg, ids, statistics, device)
             for k, e in selection.items()
         }
-        metrics = population_metrics(selection, scores, families)
+        metrics = population_metrics(
+            selection, scores, families, corpus_by_dataset=cfg.corpus_by_dataset
+        )
         elapsed_score = time.perf_counter() - score_started
         score_seconds += elapsed_score
         ap = metrics["aggregate"]["frame_ap"]
@@ -350,6 +352,7 @@ def train(root, method, seed, device):
             best_scores,
             families,
             thresholds={e.recording.vehicle: threshold for e in selection.values()},
+            corpus_by_dataset=cfg.corpus_by_dataset,
         ),
         history=link(output / "history.json"),
         timing=link(output / "timing.npz"),

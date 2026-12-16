@@ -58,10 +58,17 @@ assessment:
 | `graphids/exp/comparison_training.py` | Source fitting, optimizer windows, checkpoint selection and bounded CUDA benchmark |
 | `graphids/data/frame_features.py` | Identical causal 51-field CPU inputs for the three methods |
 | `graphids/comparison.py` | Shared causal chunk execution, row-aligned score publication and population metrics |
-| `graphids/comparison_assessment.py` | Acquisition readiness, frozen thresholds and independent-normal calibration |
+| `graphids/comparison_reporting.py` | Completed source score/metric validation, complete seed summaries, paired descriptive control differences and exact replay receipt coverage |
+| `graphids/comparison_assessment.py` | Acquisition readiness, frozen thresholds, independent-normal calibration and reviewed graph execution guards |
+| `graphids/comparison_uncertainty.py` | Paired acquisition bootstrap, tied weighted AP and locked assessment coverage checks |
+| `graphids/data/hcrl.py` | Original HCRL T/R and DLC parsing, canonical conversion and bounded clock audit |
+| `graphids/data/mirgu.py` | Direct-label CAN-MIRGU parsing, strict canonical conversion and lossless metadata-occurrence audit |
 
 `scripts/shared_vehicle_comparison.py` only parses and dispatches the existing
 commands. Model implementations remain in `graphids/models/`.
+`scripts/can_mirgu_review.py` reviews the complete predeclared download cohort,
+publishes canonical identities and reports temporal/whole-sequence links without
+approving acquisitions, assigning trusted roles or importing model code.
 
 `graphids/data/provenance.py` owns commit-pinned remote identities, normal-log
 clock checks and verified vehicle corrections. `graphids/data/inventory.py`

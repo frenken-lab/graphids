@@ -1,0 +1,39 @@
+{
+  "checked_methods": [
+    "gru"
+  ],
+  "declared_methods": [
+    "histogram",
+    "gru",
+    "graph_mamba",
+    "graph_mamba_no_graph"
+  ],
+  "implementation": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/replay_source.py",
+    "sha256": "3156560242fcac2fab188b41edb399a26ad6fa486d72d19734ae94887c64d920"
+  },
+  "plan": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/replay-plan.json",
+    "sha256": "5483402975d51f3b3e9f5c37b0df3bed038c5ac6f0d484b0f92af9df6ffea3e4"
+  },
+  "runs": [
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-completion-20261215T173140Z/replay-gru/gru-seed42.json",
+      "sha256": "82ad04ea167f86775542a2e807233d22078f20e45f6b9f5d34c64528f7b54a05"
+    },
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-completion-20261215T173140Z/replay-gru/gru-seed43.json",
+      "sha256": "59954970214ba1680456803d621a3f3f0d08468916795dcc5a5512b390a47c05"
+    },
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-completion-20261215T173140Z/replay-gru/gru-seed44.json",
+      "sha256": "6a624723103dbb23a9a7b2fc35d0c6ef2d12315920bd9b53b54f333dcfa8de30"
+    }
+  ],
+  "status": "partial_passed",
+  "study": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/repeats/study.json",
+    "sha256": "5caba8f9a52e6a441899af61a1dbf091ad254593fe1797f2066c3bd08fa1bd81"
+  },
+  "target_predictions": 0
+}

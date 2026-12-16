@@ -1,0 +1,16 @@
+{
+  "README.md": "c6376d0c6a7b6ee52cf5f4837c1863ea91c4ddf00b1f904b9420c34a51d991aa",
+  "assessment-roster-proposed.json": "f690af234090898f8e9783845e0578cbc73aa730cf1dfa0deb7f7aec05cf7ad1",
+  "corpus-map.json": "a948b25403bc6f78d7a111ee097407d7049d93849888c14a88d237bfd16b7577",
+  "download-receipt.json": "7a1925004b7bc0bd67a0719e6934652626f1847a530bab2f992aaf0603fe0627",
+  "endpoint-proposal.json": "4122fe400df1013db76bfc636f3513e90154d6c52f98cec140ad90d296c03493",
+  "execution-plan.json": "4d1c4ceb3c60a2dd21e47cda2b5b1dcdca29c08a5fee07212612a8ffe0359c6a",
+  "historical-use-search.json": "afd0f872b8dc0bd5b163c905ff94992fd58c30207a6288f8ce7d3fad3e3c1d23",
+  "ingestion-review.json": "8ec33181b7d2bb566e72095a63362a3f0d7ec0afe41cc1e91e383a32197624c2",
+  "manuscript-sources.json": "20fb5f95c754cbb3e32179d9f352e4ee655b403732021643d46d08ba4c81b2d9",
+  "plan.json": "f30a6b2751118b6aaca9439722eb307cbfff39a3cf382c52691ea8b9eb352b04",
+  "publisher-metadata-audit.json": "850adc3002c3d629dfddb1eb364b76391e27854a4bc71f8b56667de94586137f",
+  "readiness.json": "2232dc558099595799a7453633dd95510741c5a3b9c20d5d588df383ae68bf4d",
+  "summary.json": "c63d7d4f15b5f7c2f9cc38b05cb973ce96e4f36549abf0fcdd53defd5e172e4b",
+  "validation.json": "2e31ec87b5612ec3938ba7061a7ca6135761eff9b2d510b059c0d260254d9fe8"
+}

@@ -30,7 +30,7 @@ def forward_chunk(
     """
     import torch
 
-    if method == "graph_mamba":
+    if method in ("graph_mamba", "graph_mamba_no_graph"):
         batch = events.batch(start, stop).to(device)
         outputs, states = net.scan(
             [batch], None if state is None else [state], detach=detach
@@ -89,7 +89,9 @@ def score_recording(method, net, events, cfg, timing_ids, statistics, device):
     return score
 
 
-def population_metrics(records, scores, families, *, thresholds=None):
+def population_metrics(
+    records, scores, families, *, thresholds=None, corpus_by_dataset=None
+):
     labels = np.concatenate([e.arrays["labels"] for e in records.values()])
     values = np.concatenate([scores[k] for k in records])
     normal = np.concatenate(
@@ -110,16 +112,35 @@ def population_metrics(records, scores, families, *, thresholds=None):
         result["by_recording"][key] = frame_metrics(
             scores[key], events.arrays["labels"]
         )
-    for name, grouping in (
+    groupings = [
         ("by_vehicle", [e.recording.vehicle for e in records.values()]),
         ("by_family", [families[k] for k in records]),
-    ):
+    ]
+    if corpus_by_dataset is not None:
+        groupings.append(
+            (
+                "by_corpus",
+                [corpus_by_dataset[e.recording.dataset] for e in records.values()],
+            )
+        )
+        result["by_corpus"] = {}
+    for name, grouping in groupings:
         for group in sorted(set(grouping)):
             selected = [k for k, g in zip(records, grouping, strict=True) if g == group]
             result[name][group] = frame_metrics(
                 np.concatenate([scores[k] for k in selected]),
                 np.concatenate([records[k].arrays["labels"] for k in selected]),
             )
+            if name == "by_corpus":
+                non_dos = [k for k in selected if families[k] != "dos"]
+                result[name][group]["non_dos"] = frame_metrics(
+                    np.concatenate([scores[k] for k in non_dos])
+                    if non_dos
+                    else np.array([]),
+                    np.concatenate([records[k].arrays["labels"] for k in non_dos])
+                    if non_dos
+                    else np.array([], dtype=np.int8),
+                )
     if thresholds is not None:
         decisions = np.concatenate(
             [scores[k] >= thresholds[e.recording.vehicle] for k, e in records.items()]
@@ -141,10 +162,7 @@ def population_metrics(records, scores, families, *, thresholds=None):
                     threshold=thresholds[events.recording.vehicle],
                 )
             )
-        for name, grouping in (
-            ("by_vehicle", [e.recording.vehicle for e in records.values()]),
-            ("by_family", [families[k] for k in records]),
-        ):
+        for name, grouping in groupings:
             groups = np.concatenate(
                 [
                     np.full(e.count, g, dtype=object)
@@ -161,7 +179,7 @@ def population_metrics(records, scores, families, *, thresholds=None):
                     for k, v in counts.items()
                     if k not in ("frame_ap", "frame_auroc")
                 }
-    for name in ("by_recording", "by_vehicle", "by_family"):
+    for name in ("by_recording", *[name for name, _ in groupings]):
         values = [v["frame_ap"] for v in result[name].values() if "frame_ap" in v]
         result[name.removeprefix("by_") + "_macro_ap"] = (
             float(np.mean(values)) if values else None

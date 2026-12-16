@@ -1,0 +1,172 @@
+{
+  "excluded_source_selection": [
+    "hcrl-original-rpm_spoofing",
+    "hcrl-original-fuzzing"
+  ],
+  "hcrl_selection_measured": false,
+  "independent_approval": false,
+  "limitation": "Publisher capture identifiers do not verify original driving sessions. Source development only.",
+  "overlap": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/hcrl-frame-overlap.json",
+    "sha256": "e1c84a9834d329c93f2bc078746126200e90dd9600f9f48b6e0dc4aec4c7f4dc"
+  },
+  "rule": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/multicorpus-overlap-decision.json",
+    "sha256": "5a51b155f7249d72198a2ccc5cdf6584674ab01ddd0ece610baa0e379d72a5bd"
+  },
+  "shared_cross_role_pairs": [
+    {
+      "first": "hcrl-original-dos",
+      "first_minmax": [
+        2774703,
+        3665770
+      ],
+      "first_rows": [
+        3116850,
+        3502376,
+        3170469,
+        2826980,
+        2832450,
+        2866144,
+        3263577,
+        3290165,
+        3655673,
+        2835364
+      ],
+      "label_conflicts": 0,
+      "second": "hcrl-original-rpm_spoofing",
+      "second_minmax": [
+        3730634,
+        4621701
+      ],
+      "second_rows": [
+        4072781,
+        4458307,
+        4126400,
+        3782911,
+        3788381,
+        3822075,
+        4219508,
+        4246096,
+        4611604,
+        3791295
+      ],
+      "shared_frame_identities": 891068
+    },
+    {
+      "first": "hcrl-original-dos",
+      "first_minmax": [
+        2774703,
+        3665770
+      ],
+      "first_rows": [
+        3116850,
+        3502376,
+        3170469,
+        2826980,
+        2832450,
+        2866144,
+        3263577,
+        3290165,
+        3655673,
+        2835364
+      ],
+      "label_conflicts": 0,
+      "second": "hcrl-original-fuzzing",
+      "second_minmax": [
+        2947792,
+        3838859
+      ],
+      "second_rows": [
+        3289939,
+        3675465,
+        3343558,
+        3000069,
+        3005539,
+        3039233,
+        3436666,
+        3463254,
+        3828762,
+        3008453
+      ],
+      "shared_frame_identities": 891068
+    },
+    {
+      "first": "hcrl-original-gear_spoofing",
+      "first_minmax": [
+        3552074,
+        4443141
+      ],
+      "first_rows": [
+        3894221,
+        4279747,
+        3947840,
+        3604351,
+        3609821,
+        3643515,
+        4040948,
+        4067536,
+        4433044,
+        3612735
+      ],
+      "label_conflicts": 0,
+      "second": "hcrl-original-rpm_spoofing",
+      "second_minmax": [
+        3730634,
+        4621701
+      ],
+      "second_rows": [
+        4072781,
+        4458307,
+        4126400,
+        3782911,
+        3788381,
+        3822075,
+        4219508,
+        4246096,
+        4611604,
+        3791295
+      ],
+      "shared_frame_identities": 891068
+    },
+    {
+      "first": "hcrl-original-gear_spoofing",
+      "first_minmax": [
+        3552074,
+        4443141
+      ],
+      "first_rows": [
+        3894221,
+        4279747,
+        3947840,
+        3604351,
+        3609821,
+        3643515,
+        4040948,
+        4067536,
+        4433044,
+        3612735
+      ],
+      "label_conflicts": 0,
+      "second": "hcrl-original-fuzzing",
+      "second_minmax": [
+        2947792,
+        3838859
+      ],
+      "second_rows": [
+        3289939,
+        3675465,
+        3343558,
+        3000069,
+        3005539,
+        3039233,
+        3436666,
+        3463254,
+        3828762,
+        3008453
+      ],
+      "shared_frame_identities": 891068
+    }
+  ],
+  "status": "source_split_locked"
+}

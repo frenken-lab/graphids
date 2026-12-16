@@ -1,0 +1,42 @@
+{
+  "cpu_tests": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/cpu-tests.log",
+    "sha256": "7ef1f9fbdaf5739d94dab218c69a4f02d8d710af9026233f0b7fcd676d83c6e2"
+  },
+  "historical_artifacts_verified": 97,
+  "implementation": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/implementation.json",
+    "sha256": "926e37745dd8a7bf22a53a1c053cfd84c14696dcbad002f36ede58fc5b8757cc"
+  },
+  "locked_protocol": {
+    "path": "/users/PAS2022/rf15/projects/lab/graphids/configs/experiments/shared_transfer_assessment_v1.json",
+    "sha256": "7c6cdf44d2122dabfb9e515336dc5a1b9b40a277a5f61ca561e9db3c0bc562a1"
+  },
+  "readiness": [
+    {
+      "axis": "corpus",
+      "mode": "frozen",
+      "result": {
+        "requirements": [],
+        "status": "ready"
+      }
+    },
+    {
+      "axis": "corpus",
+      "mode": "normal_calibrated",
+      "result": {
+        "requirements": [
+          "independent normal calibration required for each evaluated vehicle"
+        ],
+        "status": "not_ready"
+      }
+    }
+  ],
+  "roster": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-roster.json",
+    "sha256": "250ed2999076e5e9dc8a8471a82390b079d849e36abe4ccf2703ca16610daa47"
+  },
+  "slurm_job_id": "58412078",
+  "status": "passed",
+  "target_predictions": 0
+}

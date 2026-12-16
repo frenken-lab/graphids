@@ -8,6 +8,8 @@ import os
 from pathlib import Path
 
 from graphids.comparison_assessment import assess, readiness
+from graphids.comparison_reporting import summarize_replays, summarize_source
+from graphids.comparison_uncertainty import analyze_assessments
 from graphids.exp.comparison import METHODS, load_study, prepare, report_study
 from graphids.exp.comparison_training import benchmark, train
 
@@ -36,6 +38,22 @@ def main():
             p.add_argument("--axis", choices=("vehicle", "corpus"), required=True)
         if command == "assess":
             p.add_argument("--output", type=Path, required=True)
+            p.add_argument("--execution-limits", type=Path)
+    p = sub.add_parser("uncertainty")
+    p.add_argument("root", type=Path)
+    p.add_argument("--roster", type=Path, required=True)
+    p.add_argument("--protocol", type=Path, required=True)
+    p.add_argument("--corpus-map", type=Path)
+    for method in ("graph_mamba", "gru", "histogram"):
+        p.add_argument(f"--{method.replace('_', '-')}", type=Path, required=True)
+    p.add_argument("--output", type=Path, required=True)
+    p = sub.add_parser("summary")
+    p.add_argument("root", type=Path)
+    p.add_argument("--output", type=Path, required=True)
+    p = sub.add_parser("replay-summary")
+    p.add_argument("root", type=Path)
+    p.add_argument("--receipt", type=Path, action="append", required=True)
+    p.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if not os.environ.get("SLURM_JOB_ID"):
         raise RuntimeError("run comparison commands inside a Slurm allocation")
@@ -48,6 +66,19 @@ def main():
         result = train(args.root, args.method, args.seed, args.device)
     elif args.command == "benchmark":
         result = benchmark(args.root, args.device)
+    elif args.command == "summary":
+        result = summarize_source(args.root, args.output)
+    elif args.command == "replay-summary":
+        result = summarize_replays(args.root, args.receipt, args.output)
+    elif args.command == "uncertainty":
+        result = analyze_assessments(
+            args.root,
+            args.roster,
+            args.protocol,
+            {m: getattr(args, m) for m in ("graph_mamba", "gru", "histogram")},
+            args.output,
+            corpus_map=args.corpus_map,
+        )
     elif args.command == "readiness":
         corpus = json.loads(args.corpus_map.read_text()) if args.corpus_map else None
         result, _ = readiness(args.root, args.roster, args.mode, args.axis, corpus)
@@ -62,6 +93,7 @@ def main():
             args.axis,
             args.corpus_map,
             args.device,
+            execution_limits=args.execution_limits,
         )
         result = dict(status="complete")
     else:

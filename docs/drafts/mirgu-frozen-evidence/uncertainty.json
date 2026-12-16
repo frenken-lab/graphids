@@ -1,0 +1,92 @@
+{
+  "acquisition_units": {
+    "can-mirgu/Attack/Real_attacks/Break_and_fog_light_attack": "can-mirgu:all-original-captures:conservative-unresolved-session-unit",
+    "can-mirgu/Attack/Real_attacks/Break_warning_attack": "can-mirgu:all-original-captures:conservative-unresolved-session-unit",
+    "can-mirgu/Attack/Real_attacks/DoS_attack": "can-mirgu:all-original-captures:conservative-unresolved-session-unit",
+    "can-mirgu/Attack/Real_attacks/Door_open_warning_attack": "can-mirgu:all-original-captures:conservative-unresolved-session-unit",
+    "can-mirgu/Attack/Real_attacks/Drive_mode_changing_attack": "can-mirgu:all-original-captures:conservative-unresolved-session-unit",
+    "can-mirgu/Attack/Real_attacks/EMS_attack": "can-mirgu:all-original-captures:conservative-unresolved-session-unit",
+    "can-mirgu/Attack/Real_attacks/EMS_replay_attack": "can-mirgu:all-original-captures:conservative-unresolved-session-unit",
+    "can-mirgu/Attack/Real_attacks/EMS_replay_long_attack": "can-mirgu:all-original-captures:conservative-unresolved-session-unit",
+    "can-mirgu/Attack/Real_attacks/FCA_warning_attack": "can-mirgu:all-original-captures:conservative-unresolved-session-unit",
+    "can-mirgu/Attack/Real_attacks/Fuzzing_random_IDs": "can-mirgu:all-original-captures:conservative-unresolved-session-unit",
+    "can-mirgu/Attack/Real_attacks/Fuzzing_valid_IDs": "can-mirgu:all-original-captures:conservative-unresolved-session-unit",
+    "can-mirgu/Attack/Real_attacks/Gear_shifter_attack_1": "can-mirgu:all-original-captures:conservative-unresolved-session-unit",
+    "can-mirgu/Attack/Real_attacks/Gear_shifter_attack_2": "can-mirgu:all-original-captures:conservative-unresolved-session-unit",
+    "can-mirgu/Attack/Real_attacks/Max_speedometer_attack": "can-mirgu:all-original-captures:conservative-unresolved-session-unit",
+    "can-mirgu/Attack/Real_attacks/Min_speedometer_attack_1": "can-mirgu:all-original-captures:conservative-unresolved-session-unit",
+    "can-mirgu/Attack/Real_attacks/Min_speedometer_attack_2": "can-mirgu:all-original-captures:conservative-unresolved-session-unit",
+    "can-mirgu/Attack/Real_attacks/Min_speedometer_attack_3": "can-mirgu:all-original-captures:conservative-unresolved-session-unit",
+    "can-mirgu/Attack/Real_attacks/Multiple_attacks_1": "can-mirgu:all-original-captures:conservative-unresolved-session-unit",
+    "can-mirgu/Attack/Real_attacks/Multiple_attacks_2": "can-mirgu:all-original-captures:conservative-unresolved-session-unit",
+    "can-mirgu/Attack/Real_attacks/Parking_break_attack": "can-mirgu:all-original-captures:conservative-unresolved-session-unit",
+    "can-mirgu/Attack/Real_attacks/Power_steering_attack": "can-mirgu:all-original-captures:conservative-unresolved-session-unit",
+    "can-mirgu/Attack/Real_attacks/Reverse_speedometer_fuzzing_attack": "can-mirgu:all-original-captures:conservative-unresolved-session-unit",
+    "can-mirgu/Attack/Real_attacks/Steering_angle_attack": "can-mirgu:all-original-captures:conservative-unresolved-session-unit",
+    "can-mirgu/Attack/Real_attacks/Steering_angle_replay": "can-mirgu:all-original-captures:conservative-unresolved-session-unit",
+    "can-mirgu/Attack/Real_attacks/Wiper_warning_attack": "can-mirgu:all-original-captures:conservative-unresolved-session-unit",
+    "can-mirgu/Benign/Day_1/Benign_day1_file1": "can-mirgu:all-original-captures:conservative-unresolved-session-unit",
+    "can-mirgu/Benign/Day_1/Benign_day1_file2": "can-mirgu:all-original-captures:conservative-unresolved-session-unit",
+    "can-mirgu/Benign/Day_1/Benign_day1_file3": "can-mirgu:all-original-captures:conservative-unresolved-session-unit",
+    "can-mirgu/Benign/Day_1/Benign_day1_file4": "can-mirgu:all-original-captures:conservative-unresolved-session-unit",
+    "can-mirgu/Benign/Day_1/Benign_day1_file5": "can-mirgu:all-original-captures:conservative-unresolved-session-unit",
+    "can-mirgu/Benign/Day_1/Benign_day1_file6": "can-mirgu:all-original-captures:conservative-unresolved-session-unit",
+    "can-mirgu/Benign/Day_2/Benign_day2_file1": "can-mirgu:all-original-captures:conservative-unresolved-session-unit",
+    "can-mirgu/Benign/Day_2/Benign_day2_file2": "can-mirgu:all-original-captures:conservative-unresolved-session-unit",
+    "can-mirgu/Benign/Day_3/Benign_day3_file1": "can-mirgu:all-original-captures:conservative-unresolved-session-unit",
+    "can-mirgu/Benign/Day_4/Benign_day4_file1": "can-mirgu:all-original-captures:conservative-unresolved-session-unit",
+    "can-mirgu/Benign/Day_5/Benign_day5_file1": "can-mirgu:all-original-captures:conservative-unresolved-session-unit",
+    "can-mirgu/Benign/Day_6/Benign_day6_file1": "can-mirgu:all-original-captures:conservative-unresolved-session-unit"
+  },
+  "acquisitions": 1,
+  "assessment_reports": {
+    "graph_mamba": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-frozen-graph_mamba/report.json",
+      "sha256": "8386a9f12e83139fab3da51016175827dd38e4419254cd65494baa22bc6a591a"
+    },
+    "gru": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-frozen-gru/report.json",
+      "sha256": "04c38685fffcea82f6f4908f45ce2aa32cfe32a1fe79dd674a1f4b3e4978da0e"
+    },
+    "histogram": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-frozen-histogram/report.json",
+      "sha256": "94adbaa5c7f640190b2b5a3511e8bbfd71dac24a98b1b10a00edba3311a00063"
+    }
+  },
+  "axis": "corpus",
+  "contrasts": {},
+  "corpus_map": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/corpus-map.json",
+    "sha256": "a948b25403bc6f78d7a111ee097407d7049d93849888c14a88d237bfd16b7577"
+  },
+  "graph_execution_limits": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/graph-execution-limits.json",
+    "sha256": "27631ee2d003d23b59d1f16f14220a84bdaf919074e3c6f0287a28edbc033196"
+  },
+  "interpretation": "Paired acquisition uncertainty; source selection is not independent confirmation.",
+  "mode": "frozen",
+  "observed_ap": {
+    "graph_mamba": 0.001419012074922199,
+    "gru": 0.0023813997437897782,
+    "histogram": 0.032108242813519434
+  },
+  "protocol": {
+    "path": "/users/PAS2022/rf15/projects/lab/graphids/configs/experiments/shared_transfer_assessment_v1.json",
+    "sha256": "7c6cdf44d2122dabfb9e515336dc5a1b9b40a277a5f61ca561e9db3c0bc562a1"
+  },
+  "requirements": [
+    "at least 5 acquisitions required",
+    "at least two acquisition units per vehicle required"
+  ],
+  "resamples": 10000,
+  "roster": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-roster.json",
+    "sha256": "250ed2999076e5e9dc8a8471a82390b079d849e36abe4ccf2703ca16610daa47"
+  },
+  "seed": 20261212,
+  "status": "insufficient_acquisition_support",
+  "strata": {
+    "can_mirgu_anonymous_2016_ev": 1
+  },
+  "valid_resamples": 0
+}

@@ -12,7 +12,7 @@
     [Completed seed-42 source-selection fit],
     [Stripped classifier core],
     [Classifier execution; BCE; no payload predictor],
-    [Bounded parity checks; separate December 11 single-seed pooled source comparison],
+    [Source comparisons and graph controls; CTAT + HCRL training; bounded frozen CAN-MIRGU assessment],
     [Optional EMA core],
     [Live and averaged parameters scored with separate causal states],
     [Implementation checks; learning-quality benefit unmeasured],
@@ -22,6 +22,7 @@
   )),
   caption: [Implementation and evidence status. The historical weight-zero
     objective and the stripped classifier core are distinct implementations.
-    All completed detection-quality comparisons here reuse source validation.],
+    Historical controls reuse source validation; the stripped core also has a
+    separate frozen external-dataset point assessment without acquisition CIs.],
   kind: table,
 ) <variants>

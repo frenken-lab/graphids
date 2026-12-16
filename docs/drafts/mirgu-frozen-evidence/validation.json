@@ -1,0 +1,47 @@
+{
+  "cache_arrays_hashed": 185,
+  "cache_inputs": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/cache-inputs.json",
+    "sha256": "ed6051e9bfc0258aa95306371a42d3bc34f286ef62b3ea5b813b3fea8e8f970a"
+  },
+  "cpu_tests": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/cpu-tests.log",
+    "sha256": "7ef1f9fbdaf5739d94dab218c69a4f02d8d710af9026233f0b7fcd676d83c6e2"
+  },
+  "guard_equivalence": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/guard-equivalence.json",
+    "sha256": "f4c08ccc014b615dd93a999b06ab4280e7f01ed8bc014d3aa2181722afb87bb2"
+  },
+  "historical_artifacts_verified": 97,
+  "manuscripts": [
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/paper.pdf",
+      "sha256": "1ebcdb49911b1101f42859700b4b578f34e71cf7dc9764d7ef8ccc305a7e584d"
+    },
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/model-methodology.pdf",
+      "sha256": "8d560e1c21e3011960e8eb743adac3fc5a5dc2c56fec18b6a15694cd57408ffd"
+    },
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/model-results.pdf",
+      "sha256": "9dac8cde956b0caa81e24b7fd0c008086cfef1d665008ab8fc7893be39fe8f4b"
+    }
+  ],
+  "methods": 3,
+  "physical_rows_verified_per_method": 121028289,
+  "preflight": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/preflight.json",
+    "sha256": "6bb933ff3ed842f4749695a7976b25d4cedfb9875f776254c36792c3e7f22630"
+  },
+  "score_arrays_verified": 111,
+  "slurm_job_id": "58412591",
+  "status": "passed",
+  "summary": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/summary.json",
+    "sha256": "da4e5ed4ded7179796505fa1abc1783f6c365791ebe7dd9cbc78b564f3c86070"
+  },
+  "uncertainty": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/uncertainty.json",
+    "sha256": "27dc55ce16514ffc27e23a0d749a5fbf74747d271d986b14b8851e32c8660705"
+  }
+}

@@ -48,6 +48,39 @@ def test_frame_feature_parity_chunks_and_future_invariance(tmp_path):
     assert actual[0, -1] == 1
 
 
+def test_corpus_metrics_pool_vehicles_and_exclude_dos_from_primary_endpoint(tmp_path):
+    from graphids.comparison import population_metrics
+    from graphids.metrics import frame_metrics
+
+    _, first = event_record(tmp_path, key="first")
+    _, second = event_record(tmp_path, key="second")
+    _, other = event_record(tmp_path, key="other")
+    other.recording = replace(other.recording, dataset="external")
+    records = dict(first=first, second=second, other=other)
+    scores = dict(
+        first=np.array([0.2, 0.9, 0.3, 0.4, 0.1, 0.1]),
+        second=np.array([0.9, 0.1, 0.3, 0.4, 0.1, 0.1]),
+        other=np.array([0.6, 0.7, 0.3, 0.4, 0.1, 0.1]),
+    )
+    actual = population_metrics(
+        records,
+        scores,
+        dict(first="spoofing", second="dos", other="spoofing"),
+        corpus_by_dataset={"set_01": "ctat", "external": "hcrl"},
+        thresholds={"v": 0.5},
+    )
+    expected = frame_metrics(
+        np.r_[scores["first"], scores["second"]],
+        np.r_[first.arrays["labels"], second.arrays["labels"]],
+    )
+    assert actual["by_corpus"]["ctat"]["frame_ap"] == expected["frame_ap"]
+    assert actual["by_corpus"]["ctat"]["non_dos"] == frame_metrics(
+        scores["first"], first.arrays["labels"]
+    )
+    assert actual["by_corpus"]["hcrl"]["frames"] == 6
+    assert actual["by_corpus"]["ctat"]["operating_point"]["fp"] == 1
+
+
 def test_gru_causal_streaming_and_recording_state_isolation():
     torch.manual_seed(8)
     net = CausalGRU(width=8, layers=2, dropout=0).eval()
@@ -70,6 +103,43 @@ def test_gru_causal_streaming_and_recording_state_isolation():
         p.grad is not None and torch.isfinite(p.grad).all() for p in net.parameters()
     )
     assert not state.detach().requires_grad
+
+
+def test_matched_graph_control_initialization_and_graph_gradient(tmp_path):
+    from graphids.comparison import forward_chunk
+    from graphids.exp.comparison import build_neural
+
+    _, events = event_record(tmp_path, normal=True, local_context=True)
+    ids, statistics = fit_timing_statistics([events], min_support=1)
+    cfg = SharedComparisonConfig(
+        source_manifest="unused",
+        cache_root="unused",
+        datasets=["synthetic"],
+        corpus_by_dataset={"synthetic": "synthetic"},
+        width=8,
+        layers=1,
+        dropout=0,
+        graph_backend="reference",
+        timing_min_support=1,
+    )
+    nets = []
+    for method in ("graph_mamba", "graph_mamba_no_graph"):
+        torch.manual_seed(42)
+        nets.append(build_neural(method, cfg, ids, statistics, "cpu"))
+    # The flag changes readout only, keeping every initial parameter identical.
+    for key, value in nets[0].state_dict().items():
+        torch.testing.assert_close(value, nets[1].state_dict()[key], rtol=0, atol=0)
+    outputs = []
+    for method, net in zip(("graph_mamba", "graph_mamba_no_graph"), nets, strict=True):
+        logits, _ = forward_chunk(
+            method, net, events, 0, events.count, ids, statistics, "cpu"
+        )
+        logits.sum().backward()
+        outputs.append(logits)
+    assert not torch.equal(*outputs)
+    assert nets[0].query.weight.grad is not None
+    assert nets[1].query.weight.grad is None
+    assert nets[1].classifier.weight.grad is not None
 
 
 @pytest.mark.gpu
@@ -307,6 +377,7 @@ def comparison_fixture(tmp_path):
         width=8,
         layers=1,
         graph_backend="reference",
+        methods=["histogram", "gru", "graph_mamba", "graph_mamba_no_graph"],
         tree_iterations=3,
         timing_min_support=1,
     )
@@ -342,8 +413,58 @@ def test_real_training_workflow_shared_population_and_source_only_access(tmp_pat
     }
     assert {r["training_known_frames_per_epoch"] for r in reports} == {32}
     assert {r["metrics"]["aggregate"]["frames"] for r in reports} == {32}
+    for report in reports:
+        assert (
+            report["metrics"]["by_corpus"]["synthetic"]["frame_ap"]
+            == report["metrics"]["aggregate"]["frame_ap"]
+        )
+        assert (
+            report["metrics"]["by_corpus"]["synthetic"]["operating_point"]["tp"]
+            == report["metrics"]["aggregate_operating_point"]["tp"]
+        )
     assert report_study(root)["status"] == "complete"
     assert not (root / "histogram-seed42" / "temporary-features").exists()
+    from graphids.comparison_reporting import summarize_source
+
+    summary = summarize_source(root, tmp_path / "source-summary.json")
+    assert summary["status"] == "complete"
+    assert set(summary["complete_method_summaries"]) == set(METHODS)
+    assert summary["declared_seeds"] == [42]
+    assert (
+        summary["complete_method_summaries"]["graph_mamba"]["endpoints"]["non_dos_ap"][
+            "sample_sd"
+        ]
+        is None
+    )
+    graph = next(r for r in reports if r["method"] == "graph_mamba")
+    control = next(r for r in reports if r["method"] == "graph_mamba_no_graph")
+    assert summary["paired_graph_differences"]["graph_mamba_no_graph"]["per_seed"][0][
+        "non_dos_ap"
+    ] == pytest.approx(
+        graph["metrics"]["non_dos"]["frame_ap"]
+        - control["metrics"]["non_dos"]["frame_ap"]
+    )
+    # A missing report must not turn an unfinished seed set into a summary.
+    gru_report = root / "gru-seed42/report.json"
+    held_report = gru_report.with_suffix(".held")
+    gru_report.rename(held_report)
+    try:
+        partial = summarize_source(root, tmp_path / "partial-summary.json")
+        assert partial["status"] == "incomplete"
+        assert "gru" not in partial["complete_method_summaries"]
+        assert "gru" not in partial["paired_graph_differences"]
+    finally:
+        held_report.rename(gru_report)
+    original = gru_report.read_bytes()
+    altered = json.loads(original)
+    altered["metrics"]["aggregate_operating_point"]["fp"] += 1
+    gru_report.write_text(json.dumps(altered))
+    try:
+        with pytest.raises(ValueError, match="source metric differs"):
+            summarize_source(root, tmp_path / "dishonest-summary.json")
+    finally:
+        gru_report.write_bytes(original)
+    assert not (tmp_path / "dishonest-summary.json").exists()
     target_records = []
     for offset, role, normal in (
         (100, "target_calibration", True),
@@ -408,6 +529,72 @@ def test_real_training_workflow_shared_population_and_source_only_access(tmp_pat
             assert assessed["model"] == next(
                 r["model"] for r in reports if r["method"] == method
             )
+    from graphids.artifacts import link
+    from graphids.comparison_uncertainty import analyze_assessments
+
+    locked_path = tmp_path / "locked.json"
+    locked_path.write_text(
+        json.dumps(
+            dict(
+                study=link(root / "study.json"),
+                source_manifest_digest=source.digest,
+                models=[
+                    dict(
+                        method=r["method"],
+                        report=link(root / f"{r['method']}-seed42/report.json"),
+                        model=r["model"],
+                        timing=r["timing"],
+                        source_threshold=r["source_threshold"],
+                    )
+                    for r in reports
+                    if r["method"] != "graph_mamba_no_graph"
+                ],
+                uncertainty=dict(
+                    bootstrap_seed=20261212,
+                    resamples=100,
+                    minimum_acquisitions_for_ci=5,
+                ),
+            )
+        )
+    )
+    assessment_paths = {
+        m: tmp_path / f"{m}-normal_calibrated"
+        for m in ("graph_mamba", "gru", "histogram")
+    }
+    uncertainty = analyze_assessments(
+        root, roster_path, locked_path, assessment_paths, tmp_path / "uncertainty.json"
+    )
+    assert uncertainty["status"] == "insufficient_acquisition_support"
+    assert uncertainty["acquisitions"] == 2
+    from graphids.data.events import materialize_events
+
+    target_rec = target_records[1]["recording"]
+    from graphids.data.recordings import Recording
+
+    cache = materialize_events(Recording(**target_rec), tmp_path / "cache")
+    labels = np.load(cache / "labels.npy", mmap_mode="r+")
+    labels[0] = 1
+    labels.flush()
+    with pytest.raises(ValueError, match="cache labels differ"):
+        analyze_assessments(
+            root,
+            roster_path,
+            locked_path,
+            assessment_paths,
+            tmp_path / "invalid-labels.json",
+        )
+    labels[0] = 0
+    labels.flush()
+    # Hash-bound coverage detects score tampering before publishing any interval.
+    coverage = json.loads((assessment_paths["gru"] / "report.json").read_text())[
+        "coverage"
+    ]
+    with open(coverage[0]["artifact"]["path"], "ab") as handle:
+        handle.write(b"tampered")
+    with pytest.raises(ValueError, match="hash differs"):
+        analyze_assessments(
+            root, roster_path, locked_path, assessment_paths, tmp_path / "invalid.json"
+        )
     # A genuinely distinct synthetic corpus uses the same frozen model too.
     for entry in roster["records"]:
         entry["recording"]["dataset"] = "external"

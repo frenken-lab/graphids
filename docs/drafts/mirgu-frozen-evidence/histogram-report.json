@@ -1,0 +1,1229 @@
+{
+  "axis": "corpus",
+  "coverage": [
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-frozen-histogram/scores/000.npy",
+        "sha256": "d3e836339a9a475e82d48a8a827b66c6be74348bf4baef3c3e5604dd59d10cf8"
+      },
+      "count": 508148,
+      "digest": "8fa83426e7a0a14ee2116fa31b0b6c0b6ba274cade980a4ec664a86ef6c102ff",
+      "recording": "can-mirgu/Attack/Real_attacks/Break_and_fog_light_attack",
+      "row_start": 0
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-frozen-histogram/scores/001.npy",
+        "sha256": "c2c315d25d6d41bf7efb6db7b746ecbdf145f4cafa3bd6d0ab0ec645970ef5c7"
+      },
+      "count": 588592,
+      "digest": "eeb79923b90118079b55194a2d0edca1316de18e9e2f8abdcf290984b61d862c",
+      "recording": "can-mirgu/Attack/Real_attacks/Break_warning_attack",
+      "row_start": 0
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-frozen-histogram/scores/002.npy",
+        "sha256": "8bf9949d6a50208245d196d28a4054fa1a39a2a0472e18b9da4407d951df7c70"
+      },
+      "count": 341787,
+      "digest": "48306a0995dda619a2ae7af6f23bdd49e7d9fb890404323d43fea7e9b82f8cce",
+      "recording": "can-mirgu/Attack/Real_attacks/DoS_attack",
+      "row_start": 0
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-frozen-histogram/scores/003.npy",
+        "sha256": "b8fbf06ff3dc42f2ead8e973666f6dbc0c23041ae3fcbe08f0d248df331f6710"
+      },
+      "count": 406609,
+      "digest": "23a8661c22c0ccdfa29db90650dfd3e559abf0d839c0a3931edee18572fc2d82",
+      "recording": "can-mirgu/Attack/Real_attacks/Door_open_warning_attack",
+      "row_start": 0
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-frozen-histogram/scores/004.npy",
+        "sha256": "d5268988962d3ee14dddcf3e6c85b1e4229106958e4602d54d6e0fb71e1e0a68"
+      },
+      "count": 238877,
+      "digest": "ac2e13a65de8367a96e77e259d476d5007b3179b93afa20ffe0d22e70e0f7408",
+      "recording": "can-mirgu/Attack/Real_attacks/Drive_mode_changing_attack",
+      "row_start": 0
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-frozen-histogram/scores/005.npy",
+        "sha256": "8972b133cf3c95dc4b563f8353fafa7c98ca5e4d82683fd19ecab1ccce073d30"
+      },
+      "count": 325678,
+      "digest": "fb420d563e7d045089a9bb3519d906fb86151c7729b6ff7ae0aea7daa71d32a0",
+      "recording": "can-mirgu/Attack/Real_attacks/EMS_attack",
+      "row_start": 0
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-frozen-histogram/scores/006.npy",
+        "sha256": "50dfb1ed26b895d174c40715b04e69037b77eef72234bc975b33b06a0356d20c"
+      },
+      "count": 324147,
+      "digest": "8cd83f8d7405041d11aaac4e9f45f0650fc2156d323978be97eac270edb765f4",
+      "recording": "can-mirgu/Attack/Real_attacks/EMS_replay_attack",
+      "row_start": 0
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-frozen-histogram/scores/007.npy",
+        "sha256": "1513049f9d3875eb70a9ef76715e373f72f60a291ac4f84eb99fe7ff696aaf06"
+      },
+      "count": 2051085,
+      "digest": "cf51cb3a69567e9d20161d2ba05d994a72e426f0a35397dd1f2f78861e65cc3b",
+      "recording": "can-mirgu/Attack/Real_attacks/EMS_replay_long_attack",
+      "row_start": 0
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-frozen-histogram/scores/008.npy",
+        "sha256": "2e1f4bc37c636aaffb8bc4e4daf2c70ea3be14b144f951ed4b2c0647d4e4021d"
+      },
+      "count": 581637,
+      "digest": "8c045c639245579fcb336384529444a31b5edc726b13e21609603a3d8402f5c4",
+      "recording": "can-mirgu/Attack/Real_attacks/FCA_warning_attack",
+      "row_start": 0
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-frozen-histogram/scores/009.npy",
+        "sha256": "fa9742aa10450cd5a14ecdb174df9249c273bbe83c3b381e9d66359764776f18"
+      },
+      "count": 729007,
+      "digest": "971328b387012fcf4082ac7f58acf3d1d8717e5091c9aa9dc133d3014a7f4a2e",
+      "recording": "can-mirgu/Attack/Real_attacks/Fuzzing_random_IDs",
+      "row_start": 0
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-frozen-histogram/scores/010.npy",
+        "sha256": "8250b6b071f07c94b0409f9216289a247aaa4da6ca6495cdb9651860456baeb5"
+      },
+      "count": 257413,
+      "digest": "1dfb8429116ecd68a7a3b2dda5d9cf98d2638e917fb7fab78956538b35768952",
+      "recording": "can-mirgu/Attack/Real_attacks/Fuzzing_valid_IDs",
+      "row_start": 0
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-frozen-histogram/scores/011.npy",
+        "sha256": "6324af567208a53366424fff441c5543f4b1f013c83555113238712eb31c7d3f"
+      },
+      "count": 438213,
+      "digest": "431af3d02c9a11f1e97a01ae81943d862ef6c0bc02a6b4ffa14ef832523196d1",
+      "recording": "can-mirgu/Attack/Real_attacks/Gear_shifter_attack_1",
+      "row_start": 0
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-frozen-histogram/scores/012.npy",
+        "sha256": "9a595daabd1ea8c995a513daa6c875bef6e63ed0fb4c7e674358258ad8d779e3"
+      },
+      "count": 406438,
+      "digest": "86df5fdc4a4600f50446a2021308223206bc61f85595a4f74ce1068bc4f210fa",
+      "recording": "can-mirgu/Attack/Real_attacks/Gear_shifter_attack_2",
+      "row_start": 0
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-frozen-histogram/scores/013.npy",
+        "sha256": "9405348d5ed6c4085380761352be72c8713d2b94536fbd7a0df3922dea963d43"
+      },
+      "count": 417094,
+      "digest": "7edad491f2247a16b3a5a84c33df6db48a806a2a5aad4baba66cc60f6de015f9",
+      "recording": "can-mirgu/Attack/Real_attacks/Max_speedometer_attack",
+      "row_start": 0
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-frozen-histogram/scores/014.npy",
+        "sha256": "b643554eb4cc0f750ae5cdc7d0b5d0a4f0280a2d77c17737c8f01437a7abb01b"
+      },
+      "count": 545604,
+      "digest": "a1b59f71a5e304bdbfb1992da91af8bcb198cf884c1110e4025053166843ea45",
+      "recording": "can-mirgu/Attack/Real_attacks/Min_speedometer_attack_1",
+      "row_start": 0
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-frozen-histogram/scores/015.npy",
+        "sha256": "5efecc1d54e57ff51a175c687cd086f5d312dbef5524c66cf1bb8324542ef61d"
+      },
+      "count": 578618,
+      "digest": "60904bd46cce7297640e1770a7acaaf43efde8d0e391f51d4223dd01c459c1e7",
+      "recording": "can-mirgu/Attack/Real_attacks/Min_speedometer_attack_2",
+      "row_start": 0
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-frozen-histogram/scores/016.npy",
+        "sha256": "91669de9ec2a5fa6c0394f73cca4488aac250c21836173b855fd69330373cb86"
+      },
+      "count": 279517,
+      "digest": "cbe2ed59af824e7668a646a3809a29f7c1cf19c35bd7e48d2c15aba43cfdf5fb",
+      "recording": "can-mirgu/Attack/Real_attacks/Min_speedometer_attack_3",
+      "row_start": 0
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-frozen-histogram/scores/017.npy",
+        "sha256": "15df764ce932cba7d7602a9d9222343c28941a81075f2d15d4d6bd73027d45bd"
+      },
+      "count": 1672671,
+      "digest": "c61c2e82ae4e1775b092bec833dddf0f3166cd31633fdc0139be01b4b19f4c47",
+      "recording": "can-mirgu/Attack/Real_attacks/Multiple_attacks_1",
+      "row_start": 0
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-frozen-histogram/scores/018.npy",
+        "sha256": "b3232649fe1a692aaeb3d0859a03e0e5311cc138068f22d6b84f6ae911c810f2"
+      },
+      "count": 2093747,
+      "digest": "e70dfd595500ae2fe8995def077afdf738d32f1647ee792b3964f7078d5e2c2b",
+      "recording": "can-mirgu/Attack/Real_attacks/Multiple_attacks_2",
+      "row_start": 0
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-frozen-histogram/scores/019.npy",
+        "sha256": "0c0d7ae6e6a488ff72f9ee38c63e5bbcbb7cde250b1270accbe11156d0dd5647"
+      },
+      "count": 146664,
+      "digest": "0fba967799d251d1f10c6fc4f91952f1bd69668e55dcda61688a89dd2607b653",
+      "recording": "can-mirgu/Attack/Real_attacks/Parking_break_attack",
+      "row_start": 0
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-frozen-histogram/scores/020.npy",
+        "sha256": "1b8791cb3f23966f216bfeffb3d58b8e6926cc4f01b6b48892bc9cc9ae909962"
+      },
+      "count": 361198,
+      "digest": "bd28b27819cb7671c29d22c88a5f793de3bc7d42b68bcafd6289c94b7ad5fe16",
+      "recording": "can-mirgu/Attack/Real_attacks/Power_steering_attack",
+      "row_start": 0
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-frozen-histogram/scores/021.npy",
+        "sha256": "18c59e4066e2b578473ae97dbbdc6746d3e4e75a1f0a42c5ebffdf43568acb9c"
+      },
+      "count": 177130,
+      "digest": "df8b178fc790487fd057282c4260540b057651bf41eeac69df49e206d824ff08",
+      "recording": "can-mirgu/Attack/Real_attacks/Reverse_speedometer_fuzzing_attack",
+      "row_start": 0
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-frozen-histogram/scores/022.npy",
+        "sha256": "23ffb320d0064045b2ad9c7ca17be6c621be927651201dd75cee148ada5c7cde"
+      },
+      "count": 369630,
+      "digest": "420c51b244f88874c32e9598d82c6cd21513c12dcac178c72291ec2c3cd57c22",
+      "recording": "can-mirgu/Attack/Real_attacks/Steering_angle_attack",
+      "row_start": 0
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-frozen-histogram/scores/023.npy",
+        "sha256": "024df1f7c43d361448a743cfbacf15b33409f74f2da14a449e5642e6749bc7fc"
+      },
+      "count": 475808,
+      "digest": "d1be36275bfa89e4b47069da6a41406c45469f0ef2ae8783c90d70d66dcf10ee",
+      "recording": "can-mirgu/Attack/Real_attacks/Steering_angle_replay",
+      "row_start": 0
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-frozen-histogram/scores/024.npy",
+        "sha256": "cba8f19a72ff3c2710258e5c8adae219eb82ab163f3857fa19cb8ff7ed7054cb"
+      },
+      "count": 233555,
+      "digest": "65ba8a474f5877360ce2116732e8c002d9d2e1bae08e0bc044e0bd2543139c5e",
+      "recording": "can-mirgu/Attack/Real_attacks/Wiper_warning_attack",
+      "row_start": 0
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-frozen-histogram/scores/025.npy",
+        "sha256": "cfc385265932d9ccda4005fc4258e499bd4635597348c0dc6eeac6ebc2a83ea9"
+      },
+      "count": 10000000,
+      "digest": "7dad7a8c9b5fde753fd9465a86075dcf55e15d0041d3ad20a1796d38aa7ac1cd",
+      "recording": "can-mirgu/Benign/Day_1/Benign_day1_file1",
+      "row_start": 0
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-frozen-histogram/scores/026.npy",
+        "sha256": "0e26d5428acd1210d85c6999e04064a602f3fc48b1699fd975da90e189c10097"
+      },
+      "count": 10000000,
+      "digest": "6345a41c4980218f95ee69090721d79a2c3a251ab65190eccb4c1a17c6966315",
+      "recording": "can-mirgu/Benign/Day_1/Benign_day1_file2",
+      "row_start": 0
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-frozen-histogram/scores/027.npy",
+        "sha256": "8199a2be389f03397f17cbcdc79426d53881562275e951cfac78b17f22a7678a"
+      },
+      "count": 8494995,
+      "digest": "6cc5df6dcbd934cf8719960da7b216ed59eb4da2a9546eac56515bab2a18fd41",
+      "recording": "can-mirgu/Benign/Day_1/Benign_day1_file3",
+      "row_start": 0
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-frozen-histogram/scores/028.npy",
+        "sha256": "12a63fc9bde245c28a9200b08e670e5e463929fbeb30d22416620d47faad9f7f"
+      },
+      "count": 10000000,
+      "digest": "0f032ac283ac0225f2d602a3103ff6ea59fb1a50a868b873ece76466e3235bdb",
+      "recording": "can-mirgu/Benign/Day_1/Benign_day1_file4",
+      "row_start": 0
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-frozen-histogram/scores/029.npy",
+        "sha256": "180969fb8c4561f802d7e46e8e42aee251ba9a8708e2f72cfcc1f1417aa0cf2d"
+      },
+      "count": 7000000,
+      "digest": "6c4d4b74e5df9c815a1b97fcf016d82f910e741a25ca4a7a48b942487ae4b101",
+      "recording": "can-mirgu/Benign/Day_1/Benign_day1_file5",
+      "row_start": 0
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-frozen-histogram/scores/030.npy",
+        "sha256": "b085a5851801f20d15525cb923aba21ffb68aab5f4a525fef3226c7a056b9edb"
+      },
+      "count": 589705,
+      "digest": "1b5cfeec809ea1e99827210159b42dcf8556a4d2ac152ef98c50478a9642de76",
+      "recording": "can-mirgu/Benign/Day_1/Benign_day1_file6",
+      "row_start": 0
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-frozen-histogram/scores/031.npy",
+        "sha256": "32f134a77357dddae76ce8d464b36257e9a8faea2851f359fc077e79155d9672"
+      },
+      "count": 10110000,
+      "digest": "b786fe33279f103d10729e2c418447353fc347be925f9338b3961ffb953adf97",
+      "recording": "can-mirgu/Benign/Day_2/Benign_day2_file1",
+      "row_start": 0
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-frozen-histogram/scores/032.npy",
+        "sha256": "fdddbfda58d5e21a30769688f38d77925ebbad682d1a935a6ca6e673f16145cc"
+      },
+      "count": 10094091,
+      "digest": "50acc6914f94503df1fec6e0c1ee291c6ff910fd65ee3cdd7cbf8240130c3c9a",
+      "recording": "can-mirgu/Benign/Day_2/Benign_day2_file2",
+      "row_start": 0
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-frozen-histogram/scores/033.npy",
+        "sha256": "3bc2f2c47f49f60f4bbd80c5069d01bfbcd1bd3525eb70e92d017842f6833362"
+      },
+      "count": 9807445,
+      "digest": "bf84607e14733d6da45238c7d9e24cb606347b685dd826abbfc6b011848ccc8d",
+      "recording": "can-mirgu/Benign/Day_3/Benign_day3_file1",
+      "row_start": 0
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-frozen-histogram/scores/034.npy",
+        "sha256": "54164f2571d5e07bf2a8e3a6af2cbfd2896c96e21b930a166285aac455cd90af"
+      },
+      "count": 9670832,
+      "digest": "d7bd4fa74838e4e572df5a8f7cff4794e84a99dc07e7bbde06ec0d45b5c94708",
+      "recording": "can-mirgu/Benign/Day_4/Benign_day4_file1",
+      "row_start": 0
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-frozen-histogram/scores/035.npy",
+        "sha256": "631c5937d8ee48d89b386a534da7eb3d5f79224f3d505b693b5bb94d34488793"
+      },
+      "count": 10435392,
+      "digest": "a05f523b68e45ce6d62533b16e6602a35ecf7b209d00443d630dde4bedb42e63",
+      "recording": "can-mirgu/Benign/Day_5/Benign_day5_file1",
+      "row_start": 0
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-frozen-histogram/scores/036.npy",
+        "sha256": "b117c917edd9f40d5fe7ed3a0ca3cb7e407eeca0417089791d68581f728d5fc4"
+      },
+      "count": 10276962,
+      "digest": "2d0a39dde247d9c13afbeb8ab11a3fd3dc2edf2d2e89cfc22759d0a3373cd587",
+      "recording": "can-mirgu/Benign/Day_6/Benign_day6_file1",
+      "row_start": 0
+    }
+  ],
+  "metrics": {
+    "aggregate": {
+      "frame_ap": 0.03070243383328916,
+      "frame_auroc": 0.6184638444262404,
+      "frames": 121028289,
+      "negatives": 120801160,
+      "positives": 227129
+    },
+    "aggregate_operating_point": {
+      "accuracy": 0.2646919597450477,
+      "f1": 0.0038008291977402386,
+      "fn": 57360,
+      "fp": 88935714,
+      "fpr": 0.7362157283920121,
+      "frame_ap": 0.001898036412656586,
+      "frame_auroc": 0.5056202814833215,
+      "frames": 121028289,
+      "negatives": 120801160,
+      "positives": 227129,
+      "precision": 0.0019052587369960162,
+      "recall": 0.7474562913586552,
+      "tn": 31865446,
+      "tp": 169769
+    },
+    "by_corpus": {
+      "can-mirgu": {
+        "frame_ap": 0.03070243383328916,
+        "frame_auroc": 0.6184638444262404,
+        "frames": 121028289,
+        "negatives": 120801160,
+        "non_dos": {
+          "frame_ap": 0.032108242813519434,
+          "frame_auroc": 0.6204798333852256,
+          "frames": 120686502,
+          "negatives": 120470906,
+          "positives": 215596
+        },
+        "operating_point": {
+          "accuracy": 0.2646919597450477,
+          "f1": 0.0038008291977402386,
+          "fn": 57360,
+          "fp": 88935714,
+          "fpr": 0.7362157283920121,
+          "frames": 121028289,
+          "negatives": 120801160,
+          "positives": 227129,
+          "precision": 0.0019052587369960162,
+          "recall": 0.7474562913586552,
+          "tn": 31865446,
+          "tp": 169769
+        },
+        "positives": 227129
+      }
+    },
+    "by_family": {
+      "dos": {
+        "frame_ap": 0.05913970952520095,
+        "frame_auroc": 0.5967329117104352,
+        "frames": 341787,
+        "negatives": 330254,
+        "operating_point": {
+          "accuracy": 0.29642438126669535,
+          "f1": 0.06487865389625792,
+          "fn": 3191,
+          "fp": 237282,
+          "fpr": 0.7184833491797222,
+          "frames": 341787,
+          "negatives": 330254,
+          "positives": 11533,
+          "precision": 0.03396247923655669,
+          "recall": 0.7233157027659759,
+          "tn": 92972,
+          "tp": 8342
+        },
+        "positives": 11533
+      },
+      "fuzzing": {
+        "frame_ap": 0.007681005183348451,
+        "frame_auroc": 0.44330591300795463,
+        "frames": 986420,
+        "negatives": 977442,
+        "operating_point": {
+          "accuracy": 0.29045741165020983,
+          "f1": 0.020518662298532404,
+          "fn": 1647,
+          "fp": 698260,
+          "fpr": 0.7143748682786293,
+          "frames": 986420,
+          "negatives": 977442,
+          "positives": 8978,
+          "precision": 0.010389871752899342,
+          "recall": 0.8165515705056805,
+          "tn": 279182,
+          "tp": 7331
+        },
+        "positives": 8978
+      },
+      "mixed_spoofing": {
+        "frame_ap": 0.2988061635286671,
+        "frame_auroc": 0.7821034815481827,
+        "frames": 1672671,
+        "negatives": 1656926,
+        "operating_point": {
+          "accuracy": 0.28053873116709743,
+          "f1": 0.021678123841546295,
+          "fn": 2412,
+          "fp": 1201010,
+          "fpr": 0.7248422681519875,
+          "frames": 1672671,
+          "negatives": 1656926,
+          "positives": 15745,
+          "precision": 0.010979599668298002,
+          "recall": 0.8468085106382979,
+          "tn": 455916,
+          "tp": 13333
+        },
+        "positives": 15745
+      },
+      "mixed_spoofing_fuzzing": {
+        "frame_ap": 0.16958356299916175,
+        "frame_auroc": 0.49453422893854965,
+        "frames": 2270877,
+        "negatives": 2237516,
+        "operating_point": {
+          "accuracy": 0.28188712995023507,
+          "f1": 0.019629697763253292,
+          "fn": 17035,
+          "fp": 1613711,
+          "fpr": 0.7212064628811593,
+          "frames": 2270877,
+          "negatives": 2237516,
+          "positives": 33361,
+          "precision": 0.010015723569464988,
+          "recall": 0.4893738197296244,
+          "tn": 623805,
+          "tp": 16326
+        },
+        "positives": 33361
+      },
+      "normal": {
+        "frames": 106479422,
+        "negatives": 106479422,
+        "operating_point": {
+          "accuracy": 0.2611614289191014,
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 78671104,
+          "fpr": 0.7388385710808986,
+          "frames": 106479422,
+          "negatives": 106479422,
+          "positives": 0,
+          "precision": 0.0,
+          "recall": null,
+          "tn": 27808318,
+          "tp": 0
+        },
+        "positives": 0
+      },
+      "replay": {
+        "frame_ap": 0.4981199205634251,
+        "frame_auroc": 0.8490400251664749,
+        "frames": 2851040,
+        "negatives": 2793779,
+        "operating_point": {
+          "accuracy": 0.2931302261630844,
+          "f1": 0.05335431443468458,
+          "fn": 468,
+          "fp": 2014846,
+          "fpr": 0.7211901871980568,
+          "frames": 2851040,
+          "negatives": 2793779,
+          "positives": 57261,
+          "precision": 0.027414525407177603,
+          "recall": 0.9918268978886153,
+          "tn": 778933,
+          "tp": 56793
+        },
+        "positives": 57261
+      },
+      "spoofing": {
+        "frame_ap": 0.1452615323598529,
+        "frame_auroc": 0.5446823694246488,
+        "frames": 6426072,
+        "negatives": 6325821,
+        "operating_point": {
+          "accuracy": 0.29473121371811584,
+          "f1": 0.0289857556547591,
+          "fn": 32607,
+          "fp": 4499501,
+          "fpr": 0.7112912300237392,
+          "frames": 6426072,
+          "negatives": 6325821,
+          "positives": 100251,
+          "precision": 0.01481100337300436,
+          "recall": 0.67474638656971,
+          "tn": 1826320,
+          "tp": 67644
+        },
+        "positives": 100251
+      }
+    },
+    "by_recording": {
+      "can-mirgu/Attack/Real_attacks/Break_and_fog_light_attack": {
+        "accuracy": 0.2870167746404591,
+        "f1": 0.0006509680391242825,
+        "fn": 0,
+        "fp": 362301,
+        "fpr": 0.7131488297935161,
+        "frame_ap": 0.030634621762804525,
+        "frame_auroc": 0.9641358260906119,
+        "frames": 508148,
+        "negatives": 508030,
+        "positives": 118,
+        "precision": 0.00032558999390208573,
+        "recall": 1.0,
+        "tn": 145729,
+        "tp": 118
+      },
+      "can-mirgu/Attack/Real_attacks/Break_warning_attack": {
+        "accuracy": 0.27972177671460025,
+        "f1": 0.0,
+        "fn": 10936,
+        "fp": 413014,
+        "fpr": 0.7149826194136303,
+        "frame_ap": 0.013926028439660613,
+        "frame_auroc": 0.12254029778788975,
+        "frames": 588592,
+        "negatives": 577656,
+        "positives": 10936,
+        "precision": 0.0,
+        "recall": 0.0,
+        "tn": 164642,
+        "tp": 0
+      },
+      "can-mirgu/Attack/Real_attacks/DoS_attack": {
+        "accuracy": 0.29642438126669535,
+        "f1": 0.06487865389625792,
+        "fn": 3191,
+        "fp": 237282,
+        "fpr": 0.7184833491797222,
+        "frame_ap": 0.05913970952520095,
+        "frame_auroc": 0.5967329117104352,
+        "frames": 341787,
+        "negatives": 330254,
+        "positives": 11533,
+        "precision": 0.03396247923655669,
+        "recall": 0.7233157027659759,
+        "tn": 92972,
+        "tp": 8342
+      },
+      "can-mirgu/Attack/Real_attacks/Door_open_warning_attack": {
+        "accuracy": 0.3038889940950643,
+        "f1": 0.06124486337148562,
+        "fn": 428,
+        "fp": 282617,
+        "fpr": 0.7119748682447071,
+        "frame_ap": 0.027707346669852955,
+        "frame_auroc": 0.5212164444042482,
+        "frames": 406609,
+        "negatives": 396948,
+        "positives": 9661,
+        "precision": 0.031636114442350524,
+        "recall": 0.9556981678915226,
+        "tn": 114331,
+        "tp": 9233
+      },
+      "can-mirgu/Attack/Real_attacks/Drive_mode_changing_attack": {
+        "accuracy": 0.3036374368398799,
+        "f1": 0.02541553640374261,
+        "fn": 533,
+        "fp": 165812,
+        "fpr": 0.7020726156451783,
+        "frame_ap": 0.018679140735794787,
+        "frame_auroc": 0.5746335122817334,
+        "frames": 238877,
+        "negatives": 236175,
+        "positives": 2702,
+        "precision": 0.012912174591174002,
+        "recall": 0.8027387120651369,
+        "tn": 70363,
+        "tp": 2169
+      },
+      "can-mirgu/Attack/Real_attacks/EMS_attack": {
+        "accuracy": 0.29815953180749083,
+        "f1": 0.047362235244104725,
+        "fn": 2056,
+        "fp": 226518,
+        "fpr": 0.7124551802226835,
+        "frame_ap": 0.5985324298833509,
+        "frame_auroc": 0.731705433204153,
+        "frames": 325678,
+        "negatives": 317940,
+        "positives": 7738,
+        "precision": 0.024470284237726098,
+        "recall": 0.7342982682863789,
+        "tn": 91422,
+        "tp": 5682
+      },
+      "can-mirgu/Attack/Real_attacks/EMS_replay_attack": {
+        "accuracy": 0.30395160220517237,
+        "f1": 0.05373394733972504,
+        "fn": 0,
+        "fp": 225622,
+        "fpr": 0.7100814814581687,
+        "frame_ap": 0.3271292046158153,
+        "frame_auroc": 0.673559612512119,
+        "frames": 324147,
+        "negatives": 317741,
+        "positives": 6406,
+        "precision": 0.02760873687658386,
+        "recall": 1.0,
+        "tn": 92119,
+        "tp": 6406
+      },
+      "can-mirgu/Attack/Real_attacks/EMS_replay_long_attack": {
+        "accuracy": 0.2889958241613585,
+        "f1": 0.052936531233034,
+        "fn": 2,
+        "fp": 1458328,
+        "fpr": 0.7254186634406559,
+        "frame_ap": 0.5233473956893461,
+        "frame_auroc": 0.8500960736020132,
+        "frames": 2051085,
+        "negatives": 2010326,
+        "positives": 40759,
+        "precision": 0.027187917963290942,
+        "recall": 0.9999509310827056,
+        "tn": 551998,
+        "tp": 40757
+      },
+      "can-mirgu/Attack/Real_attacks/FCA_warning_attack": {
+        "accuracy": 0.29678476438053286,
+        "f1": 0.02417750208755815,
+        "fn": 6281,
+        "fp": 402735,
+        "fpr": 0.7061945785382499,
+        "frame_ap": 0.2671800574916851,
+        "frame_auroc": 0.46343352076900857,
+        "frames": 581637,
+        "negatives": 570289,
+        "positives": 11348,
+        "precision": 0.012425147498050524,
+        "recall": 0.44651039830807193,
+        "tn": 167554,
+        "tp": 5067
+      },
+      "can-mirgu/Attack/Real_attacks/Fuzzing_random_IDs": {
+        "accuracy": 0.2894210892350828,
+        "f1": 0.023782736597711806,
+        "fn": 1236,
+        "fp": 516781,
+        "fpr": 0.7162979010646452,
+        "frame_ap": 0.008524205152652274,
+        "frame_auroc": 0.445050043458562,
+        "frames": 729007,
+        "negatives": 721461,
+        "positives": 7546,
+        "precision": 0.0120629106599043,
+        "recall": 0.8362046117148157,
+        "tn": 204680,
+        "tp": 6310
+      },
+      "can-mirgu/Attack/Real_attacks/Fuzzing_valid_IDs": {
+        "accuracy": 0.293392330612673,
+        "f1": 0.011101928973751169,
+        "fn": 411,
+        "fp": 181479,
+        "fpr": 0.7089549615010489,
+        "frame_ap": 0.013891795011106708,
+        "frame_auroc": 0.4328034837562904,
+        "frames": 257413,
+        "negatives": 255981,
+        "positives": 1432,
+        "precision": 0.005594520547945205,
+        "recall": 0.7129888268156425,
+        "tn": 74502,
+        "tp": 1021
+      },
+      "can-mirgu/Attack/Real_attacks/Gear_shifter_attack_1": {
+        "accuracy": 0.3018920022911233,
+        "f1": 0.0677775001371274,
+        "fn": 6445,
+        "fp": 299475,
+        "fpr": 0.7119389892237434,
+        "frame_ap": 0.07267429996778456,
+        "frame_auroc": 0.3473049794182086,
+        "frames": 438213,
+        "negatives": 420647,
+        "positives": 17566,
+        "precision": 0.03580535486612835,
+        "recall": 0.6330980302857794,
+        "tn": 121172,
+        "tp": 11121
+      },
+      "can-mirgu/Attack/Real_attacks/Gear_shifter_attack_2": {
+        "accuracy": 0.30529133594791824,
+        "f1": 0.06540534099484967,
+        "fn": 949,
+        "fp": 281407,
+        "fpr": 0.7113260820658782,
+        "frame_ap": 0.10768549592618437,
+        "frame_auroc": 0.7357953154784722,
+        "frames": 406438,
+        "negatives": 395609,
+        "positives": 10829,
+        "precision": 0.0339184378293573,
+        "recall": 0.9123649459783914,
+        "tn": 114202,
+        "tp": 9880
+      },
+      "can-mirgu/Attack/Real_attacks/Max_speedometer_attack": {
+        "accuracy": 0.29674605724369085,
+        "f1": 0.01249019469217225,
+        "fn": 394,
+        "fp": 292929,
+        "fpr": 0.706116742397763,
+        "frame_ap": 0.010820760980070992,
+        "frame_auroc": 0.3925410499416656,
+        "frames": 417094,
+        "negatives": 414845,
+        "positives": 2249,
+        "precision": 0.006292743161094225,
+        "recall": 0.8248110271231659,
+        "tn": 121916,
+        "tp": 1855
+      },
+      "can-mirgu/Attack/Real_attacks/Min_speedometer_attack_1": {
+        "accuracy": 0.29107557862479017,
+        "f1": 0.03431884115864163,
+        "fn": 648,
+        "fp": 386144,
+        "fpr": 0.7176290646610282,
+        "frame_ap": 0.6525128645897029,
+        "frame_auroc": 0.8605206346683938,
+        "frames": 545604,
+        "negatives": 538083,
+        "positives": 7521,
+        "precision": 0.01748779314889687,
+        "recall": 0.913841244515357,
+        "tn": 151939,
+        "tp": 6873
+      },
+      "can-mirgu/Attack/Real_attacks/Min_speedometer_attack_2": {
+        "accuracy": 0.290262314687756,
+        "f1": 0.02481495641353828,
+        "fn": 2029,
+        "fp": 408638,
+        "fpr": 0.7151973172968545,
+        "frame_ap": 0.38253044274874337,
+        "frame_auroc": 0.656011124966385,
+        "frames": 578618,
+        "negatives": 571364,
+        "positives": 7254,
+        "precision": 0.012624950768732648,
+        "recall": 0.720292252550317,
+        "tn": 162726,
+        "tp": 5225
+      },
+      "can-mirgu/Attack/Real_attacks/Min_speedometer_attack_3": {
+        "accuracy": 0.29118801360919017,
+        "f1": 0.014171057803784588,
+        "fn": 114,
+        "fp": 198011,
+        "fpr": 0.7123235927893834,
+        "frame_ap": 0.014947953028491372,
+        "frame_auroc": 0.4648789413048018,
+        "frames": 279517,
+        "negatives": 277979,
+        "positives": 1538,
+        "precision": 0.007140170983027052,
+        "recall": 0.9258777633289987,
+        "tn": 79968,
+        "tp": 1424
+      },
+      "can-mirgu/Attack/Real_attacks/Multiple_attacks_1": {
+        "accuracy": 0.28053873116709743,
+        "f1": 0.021678123841546295,
+        "fn": 2412,
+        "fp": 1201010,
+        "fpr": 0.7248422681519875,
+        "frame_ap": 0.2988061635286671,
+        "frame_auroc": 0.7821034815481827,
+        "frames": 1672671,
+        "negatives": 1656926,
+        "positives": 15745,
+        "precision": 0.010979599668298002,
+        "recall": 0.8468085106382979,
+        "tn": 455916,
+        "tp": 13333
+      },
+      "can-mirgu/Attack/Real_attacks/Multiple_attacks_2": {
+        "accuracy": 0.28101150712096545,
+        "f1": 0.020117347941724394,
+        "fn": 16726,
+        "fp": 1488654,
+        "fpr": 0.7220979371041848,
+        "frame_ap": 0.17362776272375588,
+        "frame_auroc": 0.4924911891763946,
+        "frames": 2093747,
+        "negatives": 2061568,
+        "positives": 32179,
+        "precision": 0.010273870143546969,
+        "recall": 0.48022001926722396,
+        "tn": 572914,
+        "tp": 15453
+      },
+      "can-mirgu/Attack/Real_attacks/Parking_break_attack": {
+        "accuracy": 0.3037759777450499,
+        "f1": 0.02015142355413536,
+        "fn": 26,
+        "fp": 102085,
+        "fpr": 0.7011910322279309,
+        "frame_ap": 0.5554116337120556,
+        "frame_auroc": 0.893597685984169,
+        "frames": 146664,
+        "negatives": 145588,
+        "positives": 1076,
+        "precision": 0.010180830949726088,
+        "recall": 0.9758364312267658,
+        "tn": 43503,
+        "tp": 1050
+      },
+      "can-mirgu/Attack/Real_attacks/Power_steering_attack": {
+        "accuracy": 0.28968875796654464,
+        "f1": 0.017169453542492673,
+        "fn": 866,
+        "fp": 255697,
+        "fpr": 0.7140559243320832,
+        "frame_ap": 0.36618773714926317,
+        "frame_auroc": 0.6254981556585719,
+        "frames": 361198,
+        "negatives": 358091,
+        "positives": 3107,
+        "precision": 0.008688134357868945,
+        "recall": 0.7212745413582233,
+        "tn": 102394,
+        "tp": 2241
+      },
+      "can-mirgu/Attack/Real_attacks/Reverse_speedometer_fuzzing_attack": {
+        "accuracy": 0.29223733980692146,
+        "f1": 0.013735917930643842,
+        "fn": 309,
+        "fp": 125057,
+        "fpr": 0.7107611339714006,
+        "frame_ap": 0.13791951317917908,
+        "frame_auroc": 0.5518232688499682,
+        "frames": 177130,
+        "negatives": 175948,
+        "positives": 1182,
+        "precision": 0.006932422774557294,
+        "recall": 0.7385786802030457,
+        "tn": 50891,
+        "tp": 873
+      },
+      "can-mirgu/Attack/Real_attacks/Steering_angle_attack": {
+        "accuracy": 0.3016205394583773,
+        "f1": 0.04000743770918557,
+        "fn": 902,
+        "fp": 257240,
+        "fpr": 0.7079694728759403,
+        "frame_ap": 0.3991857714761555,
+        "frame_auroc": 0.8757405526582531,
+        "frames": 369630,
+        "negatives": 363349,
+        "positives": 6281,
+        "precision": 0.02048214333311756,
+        "recall": 0.8563922942206655,
+        "tn": 106109,
+        "tp": 5379
+      },
+      "can-mirgu/Attack/Real_attacks/Steering_angle_replay": {
+        "accuracy": 0.3035804358060394,
+        "f1": 0.05493095128086657,
+        "fn": 466,
+        "fp": 330896,
+        "fpr": 0.710516370632494,
+        "frame_ap": 0.5862776881453153,
+        "frame_auroc": 0.9569586899287983,
+        "frames": 475808,
+        "negatives": 465712,
+        "positives": 10096,
+        "precision": 0.02827977893024321,
+        "recall": 0.9538431061806656,
+        "tn": 134816,
+        "tp": 9630
+      },
+      "can-mirgu/Attack/Real_attacks/Wiper_warning_attack": {
+        "accuracy": 0.29405065188071333,
+        "f1": 0.003950897711620714,
+        "fn": 0,
+        "fp": 164878,
+        "fpr": 0.7069391325226817,
+        "frame_ap": 0.23008002027492766,
+        "frame_auroc": 0.9384570145925377,
+        "frames": 233555,
+        "negatives": 233228,
+        "positives": 327,
+        "precision": 0.0019793589782391573,
+        "recall": 1.0,
+        "tn": 68350,
+        "tp": 327
+      },
+      "can-mirgu/Benign/Day_1/Benign_day1_file1": {
+        "accuracy": 0.2626168,
+        "f1": 0.0,
+        "fn": 0,
+        "fp": 7373832,
+        "fpr": 0.7373832,
+        "frames": 10000000,
+        "negatives": 10000000,
+        "positives": 0,
+        "precision": 0.0,
+        "recall": null,
+        "tn": 2626168,
+        "tp": 0
+      },
+      "can-mirgu/Benign/Day_1/Benign_day1_file2": {
+        "accuracy": 0.2624305,
+        "f1": 0.0,
+        "fn": 0,
+        "fp": 7375695,
+        "fpr": 0.7375695,
+        "frames": 10000000,
+        "negatives": 10000000,
+        "positives": 0,
+        "precision": 0.0,
+        "recall": null,
+        "tn": 2624305,
+        "tp": 0
+      },
+      "can-mirgu/Benign/Day_1/Benign_day1_file3": {
+        "accuracy": 0.26124111903538494,
+        "f1": 0.0,
+        "fn": 0,
+        "fp": 6275753,
+        "fpr": 0.7387588809646151,
+        "frames": 8494995,
+        "negatives": 8494995,
+        "positives": 0,
+        "precision": 0.0,
+        "recall": null,
+        "tn": 2219242,
+        "tp": 0
+      },
+      "can-mirgu/Benign/Day_1/Benign_day1_file4": {
+        "accuracy": 0.2606661,
+        "f1": 0.0,
+        "fn": 0,
+        "fp": 7393339,
+        "fpr": 0.7393339,
+        "frames": 10000000,
+        "negatives": 10000000,
+        "positives": 0,
+        "precision": 0.0,
+        "recall": null,
+        "tn": 2606661,
+        "tp": 0
+      },
+      "can-mirgu/Benign/Day_1/Benign_day1_file5": {
+        "accuracy": 0.26022542857142855,
+        "f1": 0.0,
+        "fn": 0,
+        "fp": 5178422,
+        "fpr": 0.7397745714285714,
+        "frames": 7000000,
+        "negatives": 7000000,
+        "positives": 0,
+        "precision": 0.0,
+        "recall": null,
+        "tn": 1821578,
+        "tp": 0
+      },
+      "can-mirgu/Benign/Day_1/Benign_day1_file6": {
+        "accuracy": 0.25035059902832774,
+        "f1": 0.0,
+        "fn": 0,
+        "fp": 442072,
+        "fpr": 0.7496494009716723,
+        "frames": 589705,
+        "negatives": 589705,
+        "positives": 0,
+        "precision": 0.0,
+        "recall": null,
+        "tn": 147633,
+        "tp": 0
+      },
+      "can-mirgu/Benign/Day_2/Benign_day2_file1": {
+        "accuracy": 0.26344322453016816,
+        "f1": 0.0,
+        "fn": 0,
+        "fp": 7446589,
+        "fpr": 0.7365567754698319,
+        "frames": 10110000,
+        "negatives": 10110000,
+        "positives": 0,
+        "precision": 0.0,
+        "recall": null,
+        "tn": 2663411,
+        "tp": 0
+      },
+      "can-mirgu/Benign/Day_2/Benign_day2_file2": {
+        "accuracy": 0.2599645673889803,
+        "f1": 0.0,
+        "fn": 0,
+        "fp": 7469985,
+        "fpr": 0.7400354326110197,
+        "frames": 10094091,
+        "negatives": 10094091,
+        "positives": 0,
+        "precision": 0.0,
+        "recall": null,
+        "tn": 2624106,
+        "tp": 0
+      },
+      "can-mirgu/Benign/Day_3/Benign_day3_file1": {
+        "accuracy": 0.26272173843442403,
+        "f1": 0.0,
+        "fn": 0,
+        "fp": 7230816,
+        "fpr": 0.737278261565576,
+        "frames": 9807445,
+        "negatives": 9807445,
+        "positives": 0,
+        "precision": 0.0,
+        "recall": null,
+        "tn": 2576629,
+        "tp": 0
+      },
+      "can-mirgu/Benign/Day_4/Benign_day4_file1": {
+        "accuracy": 0.2612388468748087,
+        "f1": 0.0,
+        "fn": 0,
+        "fp": 7144435,
+        "fpr": 0.7387611531251913,
+        "frames": 9670832,
+        "negatives": 9670832,
+        "positives": 0,
+        "precision": 0.0,
+        "recall": null,
+        "tn": 2526397,
+        "tp": 0
+      },
+      "can-mirgu/Benign/Day_5/Benign_day5_file1": {
+        "accuracy": 0.25897139273733083,
+        "f1": 0.0,
+        "fn": 0,
+        "fp": 7732924,
+        "fpr": 0.7410286072626692,
+        "frames": 10435392,
+        "negatives": 10435392,
+        "positives": 0,
+        "precision": 0.0,
+        "recall": null,
+        "tn": 2702468,
+        "tp": 0
+      },
+      "can-mirgu/Benign/Day_6/Benign_day6_file1": {
+        "accuracy": 0.2597771598260264,
+        "f1": 0.0,
+        "fn": 0,
+        "fp": 7607242,
+        "fpr": 0.7402228401739736,
+        "frames": 10276962,
+        "negatives": 10276962,
+        "positives": 0,
+        "precision": 0.0,
+        "recall": null,
+        "tn": 2669720,
+        "tp": 0
+      }
+    },
+    "by_vehicle": {
+      "can_mirgu_anonymous_2016_ev": {
+        "frame_ap": 0.03070243383328916,
+        "frame_auroc": 0.6184638444262404,
+        "frames": 121028289,
+        "negatives": 120801160,
+        "operating_point": {
+          "accuracy": 0.2646919597450477,
+          "f1": 0.0038008291977402386,
+          "fn": 57360,
+          "fp": 88935714,
+          "fpr": 0.7362157283920121,
+          "frames": 121028289,
+          "negatives": 120801160,
+          "positives": 227129,
+          "precision": 0.0019052587369960162,
+          "recall": 0.7474562913586552,
+          "tn": 31865446,
+          "tp": 169769
+        },
+        "positives": 227129
+      }
+    },
+    "corpus_macro_ap": 0.03070243383328916,
+    "exposure_limit": "Summed recording spans, not independent driving hours or incident alarm rates.",
+    "family_macro_ap": 0.19643198235994272,
+    "non_dos": {
+      "frame_ap": 0.032108242813519434,
+      "frame_auroc": 0.6204798333852256,
+      "frames": 120686502,
+      "negatives": 120470906,
+      "positives": 215596
+    },
+    "non_dos_operating_point": {
+      "accuracy": 0.2646020927841624,
+      "f1": 0.0036245001499010023,
+      "fn": 54169,
+      "fp": 88698432,
+      "fpr": 0.7362643392090037,
+      "frame_ap": 0.0018090508011241832,
+      "frame_auroc": 0.5062416592234913,
+      "frames": 120686502,
+      "negatives": 120470906,
+      "positives": 215596,
+      "precision": 0.0018166470419450024,
+      "recall": 0.7487476576559862,
+      "tn": 31772474,
+      "tp": 161427
+    },
+    "normal_exposure_hours": 16.930725610719787,
+    "normal_frames": 106479422,
+    "recording_macro_ap": 0.23509440169630266,
+    "vehicle_macro_ap": 0.03070243383328916,
+    "verified_normal_operating_point": {
+      "accuracy": 0.2611614289191014,
+      "f1": 0.0,
+      "fn": 0,
+      "fp": 78671104,
+      "fpr": 0.7388385710808986,
+      "frames": 106479422,
+      "negatives": 106479422,
+      "positives": 0,
+      "precision": 0.0,
+      "recall": null,
+      "tn": 27808318,
+      "tp": 0
+    }
+  },
+  "mode": "frozen",
+  "model": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/shared-comparison-20261211T172048Z/study/histogram-seed42/model.pkl",
+    "sha256": "c888577fc46c5c73a2782495246ddbf18c2d13f4bf6737542ec225f1ca8bddfd"
+  },
+  "roster": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-roster.json",
+    "sha256": "250ed2999076e5e9dc8a8471a82390b079d849e36abe4ccf2703ca16610daa47"
+  },
+  "status": "complete",
+  "thresholds": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-frozen-histogram/thresholds.json",
+    "sha256": "1eb38a98829c11bf61bbcef20fecb244f3fcc862b79749151cf053869007d8e1"
+  },
+  "untouched": false
+}

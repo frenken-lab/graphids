@@ -1,0 +1,64 @@
+{
+  "multicorpus-reviewed": {
+    "independent_approval": false,
+    "methods": [
+      "histogram",
+      "gru",
+      "graph_mamba",
+      "graph_mamba_no_graph"
+    ],
+    "seeds": [
+      42
+    ],
+    "selection_corpora": [
+      "ctat"
+    ],
+    "selection_rows": 12758965,
+    "source_manifest_digest": "22adf160dcaf9306d6deda5ee60c18ed3eaa9884b52fbd12c6910c7455b56a4f",
+    "study": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/multicorpus-reviewed/study.json",
+      "sha256": "2750b63ae98854278e00d35d054f3506db5378c27eb9a5e764f70545e3991e1c"
+    },
+    "training_corpora": [
+      "ctat",
+      "hcrl_car_hacking"
+    ],
+    "training_rows": 17624485,
+    "training_vehicles": [
+      "2011-chevrolet-impala",
+      "2016-chevrolet-silverado",
+      "hcrl_car_hacking_vehicle"
+    ]
+  },
+  "repeats": {
+    "independent_approval": false,
+    "methods": [
+      "histogram",
+      "gru",
+      "graph_mamba",
+      "graph_mamba_no_graph"
+    ],
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "selection_corpora": [
+      "ctat"
+    ],
+    "selection_rows": 12758965,
+    "source_manifest_digest": "efabe26bb686c5976bf8a37d205735bf2f353ba3dadf5d919c3b8d333ad747e5",
+    "study": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/repeats/study.json",
+      "sha256": "5caba8f9a52e6a441899af61a1dbf091ad254593fe1797f2066c3bd08fa1bd81"
+    },
+    "training_corpora": [
+      "ctat"
+    ],
+    "training_rows": 8526701,
+    "training_vehicles": [
+      "2011-chevrolet-impala",
+      "2016-chevrolet-silverado"
+    ]
+  }
+}

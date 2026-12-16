@@ -1,0 +1,201 @@
+{
+  "archive": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/hcrl-original.zip",
+    "sha256": "c47c139142e83965fc74e416d76eee76dc8de48b3d6c6b639e44b663484c8de9"
+  },
+  "independent_approval": false,
+  "plan": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/multicorpus-plan.json",
+    "sha256": "1cab760f4d5c02b5b1d69f2a8cf7243c74b6f4abe6189906744fe7155e68c228"
+  },
+  "prior_use": "Historical local derivatives disclosed; project-level additional use unresolved. Source development only.",
+  "records": [
+    {
+      "cache": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-43428f54f163aacff96b0d5441e30a9703427665a80fad4d5e826dbbf89c0df7",
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/hcrl-canonical/normal.csv",
+        "sha256": "f90758a54c49bcc5c70945d32b7b0d1e0ab37a27f677cbc57ea47c2a736aaf71"
+      },
+      "clock_audit": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/hcrl-canonical/normal.clock.jsonl",
+      "clock_audit_artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/hcrl-canonical/normal.clock.jsonl",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "clock_bound_seconds": "0.001",
+      "corrected_rows": 0,
+      "count": 988871,
+      "first": "1479121434.850202",
+      "last": "1479121941.286773",
+      "maximum_correction_seconds": "0",
+      "member": "normal_run_data/normal_run_data.txt",
+      "omitted_incomplete_records": [
+        {
+          "physical_line": 988872,
+          "raw_ascii": "Timestamp: 1479121941.287013     ",
+          "reason": "truncated publisher record lacks ID/DLC/payload"
+        }
+      ],
+      "original_member_sha256": "efbbafbf8e965c0d2f75eb97f1d118d0ae1c4b9f3077a6c4c000a26eb5be97ea",
+      "positives": 0,
+      "recording": {
+        "attack_intervals": [],
+        "dataset": "hcrl_ch_original",
+        "key": "hcrl-original-normal",
+        "labels_verified": true,
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/hcrl-canonical/normal.csv",
+        "payload_length_verified": true,
+        "role": "train_query",
+        "session": "hcrl-publisher-capture-normal",
+        "sha256": "f90758a54c49bcc5c70945d32b7b0d1e0ab37a27f677cbc57ea47c2a736aaf71",
+        "timestamp_unit": "seconds",
+        "vehicle": "hcrl_car_hacking_vehicle",
+        "verified_normal": true
+      }
+    },
+    {
+      "cache": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-86f691eae64045122df3d46ff908fd9004d90b2c752ecbe1a25e1d5dcf6dc52a",
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/hcrl-canonical/dos.csv",
+        "sha256": "eeb90f2e2f1eba5a1e1ae06323c1d32a5ac689a40e4ee5800a7065323fa63d28"
+      },
+      "clock_audit": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/hcrl-canonical/dos.clock.jsonl",
+      "clock_audit_artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/hcrl-canonical/dos.clock.jsonl",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "clock_bound_seconds": "0.001",
+      "corrected_rows": 0,
+      "count": 3665771,
+      "first": "1478198376.389427",
+      "last": "1478201209.058944",
+      "maximum_correction_seconds": "0",
+      "member": "DoS_dataset.csv",
+      "omitted_incomplete_records": [],
+      "original_member_sha256": "09bf3136647b1d846d13c374f26208f06ffeba18369093fc57c8076fc56b795e",
+      "positives": 587521,
+      "recording": {
+        "attack_intervals": [],
+        "dataset": "hcrl_ch_original",
+        "key": "hcrl-original-dos",
+        "labels_verified": true,
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/hcrl-canonical/dos.csv",
+        "payload_length_verified": true,
+        "role": "train_query",
+        "session": "hcrl-publisher-capture-dos",
+        "sha256": "eeb90f2e2f1eba5a1e1ae06323c1d32a5ac689a40e4ee5800a7065323fa63d28",
+        "timestamp_unit": "seconds",
+        "vehicle": "hcrl_car_hacking_vehicle",
+        "verified_normal": false
+      }
+    },
+    {
+      "cache": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-0064aed87ee7201b5bdb32053e8af97ebdc1870b0f6437cad6b1d2ca383ca0d0",
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/hcrl-canonical/gear_spoofing.csv",
+        "sha256": "f58c09d515ab4f06a0159f4e05a138298a2d166d8d5f37b4a573f197dfb55e2e"
+      },
+      "clock_audit": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/hcrl-canonical/gear_spoofing.clock.jsonl",
+      "clock_audit_artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/hcrl-canonical/gear_spoofing.clock.jsonl",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "clock_bound_seconds": "0.001",
+      "corrected_rows": 0,
+      "count": 4443142,
+      "first": "1478193190.056566",
+      "last": "1478201209.058944",
+      "maximum_correction_seconds": "0",
+      "member": "gear_dataset.csv",
+      "omitted_incomplete_records": [],
+      "original_member_sha256": "b4eba43605fff337117ff30e13c33f63b56eec3b00927c8bccb31192df3bee23",
+      "positives": 597252,
+      "recording": {
+        "attack_intervals": [],
+        "dataset": "hcrl_ch_original",
+        "key": "hcrl-original-gear_spoofing",
+        "labels_verified": true,
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/hcrl-canonical/gear_spoofing.csv",
+        "payload_length_verified": true,
+        "role": "train_query",
+        "session": "hcrl-publisher-capture-gear_spoofing",
+        "sha256": "f58c09d515ab4f06a0159f4e05a138298a2d166d8d5f37b4a573f197dfb55e2e",
+        "timestamp_unit": "seconds",
+        "vehicle": "hcrl_car_hacking_vehicle",
+        "verified_normal": false
+      }
+    },
+    {
+      "cache": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-b423b01d000388ee54b0e4bfe84227ca36f18f25458401b9e6ae9bd50864ebb3",
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/hcrl-canonical/rpm_spoofing.csv",
+        "sha256": "192e9509cd5708706835e1b4541285db9291a641219ab7c1935e752bf52ca80a"
+      },
+      "clock_audit": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/hcrl-canonical/rpm_spoofing.clock.jsonl",
+      "clock_audit_artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/hcrl-canonical/rpm_spoofing.clock.jsonl",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "clock_bound_seconds": "0.001",
+      "corrected_rows": 0,
+      "count": 4621702,
+      "first": "1478191030.045114",
+      "last": "1478201209.058944",
+      "maximum_correction_seconds": "0",
+      "member": "RPM_dataset.csv",
+      "omitted_incomplete_records": [],
+      "original_member_sha256": "6718c6cb0a5fe6bdf0e966a680f1d6d7d79c063d603254d6118c16aaeb74974d",
+      "positives": 654897,
+      "recording": {
+        "attack_intervals": [],
+        "dataset": "hcrl_ch_original",
+        "key": "hcrl-original-rpm_spoofing",
+        "labels_verified": true,
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/hcrl-canonical/rpm_spoofing.csv",
+        "payload_length_verified": true,
+        "role": "val_query",
+        "session": "hcrl-publisher-capture-rpm_spoofing",
+        "sha256": "192e9509cd5708706835e1b4541285db9291a641219ab7c1935e752bf52ca80a",
+        "timestamp_unit": "seconds",
+        "vehicle": "hcrl_car_hacking_vehicle",
+        "verified_normal": false
+      }
+    },
+    {
+      "cache": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-e3ec4928bc3c06b801c05d033f9545f5a76e2a870e2ac7ab3714c2fc942239f0",
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/hcrl-canonical/fuzzing.csv",
+        "sha256": "df070e1e49f4b65c6b2e62b45417a21b2190fa1928b7bd4d3e506a28e3212124"
+      },
+      "clock_audit": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/hcrl-canonical/fuzzing.clock.jsonl",
+      "clock_audit_artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/hcrl-canonical/fuzzing.clock.jsonl",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "clock_bound_seconds": "0.001",
+      "corrected_rows": 0,
+      "count": 3838860,
+      "first": "1478195721.903877",
+      "last": "1478201209.058944",
+      "maximum_correction_seconds": "0",
+      "member": "Fuzzy_dataset.csv",
+      "omitted_incomplete_records": [],
+      "original_member_sha256": "a0e78dff6365a1ad3d314973f1ac5879b57f9b80c40eb07b1e3bbe4aeddaecfe",
+      "positives": 491847,
+      "recording": {
+        "attack_intervals": [],
+        "dataset": "hcrl_ch_original",
+        "key": "hcrl-original-fuzzing",
+        "labels_verified": true,
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/hcrl-canonical/fuzzing.csv",
+        "payload_length_verified": true,
+        "role": "val_query",
+        "session": "hcrl-publisher-capture-fuzzing",
+        "sha256": "df070e1e49f4b65c6b2e62b45417a21b2190fa1928b7bd4d3e506a28e3212124",
+        "timestamp_unit": "seconds",
+        "vehicle": "hcrl_car_hacking_vehicle",
+        "verified_normal": false
+      }
+    }
+  ],
+  "status": "source_ingestion_verified"
+}

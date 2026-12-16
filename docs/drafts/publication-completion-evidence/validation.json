@@ -1,0 +1,90 @@
+{
+  "analysis_identity": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-completion-20261215T173140Z/analysis-identity.json",
+    "sha256": "32e05560c2725b021e67a490d15b589f2ff3fcc5b13c388b1ec0562ea07727fd"
+  },
+  "complete_replay": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-completion-20261215T173140Z/complete-repeats-replay.json",
+    "sha256": "3ed86a2b3fa15372e742de1527893f10a05f59c0dc28f8fe006cf0a60b9b2bde"
+  },
+  "complete_source_metrics": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-completion-20261215T173140Z/complete-repeats-summary.json",
+    "sha256": "5ecd3a67889bb351542aa3093700df2a37f51cc30af442f6cfa837bca6f35a09"
+  },
+  "cpu_tests": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-completion-20261215T173140Z/cpu-tests.log",
+    "sha256": "5fa2e04e153b3851c1a15a8c1de4a2f244de6039db72aea2c3764738b36f32d9"
+  },
+  "focused_tests": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-completion-20261215T173140Z/validate-analysis.log",
+    "sha256": "94bbd455cd142c9bc22c65aaf9913ecbf1294b272b01d53d7970a7961bf54e3f"
+  },
+  "historical_artifacts_verified": 64,
+  "locked_protocol": {
+    "path": "/users/PAS2022/rf15/projects/lab/graphids/configs/experiments/shared_transfer_assessment_v1.json",
+    "sha256": "7c6cdf44d2122dabfb9e515336dc5a1b9b40a277a5f61ca561e9db3c0bc562a1"
+  },
+  "manuscripts": [
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-completion-20261215T173140Z/paper.pdf",
+      "sha256": "cfdf65a1f1cf8b25cfb0dc089793a499ef61e43e305bc173166d91ebe980f689"
+    },
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-completion-20261215T173140Z/model-methodology.pdf",
+      "sha256": "aceb01819dd1e9e9533d2fea78967b67ba7dbbdbfa8beb99fa58393d13345dc2"
+    },
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-completion-20261215T173140Z/model-results.pdf",
+      "sha256": "4c2aaecba4d92f7e41da741ab531b546b612acf991ff40b32b775adc57a22ee9"
+    }
+  ],
+  "readiness_checks": [
+    {
+      "axis": "vehicle",
+      "mode": "frozen",
+      "result": {
+        "requirements": [
+          "approved normal and attack evaluation recordings required",
+          "reviewer and hash-bound acquisition evidence required"
+        ],
+        "status": "not_ready"
+      }
+    },
+    {
+      "axis": "corpus",
+      "mode": "frozen",
+      "result": {
+        "requirements": [
+          "approved normal and attack evaluation recordings required",
+          "reviewer and hash-bound acquisition evidence required"
+        ],
+        "status": "not_ready"
+      }
+    },
+    {
+      "axis": "vehicle",
+      "mode": "normal_calibrated",
+      "result": {
+        "requirements": [
+          "approved normal and attack evaluation recordings required",
+          "reviewer and hash-bound acquisition evidence required"
+        ],
+        "status": "not_ready"
+      }
+    },
+    {
+      "axis": "corpus",
+      "mode": "normal_calibrated",
+      "result": {
+        "requirements": [
+          "approved normal and attack evaluation recordings required",
+          "reviewer and hash-bound acquisition evidence required"
+        ],
+        "status": "not_ready"
+      }
+    }
+  ],
+  "slurm_job_id": "58408047",
+  "status": "passed",
+  "target_predictions": 0
+}

@@ -8,12 +8,31 @@ import pickle
 from pathlib import Path
 
 import numpy as np
+from pydantic import BaseModel, ConfigDict, Field
 
+from graphids import event_defaults
 from graphids._fs import atomic_write_json, file_hash
 from graphids.artifacts import link, verify_link
 from graphids.comparison import population_metrics, save_scores, score_recording
 from graphids.detection import classifier_threshold
 from graphids.exp.comparison import build_neural, load_study
+
+
+class GraphExecutionLimits(BaseModel):
+    """Increased routing guards only; no weights, features or arithmetic change."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True, strict=True)
+    node_capacity: int = Field(default=512, ge=512)
+    max_graph_tokens: int = Field(
+        default=event_defaults.MAX_GRAPH_TOKENS,
+        ge=event_defaults.MAX_GRAPH_TOKENS,
+    )
+
+    def apply(self, net):
+        for name, value in self.model_dump().items():
+            if value < net.hparams[name]:
+                raise ValueError("assessment cannot reduce graph execution guards")
+        net.hparams.update(self.model_dump())
 
 
 def transfer_readiness(source, roster, *, mode, axis, corpus_by_dataset):
@@ -136,7 +155,19 @@ def readiness(root, roster_path, mode, axis, corpus_by_dataset=None):
     return result, roster
 
 
-def assess(root, method, seed, roster_path, output, mode, axis, corpus_map, device):
+def assess(
+    root,
+    method,
+    seed,
+    roster_path,
+    output,
+    mode,
+    axis,
+    corpus_map,
+    device,
+    *,
+    execution_limits=None,
+):
     import torch
 
     from graphids.data.events import EventRecording, materialize_events
@@ -147,7 +178,16 @@ def assess(root, method, seed, roster_path, output, mode, axis, corpus_map, devi
         raise ValueError(json.dumps(checked))
     for entry in roster.review_evidence:
         verify_link(entry.model_dump())
+    limits = None
+    if execution_limits is not None:
+        limits = GraphExecutionLimits.model_validate_json(execution_limits.read_text())
+        if link(execution_limits) not in [
+            x.model_dump() for x in roster.review_evidence
+        ]:
+            raise ValueError("execution limits require predeclared roster evidence")
     cfg, _, _ = load_study(root, verify_data=True)
+    if method not in cfg.methods or seed not in cfg.seeds:
+        raise ValueError("method/seed absent from frozen study")
     run = root / f"{method}-seed{seed}"
     report = json.loads((run / "report.json").read_text())
     if report["status"] != "complete" or report["study"] != link(root / "study.json"):
@@ -165,6 +205,8 @@ def assess(root, method, seed, roster_path, output, mode, axis, corpus_map, devi
                 "state_dict"
             ]
         )
+        if limits is not None and method.startswith("graph_mamba"):
+            limits.apply(net)
     output.mkdir(parents=True, exist_ok=False)
     atomic_write_json(
         output / "protocol.json",
@@ -176,6 +218,9 @@ def assess(root, method, seed, roster_path, output, mode, axis, corpus_map, devi
             timing=report["timing"],
             source_threshold=report["source_threshold"],
             corpus_by_dataset=corpus or cfg.corpus_by_dataset,
+            graph_execution_limits=link(execution_limits)
+            if limits is not None
+            else None,
         ),
     )
     entries = [
@@ -245,7 +290,11 @@ def assess(root, method, seed, roster_path, output, mode, axis, corpus_map, devi
             roster=link(roster_path),
             thresholds=link(output / "thresholds.json"),
             metrics=population_metrics(
-                evaluation, scores, families, thresholds=calibrated
+                evaluation,
+                scores,
+                families,
+                thresholds=calibrated,
+                corpus_by_dataset=corpus or cfg.corpus_by_dataset,
             ),
             coverage=coverage,
             untouched=all(r.untouched for r in entries if r.role == "evaluation"),

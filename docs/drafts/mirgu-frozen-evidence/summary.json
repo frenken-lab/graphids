@@ -1,0 +1,573 @@
+{
+  "acquisition_units": 1,
+  "admission": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/admission-review.json",
+    "sha256": "a5d3e2e5ef8f397baac0d288453c866485a835c99289202d0e86e4c3e8db4af7"
+  },
+  "axis": "corpus",
+  "by_family": {
+    "dos": {
+      "graph_mamba": {
+        "frame_ap": 0.024497942953629927,
+        "frame_auroc": 0.37314444804513436,
+        "frames": 341787,
+        "negatives": 330254,
+        "operating_point": {
+          "accuracy": 0.7591102060640106,
+          "f1": 0.0019395585079946178,
+          "fn": 11453,
+          "fp": 70880,
+          "fpr": 0.21462268435810014,
+          "frames": 341787,
+          "negatives": 330254,
+          "positives": 11533,
+          "precision": 0.0011273957158962795,
+          "recall": 0.006936616665221538,
+          "tn": 259374,
+          "tp": 80
+        },
+        "positives": 11533
+      },
+      "gru": {
+        "frame_ap": 0.028475384888153557,
+        "frame_auroc": 0.4584917081531486,
+        "frames": 341787,
+        "negatives": 330254,
+        "operating_point": {
+          "accuracy": 0.6639544511640291,
+          "f1": 0.05198342605279231,
+          "fn": 8384,
+          "fp": 106472,
+          "fpr": 0.3223942783433357,
+          "frames": 341787,
+          "negatives": 330254,
+          "positives": 11533,
+          "precision": 0.028726247708012152,
+          "recall": 0.2730425734847828,
+          "tn": 223782,
+          "tp": 3149
+        },
+        "positives": 11533
+      },
+      "histogram": {
+        "frame_ap": 0.05913970952520095,
+        "frame_auroc": 0.5967329117104352,
+        "frames": 341787,
+        "negatives": 330254,
+        "operating_point": {
+          "accuracy": 0.29642438126669535,
+          "f1": 0.06487865389625792,
+          "fn": 3191,
+          "fp": 237282,
+          "fpr": 0.7184833491797222,
+          "frames": 341787,
+          "negatives": 330254,
+          "positives": 11533,
+          "precision": 0.03396247923655669,
+          "recall": 0.7233157027659759,
+          "tn": 92972,
+          "tp": 8342
+        },
+        "positives": 11533
+      }
+    },
+    "fuzzing": {
+      "graph_mamba": {
+        "frame_ap": 0.0052956992532748465,
+        "frame_auroc": 0.21678817755786906,
+        "frames": 986420,
+        "negatives": 977442,
+        "operating_point": {
+          "accuracy": 0.7597362178382433,
+          "f1": 0.001583978228724771,
+          "fn": 8790,
+          "fp": 228211,
+          "fpr": 0.23347779203267305,
+          "frames": 986420,
+          "negatives": 977442,
+          "positives": 8978,
+          "precision": 0.000823120941860516,
+          "recall": 0.020940075740699487,
+          "tn": 749231,
+          "tp": 188
+        },
+        "positives": 8978
+      },
+      "gru": {
+        "frame_ap": 0.005048562340313341,
+        "frame_auroc": 0.17628504868743577,
+        "frames": 986420,
+        "negatives": 977442,
+        "operating_point": {
+          "accuracy": 0.651422315038219,
+          "f1": 0.0021822656095833964,
+          "fn": 8602,
+          "fp": 335242,
+          "fpr": 0.3429789184422196,
+          "frames": 986420,
+          "negatives": 977442,
+          "positives": 8978,
+          "precision": 0.0011203213176885626,
+          "recall": 0.041880151481398974,
+          "tn": 642200,
+          "tp": 376
+        },
+        "positives": 8978
+      },
+      "histogram": {
+        "frame_ap": 0.007681005183348451,
+        "frame_auroc": 0.44330591300795463,
+        "frames": 986420,
+        "negatives": 977442,
+        "operating_point": {
+          "accuracy": 0.29045741165020983,
+          "f1": 0.020518662298532404,
+          "fn": 1647,
+          "fp": 698260,
+          "fpr": 0.7143748682786293,
+          "frames": 986420,
+          "negatives": 977442,
+          "positives": 8978,
+          "precision": 0.010389871752899342,
+          "recall": 0.8165515705056805,
+          "tn": 279182,
+          "tp": 7331
+        },
+        "positives": 8978
+      }
+    },
+    "mixed_spoofing": {
+      "graph_mamba": {
+        "frame_ap": 0.005934304082160136,
+        "frame_auroc": 0.28317975789198097,
+        "frames": 1672671,
+        "negatives": 1656926,
+        "operating_point": {
+          "accuracy": 0.8106310206848807,
+          "f1": 0.004538083445423576,
+          "fn": 15023,
+          "fp": 301729,
+          "fpr": 0.18210167502954266,
+          "frames": 1672671,
+          "negatives": 1656926,
+          "positives": 15745,
+          "precision": 0.0023871635405404512,
+          "recall": 0.045855827246745,
+          "tn": 1355197,
+          "tp": 722
+        },
+        "positives": 15745
+      },
+      "gru": {
+        "frame_ap": 0.006672735322201347,
+        "frame_auroc": 0.3567168358180942,
+        "frames": 1672671,
+        "negatives": 1656926,
+        "operating_point": {
+          "accuracy": 0.7497762560599185,
+          "f1": 0.009386804510210458,
+          "fn": 13762,
+          "fp": 404780,
+          "fpr": 0.24429576215232304,
+          "frames": 1672671,
+          "negatives": 1656926,
+          "positives": 15745,
+          "precision": 0.0048750746749335605,
+          "recall": 0.12594474436328992,
+          "tn": 1252146,
+          "tp": 1983
+        },
+        "positives": 15745
+      },
+      "histogram": {
+        "frame_ap": 0.2988061635286671,
+        "frame_auroc": 0.7821034815481827,
+        "frames": 1672671,
+        "negatives": 1656926,
+        "operating_point": {
+          "accuracy": 0.28053873116709743,
+          "f1": 0.021678123841546295,
+          "fn": 2412,
+          "fp": 1201010,
+          "fpr": 0.7248422681519875,
+          "frames": 1672671,
+          "negatives": 1656926,
+          "positives": 15745,
+          "precision": 0.010979599668298002,
+          "recall": 0.8468085106382979,
+          "tn": 455916,
+          "tp": 13333
+        },
+        "positives": 15745
+      }
+    },
+    "mixed_spoofing_fuzzing": {
+      "graph_mamba": {
+        "frame_ap": 0.04853481589022505,
+        "frame_auroc": 0.6823573277804228,
+        "frames": 2270877,
+        "negatives": 2237516,
+        "operating_point": {
+          "accuracy": 0.815684865362589,
+          "f1": 0.05213992449856312,
+          "fn": 21849,
+          "fp": 396708,
+          "fpr": 0.17729839697235686,
+          "frames": 2270877,
+          "negatives": 2237516,
+          "positives": 33361,
+          "precision": 0.028200480133261478,
+          "recall": 0.3450735889211954,
+          "tn": 1840808,
+          "tp": 11512
+        },
+        "positives": 33361
+      },
+      "gru": {
+        "frame_ap": 0.05880283678753836,
+        "frame_auroc": 0.5247424073986868,
+        "frames": 2270877,
+        "negatives": 2237516,
+        "operating_point": {
+          "accuracy": 0.7734989609741082,
+          "f1": 0.046627322469194384,
+          "fn": 20783,
+          "fp": 493573,
+          "fpr": 0.22058970751494067,
+          "frames": 2270877,
+          "negatives": 2237516,
+          "positives": 33361,
+          "precision": 0.024850291711366768,
+          "recall": 0.3770270675339468,
+          "tn": 1743943,
+          "tp": 12578
+        },
+        "positives": 33361
+      },
+      "histogram": {
+        "frame_ap": 0.16958356299916175,
+        "frame_auroc": 0.49453422893854965,
+        "frames": 2270877,
+        "negatives": 2237516,
+        "operating_point": {
+          "accuracy": 0.28188712995023507,
+          "f1": 0.019629697763253292,
+          "fn": 17035,
+          "fp": 1613711,
+          "fpr": 0.7212064628811593,
+          "frames": 2270877,
+          "negatives": 2237516,
+          "positives": 33361,
+          "precision": 0.010015723569464988,
+          "recall": 0.4893738197296244,
+          "tn": 623805,
+          "tp": 16326
+        },
+        "positives": 33361
+      }
+    },
+    "normal": {
+      "graph_mamba": {
+        "frames": 106479422,
+        "negatives": 106479422,
+        "operating_point": {
+          "accuracy": 0.24961729225014012,
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 79900317,
+          "fpr": 0.7503827077498598,
+          "frames": 106479422,
+          "negatives": 106479422,
+          "positives": 0,
+          "precision": 0.0,
+          "recall": null,
+          "tn": 26579105,
+          "tp": 0
+        },
+        "positives": 0
+      },
+      "gru": {
+        "frames": 106479422,
+        "negatives": 106479422,
+        "operating_point": {
+          "accuracy": 0.8800654646679055,
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 12770560,
+          "fpr": 0.1199345353320945,
+          "frames": 106479422,
+          "negatives": 106479422,
+          "positives": 0,
+          "precision": 0.0,
+          "recall": null,
+          "tn": 93708862,
+          "tp": 0
+        },
+        "positives": 0
+      },
+      "histogram": {
+        "frames": 106479422,
+        "negatives": 106479422,
+        "operating_point": {
+          "accuracy": 0.2611614289191014,
+          "f1": 0.0,
+          "fn": 0,
+          "fp": 78671104,
+          "fpr": 0.7388385710808986,
+          "frames": 106479422,
+          "negatives": 106479422,
+          "positives": 0,
+          "precision": 0.0,
+          "recall": null,
+          "tn": 27808318,
+          "tp": 0
+        },
+        "positives": 0
+      }
+    },
+    "replay": {
+      "graph_mamba": {
+        "frame_ap": 0.01752154730552427,
+        "frame_auroc": 0.4691063943781658,
+        "frames": 2851040,
+        "negatives": 2793779,
+        "operating_point": {
+          "accuracy": 0.7932021297491442,
+          "f1": 0.01971252566735113,
+          "fn": 51333,
+          "fp": 538256,
+          "fpr": 0.1926623401493103,
+          "frames": 2851040,
+          "negatives": 2793779,
+          "positives": 57261,
+          "precision": 0.010893374299869162,
+          "recall": 0.10352596007753968,
+          "tn": 2255523,
+          "tp": 5928
+        },
+        "positives": 57261
+      },
+      "gru": {
+        "frame_ap": 0.018640342165706043,
+        "frame_auroc": 0.5067788168790093,
+        "frames": 2851040,
+        "negatives": 2793779,
+        "operating_point": {
+          "accuracy": 0.7342695998653123,
+          "f1": 0.035442283747068544,
+          "fn": 43342,
+          "fp": 714266,
+          "fpr": 0.25566302846431305,
+          "frames": 2851040,
+          "negatives": 2793779,
+          "positives": 57261,
+          "precision": 0.019114648063335554,
+          "recall": 0.2430799322400936,
+          "tn": 2079513,
+          "tp": 13919
+        },
+        "positives": 57261
+      },
+      "histogram": {
+        "frame_ap": 0.4981199205634251,
+        "frame_auroc": 0.8490400251664749,
+        "frames": 2851040,
+        "negatives": 2793779,
+        "operating_point": {
+          "accuracy": 0.2931302261630844,
+          "f1": 0.05335431443468458,
+          "fn": 468,
+          "fp": 2014846,
+          "fpr": 0.7211901871980568,
+          "frames": 2851040,
+          "negatives": 2793779,
+          "positives": 57261,
+          "precision": 0.027414525407177603,
+          "recall": 0.9918268978886153,
+          "tn": 778933,
+          "tp": 56793
+        },
+        "positives": 57261
+      }
+    },
+    "spoofing": {
+      "graph_mamba": {
+        "frame_ap": 0.017244386297233166,
+        "frame_auroc": 0.5741337897427464,
+        "frames": 6426072,
+        "negatives": 6325821,
+        "operating_point": {
+          "accuracy": 0.7666775286675904,
+          "f1": 0.02825131551061385,
+          "fn": 78456,
+          "fp": 1420891,
+          "fpr": 0.22461764251628366,
+          "frames": 6426072,
+          "negatives": 6325821,
+          "positives": 100251,
+          "precision": 0.015107237472325926,
+          "recall": 0.217404315168926,
+          "tn": 4904930,
+          "tp": 21795
+        },
+        "positives": 100251
+      },
+      "gru": {
+        "frame_ap": 0.01785160072421711,
+        "frame_auroc": 0.5210772565498167,
+        "frames": 6426072,
+        "negatives": 6325821,
+        "operating_point": {
+          "accuracy": 0.6608128573722797,
+          "f1": 0.03126593063343865,
+          "fn": 65077,
+          "fp": 2114564,
+          "fpr": 0.3342750292807843,
+          "frames": 6426072,
+          "negatives": 6325821,
+          "positives": 100251,
+          "precision": 0.01636199388018447,
+          "recall": 0.35085934304894717,
+          "tn": 4211257,
+          "tp": 35174
+        },
+        "positives": 100251
+      },
+      "histogram": {
+        "frame_ap": 0.1452615323598529,
+        "frame_auroc": 0.5446823694246488,
+        "frames": 6426072,
+        "negatives": 6325821,
+        "operating_point": {
+          "accuracy": 0.29473121371811584,
+          "f1": 0.0289857556547591,
+          "fn": 32607,
+          "fp": 4499501,
+          "fpr": 0.7112912300237392,
+          "frames": 6426072,
+          "negatives": 6325821,
+          "positives": 100251,
+          "precision": 0.01481100337300436,
+          "recall": 0.67474638656971,
+          "tn": 1826320,
+          "tp": 67644
+        },
+        "positives": 100251
+      }
+    }
+  },
+  "execution_limits": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/graph-execution-limits.json",
+    "sha256": "27631ee2d003d23b59d1f16f14220a84bdaf919074e3c6f0287a28edbc033196"
+  },
+  "exporter": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/export.py",
+    "sha256": "08a82a412e1a19be5f5e585e696f1388664c9eb9368ce874acccf5163cf26a98"
+  },
+  "frames": 121028289,
+  "guard_equivalence": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/guard-equivalence.json",
+    "sha256": "f4c08ccc014b615dd93a999b06ab4280e7f01ed8bc014d3aa2181722afb87bb2"
+  },
+  "injection_recordings": 25,
+  "limits": [
+    "Exact target sessions unresolved; one conservative union group.",
+    "No acquisition CI, valid bootstrap replicate or statistical-superiority conclusion.",
+    "No independent normal calibration; source thresholds unchanged.",
+    "Original anonymous 2016 EV identity supports no identifiable make/model holdout claim.",
+    "Prior ingestion/metadata inspection disclosed; no untouched claim.",
+    "Resource-only pre-score guard amendment explicitly disclosed.",
+    "One fixed CTAT-trained seed-42 model per method; pooled HCRL fits not used here."
+  ],
+  "locked_protocol": {
+    "path": "/users/PAS2022/rf15/projects/lab/graphids/configs/experiments/shared_transfer_assessment_v1.json",
+    "sha256": "7c6cdf44d2122dabfb9e515336dc5a1b9b40a277a5f61ca561e9db3c0bc562a1"
+  },
+  "mode": "frozen",
+  "non_dos_attack_recordings": 24,
+  "non_dos_frames": 120686502,
+  "non_dos_prevalence": 0.0017864135294931326,
+  "normal_exposure_basis": "Sum of recording spans only, not independently certified driving hours or incident-alert exposure.",
+  "normal_frames": 106479422,
+  "normal_recordings": 12,
+  "recordings": 37,
+  "results": [
+    {
+      "aggregate_ap": 0.0014573468533250155,
+      "all_negative_fp": 82856992,
+      "dos_positives": 11533,
+      "dos_tp": 80,
+      "family_macro_ap": 0.019838115963674567,
+      "method": "graph_mamba",
+      "negative_frames": 120801160,
+      "non_dos_ap": 0.001419012074922199,
+      "non_dos_positives": 215596,
+      "non_dos_recall": 0.18620475333494127,
+      "non_dos_tp": 40145,
+      "normal_fp": 79900317,
+      "normal_fpr": 0.7503827077498598,
+      "normal_frames": 106479422,
+      "recording_macro_ap": 0.020096420498502576,
+      "report": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-frozen-graph_mamba/report.json",
+        "sha256": "8386a9f12e83139fab3da51016175827dd38e4419254cd65494baa22bc6a591a"
+      },
+      "threshold": 0.03892927244305611
+    },
+    {
+      "aggregate_ap": 0.0024772321746732292,
+      "all_negative_fp": 16939457,
+      "dos_positives": 11533,
+      "dos_tp": 3149,
+      "family_macro_ap": 0.022581910371354957,
+      "method": "gru",
+      "negative_frames": 120801160,
+      "non_dos_ap": 0.0023813997437897782,
+      "non_dos_positives": 215596,
+      "non_dos_recall": 0.2969906677303846,
+      "non_dos_tp": 64030,
+      "normal_fp": 12770560,
+      "normal_fpr": 0.1199345353320945,
+      "normal_frames": 106479422,
+      "recording_macro_ap": 0.023032063430285903,
+      "report": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-frozen-gru/report.json",
+        "sha256": "04c38685fffcea82f6f4908f45ce2aa32cfe32a1fe79dd674a1f4b3e4978da0e"
+      },
+      "threshold": 0.003639811649918556
+    },
+    {
+      "aggregate_ap": 0.03070243383328916,
+      "all_negative_fp": 88935714,
+      "dos_positives": 11533,
+      "dos_tp": 8342,
+      "family_macro_ap": 0.19643198235994272,
+      "method": "histogram",
+      "negative_frames": 120801160,
+      "non_dos_ap": 0.032108242813519434,
+      "non_dos_positives": 215596,
+      "non_dos_recall": 0.7487476576559862,
+      "non_dos_tp": 161427,
+      "normal_fp": 78671104,
+      "normal_fpr": 0.7388385710808986,
+      "normal_frames": 106479422,
+      "recording_macro_ap": 0.23509440169630266,
+      "report": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-frozen-histogram/report.json",
+        "sha256": "94adbaa5c7f640190b2b5a3511e8bbfd71dac24a98b1b10a00edba3311a00063"
+      },
+      "threshold": 2.5871786419884302e-05
+    }
+  ],
+  "roster": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-roster.json",
+    "sha256": "250ed2999076e5e9dc8a8471a82390b079d849e36abe4ccf2703ca16610daa47"
+  },
+  "status": "complete_frozen_external_dataset_point_assessment",
+  "uncertainty": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/uncertainty.json",
+    "sha256": "27dc55ce16514ffc27e23a0d749a5fbf74747d271d986b14b8851e32c8660705"
+  },
+  "uncertainty_status": "insufficient_acquisition_support",
+  "untouched": false
+}

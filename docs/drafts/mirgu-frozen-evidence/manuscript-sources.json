@@ -1,0 +1,22 @@
+{
+  "model-methodology.bib": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/manuscript-source-final/model-methodology.bib",
+    "sha256": "715e252bb725225ffcf89630540f0c605dc5a5d51824b4e242844610273b1445"
+  },
+  "model-methodology.typ": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/manuscript-source-final/model-methodology.typ",
+    "sha256": "f20a4f39ba42aff6dbbd2eccc2135696af60f15944414d46e9fb27d415196d66"
+  },
+  "model-results.typ": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/manuscript-source-final/model-results.typ",
+    "sha256": "d18544787db9adff319f0b8507005be8966606cdd98626a62a29fdb011380c5c"
+  },
+  "model-variants.typ": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/manuscript-source-final/model-variants.typ",
+    "sha256": "b57cc1f957dfd78b99b4f4a9b205252a80f3be16ac7e507f1e5457f71381fb00"
+  },
+  "paper.typ": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/manuscript-source-final/paper.typ",
+    "sha256": "5ac8db59eaee1528a204e0cd120c5b20052cf6837cfb220e85fd6f2f63b2dcf4"
+  }
+}

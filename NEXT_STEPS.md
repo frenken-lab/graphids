@@ -1,6 +1,39 @@
 # Current work
 
-Updated: 2026-12-12. The independent detector research pipeline is implemented.
+Updated: 2026-12-15. The [publication completion](docs/empirical-notes/2026-12-15-publication-completion.md)
+assembles a full [paper draft](docs/drafts/paper.typ), incorporates completed
+source studies and resolves the repeat replay failure without changing its
+exact-score acceptance rule. All 12 CTAT method/seed fits and all four CTAT + HCRL
+source fits have complete metric audits and exact checkpoint replays. The tree
+and neural workers reconstruct timing on their original CPU/GPU platforms;
+a one-cell float64 platform difference caused the original whole-study attempt
+to fail. That failed receipt remains preserved.
+Mean non-DoS AP is 0.650178 for GraphIDS, 0.617685 without graph context and
+0.671475 for GRU. GraphIDS has fewer mean false positives than GRU, but its
+initial single-seed ranking advantage does not persist across the repeat cohort.
+The [frozen CAN-MIRGU external assessment](docs/empirical-notes/2026-12-15-mirgu-frozen-assessment.md)
+is now complete on 37 recordings and 121,028,289 frames using the three original
+locked source checkpoints. Non-DoS AP is **0.001419 GraphIDS**, **0.002381 GRU**
+and **0.032108 histogram**. GraphIDS flags **75.0383%** of benign frames at its
+source threshold; GRU flags 11.9935% and histogram 73.8839%. GraphIDS has poor
+frozen transfer in this condition, and its source false-positive advantage over
+GRU does not persist. These negative results belong in the paper.
+The owner disclosed earlier HCRL/CTAT use and no earlier CAN-MIRGU use. Exact
+target sessions remain unresolved, so all targets share one conservative union
+group: the paired audit verifies physical-row/label identities and exact AP,
+but reports insufficient acquisition support without a confidence interval.
+Independent normal calibration and identifiable make/model extrapolation remain
+unmeasured. A disclosed pre-score amendment raises only graph execution guards
+to retain all 646 identifiers; real source logits stay exactly equal on 65,536
+frames. Original models, timing profiles and thresholds remain unchanged.
+All earlier evidence, including the unapproved proposal, stays preserved. ROAD
+remains outside source training and unapproved. The main remaining empirical
+need is documented independent acquisitions and prospectively separate normal
+calibration/evaluation; this now-observed target cannot silently become an
+untouched confirmation set for future model development.
+The HCRL overlap audit found a shared 891,068-frame tail in all four attack
+files. The pooled study keeps HCRL in training only and selects on CTAT; it
+provides no independent or HCRL selection-performance evidence.
 The current classifier core now has a completed shared-model source fit; older
 training results use the historical variants listed in the
 [model guide](docs/reference/graph-mamba-events.md#variants-and-evidence).
@@ -23,7 +56,7 @@ The assessment path supports frozen and independent-normal-calibrated thresholds
 its initial roster is empty. Preparation approves no new corpus or independent data.
 The [December 12 transfer review](docs/empirical-notes/2026-12-12-transfer-assessment-review.md)
 locks all three checkpoints and endpoints, reconciles retained input metadata and
-checks 25,845,582 ROAD frames. No target is scored or approved; exact sender labels,
+checks 25,845,582 ROAD frames. At that review, no target was scored or approved; exact sender labels,
 original acquisition groups and prior-use disclosure remain missing.
 The comparison and review code now use the domain modules listed in the
 [module map](docs/responsibilities.md); the CLI commands and frozen studies retain
@@ -33,7 +66,10 @@ records exact synthetic numerical parity, the full CPU suite and the CUDA oracle
 The [storage cleanup](docs/empirical-notes/2026-12-11-storage-cleanup.md) freed
 431.39 GiB while retaining historical metadata, raw inputs and active evidence.
 
-## Next deliverables
+## Historical detector-composition follow-ups
+
+These optional source-development follow-ups remain separate from the current
+paper's locked learned-model comparison. Independent evaluation takes priority.
 
 1. Review the completed [original-selection + missing-ID experiment](docs/empirical-notes/2026-12-06-additive-timing.md).
    It retains all 44,151 original alerts and adds 177 non-DoS TP for four FP:
@@ -112,8 +148,20 @@ artifact hashes are preserved.
    in `configs/experiments/shared_transfer_assessment_v1.json`. The historical
    [detector protocol](docs/drafts/publication-evidence/evaluation-protocol.json)
    retains its separate checkpoint/threshold anchors.
-4. Once a valid roster exists, use the [dedicated detector assessment path](docs/reference/independent-detection.md)
-   for one locked-checkpoint assessment without target tuning. It enforces exact
+   CAN-MIRGU now has a completed bounded frozen external-dataset assessment;
+   it does not certify multiple independent sessions or normal calibration.
+   Its public author folder has labeled injection logs and six
+   benign day folders. All 38 selected original files now pass strict ingestion.
+   The UCI container remains invalid; the original author text stays unchanged.
+   Its lexical audit retains duplicate interval occurrences and records all
+   trailing-comma edits in a derivative reader view. `Day_1` spans two recorded
+   calendar dates. The owner has disclosed no earlier CAN-MIRGU project use.
+   Exact sessions remain unresolved and all targets share one conservative
+   group; use the [frozen assessment review](docs/empirical-notes/2026-12-15-mirgu-frozen-assessment.md).
+4. For a later historical detector-composition assessment, obtain its own valid
+   roster and use the [dedicated detector assessment path](docs/reference/independent-detection.md)
+   without target tuning. The completed CAN-MIRGU assessment covers the three
+   locked individual classifiers. It enforces exact
    row coverage and separates calibration from evaluation. The historical
    `test_dataloader` still reuses source validation and is not this assessment path.
 
@@ -132,10 +180,11 @@ relative to the original floor and is therefore ineligible under that protocol.
 Do not silently relax the floor or overwrite the original winner to favor it.
 These are reused source-selection observations, not independent improvements.
 
-## Evaluation blocker
+## Historical detector-composition evaluation blocker
 
-The [current review](docs/drafts/evaluation-review/README.md) approves **zero
-evaluation recordings**. Correcting the 12 identities yields 75 provisional files
+The [December 4 review](docs/drafts/evaluation-review/README.md) approves **zero
+historical detector-composition evaluation recordings**. The later CAN-MIRGU
+review separately admits the three fixed individual classifiers. Correcting the 12 identities yields 75 provisional files
 requiring provenance/inspection review and 103 ingestion review; 54 remain
 prior-use/inspection exclusions. The original December 2 evidence is preserved.
 All 16 curated normal recordings have prior use or inspection. The 16 additional

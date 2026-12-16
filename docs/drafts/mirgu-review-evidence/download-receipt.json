@@ -1,0 +1,812 @@
+{
+  "errors": [],
+  "plan_sha256": "f30a6b2751118b6aaca9439722eb307cbfff39a3cf382c52691ea8b9eb352b04",
+  "records": [
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/raw/CAN-MIRGU/Attack/Real_attacks/Break_warning_attack.log",
+        "sha256": "1eb1589ea9ed2dfeb8fae059a47cd1e428e1776b3149c7e0ec4e8f1d416d7c19"
+      },
+      "bytes": 27438042,
+      "reused": false,
+      "source": {
+        "bytes": 27438042,
+        "identity": "1AZ2_OaFcWM4knfQ6Cjb_8Paq0flEmSrL",
+        "listing": {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+          "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+        },
+        "mime": "text/plain",
+        "name": "Break_warning_attack.log",
+        "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+        "path": "CAN-MIRGU/Attack/Real_attacks/Break_warning_attack.log"
+      },
+      "url": "https://drive.google.com/uc?export=download&id=1AZ2_OaFcWM4knfQ6Cjb_8Paq0flEmSrL"
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/raw/CAN-MIRGU/Attack/Real_attacks/Break_and_fog_light_attack.log",
+        "sha256": "48335c1717b9934673d9dccb56048acbd52e858e9a0bdbf2590276a17cf8bfe0"
+      },
+      "bytes": 23674812,
+      "reused": false,
+      "source": {
+        "bytes": 23674812,
+        "identity": "1peZYBrYoFdzS-ohKUrrIJG7Mg1IDBwA3",
+        "listing": {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+          "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+        },
+        "mime": "text/plain",
+        "name": "Break_and_fog_light_attack.log",
+        "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+        "path": "CAN-MIRGU/Attack/Real_attacks/Break_and_fog_light_attack.log"
+      },
+      "url": "https://drive.google.com/uc?export=download&id=1peZYBrYoFdzS-ohKUrrIJG7Mg1IDBwA3"
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/raw/CAN-MIRGU/Attack/Real_attacks/Door_open_warning_attack.log",
+        "sha256": "62385cf23f2c875979a59737f8455713a5bada18f35651145e0fb4e7b02a8863"
+      },
+      "bytes": 18966934,
+      "reused": false,
+      "source": {
+        "bytes": 18966934,
+        "identity": "1pmMaSeipjtdI19X1wxqImYkJoDqHnK-t",
+        "listing": {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+          "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+        },
+        "mime": "text/plain",
+        "name": "Door_open_warning_attack.log",
+        "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+        "path": "CAN-MIRGU/Attack/Real_attacks/Door_open_warning_attack.log"
+      },
+      "url": "https://drive.google.com/uc?export=download&id=1pmMaSeipjtdI19X1wxqImYkJoDqHnK-t"
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/raw/CAN-MIRGU/Attack/Real_attacks/DoS_attack.log",
+        "sha256": "b1015d77704933d8bb340954e08540c7196a6de10c4462a126ba01eff2059e14"
+      },
+      "bytes": 15948046,
+      "reused": false,
+      "source": {
+        "bytes": 15948046,
+        "identity": "1Q6oYClbhFJIt3BCjy-T424S0tnOR_kzy",
+        "listing": {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+          "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+        },
+        "mime": "text/plain",
+        "name": "DoS_attack.log",
+        "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+        "path": "CAN-MIRGU/Attack/Real_attacks/DoS_attack.log"
+      },
+      "url": "https://drive.google.com/uc?export=download&id=1Q6oYClbhFJIt3BCjy-T424S0tnOR_kzy"
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/raw/CAN-MIRGU/Attack/Real_attacks/Drive_mode_changing_attack.log",
+        "sha256": "b770c4325ef936ff5e4c1e091e966880ea57df1a1b8972c851df5af2352e8445"
+      },
+      "bytes": 11133264,
+      "reused": false,
+      "source": {
+        "bytes": 11133264,
+        "identity": "1xu4fgL2rmXrrGB9LZ6MJ-1ynBqTFpq8j",
+        "listing": {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+          "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+        },
+        "mime": "text/plain",
+        "name": "Drive_mode_changing_attack.log",
+        "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+        "path": "CAN-MIRGU/Attack/Real_attacks/Drive_mode_changing_attack.log"
+      },
+      "url": "https://drive.google.com/uc?export=download&id=1xu4fgL2rmXrrGB9LZ6MJ-1ynBqTFpq8j"
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/raw/CAN-MIRGU/Attack/Real_attacks/EMS_attack.log",
+        "sha256": "28b19eb61bbc59c61bd9417cd4fcaf9fc814c3f7d1898cf5e0a1eaf028627fac"
+      },
+      "bytes": 15184462,
+      "reused": false,
+      "source": {
+        "bytes": 15184462,
+        "identity": "1ozrTxKKMyyh_ZwfjV7-YZFTTROAB8GwA",
+        "listing": {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+          "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+        },
+        "mime": "text/plain",
+        "name": "EMS_attack.log",
+        "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+        "path": "CAN-MIRGU/Attack/Real_attacks/EMS_attack.log"
+      },
+      "url": "https://drive.google.com/uc?export=download&id=1ozrTxKKMyyh_ZwfjV7-YZFTTROAB8GwA"
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/raw/CAN-MIRGU/Attack/Real_attacks/EMS_replay_attack.log",
+        "sha256": "6867d20ec5e0fb27a115261abce6ac252a4e4dfc717c60576c385a151e3088f1"
+      },
+      "bytes": 15111032,
+      "reused": false,
+      "source": {
+        "bytes": 15111032,
+        "identity": "1mpqhD_DPQF8eBf_aOxfCewfDki_Tc6hW",
+        "listing": {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+          "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+        },
+        "mime": "text/plain",
+        "name": "EMS_replay_attack.log",
+        "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+        "path": "CAN-MIRGU/Attack/Real_attacks/EMS_replay_attack.log"
+      },
+      "url": "https://drive.google.com/uc?export=download&id=1mpqhD_DPQF8eBf_aOxfCewfDki_Tc6hW"
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/raw/CAN-MIRGU/Attack/Real_attacks/FCA_warning_attack.log",
+        "sha256": "db652e9353208756abae57a5b0e8bcf2fc1f919966d596eb99c9022cd78db7ac"
+      },
+      "bytes": 27114400,
+      "reused": false,
+      "source": {
+        "bytes": 27114400,
+        "identity": "1FMi9LW3_H7uVVdbUzw-AXOrVmgLCc2pk",
+        "listing": {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+          "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+        },
+        "mime": "text/plain",
+        "name": "FCA_warning_attack.log",
+        "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+        "path": "CAN-MIRGU/Attack/Real_attacks/FCA_warning_attack.log"
+      },
+      "url": "https://drive.google.com/uc?export=download&id=1FMi9LW3_H7uVVdbUzw-AXOrVmgLCc2pk"
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/raw/CAN-MIRGU/Attack/Real_attacks/Fuzzing_random_IDs.log",
+        "sha256": "f13efdee0a73ae503a41c283116afb31f32c21d2757d2bb958cce1ca4ee55466"
+      },
+      "bytes": 33975488,
+      "reused": false,
+      "source": {
+        "bytes": 33975488,
+        "identity": "1Z64eq-IPHxV6-hY8Qgx_0v42vicMl-iN",
+        "listing": {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+          "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+        },
+        "mime": "text/plain",
+        "name": "Fuzzing_random_IDs.log",
+        "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+        "path": "CAN-MIRGU/Attack/Real_attacks/Fuzzing_random_IDs.log"
+      },
+      "url": "https://drive.google.com/uc?export=download&id=1Z64eq-IPHxV6-hY8Qgx_0v42vicMl-iN"
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/raw/CAN-MIRGU/Attack/Real_attacks/EMS_replay_long_attack.log",
+        "sha256": "50b707a687aee39258374e599bac28bc4bdc005899214947c057c99817999db2"
+      },
+      "bytes": 95664740,
+      "reused": false,
+      "source": {
+        "bytes": 95664740,
+        "identity": "1FacAvgJ1Ae6KLNaWsGLDjZLQz2oNr5L9",
+        "listing": {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+          "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+        },
+        "mime": "text/plain",
+        "name": "EMS_replay_long_attack.log",
+        "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+        "path": "CAN-MIRGU/Attack/Real_attacks/EMS_replay_long_attack.log"
+      },
+      "url": "https://drive.google.com/uc?export=download&id=1FacAvgJ1Ae6KLNaWsGLDjZLQz2oNr5L9"
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/raw/CAN-MIRGU/Attack/Real_attacks/Fuzzing_valid_IDs.log",
+        "sha256": "0d710734f2c860340ddc26b29b7af27451fa22e1c51a1facbb1b6f5bcc99d026"
+      },
+      "bytes": 11996794,
+      "reused": false,
+      "source": {
+        "bytes": 11996794,
+        "identity": "1WVSMPL1yuWCxaqjI3qwynfexCcoa48Jn",
+        "listing": {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+          "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+        },
+        "mime": "text/plain",
+        "name": "Fuzzing_valid_IDs.log",
+        "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+        "path": "CAN-MIRGU/Attack/Real_attacks/Fuzzing_valid_IDs.log"
+      },
+      "url": "https://drive.google.com/uc?export=download&id=1WVSMPL1yuWCxaqjI3qwynfexCcoa48Jn"
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/raw/CAN-MIRGU/Attack/Real_attacks/Fuzzing_valid_IDs_DoS.log",
+        "sha256": "2c98d679e08250d35fa3386d37ad1940d47ad405689a44055ab09835b703084d"
+      },
+      "bytes": 20572898,
+      "reused": false,
+      "source": {
+        "bytes": 20572898,
+        "identity": "1M6gtokRpOw0ruYY4Ut9P5XF3slydNAgJ",
+        "listing": {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+          "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+        },
+        "mime": "text/plain",
+        "name": "Fuzzing_valid_IDs_DoS.log",
+        "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+        "path": "CAN-MIRGU/Attack/Real_attacks/Fuzzing_valid_IDs_DoS.log"
+      },
+      "url": "https://drive.google.com/uc?export=download&id=1M6gtokRpOw0ruYY4Ut9P5XF3slydNAgJ"
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/raw/CAN-MIRGU/Attack/Real_attacks/Gear_shifter_attack_1.log",
+        "sha256": "1b61d8857be5a315c6a8a9e0fcb262ff65820dfe77e8fecbc14d6fa49143d26c"
+      },
+      "bytes": 20450944,
+      "reused": false,
+      "source": {
+        "bytes": 20450944,
+        "identity": "16Q0woxJrp8uMmjK5kzBvBMOx2kpt0t0Q",
+        "listing": {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+          "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+        },
+        "mime": "text/plain",
+        "name": "Gear_shifter_attack_1.log",
+        "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+        "path": "CAN-MIRGU/Attack/Real_attacks/Gear_shifter_attack_1.log"
+      },
+      "url": "https://drive.google.com/uc?export=download&id=16Q0woxJrp8uMmjK5kzBvBMOx2kpt0t0Q"
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/raw/CAN-MIRGU/Attack/Real_attacks/Gear_shifter_attack_2.log",
+        "sha256": "9c20980bd6bfe8c091b155f6545b771f5880252b84223c0c2cf3902b40132af3"
+      },
+      "bytes": 18960648,
+      "reused": false,
+      "source": {
+        "bytes": 18960648,
+        "identity": "1Ru8MhYkd5B-gclwvdIQNKAeYxAIyqx9w",
+        "listing": {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+          "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+        },
+        "mime": "text/plain",
+        "name": "Gear_shifter_attack_2.log",
+        "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+        "path": "CAN-MIRGU/Attack/Real_attacks/Gear_shifter_attack_2.log"
+      },
+      "url": "https://drive.google.com/uc?export=download&id=1Ru8MhYkd5B-gclwvdIQNKAeYxAIyqx9w"
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/raw/CAN-MIRGU/Attack/Real_attacks/Max_speedometer_attack.log",
+        "sha256": "22b2745d888b74929314785624b57368b8e8237059fd02a62279c8be8e99c5fe"
+      },
+      "bytes": 19437684,
+      "reused": false,
+      "source": {
+        "bytes": 19437684,
+        "identity": "1HUI7-jGfv5Moqq9EvWdAwKSjwAeXJFYj",
+        "listing": {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+          "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+        },
+        "mime": "text/plain",
+        "name": "Max_speedometer_attack.log",
+        "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+        "path": "CAN-MIRGU/Attack/Real_attacks/Max_speedometer_attack.log"
+      },
+      "url": "https://drive.google.com/uc?export=download&id=1HUI7-jGfv5Moqq9EvWdAwKSjwAeXJFYj"
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/raw/CAN-MIRGU/Attack/Real_attacks/Min_speedometer_attack_1.log",
+        "sha256": "96bc353c2f2c8e379d378692cfbfe7a7a4fb8a8c0f69cbc74467c0437c049cb2"
+      },
+      "bytes": 25442982,
+      "reused": false,
+      "source": {
+        "bytes": 25442982,
+        "identity": "1DygDoNdcWAKwm81Px-L7MCi46st4YbOD",
+        "listing": {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+          "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+        },
+        "mime": "text/plain",
+        "name": "Min_speedometer_attack_1.log",
+        "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+        "path": "CAN-MIRGU/Attack/Real_attacks/Min_speedometer_attack_1.log"
+      },
+      "url": "https://drive.google.com/uc?export=download&id=1DygDoNdcWAKwm81Px-L7MCi46st4YbOD"
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/raw/CAN-MIRGU/Attack/Real_attacks/Min_speedometer_attack_2.log",
+        "sha256": "2770b61e238b7249ecf1ba83d9b861a7bbcc9708909d0c88cc762bae524352d6"
+      },
+      "bytes": 26981582,
+      "reused": false,
+      "source": {
+        "bytes": 26981582,
+        "identity": "1GTxHuViYrTBlt1rjAp1PyEb2Keg-Q460",
+        "listing": {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+          "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+        },
+        "mime": "text/plain",
+        "name": "Min_speedometer_attack_2.log",
+        "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+        "path": "CAN-MIRGU/Attack/Real_attacks/Min_speedometer_attack_2.log"
+      },
+      "url": "https://drive.google.com/uc?export=download&id=1GTxHuViYrTBlt1rjAp1PyEb2Keg-Q460"
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/raw/CAN-MIRGU/Attack/Real_attacks/Min_speedometer_attack_3.log",
+        "sha256": "217297e284ea045f5d28aa53d50369a641adbeb0abb30026d63816d49b69661e"
+      },
+      "bytes": 13031788,
+      "reused": false,
+      "source": {
+        "bytes": 13031788,
+        "identity": "1bcY6z_4HUcvpLCTgyPIL1-IEDcqOW7us",
+        "listing": {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+          "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+        },
+        "mime": "text/plain",
+        "name": "Min_speedometer_attack_3.log",
+        "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+        "path": "CAN-MIRGU/Attack/Real_attacks/Min_speedometer_attack_3.log"
+      },
+      "url": "https://drive.google.com/uc?export=download&id=1bcY6z_4HUcvpLCTgyPIL1-IEDcqOW7us"
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/raw/CAN-MIRGU/Attack/Real_attacks/Multiple_attacks_1.log",
+        "sha256": "99e27d6be4700a73d1d4e70b46c777fc25954cb9ce536667ca4ba53d76650384"
+      },
+      "bytes": 77991447,
+      "reused": false,
+      "source": {
+        "bytes": 77991447,
+        "identity": "1yjUxMMvn4gQBJU2qwJ3uoZaisBi9QBI_",
+        "listing": {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+          "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+        },
+        "mime": "text/plain",
+        "name": "Multiple_attacks_1.log",
+        "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+        "path": "CAN-MIRGU/Attack/Real_attacks/Multiple_attacks_1.log"
+      },
+      "url": "https://drive.google.com/uc?export=download&id=1yjUxMMvn4gQBJU2qwJ3uoZaisBi9QBI_"
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/raw/CAN-MIRGU/Attack/Real_attacks/Parking_break_attack.log",
+        "sha256": "d21a36ef6dda8b1da4b49c5125f060eff2f781f57a2865ef2497ab8e6ec36d71"
+      },
+      "bytes": 6834566,
+      "reused": true,
+      "source": {
+        "bytes": 6834566,
+        "existing_raw": {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/Parking_break_attack.log",
+          "sha256": "d21a36ef6dda8b1da4b49c5125f060eff2f781f57a2865ef2497ab8e6ec36d71"
+        },
+        "identity": "1MGgapZNHFUrvC9EU4z2s6N8gL1sD9yJz",
+        "listing": {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+          "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+        },
+        "mime": "text/plain",
+        "name": "Parking_break_attack.log",
+        "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+        "path": "CAN-MIRGU/Attack/Real_attacks/Parking_break_attack.log"
+      }
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/raw/CAN-MIRGU/Attack/Real_attacks/Multiple_attacks_2.log",
+        "sha256": "5200c515e60e285f146ec66b6fe004a5bf019190f6af8a556991b001b9b256dd"
+      },
+      "bytes": 97640946,
+      "reused": false,
+      "source": {
+        "bytes": 97640946,
+        "identity": "1JN13jfxxWss-cMGDD5WqO9K_EwcqugvT",
+        "listing": {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+          "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+        },
+        "mime": "text/plain",
+        "name": "Multiple_attacks_2.log",
+        "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+        "path": "CAN-MIRGU/Attack/Real_attacks/Multiple_attacks_2.log"
+      },
+      "url": "https://drive.google.com/uc?export=download&id=1JN13jfxxWss-cMGDD5WqO9K_EwcqugvT"
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/raw/CAN-MIRGU/Attack/Real_attacks/Power_steering_attack.log",
+        "sha256": "31e47aee3ef33144e0b35f8a3fbd75eaf5f306b3402f75de6278963644fba469"
+      },
+      "bytes": 16832640,
+      "reused": false,
+      "source": {
+        "bytes": 16832640,
+        "identity": "1aicCy_ukX1imwcBAQDv_u2zsdiu5csjP",
+        "listing": {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+          "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+        },
+        "mime": "text/plain",
+        "name": "Power_steering_attack.log",
+        "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+        "path": "CAN-MIRGU/Attack/Real_attacks/Power_steering_attack.log"
+      },
+      "url": "https://drive.google.com/uc?export=download&id=1aicCy_ukX1imwcBAQDv_u2zsdiu5csjP"
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/raw/CAN-MIRGU/Attack/Real_attacks/Reverse_speedometer_fuzzing_attack.log",
+        "sha256": "34cd295e4cb704dd2d494dd80bcec3656e01773a39feeb52d5889a8ab442bdfa"
+      },
+      "bytes": 8258680,
+      "reused": false,
+      "source": {
+        "bytes": 8258680,
+        "identity": "1fKzlB9IYqUha7yNa3tCJa6R77IJiGcUP",
+        "listing": {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+          "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+        },
+        "mime": "text/plain",
+        "name": "Reverse_speedometer_fuzzing_attack.log",
+        "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+        "path": "CAN-MIRGU/Attack/Real_attacks/Reverse_speedometer_fuzzing_attack.log"
+      },
+      "url": "https://drive.google.com/uc?export=download&id=1fKzlB9IYqUha7yNa3tCJa6R77IJiGcUP"
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/raw/CAN-MIRGU/Attack/Real_attacks/Steering_angle_attack.log",
+        "sha256": "772462d80f0637af6cdcbed880a083b0e5777961d28c39dc693f880a2e169a13"
+      },
+      "bytes": 17192242,
+      "reused": false,
+      "source": {
+        "bytes": 17192242,
+        "identity": "1OvXNMqVjGl18tw4O33BY0CxfX8bf-Ffr",
+        "listing": {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+          "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+        },
+        "mime": "text/plain",
+        "name": "Steering_angle_attack.log",
+        "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+        "path": "CAN-MIRGU/Attack/Real_attacks/Steering_angle_attack.log"
+      },
+      "url": "https://drive.google.com/uc?export=download&id=1OvXNMqVjGl18tw4O33BY0CxfX8bf-Ffr"
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/raw/CAN-MIRGU/Attack/Real_attacks/Steering_angle_replay.log",
+        "sha256": "a9657a2fabdb0957462a8152f0054b705134a7fa844a7b1d0073a19441c0eec2"
+      },
+      "bytes": 22121606,
+      "reused": false,
+      "source": {
+        "bytes": 22121606,
+        "identity": "1s61OurYqYGtx163T0YiOYHKOIjKvNPKk",
+        "listing": {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+          "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+        },
+        "mime": "text/plain",
+        "name": "Steering_angle_replay.log",
+        "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+        "path": "CAN-MIRGU/Attack/Real_attacks/Steering_angle_replay.log"
+      },
+      "url": "https://drive.google.com/uc?export=download&id=1s61OurYqYGtx163T0YiOYHKOIjKvNPKk"
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/raw/CAN-MIRGU/Attack/Real_attacks/Wiper_warning_attack.log",
+        "sha256": "45f759f23399700ad4fcc50ce841745aa0007c868b183721db25c8a85bb43ef1"
+      },
+      "bytes": 10881822,
+      "reused": false,
+      "source": {
+        "bytes": 10881822,
+        "identity": "1ffmbI7Nk6Z712AS71Fy7gOHlMNrfNvsf",
+        "listing": {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr.html",
+          "sha256": "62ceebc4fb016fd8ce8c5b224e55205fdf9be956fa08cf576e097229007d5230"
+        },
+        "mime": "text/plain",
+        "name": "Wiper_warning_attack.log",
+        "parent": "1u43dyGJB1ZwfKrC5B8EhFGxdchTUv8Wr",
+        "path": "CAN-MIRGU/Attack/Real_attacks/Wiper_warning_attack.log"
+      },
+      "url": "https://drive.google.com/uc?export=download&id=1ffmbI7Nk6Z712AS71Fy7gOHlMNrfNvsf"
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/raw/CAN-MIRGU/Benign/Day_1/Benign_day1_file1.log",
+        "sha256": "487562b0e5afb1994a4e94430d9a40b87f9ec1161da19b59e305d31293f23ce1"
+      },
+      "bytes": 465938466,
+      "reused": false,
+      "source": {
+        "bytes": 465938466,
+        "identity": "1DIPT8SIn5w4CzHmjV3tZbxtmFweT92Pw",
+        "listing": {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1LbKrIQBe7EQelZJT_eYoAnB-m_Ws6Rld.html",
+          "sha256": "60489a33627b3e696a5eb8ccd014561afb6a312a24b3013b1b84250f93dbfa69"
+        },
+        "mime": "text/plain",
+        "name": "Benign_day1_file1.log",
+        "parent": "1LbKrIQBe7EQelZJT_eYoAnB-m_Ws6Rld",
+        "path": "CAN-MIRGU/Benign/Day_1/Benign_day1_file1.log"
+      },
+      "url": "https://drive.usercontent.google.com/download?id=1DIPT8SIn5w4CzHmjV3tZbxtmFweT92Pw&export=download&confirm=t&uuid=26123b65-9721-4a53-8830-dbca399265c5"
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/raw/CAN-MIRGU/Benign/Day_1/Benign_day1_file2.log",
+        "sha256": "019acba7f5d5e9b28d0bdafa17b9f44083468eb91f389b180eae50549678f124"
+      },
+      "bytes": 465976892,
+      "reused": false,
+      "source": {
+        "bytes": 465976892,
+        "identity": "1eoOWGUKQIixKEXqa0bCBig2Dy2VUsMQc",
+        "listing": {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1LbKrIQBe7EQelZJT_eYoAnB-m_Ws6Rld.html",
+          "sha256": "60489a33627b3e696a5eb8ccd014561afb6a312a24b3013b1b84250f93dbfa69"
+        },
+        "mime": "text/plain",
+        "name": "Benign_day1_file2.log",
+        "parent": "1LbKrIQBe7EQelZJT_eYoAnB-m_Ws6Rld",
+        "path": "CAN-MIRGU/Benign/Day_1/Benign_day1_file2.log"
+      },
+      "url": "https://drive.usercontent.google.com/download?id=1eoOWGUKQIixKEXqa0bCBig2Dy2VUsMQc&export=download&confirm=t&uuid=8922527c-c1a3-40ed-beff-fb1dad9827f1"
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/raw/CAN-MIRGU/Benign/Day_1/Benign_day1_file3.log",
+        "sha256": "749692ce5b5158c6405cecd6db6279c98afa2db67032372364b269e374a29fa2"
+      },
+      "bytes": 395883836,
+      "reused": false,
+      "source": {
+        "bytes": 395883836,
+        "identity": "1OWwz6DKPjJK-SqFLYiH0_6WoNQS1nFpa",
+        "listing": {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1LbKrIQBe7EQelZJT_eYoAnB-m_Ws6Rld.html",
+          "sha256": "60489a33627b3e696a5eb8ccd014561afb6a312a24b3013b1b84250f93dbfa69"
+        },
+        "mime": "text/plain",
+        "name": "Benign_day1_file3.log",
+        "parent": "1LbKrIQBe7EQelZJT_eYoAnB-m_Ws6Rld",
+        "path": "CAN-MIRGU/Benign/Day_1/Benign_day1_file3.log"
+      },
+      "url": "https://drive.usercontent.google.com/download?id=1OWwz6DKPjJK-SqFLYiH0_6WoNQS1nFpa&export=download&confirm=t&uuid=7f88b3b0-f47f-42bd-8115-d1d10ebd573c"
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/raw/CAN-MIRGU/Benign/Day_1/Benign_day1_file4.log",
+        "sha256": "78e8f3918186f2e3c9ce0a68ceec9995541cc706ed3bd940633ea514a9f93efc"
+      },
+      "bytes": 466031766,
+      "reused": false,
+      "source": {
+        "bytes": 466031766,
+        "identity": "1nIC87nPGTqzbxoBki-oBjRCf8leoGWKU",
+        "listing": {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1LbKrIQBe7EQelZJT_eYoAnB-m_Ws6Rld.html",
+          "sha256": "60489a33627b3e696a5eb8ccd014561afb6a312a24b3013b1b84250f93dbfa69"
+        },
+        "mime": "text/plain",
+        "name": "Benign_day1_file4.log",
+        "parent": "1LbKrIQBe7EQelZJT_eYoAnB-m_Ws6Rld",
+        "path": "CAN-MIRGU/Benign/Day_1/Benign_day1_file4.log"
+      },
+      "url": "https://drive.usercontent.google.com/download?id=1nIC87nPGTqzbxoBki-oBjRCf8leoGWKU&export=download&confirm=t&uuid=8242f444-3735-4f3a-a61a-1891e4742ede"
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/raw/CAN-MIRGU/Benign/Day_1/Benign_day1_file6.log",
+        "sha256": "206c7d727a847804e415efe1e9bcc581463351e890541791ad901c94e2be5266"
+      },
+      "bytes": 27520644,
+      "reused": true,
+      "source": {
+        "bytes": 27520644,
+        "existing_raw": {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/Benign_day1_file6.log",
+          "sha256": "206c7d727a847804e415efe1e9bcc581463351e890541791ad901c94e2be5266"
+        },
+        "identity": "1k81mBAefglDun26GlU9w-J8IZcOZxFj8",
+        "listing": {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1LbKrIQBe7EQelZJT_eYoAnB-m_Ws6Rld.html",
+          "sha256": "60489a33627b3e696a5eb8ccd014561afb6a312a24b3013b1b84250f93dbfa69"
+        },
+        "mime": "text/plain",
+        "name": "Benign_day1_file6.log",
+        "parent": "1LbKrIQBe7EQelZJT_eYoAnB-m_Ws6Rld",
+        "path": "CAN-MIRGU/Benign/Day_1/Benign_day1_file6.log"
+      }
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/raw/CAN-MIRGU/Benign/Day_1/Benign_day1_file5.log",
+        "sha256": "57ab4799d1f01d176c88513b78555191f1dba8d846d1a52c8a23ed5d5f5ae12d"
+      },
+      "bytes": 326261582,
+      "reused": false,
+      "source": {
+        "bytes": 326261582,
+        "identity": "11-mrNwJ3KvwqThzs-U2E0zOFummO_iw6",
+        "listing": {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1LbKrIQBe7EQelZJT_eYoAnB-m_Ws6Rld.html",
+          "sha256": "60489a33627b3e696a5eb8ccd014561afb6a312a24b3013b1b84250f93dbfa69"
+        },
+        "mime": "text/plain",
+        "name": "Benign_day1_file5.log",
+        "parent": "1LbKrIQBe7EQelZJT_eYoAnB-m_Ws6Rld",
+        "path": "CAN-MIRGU/Benign/Day_1/Benign_day1_file5.log"
+      },
+      "url": "https://drive.usercontent.google.com/download?id=11-mrNwJ3KvwqThzs-U2E0zOFummO_iw6&export=download&confirm=t&uuid=af5ef313-e381-444d-8ae1-30878eee0402"
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/raw/CAN-MIRGU/Benign/Day_2/Benign_day2_file1.log",
+        "sha256": "4d6104c2209bb03cb0b685d7fa4203a91c8e89d294b700f3f917176cf2d2a540"
+      },
+      "bytes": 471026626,
+      "reused": false,
+      "source": {
+        "bytes": 471026626,
+        "identity": "1ZHoZyt50kAFb3UsS2hObAr6JiXs7ydio",
+        "listing": {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1TF90VNpaj8rekxLN0b5oQq_qfu8WprgH.html",
+          "sha256": "d0b4fc8a5172e5c279bd6085247698556551c6bb9b550c7e7919925ada0e0a69"
+        },
+        "mime": "text/plain",
+        "name": "Benign_day2_file1.log",
+        "parent": "1TF90VNpaj8rekxLN0b5oQq_qfu8WprgH",
+        "path": "CAN-MIRGU/Benign/Day_2/Benign_day2_file1.log"
+      },
+      "url": "https://drive.usercontent.google.com/download?id=1ZHoZyt50kAFb3UsS2hObAr6JiXs7ydio&export=download&confirm=t&uuid=6bfa07e9-8711-4ce1-a27c-54e36dd9ea32"
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/raw/CAN-MIRGU/Benign/Day_2/Benign_day2_file2.log",
+        "sha256": "353432da8c064fd1b1b39cae5b2a0a8d2840779abd2b24b805c74280a906da7e"
+      },
+      "bytes": 470469230,
+      "reused": false,
+      "source": {
+        "bytes": 470469230,
+        "identity": "1S8AmnQ-WoRnICdgMD0jf7NZbIOibriSi",
+        "listing": {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1TF90VNpaj8rekxLN0b5oQq_qfu8WprgH.html",
+          "sha256": "d0b4fc8a5172e5c279bd6085247698556551c6bb9b550c7e7919925ada0e0a69"
+        },
+        "mime": "text/plain",
+        "name": "Benign_day2_file2.log",
+        "parent": "1TF90VNpaj8rekxLN0b5oQq_qfu8WprgH",
+        "path": "CAN-MIRGU/Benign/Day_2/Benign_day2_file2.log"
+      },
+      "url": "https://drive.usercontent.google.com/download?id=1S8AmnQ-WoRnICdgMD0jf7NZbIOibriSi&export=download&confirm=t&uuid=f74f649f-c9f7-4f96-bb11-777866cab2b7"
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/raw/CAN-MIRGU/Benign/Day_3/Benign_day3_file1.log",
+        "sha256": "441f94a34b29529a9ff2a917445adb331831cb598e39d6ef8cd19905b9795a66"
+      },
+      "bytes": 456957030,
+      "reused": false,
+      "source": {
+        "bytes": 456957030,
+        "identity": "13aWF80Yu7Gbo2JqRw_IYP__U5IuTDbN_",
+        "listing": {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1nzFLzYvz6ylBxdnkPPwl9IJUOrr8sIs-.html",
+          "sha256": "aea033944ec15ffa2b05029c96c304a9b7704ce1154c25e17026fe8a3c85aecc"
+        },
+        "mime": "text/plain",
+        "name": "Benign_day3_file1.log",
+        "parent": "1nzFLzYvz6ylBxdnkPPwl9IJUOrr8sIs-",
+        "path": "CAN-MIRGU/Benign/Day_3/Benign_day3_file1.log"
+      },
+      "url": "https://drive.usercontent.google.com/download?id=13aWF80Yu7Gbo2JqRw_IYP__U5IuTDbN_&export=download&confirm=t&uuid=4622cee9-b76f-4814-a2a6-71271bd967fb"
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/raw/CAN-MIRGU/Benign/Day_4/Benign_day4_file1.log",
+        "sha256": "02dad187e2d07d3d2cd610bc1b39be38e4644c73fe6d9358971c9cadbf76dd6c"
+      },
+      "bytes": 450689950,
+      "reused": false,
+      "source": {
+        "bytes": 450689950,
+        "identity": "1BN49E-IU0bK63lYS_Zz76h0px9BFxeeK",
+        "listing": {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1zXevaLJLw71y4IMxRIZD6ob9Lsx1McMW.html",
+          "sha256": "1817a31823a5474668fc3210af46d0f0b03e59141ad1c0b8b135d2cb77167357"
+        },
+        "mime": "text/plain",
+        "name": "Benign_day4_file1.log",
+        "parent": "1zXevaLJLw71y4IMxRIZD6ob9Lsx1McMW",
+        "path": "CAN-MIRGU/Benign/Day_4/Benign_day4_file1.log"
+      },
+      "url": "https://drive.usercontent.google.com/download?id=1BN49E-IU0bK63lYS_Zz76h0px9BFxeeK&export=download&confirm=t&uuid=c64fceb6-17f6-4116-98c8-9859c4120651"
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/raw/CAN-MIRGU/Benign/Day_5/Benign_day5_file1.log",
+        "sha256": "f7bbb6953411c079d7cdf10605b7c44abcbaf79026fc23fe869539469e88bcb3"
+      },
+      "bytes": 486447368,
+      "reused": false,
+      "source": {
+        "bytes": 486447368,
+        "identity": "1LRslbkIqC5ZQU7orp5gRwgwy0JcfqQdV",
+        "listing": {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/1zmtN0YnF9yGchRxPsFvH0mXnbefx0fx8.html",
+          "sha256": "da1efbeb358da20d2413cdd3f3b7a2260c2fb599c142e0f6b64e0fc1758529dd"
+        },
+        "mime": "text/plain",
+        "name": "Benign_day5_file1.log",
+        "parent": "1zmtN0YnF9yGchRxPsFvH0mXnbefx0fx8",
+        "path": "CAN-MIRGU/Benign/Day_5/Benign_day5_file1.log"
+      },
+      "url": "https://drive.usercontent.google.com/download?id=1LRslbkIqC5ZQU7orp5gRwgwy0JcfqQdV&export=download&confirm=t&uuid=464a7b9f-1d7a-43fe-b683-75f2820cc793"
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/raw/CAN-MIRGU/Benign/Day_6/Benign_day6_file1.log",
+        "sha256": "8285d177f3f1adf142588db4cf6f21112961e4a603ee816ba2da05e01b8bc4e8"
+      },
+      "bytes": 479012646,
+      "reused": false,
+      "source": {
+        "bytes": 479012646,
+        "identity": "1etLTQpXopEJTcOh5kVX-VZLlzoVOPoi4",
+        "listing": {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/17fMRcInRElYHP1uDZpu5w9VTU9qr4LID.html",
+          "sha256": "5200e0b721554dee46ec1382700c3f386744f4830d02f27c87ea7975179681fb"
+        },
+        "mime": "text/plain",
+        "name": "Benign_day6_file1.log",
+        "parent": "17fMRcInRElYHP1uDZpu5w9VTU9qr4LID",
+        "path": "CAN-MIRGU/Benign/Day_6/Benign_day6_file1.log"
+      },
+      "url": "https://drive.usercontent.google.com/download?id=1etLTQpXopEJTcOh5kVX-VZLlzoVOPoi4&export=download&confirm=t&uuid=d158f38b-0184-4e2f-a074-e8876d828135"
+    }
+  ],
+  "status": "complete",
+  "target_predictions": 0
+}

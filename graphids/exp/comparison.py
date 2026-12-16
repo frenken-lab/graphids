@@ -15,7 +15,8 @@ from graphids._fs import atomic_write_json, file_hash
 from graphids.artifacts import link, verify_link
 from graphids.data.recordings import CANRecordingManifest
 
-METHODS = ("histogram", "gru", "graph_mamba")
+Method = Literal["histogram", "gru", "graph_mamba", "graph_mamba_no_graph"]
+METHODS = tuple(Method.__args__)
 
 
 class SharedComparisonConfig(BaseModel):
@@ -25,6 +26,9 @@ class SharedComparisonConfig(BaseModel):
     cache_root: str
     datasets: list[str] = Field(min_length=1)
     corpus_by_dataset: dict[str, str]
+    methods: list[Method] = Field(
+        default_factory=lambda: ["histogram", "gru", "graph_mamba"], min_length=1
+    )
     seeds: list[int] = Field(default_factory=lambda: [42], min_length=1)
     epochs: int = Field(default=100, ge=1)
     chunk_events: int = Field(default=16384, ge=1, le=65536)
@@ -46,6 +50,8 @@ class SharedComparisonConfig(BaseModel):
             set(self.datasets)
         ):
             raise ValueError("seeds and source datasets must be unique")
+        if len(self.methods) != len(set(self.methods)):
+            raise ValueError("comparison methods must be unique")
         if any(not self.corpus_by_dataset.get(dataset) for dataset in self.datasets):
             raise ValueError("source dataset corpus identities required")
         if self.chunk_events > self.effective_batch_events:
@@ -151,7 +157,7 @@ def prepare(config, output):
         inputs=inputs,
         caches=caches,
         population=rows,
-        methods=list(METHODS),
+        methods=cfg.methods,
         seeds=cfg.seeds,
         selection="Neural: earliest maximum aggregate source-selection AP. Histogram: fixed predeclared tree count, no internal random validation/early stopping.",
         feature_contract="51 identical per-frame fields; pooled timing fitted on verified-normal train_query only; no vehicle identity as a feature.",
@@ -234,6 +240,7 @@ def build_neural(method, cfg, timing_ids, statistics, device):
             schema_version=2,
             use_id_gap=True,
             timing_min_support=cfg.timing_min_support,
+            use_graph_context=method != "graph_mamba_no_graph",
         )
         net.timing_ids = torch.as_tensor(timing_ids)
         net.timing_statistics = torch.as_tensor(statistics)
@@ -243,7 +250,7 @@ def build_neural(method, cfg, timing_ids, statistics, device):
 def report_study(root):
     cfg, _, protocol = load_study(root)
     runs, missing = [], []
-    for method in METHODS:
+    for method in cfg.methods:
         for seed in cfg.seeds:
             path = root / f"{method}-seed{seed}" / "report.json"
             if path.exists():
