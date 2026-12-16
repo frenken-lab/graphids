@@ -25,3 +25,16 @@ tar -xzf archives/snapshot-2026-10-16.tar.gz -C snapshot-reproduction
 Use that directory's configuration, lockfile, tests and scripts. Snapshot weights
 and calibration are incompatible with the active event model. The active runtime
 supports only current primitives; restore historical configurations with their archived source.
+
+The December 16 source-workflow retirement is recorded in
+[source-workflows-2026-12-16.json](source-workflows-2026-12-16.json). Its external
+runtime archive contains the complete pre-retirement source, tests, configuration
+and lockfile. Verify its recorded SHA256 before extracting to a separate directory.
+Current commands use `gx`; retired workflow tests are reproduced with their
+archived implementation. Historical measurement artifacts remain untouched.
+
+[research-reduction-2026-12-16.json](research-reduction-2026-12-16.json) records the
+following reduction of dormant detector research, historical presets and
+test-only helpers. Its complete pre-reduction runtime includes the original
+tests, 13 YAML presets and lockfile. The four live presets retain identical
+expanded and validated settings; use the recorded archive for retired variants.

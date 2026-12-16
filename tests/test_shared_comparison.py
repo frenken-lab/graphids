@@ -7,14 +7,13 @@ import numpy as np
 import pytest
 import torch
 
-from graphids.comparison_assessment import transfer_readiness
+from graphids.comparison.assessment import transfer_readiness
+from graphids.comparison.study import SharedComparisonConfig
 from graphids.data.context import fit_timing_statistics
 from graphids.data.frame_features import frame_features
-from graphids.data.recordings import CANRecordingManifest
-from graphids.detection_assessment import AssessmentRoster
-from graphids.exp.comparison import SharedComparisonConfig
+from graphids.data.recordings import AssessmentRoster, CANRecordingManifest
 from graphids.models.causal_gru import CausalGRU
-from tests.event_fixtures import event_record, model, write_record
+from tests.event_fixtures import comparison_fixture, event_record, model, write_record
 
 
 def test_frame_feature_parity_chunks_and_future_invariance(tmp_path):
@@ -48,8 +47,89 @@ def test_frame_feature_parity_chunks_and_future_invariance(tmp_path):
     assert actual[0, -1] == 1
 
 
+@pytest.mark.parametrize("method", ["gru", "graph_mamba"])
+def test_prefix_scoring_matches_full_chunks_and_resets_recording_state(
+    tmp_path, method
+):
+    from graphids.comparison.execution import score_recording
+    from graphids.comparison.study import build_neural
+
+    _, events = event_record(tmp_path, normal=True, local_context=True)
+    ids, statistics = fit_timing_statistics([events], min_support=1)
+    cfg = SharedComparisonConfig(
+        source_manifest="unused",
+        cache_root="unused",
+        datasets=["set_01"],
+        corpus_by_dataset={"set_01": "synthetic"},
+        width=8,
+        layers=1,
+        dropout=0,
+        chunk_events=2,
+        effective_batch_events=4,
+        graph_backend="reference",
+    )
+    torch.manual_seed(17)
+    net = build_neural(method, cfg, ids, statistics, "cpu")
+    full = score_recording(method, net, events, cfg, ids, statistics, "cpu")
+    prefix = score_recording(
+        method, net, events, cfg, ids, statistics, "cpu", row_limit=4
+    )
+    np.testing.assert_array_equal(prefix, full[:4])
+    np.testing.assert_array_equal(
+        score_recording(method, net, events, cfg, ids, statistics, "cpu"), full
+    )
+    assert prefix.dtype == np.float32
+
+
+@pytest.mark.parametrize("field", ["recording", "digest", "row_start", "count"])
+def test_saved_scores_cannot_be_reassigned_to_different_physical_rows(tmp_path, field):
+    from graphids.comparison.execution import load_scores, save_scores
+
+    _, events = event_record(tmp_path)
+    values = np.linspace(0, 1, events.count, dtype=np.float32)
+    coverage = save_scores(
+        tmp_path / "scores",
+        {events.recording.key: events},
+        {events.recording.key: values},
+    )[0]
+    loaded = load_scores(coverage, events)
+    np.testing.assert_array_equal(loaded, values)
+    assert not loaded.flags.writeable
+    coverage[field] = (
+        "other" if field in ("recording", "digest") else coverage[field] + 1
+    )
+    with pytest.raises(ValueError, match="score row identity"):
+        load_scores(coverage, events)
+
+
+@pytest.mark.parametrize("defect", ["nonfinite", "dtype", "count"])
+def test_saved_score_reader_checks_values_beyond_artifact_hash(tmp_path, defect):
+    from graphids.artifacts import link
+    from graphids.comparison.execution import load_scores
+
+    _, events = event_record(tmp_path)
+    values = np.zeros(events.count, dtype=np.float32)
+    if defect == "nonfinite":
+        values[-1] = np.nan
+    elif defect == "dtype":
+        values = values.astype(np.float64)
+    else:
+        values = values[:-1]
+    path = tmp_path / "scores.npy"
+    np.save(path, values)
+    coverage = dict(
+        recording=events.recording.key,
+        digest=events.digest,
+        row_start=0,
+        count=events.count,
+        artifact=link(path),
+    )
+    with pytest.raises(ValueError, match="finite aligned float32"):
+        load_scores(coverage, events)
+
+
 def test_corpus_metrics_pool_vehicles_and_exclude_dos_from_primary_endpoint(tmp_path):
-    from graphids.comparison import population_metrics
+    from graphids.comparison.execution import population_metrics
     from graphids.metrics import frame_metrics
 
     _, first = event_record(tmp_path, key="first")
@@ -106,8 +186,8 @@ def test_gru_causal_streaming_and_recording_state_isolation():
 
 
 def test_matched_graph_control_initialization_and_graph_gradient(tmp_path):
-    from graphids.comparison import forward_chunk
-    from graphids.exp.comparison import build_neural
+    from graphids.comparison.execution import forward_chunk
+    from graphids.comparison.study import build_neural
 
     _, events = event_record(tmp_path, normal=True, local_context=True)
     ids, statistics = fit_timing_statistics([events], min_support=1)
@@ -147,7 +227,7 @@ def test_matched_graph_control_initialization_and_graph_gradient(tmp_path):
 def test_official_graph_and_gru_outputs_states_and_gradients(tmp_path):
     from copy import deepcopy
 
-    from graphids.comparison import forward_chunk
+    from graphids.comparison.execution import forward_chunk
     from tests.event_reference import serial_scan
 
     _, events = event_record(tmp_path, normal=True, local_context=True)
@@ -328,74 +408,16 @@ def test_transfer_modes_and_overlap_rejected_before_file_access(tmp_path):
     )
 
 
-def comparison_fixture(tmp_path):
-    from graphids.data.events import materialize_events
-
-    records = []
-    for vehicle_index, vehicle in enumerate(("v1", "v2")):
-        for role_index, role in enumerate(("train_query", "val_query")):
-            for normal in (False, True):
-                offset = 10 * (vehicle_index * 4 + role_index * 2 + int(normal))
-                rows = [
-                    (offset + i * 0.01, "A", f"{i:02X}", 0 if normal else i % 2)
-                    for i in range(8)
-                ]
-                rec = write_record(
-                    tmp_path,
-                    key=f"{vehicle}-{role}-{normal}",
-                    vehicle=vehicle,
-                    role=role,
-                    normal=normal,
-                    rows=rows,
-                )
-                records.append(rec)
-                materialize_events(rec, tmp_path / "cache")
-    target = replace(
-        records[0],
-        key="reserved",
-        vehicle="target",
-        role="target_attack_test",
-        path="/inaccessible/reserved.csv",
-        sha256="e" * 64,
-    )
-    manifest = asdict(
-        CANRecordingManifest(tuple([*records, target]), provenance_reviewed=True)
-    )
-    manifest["attack_families"] = {
-        r.key: "normal" if r.verified_normal else "spoofing" for r in records
-    }
-    path = tmp_path / "manifest.json"
-    path.write_text(json.dumps(manifest))
-    cfg = SharedComparisonConfig(
-        source_manifest=str(path),
-        cache_root=str(tmp_path / "cache"),
-        datasets=["set_01"],
-        corpus_by_dataset={"set_01": "synthetic"},
-        epochs=2,
-        chunk_events=2,
-        effective_batch_events=4,
-        width=8,
-        layers=1,
-        graph_backend="reference",
-        methods=["histogram", "gru", "graph_mamba", "graph_mamba_no_graph"],
-        tree_iterations=3,
-        timing_min_support=1,
-    )
-    config = tmp_path / "config.json"
-    config.write_text(cfg.model_dump_json())
-    return config
-
-
 @pytest.mark.slurm
 def test_real_training_workflow_shared_population_and_source_only_access(tmp_path):
-    from graphids.comparison_assessment import assess, readiness
-    from graphids.exp.comparison import (
+    from graphids.comparison.assessment import assess, readiness
+    from graphids.comparison.study import (
         METHODS,
         load_study,
         prepare,
         report_study,
     )
-    from graphids.exp.comparison_training import train
+    from graphids.comparison.training import train
 
     config = comparison_fixture(tmp_path)
     root = tmp_path / "study"
@@ -424,7 +446,7 @@ def test_real_training_workflow_shared_population_and_source_only_access(tmp_pat
         )
     assert report_study(root)["status"] == "complete"
     assert not (root / "histogram-seed42" / "temporary-features").exists()
-    from graphids.comparison_reporting import summarize_source
+    from graphids.comparison.reporting import summarize_source
 
     summary = summarize_source(root, tmp_path / "source-summary.json")
     assert summary["status"] == "complete"
@@ -530,7 +552,7 @@ def test_real_training_workflow_shared_population_and_source_only_access(tmp_pat
                 r["model"] for r in reports if r["method"] == method
             )
     from graphids.artifacts import link
-    from graphids.comparison_uncertainty import analyze_assessments
+    from graphids.comparison.uncertainty import analyze_assessments
 
     locked_path = tmp_path / "locked.json"
     locked_path.write_text(

@@ -3,6 +3,50 @@ from __future__ import annotations
 import pytest
 
 
+def test_frozen_source_retains_dirty_untracked_and_deleted_file_identity(tmp_path):
+    """Later checkout edits cannot rewrite the code bound to an experiment."""
+    import subprocess
+
+    from graphids._fs import file_hash
+    from graphids.exp.provenance import source_provenance
+    from graphids.exp.slurm import snapshot_source
+
+    source = tmp_path / "working checkout"
+    package = source / "graphids"
+    package.mkdir(parents=True)
+    (package / "runtime.py").write_text("version = 1\n")
+    (package / "removed.py").write_text("old = True\n")
+    subprocess.run(["git", "init", "-q", str(source)], check=True)
+    subprocess.run(["git", "add", "."], cwd=source, check=True)
+    subprocess.run(
+        [
+            "git",
+            "-c",
+            "user.name=Test",
+            "-c",
+            "user.email=test@example.invalid",
+            "commit",
+            "-qm",
+            "fixture",
+        ],
+        cwd=source,
+        check=True,
+    )
+    (package / "runtime.py").write_text("version = 2\n")
+    (package / "untracked.py").write_text("new = True\n")
+    (package / "removed.py").unlink()
+    frozen = snapshot_source(tmp_path / "snapshot", source_root=source)
+    head, diff, hashes = source_provenance(frozen.root)
+    assert head == frozen.git_sha and diff.decode() == frozen.diff
+    assert set(hashes) == {"graphids/runtime.py", "graphids/untracked.py"}
+    assert not (frozen.root / "graphids/removed.py").exists()
+    assert (frozen.root / "graphids/runtime.py").read_text() == "version = 2\n"
+    (package / "runtime.py").write_text("version = 3\n")
+    (package / "untracked.py").unlink()
+    for name, expected in frozen.hashes.items():
+        assert file_hash(frozen.root / name) == expected
+
+
 @pytest.mark.parametrize("training_fails", [False, True])
 def test_generated_launcher_runs_python_directly_and_propagates_failure(
     monkeypatch, tmp_path, training_fails

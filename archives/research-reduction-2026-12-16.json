@@ -1,0 +1,41 @@
+{
+  "archive": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/research-reduction-20261216T203615Z/before-source.tar.gz",
+  "sha256": "9784dc7ae0b82809bc7dd7df7cc9ecd5528ce1cc54f886e53c56493f6bacb1f0",
+  "source_runtime": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/invariant-consolidation-20261216T182417Z/source",
+  "source_manifest": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/invariant-consolidation-20261216T182417Z/runtime-manifest.json",
+  "scope": "Authorized reduction 1\u20133: dormant detector research, historical presets, and three test-only helpers.",
+  "removed_modules": [
+    "graphids/detection/diagnostics.py",
+    "graphids/detection/context.py"
+  ],
+  "removed_test_modules": [
+    "tests/test_detection_diagnostics.py",
+    "tests/test_detection_refinement.py",
+    "tests/test_detection_retention.py",
+    "tests/test_detection_context.py"
+  ],
+  "removed_presets": [
+    "configs/experiments/graph_mamba_events_classification_only.yml",
+    "configs/experiments/graph_mamba_events_no_graph_context.yml",
+    "configs/experiments/graph_mamba_events_payload_only.yml",
+    "configs/experiments/graph_mamba_events_payload_weight01.yml",
+    "configs/experiments/graph_mamba_events_schedule_interleaved.yml",
+    "configs/experiments/graph_mamba_events_schedule_interleaved_lr1e4.yml",
+    "configs/experiments/graph_mamba_events_schedule_recording.yml",
+    "configs/experiments/graph_mamba_events_schedule_recording_lr1e4.yml",
+    "configs/experiments/graph_mamba_events_source_100epochs.yml"
+  ],
+  "retained_presets": [
+    "graph_mamba_events_classifier_core.yml",
+    "graph_mamba_events_classifier_ema.yml",
+    "graph_mamba_events_source.yml",
+    "graph_mamba_events_vehicle_scope_source.yml"
+  ],
+  "removed_helpers": [
+    "graphids.evaluation.prediction_storage_bytes",
+    "graphids.data.ctat.check_groups",
+    "graphids.metrics.raw_average_precision"
+  ],
+  "preset_parity": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/research-reduction-20261216T203615Z/preset-parity.json",
+  "runtime_regression": "not_run"
+}

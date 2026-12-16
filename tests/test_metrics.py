@@ -1,6 +1,6 @@
 import pytest
 
-from graphids.metrics import frame_metrics, raw_average_precision
+from graphids.metrics import frame_metrics
 
 
 def test_frame_metrics_match_independent_threshold_and_pairwise_definitions():
@@ -30,7 +30,6 @@ def test_frame_metrics_match_independent_threshold_and_pairwise_definitions():
         assert actual["frames"] == len(known)
         if not positive or not negative:
             assert "frame_ap" not in actual and "frame_auroc" not in actual
-            assert raw_average_precision(scores, labels) is None
             continue
         # Precision at each positive's score threshold gives tied AP endpoints.
         ap = sum(
@@ -43,7 +42,6 @@ def test_frame_metrics_match_independent_threshold_and_pairwise_definitions():
         )
         assert actual["frame_ap"] == pytest.approx(ap)
         assert actual["frame_auroc"] == pytest.approx(auc)
-        assert raw_average_precision(scores, labels) == actual["frame_ap"]
 
 
 def test_unknown_labels_and_no_predictions_do_not_invent_precision():

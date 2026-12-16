@@ -71,7 +71,7 @@ Read either legacy NPZ shards or packed artifacts with
 epoch without changing its scores or metrics:
 
 ```bash
-python scripts/pack_event_scores.py /path/to/val-events-epoch0000 --remove-shards
+python scripts/maintenance/pack_event_scores.py /path/to/val-events-epoch0000 --remove-shards
 ```
 
 Migration verifies the packed data's SHA256 and recording/row coverage before

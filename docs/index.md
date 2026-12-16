@@ -5,11 +5,15 @@ identifier and timing features enter a shared Mamba encoder in bus order. Causal
 attention retrieves the latest earlier state per CAN ID before classification.
 Start with the [model explanation and three-frame example](reference/graph-mamba-events.md).
 
-The classifier core is the current implementation baseline and has a completed
-single-seed shared-model source fit. Historical comparisons remain separate;
+The classifier core is the current implementation baseline, with completed
+three-seed source comparisons and a frozen external-dataset assessment.
+GraphIDS has mixed source rankings and poor frozen CAN-MIRGU transfer; see the
+[assessment record](empirical-notes/2026-12-15-mirgu-frozen-assessment.md).
+Historical comparisons remain separate;
 the optional EMA has implementation checks but no measured quality benefit. Source
 validation has been reused for selection and diagnostic thresholds. Independent
-evaluation remains open; the public test loader currently reuses validation.
+acquisition uncertainty and independent normal calibration remain unresolved;
+the public test loader currently reuses validation.
 
 ## Where to start
 

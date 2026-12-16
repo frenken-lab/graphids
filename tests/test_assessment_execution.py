@@ -6,7 +6,7 @@ import pytest
 import torch
 from pydantic import ValidationError
 
-from graphids.comparison_assessment import GraphExecutionLimits
+from graphids.comparison.assessment import GraphExecutionLimits
 from graphids.data.events import EventRecording, materialize_events
 from tests.event_fixtures import event_record, model, write_record
 

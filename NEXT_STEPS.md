@@ -2,6 +2,35 @@
 
 Updated: 2026-12-16.
 
+## Current implementation status
+
+The [transfer-input audit and consolidation](docs/empirical-notes/2026-12-16-transfer-input-audit.md)
+are implemented in the working tree. Provenance helpers now live in the library,
+cache verification uses explicit full-field checks, and the shared audit command
+binds inputs, feature checks and bounded replay. Comparison modules now live in
+`graphids/comparison/`, including study setup/training; detector modules live in
+`graphids/detection/`. Active callers and provenance paths use these owners.
+The follow-up code audit shares checkpoint loading, scoring and saved-score
+validation, removes repeated per-recording AP work, shares causal payload fields
+and places roster schemas in the data module. Its regression/parity checks await
+the same allocation access; no transfer cause is inferred from these changes.
+The [command catalog](scripts/README.md) now uses the shared `gx` interface;
+only three repository maintenance scripts remain. Historical experiment/report
+launchers and their workflow-specific tests are archived. Retained tests target
+scientific and workflow invariants; independent numerical oracles remain.
+Report-only library helpers from the first cleanup are retired with their callers.
+Unused detector research modules and their tests are now archived. YAML presets
+are reduced from 13 to four; all retained resolved settings are identical, with
+the classifier core using one base and one override. The storage estimator,
+group-check helper and AP alias that had only test callers are removed; tests
+exercise the live metric and grouping operations directly.
+Runtime validation and the
+full data audit are **not executed**: Slurm rejected `rf15`/`pas1266`, and no
+`rf15` association was returned. Restore allocation access, then run the prepared
+validation and audit jobs from the execution record. Static checks pass and all
+121 historical evidence artifacts remain unchanged. The earlier 290-test result
+below applies to the December 15 implementation, not these working-tree changes.
+
 ## Next-session handoff
 
 Completed work is committed as **`a454ac4`**: source repeats, CTAT + HCRL
@@ -43,7 +72,7 @@ observed: do not tune on them and later describe them as untouched confirmation.
 ROAD remains unapproved and unscored. Historical detector-composition experiments
 below remain optional and separate from this paper's three-model assessment.
 
-Validation already completed: **290 CPU tests passed**, exact source checkpoint
+December 15 validation already completed: **290 CPU tests passed**, exact source checkpoint
 guard equivalence on 65,536 frames, complete three-method target coverage and
 paired identity/AP audit, strict documentation checks and all three manuscript
 builds. All **121 local evidence artifact hashes** were rechecked at commit time.

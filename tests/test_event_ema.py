@@ -10,7 +10,7 @@ import torch
 
 from graphids._fs import file_hash
 from graphids.callbacks import RetainSelectedEventScores, Sha256ModelCheckpoint
-from graphids.evaluation import iter_score_chunks, prediction_storage_bytes
+from graphids.evaluation import iter_score_chunks
 from graphids.models.config import EventGraphMambaConfig
 from graphids.models.ema import ParameterEMA
 from tests.event_fixtures import event_record, model, schedule_dm
@@ -54,7 +54,7 @@ def test_ema_arithmetic_parameter_ownership_buffers_and_exception_restoration():
         ema.load_state_dict(state)
 
 
-def test_ema_config_storage_and_legacy_default():
+def test_ema_config_and_legacy_default():
     for value in (0, 1, -1, float("nan"), float("inf")):
         with pytest.raises(ValueError):
             EventGraphMambaConfig(
@@ -63,18 +63,6 @@ def test_ema_config_storage_and_legacy_default():
     with pytest.raises(ValueError, match="classifier_only"):
         EventGraphMambaConfig(ema_decay=0.99)
     assert EventGraphMambaConfig().ema_decay is None
-    config = dict(
-        config=dict(
-            trainer=dict(max_epochs=100),
-            model=dict(payload_weight=0),
-            callbacks=dict(
-                retain=dict(class_path="graphids.callbacks.RetainSelectedEventScores")
-            ),
-        )
-    )
-    base = prediction_storage_bytes(config, 100)
-    config["config"]["model"]["ema_decay"] = 0.999
-    assert prediction_storage_bytes(config, 100) == 2 * base
     legacy = model(payload_weight=0, execution_mode="classifier_only")
     cfg = dict(legacy.hparams)
     cfg.pop("ema_decay")

@@ -10,7 +10,10 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Literal
 
+from pydantic import BaseModel, ConfigDict, Field
+
 from graphids._fs import file_hash
+from graphids.artifacts import Artifact
 
 Role = Literal[
     "train_reference",
@@ -70,6 +73,32 @@ class Recording:
                 raise ValueError(
                     "attack intervals must be finite, nonempty, in seconds"
                 )
+
+
+class AssessmentRecording(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    recording: Recording
+    family: str = Field(min_length=1)
+    modality: Literal["normal", "injection", "suppression", "masquerade"]
+    role: str = Field(pattern=r"^(calibration|evaluation)$")
+    relationship: str = Field(pattern=r"^(known_vehicle|held_out_vehicle)$")
+    acquisition_groups: list[str] = Field(min_length=1)
+    approved: bool = False
+    ingestion_reviewed: bool = False
+    prior_use_disclosed: bool = False
+    untouched: bool = False
+
+
+class AssessmentRoster(BaseModel):
+    """Explicit reviewed group mapping; no automatic acquisition approval."""
+
+    model_config = ConfigDict(extra="forbid")
+    schema_version: int = Field(default=1, ge=1, le=1)
+    source_manifest_digest: str
+    reviewer: str = ""
+    review_evidence: list[Artifact] = Field(default_factory=list)
+    source_groups: dict[str, list[str]] = Field(default_factory=dict)
+    records: list[AssessmentRecording] = Field(default_factory=list)
 
 
 @dataclass(frozen=True)

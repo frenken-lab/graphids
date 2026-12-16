@@ -4,14 +4,11 @@ import json
 from dataclasses import replace
 
 import lightning.pytorch as pl
-import numpy as np
 import pytest
 import torch
 
 from graphids.callbacks import ObjectiveGradientLogger, RetainSelectedEventScores
-from graphids.evaluation import EventScores, iter_score_chunks
 from graphids.models.config import EventGraphMambaConfig
-from scripts.event_repeat_report import grouped_report, read_predictions
 from tests.event_fixtures import event_record, model, schedule_dm
 
 
@@ -127,45 +124,6 @@ def test_core_classifier_uses_raw_payload_and_preserves_causality(tmp_path):
         original["classification_logits"][-1], changed["classification_logits"][-1]
     )
     assert state.next_row == events.count and state.previous_bus is None
-
-
-def test_classifier_only_artifact_and_repeat_report(tmp_path):
-    from types import SimpleNamespace
-
-    values = np.array(
-        [
-            [0, 1, 0, 0.1, np.nan, 0],
-            [1, 1, 1, 0.9, np.nan, 0],
-            [2, 1, -1, 0.8, np.nan, 0],
-        ]
-    )
-    writer = EventScores(tmp_path, heads=("classification",))
-    writer.write(values, recording="a", source_digest="a", row_start=0)
-    metrics = writer.finish({"a": 3})
-    assert metrics["classification_frame_ap"] == 1
-    assert not any(k.startswith("payload") for k in metrics)
-    np.testing.assert_equal(next(iter_score_chunks(tmp_path))[1], values)
-    records = dict(
-        a=dict(
-            recording=SimpleNamespace(role="val_query", payload_length_verified=True),
-            digest="a",
-            arrays=dict(
-                times=values[:, 0],
-                ids=values[:, 1],
-                labels=values[:, 2],
-                lengths=np.ones(3),
-            ),
-        )
-    )
-    scores = read_predictions(tmp_path, records)
-    detail = grouped_report(scores, {"a": "normal"}, ["a"], heads=("classification",))
-    assert detail["aggregate"]["classification"]["frame_ap"] == 1
-    assert "payload" not in detail["aggregate"]
-    assert set(detail["normal_budget_points"]) == {"classification"}
-    assert detail["by_recording"]["a"]["head_disagreement"] == []
-    assert json.loads((tmp_path / "index.json").read_text())["heads"] == [
-        "classification"
-    ]
 
 
 @pytest.mark.slurm

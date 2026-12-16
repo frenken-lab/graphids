@@ -1,10 +1,17 @@
 import csv
+from dataclasses import replace
 from decimal import Decimal
 from pathlib import Path
 
 import pytest
 
-from scripts.can_multiattack_manifest import Components, check_groups, repair_clock
+from graphids._fs import file_hash
+from graphids.data.ctat import (
+    pinned_path,
+    repair_clock,
+    source_groups,
+)
+from graphids.data.recordings import CANRecordingManifest, Recording
 
 
 def test_bounded_clock_repair_preserves_order_and_frame_fields(tmp_path):
@@ -28,24 +35,8 @@ def test_bounded_clock_repair_preserves_order_and_frame_fields(tmp_path):
     assert not (tmp_path / "rejected.csv").exists()
 
 
-def test_reuse_components_include_unselected_intermediates():
-    groups = Components()
-    groups.union("a", "unselected")
-    groups.union("unselected", "b")
-    canonical = {"a": "a", "b": "b"}
-    check_groups(
-        {"a": {"role": "val_query"}, "b": {"role": "val_query"}}, canonical, groups
-    )
-    with pytest.raises(ValueError, match="crosses roles"):
-        check_groups(
-            {"a": {"role": "train_query"}, "b": {"role": "val_query"}},
-            canonical,
-            groups,
-        )
-
-
 def test_replay_provenance_checks_attack_labels_against_interfaces(tmp_path):
-    from scripts.can_pilot_manifest import compare_log
+    from graphids.data.ctat import compare_log
 
     raw = tmp_path / "raw.csv"
     log = tmp_path / "replay.log"
@@ -62,7 +53,7 @@ def test_replay_provenance_checks_attack_labels_against_interfaces(tmp_path):
 
 
 def test_replay_merge_preserves_interface_order_and_audits_movements(tmp_path):
-    from scripts.can_multiattack_manifest import repair_replay_clock
+    from graphids.data.ctat import repair_replay_clock
 
     raw = tmp_path / "raw.csv"
     log = tmp_path / "replay.log"
@@ -88,7 +79,7 @@ def test_replay_merge_preserves_interface_order_and_audits_movements(tmp_path):
 
 
 def test_capture_overlap_respects_replay_bus_domains():
-    from scripts.can_multiattack_manifest import acquisition_overlap
+    from graphids.data.ctat import acquisition_overlap
 
     left = dict(
         vehicle="v",
@@ -106,3 +97,75 @@ def test_capture_overlap_respects_replay_bus_domains():
         dict(left, clock_domain="physical"), dict(right, clock_domain="physical")
     )
     assert not acquisition_overlap(left, dict(right, clock_domain="physical"))
+
+
+def test_reviewed_group_reconstruction_rejects_cross_role_reuse_and_ignores_targets():
+    def recording(key, role):
+        return Recording(
+            key=key,
+            dataset="source",
+            vehicle="vehicle",
+            session=f"capture-group:{key}",
+            path=f"/missing/{key}",
+            sha256=key * 64,
+            role=role,
+        )
+
+    a, b = recording("a", "train_query"), recording("b", "val_query")
+    manifest = CANRecordingManifest((a, b), provenance_reviewed=True)
+    proof = dict(
+        recordings=[
+            dict(
+                key=r.key,
+                path=r.key,
+                role=r.role,
+                vehicle=r.vehicle,
+                acquisition_start=i * 10,
+                acquisition_end=i * 10 + 1,
+            )
+            for i, r in enumerate((a, b))
+        ]
+        + [
+            dict(
+                key="target",
+                path="/target-must-not-be-opened",
+                role="target_attack_test",
+            )
+        ]
+    )
+    review = dict(aliases=[["a"], ["b"]], candidate_reuse=[])
+    assert set(source_groups(manifest, proof, review)) == {"a", "b"}
+    # Reuse closure must include an unselected intermediate capture.
+    review["candidate_reuse"] = [
+        dict(paths=["a", "unselected"]),
+        dict(paths=["unselected", "b"]),
+    ]
+    with pytest.raises(ValueError, match="identity/group differs"):
+        source_groups(manifest, proof, review)
+    # Even a manipulated manifest matching the recomputed session cannot hide
+    # a group split across train/validation.
+    manifest = replace(manifest, records=(a, replace(b, session=a.session)))
+    with pytest.raises(ValueError, match="reuse group crosses roles"):
+        source_groups(manifest, proof, review)
+
+
+def test_relocated_upstream_requires_exact_pin_and_content(tmp_path):
+    path = tmp_path / "pinned.log"
+    path.write_text("original upstream frames")
+    original = dict(
+        url="https://example.invalid/pinned-commit/log",
+        source="vehicle/log",
+        repository="curator",
+        commit="pinned-commit",
+        sha256=file_hash(path),
+        download="/old/missing/log",
+    )
+    replacement = dict(original, download=str(path))
+    assert pinned_path(original, {original["url"]: replacement}) == path
+    replacement["commit"] = "new-commit"
+    with pytest.raises(ValueError, match="identity differs"):
+        pinned_path(original, {original["url"]: replacement})
+    replacement["commit"] = original["commit"]
+    path.write_text("modified frames")
+    with pytest.raises(ValueError, match="upstream source changed"):
+        pinned_path(original, {original["url"]: replacement})

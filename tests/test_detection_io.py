@@ -6,8 +6,8 @@ import numpy as np
 import pytest
 
 from graphids.artifacts import link, verify_link
-from graphids.detection import Evidence
-from graphids.detection_io import read_evidence, read_saved_evidence, save_evidence
+from graphids.detection.io import read_evidence, read_saved_evidence, save_evidence
+from graphids.detection.policy import Evidence
 from graphids.evaluation import EventScores
 from tests.event_fixtures import event_record
 

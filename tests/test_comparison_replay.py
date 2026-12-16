@@ -9,7 +9,7 @@ import pytest
 
 from graphids._fs import atomic_write_json
 from graphids.artifacts import link
-from graphids.comparison_reporting import summarize_replays
+from graphids.comparison.reporting import summarize_replays
 
 
 @pytest.fixture
@@ -19,7 +19,7 @@ def replay_study(tmp_path, monkeypatch):
     atomic_write_json(root / "study.json", {"synthetic": True})
     cfg = SimpleNamespace(methods=["histogram", "gru"], seeds=[42, 43])
     monkeypatch.setattr(
-        "graphids.comparison_reporting.load_study", lambda *a, **kw: (cfg, None, {})
+        "graphids.comparison.reporting.load_study", lambda *a, **kw: (cfg, None, {})
     )
     plan = root / "plan.txt"
     plan.write_text("Require exact scores; no tolerance changes.")

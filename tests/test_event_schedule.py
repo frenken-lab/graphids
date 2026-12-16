@@ -26,11 +26,6 @@ def test_interleaving_preserves_chunks_steps_weights_and_frozen_model_gradients(
     assert len(control) == len(treatment) == steps
     assert sum(control[i].payload_targets > 0 for i in range(steps)) == active
     assert sum(treatment[i].payload_targets > 0 for i in range(steps)) == steps
-    from scripts.event_schedule_pair import schedule_audit
-
-    a, b = schedule_audit(control), schedule_audit(treatment)
-    assert a["weight_sha256"] == b["weight_sha256"]
-    assert a["schedule_sha256"] != b["schedule_sha256"]
     net = model()
 
     def replay(dataset):

@@ -6,12 +6,20 @@ Pydantic, and Ruff conventions; keep the algorithm visible.
 
 ## Module organization
 
-- Use shallow domain packages: `data`, `models`, `exp`, and `cli`. Shared
-  evaluation, metrics, and callbacks live directly under `graphids`.
+- Use shallow domain packages: `data`, `models`, `exp`, `cli`, `comparison`,
+  and `detection`. Matched-model studies belong in `comparison`; detector
+  evidence and decision policies belong in `detection`. Shared evaluation,
+  metrics, callbacks and artifact handling live directly under `graphids`.
 - Keep data/model configuration in the owning package's `config.py`, with
-  descriptive `Config` class names. Experiment composition belongs in `exp`.
+  descriptive `Config` class names. General experiment composition belongs in
+  `exp`; matched-study configuration and execution belong in `comparison`.
 - Import from the owning module. Avoid catch-all facades, generic config
   aliases, and wrapper factories that only call a config constructor.
+- Add current commands to the existing `graphids/cli` surface (`gx`), with lazy
+  imports for numerical execution. Keep only repository maintenance scripts under
+  `scripts/maintenance`. Historical workflow drivers belong with their frozen
+  source, configuration and tests in the archive.
+
 
 ## Interfaces and validation
 
@@ -50,6 +58,11 @@ Pydantic, and Ruff conventions; keep the algorithm visible.
 
 ## Tests and tools
 
+- Test invariants: lossless rows, causality/state isolation, independent numerical
+  and gradient parity, training-only fitting, provenance, complete coverage,
+  exact resume and durable job/artifact publication. Archive tests with retired
+  workflows; remove report formatting, preset-value and duplicated reader checks.
+  Do not use a smaller test count as a coverage claim.
 - Test distinct scientific or workflow behavior. Keep independent numerical
   oracles, gradient comparisons, causality, masking, coverage, and resume tests.
 - Remove tests of upstream framework guarantees and obsolete interfaces. Reduce

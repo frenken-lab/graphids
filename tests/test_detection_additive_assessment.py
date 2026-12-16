@@ -9,10 +9,11 @@ import numpy as np
 import pytest
 
 from graphids.artifacts import link
-from graphids.detection import Evidence, Policy, apply_policy
-from graphids.detection_assessment import AssessmentRoster, assessment, verify_system
-from graphids.detection_io import read_evidence, write_json
-from graphids.detection_parallel import ParallelGapSpec, calibrate_additive
+from graphids.data.recordings import AssessmentRoster
+from graphids.detection.assessment import assessment, verify_system
+from graphids.detection.io import read_evidence, write_json
+from graphids.detection.parallel import ParallelGapSpec, calibrate_additive
+from graphids.detection.policy import Evidence, Policy, apply_policy
 from tests.event_fixtures import detection_bundle
 
 

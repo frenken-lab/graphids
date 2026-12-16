@@ -131,7 +131,7 @@ raise errors; no IDs or frames are silently discarded.
 | --- | --- | --- |
 | Historical joint model | Full execution; BCE plus normal-only categorical byte loss | Completed source-selection fits and three-seed graph controls |
 | Historical classifier-only objective | Full execution; payload loss weight zero, payload computation retained | Completed seed-42 source-selection fit |
-| Stripped classifier core | `classifier_only`; BCE; no payload head or forecast-only history | Completed seed-42 pooled source fit against GRU and boosted trees; independent confirmation pending |
+| Stripped classifier core | `classifier_only`; BCE; no payload head or forecast-only history | Completed three-seed CTAT comparison and BCE graph controls, pooled CTAT + HCRL fit, and poor frozen CAN-MIRGU transfer |
 | Optional EMA core | Separate live and parameter-averaged evaluation states | Implementation checks; quality benefit unmeasured |
 | Fixed ID-novelty rule | Saved-score OR decision using frozen vehicle-local normal-training ID sets | Reused-source diagnostic; requires a known-vehicle profile |
 
@@ -140,8 +140,12 @@ Omitting payload-head initialization changes RNG consumption, so bounded common-
 tensor parity does not establish identical full-training trajectories. Cross-mode
 checkpoint resume is rejected. Existing checkpoints retain their original mode.
 The [shared-model source comparison](../empirical-notes/2026-12-11-shared-model-comparison.md)
-measures the current core with a common comparison loop. It does not establish
-training equivalence to the historical weight-zero control or isolate graph benefit.
+measures the current core with a common comparison loop. The
+[completed repeats](../empirical-notes/2026-12-15-publication-completion.md)
+add matched BCE graph-on/off controls. Neither establishes training equivalence
+to the historical weight-zero control. The
+[frozen external assessment](../empirical-notes/2026-12-15-mirgu-frozen-assessment.md)
+reports poor transfer; independent normal calibration remains unavailable.
 
 The historical payload predictor uses preceding bus/ID states and the current
 header, excluding the current payload. Only valid bytes from verified-normal
@@ -201,10 +205,10 @@ python -m pytest -q -m 'not gpu and not slurm'
 
 Existing tests cover causality, chunk/state continuity, independent numerical
 oracles, logits/gradients, coverage, capacity failures and checkpoint resume.
-For a separately justified new fit, the bounded official/reference CUDA gate is
-`scripts/event_model_gate.py`; its options include `--config` for the chosen
-preset. Run it inside an appropriate allocation and inspect its report before
-fitting. It does not replace a learning-quality study.
+For a separately justified new fit, use `gx comparison benchmark` and the
+retained reference/CUDA numerical tests inside an allocation. The earlier
+combined gate launcher is preserved with its original source in the workflow
+archive; it does not replace a learning-quality study.
 
 Detailed historical commands, performance measurements and receipts are retained
 in the [previous event reference](../empirical-notes/2026-12-02-event-reference-history.md).

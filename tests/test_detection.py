@@ -5,7 +5,7 @@ from dataclasses import replace
 import numpy as np
 import pytest
 
-from graphids.detection import (
+from graphids.detection.policy import (
     Evidence,
     Policy,
     apply_policy,

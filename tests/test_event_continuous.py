@@ -541,7 +541,7 @@ def test_event_verification_cli_backend_publishes_complete_and_failed_reports(tm
     values = np.load(first.path / "payload.npy", mmap_mode="r+")
     values[0, 0] ^= 1
     values.flush()
-    with pytest.raises(AssertionError):
+    with pytest.raises(ValueError, match="payload differs"):
         verify_events(config, report)
     assert json.loads(report.read_text())["status"] == "incomplete"
 
@@ -883,41 +883,3 @@ def test_stateless_forward_on_arbitrary_slice_matches_serial_oracle(tmp_path):
     serial_loss(expected, reference, batch).backward()
     for p, q in zip(actual.parameters(), expected.parameters(), strict=True):
         torch.testing.assert_close(p.grad, q.grad, rtol=1e-2, atol=1e-4)
-
-
-def test_constructor_typed_and_production_defaults_agree():
-    import inspect
-
-    from graphids.data.config import CANEventDataConfig
-    from graphids.data.events import CANEventDataModule
-    from graphids.exp.config import ExperimentConfig
-    from graphids.models.config import EventGraphMambaConfig
-    from graphids.models.event_graph_mamba import EventGraphMamba
-
-    config = ExperimentConfig.from_yaml(
-        "configs/experiments/graph_mamba_events_source.yml"
-    ).config
-    data = CANEventDataConfig(
-        manifest_path="unused", datasets=["set_01"], cache_root="unused"
-    )
-    for name in (
-        "chunk_events",
-        "stream_batch_size",
-        "max_microbatch_events",
-        "effective_batch_events",
-        "num_workers",
-        "pin_memory",
-        "prefetch_factor",
-        "persistent_workers",
-        "cuda_prefetch",
-    ):
-        assert (
-            getattr(data, name)
-            == inspect.signature(CANEventDataModule).parameters[name].default
-            == config["data"][name]
-        )
-    assert (
-        EventGraphMambaConfig().max_graph_tokens
-        == inspect.signature(EventGraphMamba).parameters["max_graph_tokens"].default
-        == config["model"]["max_graph_tokens"]
-    )

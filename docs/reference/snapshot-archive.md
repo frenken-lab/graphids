@@ -31,3 +31,30 @@ removed retired `cache/v10.0.0` data tensors and completion markers, retaining
 their metadata, hash sidecars, scalers and discovery artifacts. Reproduction now
 requires rebuilding these derived tensors from raw inputs with archived source.
 Active event caches, historical checkpoints and results remain in place.
+
+## Source workflow retirement
+
+The December 16 CLI/test consolidation retired older source experiment,
+source-candidate and report launchers. The versioned inventory
+`archives/source-workflows-2026-12-16.json` records the exact runtime archive path,
+SHA256 and removed files. It retains the original source, configurations, tests,
+lockfile and reference recipes, including workflows superseded by the current
+shared-model comparison. Extract into a separate directory and use its matching
+dependencies; current modules are not compatibility shims.
+
+Scientific workflows now use `gx comparison`, `gx can`, `gx detector` and `gx exp`.
+Only documentation lint, cluster inventory refresh and legacy score packing remain
+as standalone maintenance scripts. Historical measured artifacts are unchanged.
+
+## Research reduction
+
+`archives/research-reduction-2026-12-16.json` records the verified external
+pre-reduction runtime archive, its SHA256 and the retired files. It includes the
+adjacent-byte research scorer, source-only detector diagnostics, their tests, all
+13 original YAML presets and the three removed test-only helpers.
+
+The live configuration retains four YAML presets with exactly identical expanded
+and validated settings. The classifier core now extends the source base directly.
+Historical scheduling, payload-objective and joint graph-control presets are
+reproduced with their archived runtime. Model variants, training arithmetic,
+frozen checkpoint identities and measured evidence are unchanged by this pass.

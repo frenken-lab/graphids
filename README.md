@@ -16,6 +16,7 @@ measure incident detection, and no score is produced during complete bus silence
 - [Model explanation](docs/reference/graph-mamba-events.md): architecture, a
   three-frame example, state and training.
 - [Module map](docs/responsibilities.md): where data, model and execution live.
+- [Command-line tools](scripts/README.md): the shared `gx` interface and three maintenance scripts.
 - [Independent detector pipeline](docs/reference/independent-detection.md): complementary controls, total-FP budgets and locked assessment.
 - [Shared-model comparison](docs/reference/shared-vehicle-comparison.md): pooled histogram, causal GRU and GraphIDS with separate transfer conditions.
 - [Current work](NEXT_STEPS.md): next deliverables and the evaluation blocker.
@@ -28,17 +29,22 @@ measure incident detection, and no score is produced during complete bus silence
 | --- | --- |
 | Historical joint classifier/payload model | Completed source-selection fits and three-seed graph controls |
 | Historical classifier-only objective | Completed source-selection fit; full architecture still computes payload predictions |
-| Stripped classifier core | Completed seed-42 pooled source comparison against GRU and boosted trees; independent confirmation pending |
+| Stripped classifier core | Completed three-seed CTAT comparison and graph-disabled control, pooled CTAT + HCRL fit, and frozen CAN-MIRGU point assessment with poor transfer |
 | EMA classifier | Implementation checks; training-quality benefit unmeasured |
 | Fixed vehicle-profiled ID-novelty rule | Saved-score source-validation diagnostic |
 
 The classifier core is the current implementation baseline. The results manuscript
-reports historical variants separately. The [December 11 comparison](docs/empirical-notes/2026-12-11-shared-model-comparison.md)
-measures the current core on reused source selection. Validation has been used for model
-selection and diagnostic thresholds; the public test loader currently reuses that
-validation role. The December 2 inventory has **no approved independent evaluation
-recordings**. Independent generalization and operational false-alarm performance
-remain open.
+reports historical variants separately. The [completed source repeats](docs/empirical-notes/2026-12-15-publication-completion.md)
+have mixed rankings: mean non-DoS AP is 0.650178 for GraphIDS and 0.671475 for
+GRU. Validation has been used for model selection and diagnostic thresholds;
+the public test loader currently reuses that validation role.
+
+The [frozen CAN-MIRGU assessment](docs/empirical-notes/2026-12-15-mirgu-frozen-assessment.md)
+covers 37 recordings and 121,028,289 frames. GraphIDS non-DoS AP is 0.001419,
+with 75.0383% benign-frame false positives at its source threshold. This is a
+bounded external-dataset point result. Unresolved sessions leave one conservative
+uncertainty group; acquisition confidence intervals, independent normal
+calibration and operational false-alarm performance remain unmeasured.
 
 The [December 4 provenance review](docs/empirical-notes/2026-12-04-evaluation-provenance-review.md)
 resolves the vehicle conflicts and identifies additional upstream normal-log
@@ -78,8 +84,9 @@ Re-running today's classifier core does not reproduce those historical training
 trajectories.
 
 New experiments use a [bounded CUDA gate](docs/reference/graph-mamba-events.md#verification-and-reproduction)
-before a separately justified fit. The shared-model comparison is now authorized
-after its gates; independent transfer still requires an approved evaluation roster.
+before a separately justified fit. Current work audits the frozen transfer inputs;
+further development requires a new declared evaluation boundary. CAN-MIRGU has
+already been observed. ROAD remains unapproved and unscored.
 
 ## Development
 

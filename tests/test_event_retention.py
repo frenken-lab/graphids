@@ -7,7 +7,6 @@ import pytest
 import torch
 
 from graphids.callbacks import RetainSelectedEventScores
-from scripts.event_suite_report import summarize_run
 from tests.event_fixtures import model, source_dm
 
 
@@ -67,9 +66,3 @@ def test_retention_preserves_learning_scores_metrics_optimizer_and_rng(
             assert (a / "scores.bin").read_bytes() == (b / "scores.bin").read_bytes()
         else:
             assert not (b / "scores.bin").exists()
-    run = tmp_path / "retained"
-    (run / ".graphids").mkdir(exist_ok=True)
-    (run / ".graphids/manifest.json").write_text(json.dumps(dict(status="finished")))
-    report = summarize_run(dict(config=dict(model={}, trainer=dict(max_epochs=4))), run)
-    assert report["status"] == "complete" and report["completed_epochs"] == 4
-    assert report["best"]["epoch"] == 0 and report["final"]["epoch"] == 3

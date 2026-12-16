@@ -59,7 +59,9 @@ def configure_logging() -> None:
 @app.callback()
 def _main(
     ctx: typer.Context,
-    verbose: Annotated[bool, typer.Option("--verbose", "-v", help="Debug logging")] = False,
+    verbose: Annotated[
+        bool, typer.Option("--verbose", "-v", help="Debug logging")
+    ] = False,
 ) -> None:
     """Shared setup for every subcommand."""
     logging.getLogger("graphids").setLevel(logging.DEBUG if verbose else logging.INFO)
@@ -68,6 +70,14 @@ def _main(
     ctx.obj["verbose"] = verbose
 
 
-# Register the new experiment surface when the shared CLI app is imported.
+def require_allocation():
+    """Keep scientific work in a scheduler allocation; help stays import-safe."""
+    if not os.environ.get("SLURM_JOB_ID"):
+        raise typer.BadParameter("run this command inside a Slurm allocation")
+
+
+# Register the shared command surface without importing model execution.
 import graphids.cli.can  # noqa: E402,F401
+import graphids.cli.comparison  # noqa: E402,F401
+import graphids.cli.detection  # noqa: E402,F401
 import graphids.cli.exp  # noqa: E402,F401

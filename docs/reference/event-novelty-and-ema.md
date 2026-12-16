@@ -52,9 +52,9 @@ bounded/public launch checks passed. An independent saved-score recount verified
 the novelty decisions, budgets and artifact hashes. These checks add no full-fit
 or independent-generalization evidence.
 
-## Fixed ID-novelty study
+## Historical fixed ID-novelty study
 
-`scripts.event_novelty_report` reads a completed candidate suite, its reviewed
+The archived `scripts.reports.novelty` command reads a completed candidate suite, its reviewed
 source caches and its existing earliest aggregate-classifier-AP winner. The
 prediction reader checks every physical row's recording, source identity,
 timestamp, ID, label and support against those caches. Original classifier
@@ -88,10 +88,10 @@ Reports cover the aggregate, non-DoS, normal exposure, families and recordings.
 Unknown labels remain in physical coverage but not TP/FP denominators; novelty
 abstentions remain in recall denominators. Counts are frames, not merged alerts.
 
-Run inside a CPU Slurm allocation, using a new output directory:
+Reproduce with the [December 16 archived source](snapshot-archive.md#source-workflow-retirement) inside a CPU Slurm allocation, using a new output directory:
 
 ```bash
-python -m scripts.event_novelty_report --suite EXISTING_SUITE --output NEW_DIRECTORY
+python -m scripts.reports.novelty --suite EXISTING_SUITE --output NEW_DIRECTORY
 ```
 
 The output includes frozen `profiles.json`, `report.json`, `report.md`, source

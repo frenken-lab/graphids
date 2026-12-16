@@ -72,8 +72,8 @@ def test_nested_component_specs_build_through_builtin_and_class_paths(tmp_path):
     assert build_component(resolved[3]) is resolved[3]
 
 
-def test_config_imports_do_not_load_training_dependencies():
-    """Config inspection remains usable before torch or Lightning is installed."""
+def test_config_and_cli_imports_do_not_load_training_dependencies():
+    """Inspection and command discovery work before training dependencies load."""
     import subprocess
     import sys
 
@@ -94,6 +94,7 @@ sys.meta_path.insert(0, NoTrainingImports())
 import graphids.data.config
 import graphids.models.config
 import graphids.exp.config
+import graphids.cli.app
 from graphids.exp.run import resolve_spec
 
 resolve_spec({'type': 'event_graph_mamba'})

@@ -9,11 +9,16 @@ import numpy as np
 import pytest
 
 from graphids.artifacts import link
-from graphids.detection import Evidence, Policy, apply_policy, parallel_gap_evidence
-from graphids.detection_assessment import assessment, verify_system
-from graphids.detection_io import load_normal_profiles, read_evidence, write_json
-from graphids.detection_parallel import ParallelGapStream, load_parallel, score_parallel
-from graphids.detection_profiles import control_scores
+from graphids.detection.assessment import assessment, verify_system
+from graphids.detection.io import load_normal_profiles, read_evidence, write_json
+from graphids.detection.parallel import ParallelGapStream, load_parallel, score_parallel
+from graphids.detection.policy import (
+    Evidence,
+    Policy,
+    apply_policy,
+    parallel_gap_evidence,
+)
+from graphids.detection.profiles import control_scores
 from tests.event_fixtures import detection_bundle, event_record
 
 
@@ -162,7 +167,7 @@ def test_parallel_calibration_evaluation_and_saved_decision_parity(tmp_path, bac
     )
     # Calibration republishes evidence and decisions using the new branch thresholds.
     from graphids.data.events import EventRecording, materialize_events
-    from graphids.detection_assessment import AssessmentRoster
+    from graphids.data.recordings import AssessmentRoster
 
     roster = AssessmentRoster.model_validate_json(roster_path.read_text())
     calibration = roster.records[0].recording

@@ -9,12 +9,8 @@ import pytest
 import torch
 
 from graphids.artifacts import link
-from graphids.detection_assessment import (
-    AssessmentRoster,
-    assessment,
-    roster_readiness,
-    score_models,
-)
+from graphids.data.recordings import AssessmentRoster
+from graphids.detection.assessment import assessment, roster_readiness, score_models
 from tests.event_fixtures import detection_bundle, event_record
 
 

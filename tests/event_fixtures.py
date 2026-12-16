@@ -1,6 +1,10 @@
 import csv
+from types import SimpleNamespace
+
+import numpy as np
 
 from graphids._fs import file_hash
+from graphids.data.context import previous_rows
 from graphids.data.recordings import Recording
 
 
@@ -137,9 +141,9 @@ def detection_bundle(tmp_path, *, backend="reference", parallel=False, additive=
 
     from graphids.artifacts import link
     from graphids.data.representation import CANEventRepresentationConfig
-    from graphids.detection import Policy
-    from graphids.detection_io import save_normal_profiles, write_json
-    from graphids.detection_profiles import (
+    from graphids.detection.io import save_normal_profiles, write_json
+    from graphids.detection.policy import Policy
+    from graphids.detection.profiles import (
         extend_timing_support,
         fit_controls,
         fit_payload_profiles,
@@ -197,7 +201,7 @@ def detection_bundle(tmp_path, *, backend="reference", parallel=False, additive=
         inputs=[],
     )
     if parallel:
-        from graphids.detection_parallel import ParallelGapSpec
+        from graphids.detection.parallel import ParallelGapSpec
 
         extended = extend_timing_support(
             dm.event_recordings.values(), timing, min_support=1
@@ -318,3 +322,128 @@ def schedule_dm(tmp_path):
     )
     dm.effective_batch_events = 4
     return dm
+
+
+def comparison_fixture(tmp_path):
+    """Two-vehicle, two-role source cohort and an inaccessible reserved target."""
+    import json
+    from dataclasses import asdict, replace
+
+    from graphids.comparison.study import SharedComparisonConfig
+    from graphids.data.events import materialize_events
+    from graphids.data.recordings import CANRecordingManifest
+
+    records = []
+    for vehicle_index, vehicle in enumerate(("v1", "v2")):
+        for role_index, role in enumerate(("train_query", "val_query")):
+            for normal in (False, True):
+                offset = 10 * (vehicle_index * 4 + role_index * 2 + int(normal))
+                rows = [
+                    (offset + i * 0.01, "A", f"{i:02X}", 0 if normal else i % 2)
+                    for i in range(8)
+                ]
+                rec = write_record(
+                    tmp_path,
+                    key=f"{vehicle}-{role}-{normal}",
+                    vehicle=vehicle,
+                    role=role,
+                    normal=normal,
+                    rows=rows,
+                )
+                records.append(rec)
+                materialize_events(rec, tmp_path / "cache")
+    target = replace(
+        records[0],
+        key="reserved",
+        vehicle="target",
+        role="target_attack_test",
+        path="/inaccessible/reserved.csv",
+        sha256="e" * 64,
+    )
+    manifest = asdict(
+        CANRecordingManifest(tuple([*records, target]), provenance_reviewed=True)
+    )
+    manifest["attack_families"] = {
+        r.key: "normal" if r.verified_normal else "spoofing" for r in records
+    }
+    path = tmp_path / "manifest.json"
+    path.write_text(json.dumps(manifest))
+    cfg = SharedComparisonConfig(
+        source_manifest=str(path),
+        cache_root=str(tmp_path / "cache"),
+        datasets=["set_01"],
+        corpus_by_dataset={"set_01": "synthetic"},
+        epochs=2,
+        chunk_events=2,
+        effective_batch_events=4,
+        width=8,
+        layers=1,
+        graph_backend="reference",
+        methods=["histogram", "gru", "graph_mamba", "graph_mamba_no_graph"],
+        tree_iterations=3,
+        timing_min_support=1,
+    )
+    config = tmp_path / "config.json"
+    config.write_text(cfg.model_dump_json())
+    return config
+
+
+def synthetic_events(
+    key,
+    ids,
+    values,
+    *,
+    role="train_query",
+    normal=False,
+    vehicle="v",
+    labels=None,
+    lengths=None,
+):
+    n = len(ids)
+    payload = np.zeros((n, 8), dtype=np.uint8)
+    payload[:, 0] = values
+    return SimpleNamespace(
+        recording=SimpleNamespace(
+            key=key,
+            role=role,
+            vehicle=vehicle,
+            verified_normal=normal,
+            payload_length_verified=True,
+            labels_verified=True,
+            sha256="a" * 64,
+        ),
+        count=n,
+        digest=f"digest-{key}",
+        previous_rows=previous_rows(np.array(ids)),
+        arrays=dict(
+            ids=np.array(ids),
+            times=np.arange(n, dtype=float),
+            payload=payload,
+            lengths=np.array(lengths if lengths is not None else [1] * n),
+            labels=np.array(labels if labels is not None else [0] * n),
+        ),
+    )
+
+
+def context_model(dm, **options):
+    import torch
+
+    from graphids.models.event_graph_mamba import EventGraphMamba
+
+    torch.manual_seed(42)
+    kwargs = dict(
+        width=8,
+        layers=2,
+        d_state=3,
+        d_conv=3,
+        expand=1,
+        dropout=0,
+        backend="reference",
+        schema_version=2,
+        use_id_gap=True,
+        timing_min_support=2,
+    )
+    kwargs.update(options)
+    net = EventGraphMamba(**kwargs)
+    net.prepare_from_datamodule(dm)
+    return net

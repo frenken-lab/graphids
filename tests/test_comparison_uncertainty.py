@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 from sklearn.metrics import average_precision_score
 
-from graphids.comparison_uncertainty import (
+from graphids.comparison.uncertainty import (
     RankedAP,
     acquisition_units,
     paired_acquisition_ap,

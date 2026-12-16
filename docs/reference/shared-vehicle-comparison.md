@@ -57,27 +57,36 @@ incident/alert counts or proof of independent driving hours.
 
 ## Commands and artifacts
 
-The CLI delegates to `graphids/exp/comparison.py` for configuration/study
-preparation and `graphids/exp/comparison_training.py` for fitting. Shared causal
+The CLI delegates to `graphids/comparison/study.py` for configuration/study
+preparation and `graphids/comparison/training.py` for fitting. Shared causal
 chunk execution, score publication and population metrics live in
-`graphids/comparison.py`; transfer checks and assessment live in
-`graphids/comparison_assessment.py`. CPU feature construction lives in
+`graphids/comparison/execution.py`; transfer checks and assessment live in
+`graphids/comparison/assessment.py`. CPU feature construction lives in
 `graphids/data/frame_features.py`. Import Python interfaces from these owners;
 the scripts only parse and dispatch commands. See the
 [module map](../responsibilities.md) for the provenance-review owners.
+
+Assessment and audit replay use the same `load_model` checkpoint/timing loader
+and `score_recording` execution path. A bounded replay supplies `row_limit` while
+retaining the original chunk size and recording reset. Reporting, paired analysis
+and audit use `load_scores` to verify hash, physical-row identity, finite values,
+float32 dtype and exact vector shape. Metrics compute each recording's ranking
+and threshold counts in one call. The shared reviewed-roster schemas live in
+`graphids/data/recordings.py`; each assessment protocol retains its own admission
+and calibration rules.
 
 Install `uv sync --extra dev --extra comparison`; add the Mamba extra in the CUDA
 environment. Run data work/tests inside Slurm. Use a new output directory.
 
 ```bash
-python -m scripts.shared_vehicle_comparison prepare \
+python -m graphids comparison prepare \
   configs/experiments/shared_vehicle_comparison.json /new/path/study
-python -m scripts.shared_vehicle_comparison verify /new/path/study
-python -m scripts.shared_vehicle_comparison train /new/path/study --method histogram
-python -m scripts.shared_vehicle_comparison train /new/path/study --method gru --device cuda
-python -m scripts.shared_vehicle_comparison train /new/path/study --method graph_mamba --device cuda
-python -m scripts.shared_vehicle_comparison report /new/path/study
-python -m scripts.shared_vehicle_comparison summary /new/path/study \
+python -m graphids comparison verify /new/path/study
+python -m graphids comparison train /new/path/study --method histogram
+python -m graphids comparison train /new/path/study --method gru --device cuda
+python -m graphids comparison train /new/path/study --method graph_mamba --device cuda
+python -m graphids comparison report /new/path/study
+python -m graphids comparison report /new/path/study \
   --output /new/path/source-summary.json
 ```
 
@@ -89,7 +98,7 @@ cover feature parity, causality and a complete synthetic three-method assessment
 Tree feature matrices are temporary. Neural fits retain selected scores and
 checkpoint, the latest checkpoint and small epoch summaries; event caches are shared.
 
-The `summary` command uses `graphids/comparison_reporting.py` to verify completed
+The `summary` command uses `graphids/comparison/reporting.py` to verify completed
 reports against the frozen study, data and artifact hashes. It checks physical-row
 coverage, the earliest-maximum-AP checkpoint rule, complete epoch exposure and
 the source-normal threshold, then recomputes every saved metric from selected
@@ -115,7 +124,7 @@ differences and hashes of replayed float32 values. Missing, failed, duplicate or
 different-plan workers cannot certify a complete study:
 
 ```bash
-python -m scripts.shared_vehicle_comparison replay-summary /path/study \
+python -m graphids comparison replay-summary /path/study \
   --receipt /path/cpu-tree/replay.json \
   --receipt /path/gpu-graph/replay.json \
   --receipt /path/gpu-gru/replay.json \
@@ -135,9 +144,9 @@ replay/derivation links. Reviewer evidence and ingestion/use disclosure are requ
 Deleting old cache tensors does not clear historical inspection.
 
 ```bash
-python -m scripts.shared_vehicle_comparison readiness /new/path/study \
+python -m graphids comparison readiness /new/path/study \
   --roster /reviewed/roster.json --mode frozen --axis vehicle
-python -m scripts.shared_vehicle_comparison assess /new/path/study \
+python -m graphids comparison assess /new/path/study \
   --method gru --roster /reviewed/roster.json --mode frozen --axis vehicle \
   --device cuda --output /new/path/assessment
 ```
@@ -158,12 +167,13 @@ necessary for publication claims once independent acquisitions are available.
 The [December 12 review](../empirical-notes/2026-12-12-transfer-assessment-review.md)
 locks all three completed checkpoints and source thresholds under
 `configs/experiments/shared_transfer_assessment_v1.json`. It specifies the paired
-acquisition-level analysis before any target scores. Those uncertainty calculations
-have not run on real targets. The accompanying ROAD proposal is not an approved roster: full
+acquisition-level analysis before any target scores. The later CAN-MIRGU paired
+audit reports insufficient acquisition support without a confidence interval.
+The accompanying ROAD proposal is not an approved roster: full
 frame-format QC passes, but sender-label evidence, original acquisition groups
 and project prior-use disclosure remain unresolved.
 
-The acquisition bootstrap is implemented in `graphids/comparison_uncertainty.py`
+The acquisition bootstrap is implemented in `graphids/comparison/uncertainty.py`
 and checked against literal acquisition resampling and an independent weighted-AP
 implementation. It closes overlapping replay/derivation groups transitively,
 pairs draws across all three locked methods, stratifies by vehicle, recomputes
@@ -179,7 +189,7 @@ Metadata inspection preserves raw bytes and every duplicate key occurrence;
 it does not reconstruct missing labels or intervals.
 
 ```bash
-python -m scripts.can_mirgu_review /frozen/plan.json \
+python -m graphids can review-mirgu /frozen/plan.json \
   /completed/download-receipt.json /new/path/ingestion --workers 4
 ```
 
@@ -211,7 +221,7 @@ scoring, rather than dropping identifiers or incompatible recordings.
 After three eligible assessments of the same roster and condition exist:
 
 ```bash
-python -m scripts.shared_vehicle_comparison uncertainty /original/locked/study \
+python -m graphids comparison uncertainty /original/locked/study \
   --protocol configs/experiments/shared_transfer_assessment_v1.json \
   --roster /reviewed/roster.json \
   --graph-mamba /assessment/graph --gru /assessment/gru \
@@ -227,7 +237,7 @@ locks remain the original seed-42 three-method protocol.
 Reconcile retained historical metadata inside Slurm without reading target scores:
 
 ```bash
-python -m scripts.event_transfer_review \
+python -m graphids can review-inputs \
   --inventory docs/drafts/evaluation-review/identity-corrected-inventory.json \
   --cache-root /path/to/retained/cache \
   --database /path/to/mlflow.db \

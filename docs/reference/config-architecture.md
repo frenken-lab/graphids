@@ -93,12 +93,15 @@ The core's inheritance chain, from leaf to root, is:
 
 ```text
 graph_mamba_events_classifier_core.yml
-  → graph_mamba_events_classification_only.yml
-  → graph_mamba_events_schedule_recording_lr1e4.yml
-  → graph_mamba_events_schedule_recording.yml
-  → graph_mamba_events_source_100epochs.yml
   → graph_mamba_events_source.yml
 ```
+
+The former six-file recipe is flattened into one base and one core override.
+All four retained presets have exactly the same expanded and validated settings
+as before. The optional EMA preset extends the core; the optional vehicle-timing
+preset extends the shared source base. Earlier scheduling, payload-objective and
+joint graph-control presets are retained in the
+[research reduction archive](snapshot-archive.md#research-reduction).
 
 Key effective settings are shown together here; the validated CLI output and
 owning configuration classes are authoritative.

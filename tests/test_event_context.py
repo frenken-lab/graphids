@@ -11,28 +11,8 @@ from graphids.data.context import fit_timing_statistics, previous_rows
 from graphids.data.events import EventRecording, materialize_events
 from graphids.data.representation import CANEventRepresentationConfig
 from graphids.models.event_graph_mamba import EventGraphMamba
-from tests.event_fixtures import source_dm, write_record
+from tests.event_fixtures import context_model, source_dm, write_record
 from tests.event_reference import serial_loss, serial_scan
-
-
-def context_model(dm, **options):
-    torch.manual_seed(42)
-    kwargs = dict(
-        width=8,
-        layers=2,
-        d_state=3,
-        d_conv=3,
-        expand=1,
-        dropout=0,
-        backend="reference",
-        schema_version=2,
-        use_id_gap=True,
-        timing_min_support=2,
-    )
-    kwargs.update(options)
-    net = EventGraphMamba(**kwargs)
-    net.prepare_from_datamodule(dm)
-    return net
 
 
 def test_context_matches_physical_predecessors_across_slices_and_payload_lengths(

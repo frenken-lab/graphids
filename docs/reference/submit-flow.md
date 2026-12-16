@@ -65,25 +65,10 @@ and `--dependency` supplies a Slurm dependency expression. Python callers use
 `build_experiment_job`, `write_job` and `submit_script`; recipes do not modify
 rendered shell text.
 
-## Matched scheduling study
+## Historical scheduling recipes
 
-`python -m scripts.event_schedule_pair prepare OUTPUT` freezes one shared source
-snapshot and two expanded YAML configs, retaining their training settings. It
-checks that the arms differ only in scheduling and output identity and audits
-frame coverage and per-chunk objective weights. Each arm points to the same
-snapshot while retaining its own output directory.
-
-`python -m scripts.event_schedule_pair submit OUTPUT` queues four jobs:
-
-1. One A100 validation gate runs the tests once and smoke-checks both configs.
-2. Two A100 fit jobs depend on the successful shared gate and execute Lightning.
-3. One CPU job depends on both fits terminating and writes completeness and
-   comparison reports, including explicit failure results.
-
-Submission receipts are persisted after each accepted job. An interrupted
-submission cannot silently resubmit accepted work. `verify OUTPUT` checks the
-frozen study inputs. Preparation alone never submits training.
-
-Gate, fits and CPU report use the same Slurm cluster so scheduler dependencies
-remain valid. The report requests CPUs and memory without a GPU allocation.
-Cross-cluster job dependencies are not used.
+The matched recording/interleaved source-study launcher is retained in the
+[December 16 workflow archive](snapshot-archive.md#source-workflow-retirement),
+with its original preparation, submission receipts, gate and report tests.
+Current work uses `gx exp` or `gx comparison`; a new study needs its own locked
+protocol and frozen source snapshot.

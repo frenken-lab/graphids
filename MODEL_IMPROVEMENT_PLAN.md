@@ -10,11 +10,12 @@ defines the architecture; [NEXT_STEPS.md](NEXT_STEPS.md) owns current priorities
 | Question | Finding | Record |
 | --- | --- | --- |
 | Objective sharing and late stability | Historical classifier-only supervision motivates the simpler core; a separate current-core source fit is now complete | [Training controls](docs/empirical-notes/2026-11-06-training-stability-and-task-sharing.md) |
-| Shared current core versus temporal/tree baselines | GraphIDS has highest non-DoS AP and fewest all-negative FP; GRU has higher recall; one seed and reused source selection | [Shared comparison](docs/empirical-notes/2026-12-11-shared-model-comparison.md) |
+| Shared current core versus temporal/tree baselines | Three-seed mean non-DoS AP: GraphIDS 0.650178, GRU 0.671475; GraphIDS has fewer mean FP. Initial single-seed AP ordering does not persist | [Completed source studies](docs/empirical-notes/2026-12-15-publication-completion.md) |
+| Graph context under BCE-only training | Matched three-seed graph-on/off controls complete; mean AP 0.650178 versus 0.617685 on reused CTAT selection | [Completed source studies](docs/empirical-notes/2026-12-15-publication-completion.md) |
 | Graph context under the joint objective | Selected non-DoS/family/recording AP improves across three seed pairs; late stability favors no graph | [Publication controls](docs/empirical-notes/2026-11-23-ctat-publication-controls.md) |
 | Vehicle-local timing | Retain pooled timing as the default | [Normalization ablation](docs/empirical-notes/2026-11-02-vehicle-normalizer-ablation.md) |
 | Fixed ID novelty | Complements fuzzing detections on reused source validation; known-vehicle profiles required | [Novelty evidence](docs/reference/event-novelty-and-ema.md) |
-| Independent assessment | No approved roster; normal acquisitions have prior use or inspection | [Readiness audit](docs/drafts/publication-evidence/evaluation-readiness.json) |
+| Frozen external assessment | CAN-MIRGU complete: GraphIDS non-DoS AP 0.001419 and 75.0383% benign-frame FPR; one unresolved acquisition group, no acquisition CI or normal calibration | [Frozen assessment](docs/empirical-notes/2026-12-15-mirgu-frozen-assessment.md) |
 
 Exact tables and curves are generated from the [publication evidence](docs/drafts/README.md).
 Implementation parity, selected validation performance and independent evaluation
@@ -37,19 +38,20 @@ locks the three learned models and records the remaining CTAT/ROAD evidence gaps
 
 ## Deferred comparisons
 
-Independent evaluation is the first empirical priority. Choose later training
-from a specific paper claim rather than completing every available configuration.
+Auditing poor frozen transfer is the first empirical priority. Stronger external
+claims require documented independent acquisitions and prospective calibration/
+evaluation separation. Choose later training from a specific paper claim.
 
 | Intended claim | Missing comparison |
 | --- | --- |
 | Mamba adds value | Matched pointwise and simpler temporal baselines with the same data, features, selection rule and reported compute |
-| Graph context helps BCE-only training | Matched graph-on/off classifier-core runs; historical joint controls do not settle this |
+| Graph context transfers beyond source selection | Completed BCE graph-on/off source controls do not establish an external benefit; any new assessment needs its own declared population and plan |
 | The stripped core retains training quality | Fresh matched implementations with explicit initialization/RNG provenance |
 | EMA improves quality or stability | A separately justified fit measuring live and EMA weights |
 | Novelty generalizes | Independent captures and approved known-vehicle normal profiles; separate unknown-vehicle abstention reporting |
 
 Five classifier-core comparisons are already prepared and unsubmitted.
-`scripts.event_core_study` records their frozen configurations and verification;
+The archived core-study workflow records their frozen configurations and verification;
 preparation is not a reason to submit them. Keep historical artifacts unchanged.
 
 Local per-ID recurrent memory, focal loss, encoder splitting, gradient surgery,

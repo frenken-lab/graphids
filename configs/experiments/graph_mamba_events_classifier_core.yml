@@ -1,7 +1,25 @@
-# Structural classifier baseline. Preparation never submits training.
-extends: graph_mamba_events_classification_only.yml
+# Current classifier baseline; expanded settings match the prior six-file recipe.
+extends: graph_mamba_events_source.yml
 experiment_name: graph_mamba_events_classifier_core_seed42
+resources:
+  time_limit: 03:00:00
 config:
   model:
+    payload_weight: 0.0
+    learning_rate: 0.0001
+    classification_weight: 1.0
     execution_mode: classifier_only
     use_graph_context: true
+  data:
+    training_schedule: recording
+  trainer:
+    max_epochs: 100
+    min_epochs: 100
+  callbacks:
+    objective_gradients:
+      class_path: graphids.callbacks.ObjectiveGradientLogger
+      init_args:
+        every_n_steps: 8
+    payload_checkpoint: null
+    score_retention:
+      class_path: graphids.callbacks.RetainSelectedEventScores

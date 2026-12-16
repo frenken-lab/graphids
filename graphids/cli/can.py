@@ -45,3 +45,85 @@ def verify_events(
 
     result = verify(config, output)
     typer.echo(f"Verified {result['frames']} source frames; wrote {output}")
+
+
+@can_app.command("source-audit")
+def source_audit(
+    manifest: Annotated[Path, typer.Option()],
+    review_root: Annotated[Path, typer.Option()],
+    output: Annotated[Path, typer.Option()],
+    upstream_index: Path | None = None,
+):
+    """Recheck CTAT source correspondence, labels and original clock repairs."""
+    import json
+
+    from graphids.artifacts import link
+    from graphids.cli.app import require_allocation
+    from graphids.data import ctat
+
+    require_allocation()
+    if output.exists():
+        raise FileExistsError(output)
+    result = ctat.audit(manifest, review_root, upstream_index)
+    result["script_sha256"] = link(__file__)["sha256"]
+    result["implementation"] = link(ctat.__file__)
+    with output.open("x") as stream:
+        stream.write(json.dumps(result, indent=2, allow_nan=False) + "\n")
+    typer.echo(output)
+
+
+@can_app.command("review-mirgu")
+def review_mirgu(
+    plan: Path,
+    downloads: Path,
+    output: Path,
+    workers: Annotated[int, typer.Option(min=1, max=4)] = 4,
+):
+    """Review a predeclared original download cohort without scoring or approval."""
+    from graphids.data.mirgu import review
+
+    result = review(plan, downloads, output, workers)
+    typer.echo(
+        f"Reviewed {len(result['records'])} captures; wrote {output / 'review.json'}"
+    )
+
+
+@can_app.command("review-recordings")
+def review_recordings(
+    raw_root: Annotated[Path, typer.Option()],
+    inventory: Annotated[Path, typer.Option()],
+    output: Annotated[Path, typer.Option()],
+    workers: Annotated[int, typer.Option(min=1)] = 8,
+):
+    """Inspect physical recording integrity and sampled reuse leads."""
+    from graphids.data.inventory import review_recordings as review
+
+    review(raw_root, inventory, output, workers)
+    typer.echo(output / "recording-review.json")
+
+
+@can_app.command("review-provenance")
+def review_provenance(
+    plan: Annotated[Path, typer.Option()],
+    readiness: Annotated[Path, typer.Option()],
+    history: Annotated[Path, typer.Option()],
+    output: Annotated[Path, typer.Option()],
+):
+    """Review pinned acquisition provenance without model outcomes."""
+    from graphids.data.provenance import review
+
+    review(plan, readiness, history, output, runner=Path(__file__))
+
+
+@can_app.command("review-inputs")
+def review_inputs(
+    inventory: Annotated[Path, typer.Option()],
+    cache_root: Annotated[Path, typer.Option()],
+    database: Annotated[list[Path], typer.Option()],
+    output: Annotated[Path, typer.Option()],
+):
+    """Review historical file declarations without reading evaluation outcomes."""
+    from graphids.data.inspection import review_inputs as review
+
+    report = review(inventory, cache_root, database, output, runner=Path(__file__))
+    typer.echo(f"Reviewed {report['evaluation_runs']} evaluation runs; wrote {output}")

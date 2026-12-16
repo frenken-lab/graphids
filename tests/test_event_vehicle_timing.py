@@ -14,9 +14,8 @@ from graphids.data.events import CANEventDataModule
 from graphids.data.recordings import CANRecordingManifest
 from graphids.data.representation import CANEventRepresentationConfig
 from graphids.models.event_graph_mamba import EventGraphMamba
-from tests.event_fixtures import write_record
+from tests.event_fixtures import context_model, write_record
 from tests.event_reference import serial_loss, serial_scan
-from tests.test_event_context import context_model
 
 
 def vehicle_dm(tmp_path):

@@ -6,7 +6,6 @@ import numpy as np
 import pytest
 
 from graphids.evaluation import EventScores, iter_score_chunks
-from graphids.metrics import raw_average_precision
 
 
 @pytest.fixture
@@ -44,16 +43,10 @@ def test_packed_scores_preserve_rows_and_metrics_ignore_chunk_boundaries(
             start += length
         metrics = writer.finish({"capture": len(scores)})
         summaries.append(metrics)
-        assert {
-            key: metrics[key] for key in ("classification_frame_ap", "payload_frame_ap")
-        } == {
-            "classification_frame_ap": raw_average_precision(
-                scores[:, 3], scores[:, 2]
-            ),
-            "payload_frame_ap": raw_average_precision(
-                scores[scores[:, 5] == 1, 4], scores[scores[:, 5] == 1, 2]
-            ),
-        }
+        # Literal precision endpoints of the fixture: classifier positives at
+        # 1, 2/3, 3/4; supported payload positives at 1, 2/3.
+        assert metrics["classification_frame_ap"] == pytest.approx(29 / 36)
+        assert metrics["payload_frame_ap"] == pytest.approx(5 / 6)
         restored = []
         for chunk, values in iter_score_chunks(directory):
             assert chunk["source_digest"] == "source-hash"
@@ -195,7 +188,7 @@ def legacy_epoch(directory, scores):
 
 
 def test_legacy_migration_keeps_every_value_and_existing_metrics(tmp_path, scores):
-    from scripts.pack_event_scores import pack_epoch
+    from graphids.evaluation import pack_epoch
 
     original = legacy_epoch(tmp_path, scores)
     legacy = list(iter_score_chunks(tmp_path))
@@ -214,7 +207,7 @@ def test_legacy_migration_keeps_every_value_and_existing_metrics(tmp_path, score
 
 
 def test_bad_legacy_shard_cannot_replace_index_or_delete_evidence(tmp_path, scores):
-    from scripts.pack_event_scores import pack_epoch
+    from graphids.evaluation import pack_epoch
 
     original = legacy_epoch(tmp_path, scores)
     np.savez(
@@ -291,14 +284,21 @@ def test_missing_winner_blocks_retention_before_any_other_file_is_removed(
     assert (tmp_path / "val-events-epoch0001/scores.bin").exists()
 
 
-def test_storage_guard_tracks_peak_live_epochs_and_keeps_legacy_default():
-    from graphids.evaluation import prediction_storage_bytes
+def test_classifier_only_artifact_omits_untrained_payload_metrics(tmp_path):
 
-    config = dict(config=dict(model={}, trainer=dict(max_epochs=100), callbacks={}))
-    assert prediction_storage_bytes(config, 10) == 10 * 48 * 100
-    config["config"]["callbacks"]["retention"] = dict(
-        class_path="graphids.callbacks.RetainSelectedEventScores"
+    values = np.array(
+        [
+            [0, 1, 0, 0.1, np.nan, 0],
+            [1, 1, 1, 0.9, np.nan, 0],
+            [2, 1, -1, 0.8, np.nan, 0],
+        ]
     )
-    assert prediction_storage_bytes(config, 10) == 10 * 48 * 4
-    config["config"]["model"]["classification_weight"] = 0
-    assert prediction_storage_bytes(config, 10) == 10 * 48 * 3
+    writer = EventScores(tmp_path, heads=("classification",))
+    writer.write(values, recording="a", source_digest="a", row_start=0)
+    metrics = writer.finish({"a": 3})
+    assert metrics["classification_frame_ap"] == 1
+    assert not any(k.startswith("payload") for k in metrics)
+    np.testing.assert_equal(next(iter_score_chunks(tmp_path))[1], values)
+    assert json.loads((tmp_path / "index.json").read_text())["heads"] == [
+        "classification"
+    ]

@@ -28,8 +28,8 @@ repos:
     hooks:
       - id: lint-docs
         name: lint mkdocs site (Griffe symbol resolution + nav symmetry)
-        entry: python scripts/lint_docs.py
+        entry: python scripts/maintenance/lint_docs.py
         language: python
         additional_dependencies: [griffe>=2.0, pyyaml>=6.0]
-        files: ^(docs/.*\.md|mkdocs\.yml|graphids/.*\.py|scripts/lint_docs\.py)$
+        files: ^(docs/.*\.md|mkdocs\.yml|graphids/.*\.py|scripts/maintenance/lint_docs\.py)$
         pass_filenames: false

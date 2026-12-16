@@ -1,4 +1,4 @@
-# Single-A100 per-ID timing-gap candidate selected by the October 30 ablations.
+# Shared event recipe base. The current baseline is graph_mamba_events_classifier_core.yml.
 experiment_name: graph_mamba_events_id_gap_seed42
 dataset: pooled_can
 seed: 42

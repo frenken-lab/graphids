@@ -3,15 +3,6 @@
 import numpy as np
 
 
-def raw_average_precision(scores, labels):
-    """Exact noninterpolated AP, grouping equal raw scores at their rank endpoint.
-
-    Unknown labels (-1) are excluded. Single-class groups return None.
-    No probability conversion is applied, even outside [0, 1].
-    """
-    return frame_metrics(scores, labels).get("frame_ap")
-
-
 def frame_metrics(scores, labels, *, threshold=None):
     """Exact tied-score AP/AUC; optional diagnostic confusion matrix."""
     scores, labels = np.asarray(scores, dtype=np.float64), np.asarray(labels)
