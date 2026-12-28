@@ -1,0 +1,85 @@
+{
+  "acceptance": "Exact training-only timing reconstruction on each worker; exact float32 scores and source-threshold decisions for all declared checkpoints and selection rows.",
+  "aggregation_implementation": {
+    "path": "/users/PAS2022/rf15/projects/lab/graphids/graphids/comparison_reporting.py",
+    "sha256": "5eef0a1ebda699c893505284f659865bdcaf267afddb4395fe7f9bdb893166ce"
+  },
+  "implementation": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/replay_source.py",
+    "sha256": "3156560242fcac2fab188b41edb399a26ad6fa486d72d19734ae94887c64d920"
+  },
+  "plan": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/replay-plan.json",
+    "sha256": "5483402975d51f3b3e9f5c37b0df3bed038c5ac6f0d484b0f92af9df6ffea3e4"
+  },
+  "receipts": [
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/replay-histogram/replay.json",
+      "sha256": "3ab7505ecee822b17398624871bd57b743966082799686966c12bcc7be1cae4f"
+    },
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/replay-graph-controls/replay.json",
+      "sha256": "952050787d5955502744f3ddee4d51550d92571f95ff4d433cbfdc667dea664e"
+    },
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-completion-20261215T173140Z/replay-gru/replay.json",
+      "sha256": "ebd6d007d14d4a44f60f233843f7289c7a62fa2c5e007e4a4d7ab0996ad51ec2"
+    }
+  ],
+  "runs": [
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/replay-graph-controls/graph_mamba-seed42.json",
+      "sha256": "a47bd0f3eb1ecbadd3ae59d9bf264d0ea31efd08335c9fad2499888331a8dd04"
+    },
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/replay-graph-controls/graph_mamba-seed43.json",
+      "sha256": "540062fe46cc643e9bd4d592de66f35f636c99c4383c93307a497d2439c1ba20"
+    },
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/replay-graph-controls/graph_mamba-seed44.json",
+      "sha256": "e074b3b3b27063617cb9f13e182fc719b77fb889d3aef53b0a3a1f2a5a89dfd7"
+    },
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/replay-graph-controls/graph_mamba_no_graph-seed42.json",
+      "sha256": "cc532aaab3796cac14fc6eee35cbda1a7587287f48bcb2fd86e6a77aea724910"
+    },
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/replay-graph-controls/graph_mamba_no_graph-seed43.json",
+      "sha256": "47e86d005c10d3468458a5e3f92d36286c8fd5fc7da5fed4a70be735c11ac16c"
+    },
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/replay-graph-controls/graph_mamba_no_graph-seed44.json",
+      "sha256": "a48a94b48c69d48243350bf0a20017174e745c8c22899567f8be8b7e2402b653"
+    },
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-completion-20261215T173140Z/replay-gru/gru-seed42.json",
+      "sha256": "82ad04ea167f86775542a2e807233d22078f20e45f6b9f5d34c64528f7b54a05"
+    },
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-completion-20261215T173140Z/replay-gru/gru-seed43.json",
+      "sha256": "59954970214ba1680456803d621a3f3f0d08468916795dcc5a5512b390a47c05"
+    },
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-completion-20261215T173140Z/replay-gru/gru-seed44.json",
+      "sha256": "6a624723103dbb23a9a7b2fc35d0c6ef2d12315920bd9b53b54f333dcfa8de30"
+    },
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/replay-histogram/histogram-seed42.json",
+      "sha256": "d3e9a5b0e4c25912a7c4906eeb8b7aa1d16893c20586c33e66ba28dd52b37512"
+    },
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/replay-histogram/histogram-seed43.json",
+      "sha256": "8dc271febb302bb07ebd10e28b5aafa4632ab2de4f39bc719d4975abca932333"
+    },
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/replay-histogram/histogram-seed44.json",
+      "sha256": "cc919bc16eae65232d7b47ac2c36209e22549fc06346d520f6c9b4f87b73f28e"
+    }
+  ],
+  "status": "passed",
+  "study": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/repeats/study.json",
+    "sha256": "5caba8f9a52e6a441899af61a1dbf091ad254593fe1797f2066c3bd08fa1bd81"
+  },
+  "target_predictions": 0
+}

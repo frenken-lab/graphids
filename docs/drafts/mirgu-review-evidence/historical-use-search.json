@@ -1,0 +1,49 @@
+{
+  "data_parameter_allowlist": [
+    "dataset",
+    "dataset_key",
+    "data.dataset",
+    "representation_kind",
+    "representation_digest",
+    "vocab_scope",
+    "window_size",
+    "stride",
+    "train_source_mode",
+    "held_out_vehicle",
+    "source_vehicle",
+    "source_sets",
+    "target_set",
+    "calibration_set",
+    "manifest_path",
+    "recording_manifest",
+    "split_manifest",
+    "cache_dir",
+    "cache_root"
+  ],
+  "databases": [
+    {
+      "bytes": 1797586944,
+      "matches": [],
+      "mtime_ns": 1790610960986666520,
+      "path": "/fs/ess/PAS1266/graphids/mlflow.db",
+      "runs_examined": 382,
+      "unchanged": true
+    },
+    {
+      "bytes": 663552,
+      "matches": [],
+      "mtime_ns": 1778269551981196334,
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/mlflow.db",
+      "runs_examined": 0,
+      "unchanged": true
+    }
+  ],
+  "implementation": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/history.py",
+    "sha256": "af08996797d981e7ddec7b5dd6952d6e21ed04f9bde23a0229be9c4bc78437b2"
+  },
+  "limits": "Only retained databases and allowlisted data parameters searched. Other team members, deleted artifacts, external experiments and unrecorded inspection remain unknown. Missing matches do not certify untouched data.",
+  "numeric_metric_values_read": false,
+  "status": "metadata_search_only_not_prior_use_clearance",
+  "target_predictions": 0
+}

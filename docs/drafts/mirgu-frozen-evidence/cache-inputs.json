@@ -1,0 +1,1043 @@
+{
+  "arrays": 185,
+  "basis": "Read-only completed inference caches; array identities retained for future reproduction.",
+  "recorded_after_assessment": true,
+  "records": {
+    "can-mirgu/Attack/Real_attacks/Break_and_fog_light_attack": {
+      "arrays": [
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-8fa83426e7a0a14ee2116fa31b0b6c0b6ba274cade980a4ec664a86ef6c102ff/times.npy",
+          "sha256": "e1b70e263bc5a339bcb2c809d48c5bbbaca0631a67034893a58ed29bf51f0d41"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-8fa83426e7a0a14ee2116fa31b0b6c0b6ba274cade980a4ec664a86ef6c102ff/ids.npy",
+          "sha256": "5ef37d686a1f93c47a2bc672949702fbef11eb0aa7592b445bd781fb6096c6b6"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-8fa83426e7a0a14ee2116fa31b0b6c0b6ba274cade980a4ec664a86ef6c102ff/payload.npy",
+          "sha256": "bb043d1b8fcb0df4a865c90134606005cb4cd8ba52b2fd8a91c928faba7f4096"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-8fa83426e7a0a14ee2116fa31b0b6c0b6ba274cade980a4ec664a86ef6c102ff/lengths.npy",
+          "sha256": "4ee0b36b75fb99e8a81ea8f79801cac487a9fc796cd5b5a1f27a24954d6a5358"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-8fa83426e7a0a14ee2116fa31b0b6c0b6ba274cade980a4ec664a86ef6c102ff/labels.npy",
+          "sha256": "035c7f9bff2a60e7c1e7d5a3a11f912c90f7c820de8cc7dfd64656c4fe659333"
+        }
+      ],
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-8fa83426e7a0a14ee2116fa31b0b6c0b6ba274cade980a4ec664a86ef6c102ff/metadata.json",
+        "sha256": "05d77164862585c83c759dbd93263534047fd283755add3e77454aae7a73717c"
+      }
+    },
+    "can-mirgu/Attack/Real_attacks/Break_warning_attack": {
+      "arrays": [
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-eeb79923b90118079b55194a2d0edca1316de18e9e2f8abdcf290984b61d862c/times.npy",
+          "sha256": "775bf1165290ef8aa9028815032ab2d0eeecb4800554526e5eedda34bc9e218a"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-eeb79923b90118079b55194a2d0edca1316de18e9e2f8abdcf290984b61d862c/ids.npy",
+          "sha256": "3c082da095a82c920fc9c6abe2165b2d89218dff22b69e7ddb6ebfb9be91500a"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-eeb79923b90118079b55194a2d0edca1316de18e9e2f8abdcf290984b61d862c/payload.npy",
+          "sha256": "3c895d469e15cf67dffd3c214fb4c31d11cc79ae988557f8e6c261b76659ffb5"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-eeb79923b90118079b55194a2d0edca1316de18e9e2f8abdcf290984b61d862c/lengths.npy",
+          "sha256": "9c51e77ed7df86f53b6385e95a7b65ef11bb536de316b24300ef1f074b07a9ad"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-eeb79923b90118079b55194a2d0edca1316de18e9e2f8abdcf290984b61d862c/labels.npy",
+          "sha256": "7521495ce61f6cd38f8c678df43e66c242d705fd68ac49b5c16dcf056135b207"
+        }
+      ],
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-eeb79923b90118079b55194a2d0edca1316de18e9e2f8abdcf290984b61d862c/metadata.json",
+        "sha256": "e875ee531f6a530b92c53bf1a7474417e886c7c1f9a5e43f178036a8a2a51177"
+      }
+    },
+    "can-mirgu/Attack/Real_attacks/DoS_attack": {
+      "arrays": [
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-48306a0995dda619a2ae7af6f23bdd49e7d9fb890404323d43fea7e9b82f8cce/times.npy",
+          "sha256": "d24d4618dc66251da7f035141185277ed55381c3d686e5f03641ed749c7fafbd"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-48306a0995dda619a2ae7af6f23bdd49e7d9fb890404323d43fea7e9b82f8cce/ids.npy",
+          "sha256": "124239de9380102d1482995c9c7062e0414da9a6a380e8af309976a7c988aa43"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-48306a0995dda619a2ae7af6f23bdd49e7d9fb890404323d43fea7e9b82f8cce/payload.npy",
+          "sha256": "1223ed51197e0d547eb380176ee1577cb376d3cea12a0973cc20d9e5ea4a5e04"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-48306a0995dda619a2ae7af6f23bdd49e7d9fb890404323d43fea7e9b82f8cce/lengths.npy",
+          "sha256": "005b54391d7e81366b4b9f374252c1621587001cb2c0d3e548c3b993c06284c2"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-48306a0995dda619a2ae7af6f23bdd49e7d9fb890404323d43fea7e9b82f8cce/labels.npy",
+          "sha256": "98123191371720be80620a9103fb1c76b7ad6136a19850c89b136caa12529075"
+        }
+      ],
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-48306a0995dda619a2ae7af6f23bdd49e7d9fb890404323d43fea7e9b82f8cce/metadata.json",
+        "sha256": "72560d87e5387c5d066a7634b0df0bc07a6995de1fa857da4250249003f5152f"
+      }
+    },
+    "can-mirgu/Attack/Real_attacks/Door_open_warning_attack": {
+      "arrays": [
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-23a8661c22c0ccdfa29db90650dfd3e559abf0d839c0a3931edee18572fc2d82/times.npy",
+          "sha256": "27dec57156e3a79517781ad90fbde6950e897fef5624ce98cec75354e28d10ba"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-23a8661c22c0ccdfa29db90650dfd3e559abf0d839c0a3931edee18572fc2d82/ids.npy",
+          "sha256": "44ba7e10377489b60c35ad6ae18c3fc37e172e3ef7eb732b14ccddd9a20cc8a0"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-23a8661c22c0ccdfa29db90650dfd3e559abf0d839c0a3931edee18572fc2d82/payload.npy",
+          "sha256": "6d2fcaa35c072da6e8bcf9d5c3d3a60bc68373aab70a857fee6fd23b61c51aba"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-23a8661c22c0ccdfa29db90650dfd3e559abf0d839c0a3931edee18572fc2d82/lengths.npy",
+          "sha256": "245c420f1b5a822f5e35300b363760e844173c7bd9a09d1e5670104593dbc055"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-23a8661c22c0ccdfa29db90650dfd3e559abf0d839c0a3931edee18572fc2d82/labels.npy",
+          "sha256": "c55412bc69dad2ab07e3a71b33a270c6920cce93d714f1a066db19c171d265bf"
+        }
+      ],
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-23a8661c22c0ccdfa29db90650dfd3e559abf0d839c0a3931edee18572fc2d82/metadata.json",
+        "sha256": "2009d1489926e6b51289af83e378bd71618e47cb6c4995e5897d8beb8a742e3b"
+      }
+    },
+    "can-mirgu/Attack/Real_attacks/Drive_mode_changing_attack": {
+      "arrays": [
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-ac2e13a65de8367a96e77e259d476d5007b3179b93afa20ffe0d22e70e0f7408/times.npy",
+          "sha256": "26dfb66a2dbccdf143a78c530f7c555d562f09ca6ce75f352e6f5ca183116c5e"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-ac2e13a65de8367a96e77e259d476d5007b3179b93afa20ffe0d22e70e0f7408/ids.npy",
+          "sha256": "7af689509a337aa8e4cf4a727a0ac111cb9a18517798f86474abc636b5ca3114"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-ac2e13a65de8367a96e77e259d476d5007b3179b93afa20ffe0d22e70e0f7408/payload.npy",
+          "sha256": "a49da4d860bd55ab90cc4ffe44364a0e46c3ea541bbb2f13d690c7ff47d37b8e"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-ac2e13a65de8367a96e77e259d476d5007b3179b93afa20ffe0d22e70e0f7408/lengths.npy",
+          "sha256": "a707f1350cffe343be282f1b36ec12b746387fdcf02b0f692f740c2668cdf7ee"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-ac2e13a65de8367a96e77e259d476d5007b3179b93afa20ffe0d22e70e0f7408/labels.npy",
+          "sha256": "32a826d1d8843e79bc5906f739993c88b6eae2be1f6925a19736625d149e90c5"
+        }
+      ],
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-ac2e13a65de8367a96e77e259d476d5007b3179b93afa20ffe0d22e70e0f7408/metadata.json",
+        "sha256": "11cecb8b64e9bfaaa3dd1ac5d5d7364e2dd209bb8ec8c38da39ba11a9e936987"
+      }
+    },
+    "can-mirgu/Attack/Real_attacks/EMS_attack": {
+      "arrays": [
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-fb420d563e7d045089a9bb3519d906fb86151c7729b6ff7ae0aea7daa71d32a0/times.npy",
+          "sha256": "3b4941ae89b393d2bb319d67b4a6bc5ba51c1d320ae7e827f5da535cecc88bcf"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-fb420d563e7d045089a9bb3519d906fb86151c7729b6ff7ae0aea7daa71d32a0/ids.npy",
+          "sha256": "428dac1f3c09df576159414a90cf4b5080e85432f95327d07202231b45a0f483"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-fb420d563e7d045089a9bb3519d906fb86151c7729b6ff7ae0aea7daa71d32a0/payload.npy",
+          "sha256": "0fca994331d28499facbb0a83f069e00ce51b6b6ddc68a269bd891d04ee6abc9"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-fb420d563e7d045089a9bb3519d906fb86151c7729b6ff7ae0aea7daa71d32a0/lengths.npy",
+          "sha256": "d0669208d887d90fd1b9d0ca0794c00a90578d58a1a65ede9fa7f8e59572a895"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-fb420d563e7d045089a9bb3519d906fb86151c7729b6ff7ae0aea7daa71d32a0/labels.npy",
+          "sha256": "3ec964aea4463da2f22ac494b86ff97d87d9c6424b86253c7f4f6e5f7c911f1d"
+        }
+      ],
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-fb420d563e7d045089a9bb3519d906fb86151c7729b6ff7ae0aea7daa71d32a0/metadata.json",
+        "sha256": "3118521eb207f7b36698be89e1d688c7d65afbdeb32647cee78e7f1ce7eb02c9"
+      }
+    },
+    "can-mirgu/Attack/Real_attacks/EMS_replay_attack": {
+      "arrays": [
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-8cd83f8d7405041d11aaac4e9f45f0650fc2156d323978be97eac270edb765f4/times.npy",
+          "sha256": "5c7cdf18e6c51718a2b0256c2190ea3a763e82c1472da5c3735317f038a1a1d4"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-8cd83f8d7405041d11aaac4e9f45f0650fc2156d323978be97eac270edb765f4/ids.npy",
+          "sha256": "5f5eab8a34a57f14a3b6c5b7bd0c34ce092420c3da7dbd911d1f1df9934508b1"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-8cd83f8d7405041d11aaac4e9f45f0650fc2156d323978be97eac270edb765f4/payload.npy",
+          "sha256": "14d7f9b35ed1bcf98542bfa0aa695a40a92dbbd2fd5379f8a5344248a4788585"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-8cd83f8d7405041d11aaac4e9f45f0650fc2156d323978be97eac270edb765f4/lengths.npy",
+          "sha256": "c5cf8e29a189ac67bae04144aa5ecd0f8e1bb1c06563b303252070591ebcfa3d"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-8cd83f8d7405041d11aaac4e9f45f0650fc2156d323978be97eac270edb765f4/labels.npy",
+          "sha256": "af6ddece4f44e1f3077fde81bee94ec643c84355d004a9f4b3393a43e08ce6bf"
+        }
+      ],
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-8cd83f8d7405041d11aaac4e9f45f0650fc2156d323978be97eac270edb765f4/metadata.json",
+        "sha256": "754edb8be23ca34987d20e5dca960a0c3beaa596480834805224d4e4a11e2780"
+      }
+    },
+    "can-mirgu/Attack/Real_attacks/EMS_replay_long_attack": {
+      "arrays": [
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-cf51cb3a69567e9d20161d2ba05d994a72e426f0a35397dd1f2f78861e65cc3b/times.npy",
+          "sha256": "11d8c30b5bcc3ad2921e6ae2085ecc0552c4817adf7d3fe4a170a032b62ee95e"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-cf51cb3a69567e9d20161d2ba05d994a72e426f0a35397dd1f2f78861e65cc3b/ids.npy",
+          "sha256": "b6284269dd10b0fafa32f05921287eacd73683e78fc53f2d7f4f3dae2585726e"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-cf51cb3a69567e9d20161d2ba05d994a72e426f0a35397dd1f2f78861e65cc3b/payload.npy",
+          "sha256": "6adabfacb99d5f42833fbd61009850ca3ed9bfdef74a5dbe4327f3903171373a"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-cf51cb3a69567e9d20161d2ba05d994a72e426f0a35397dd1f2f78861e65cc3b/lengths.npy",
+          "sha256": "2853feefa43ef7ad1e828e762973e05bf40976b3066e66d15be167c1ce74e276"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-cf51cb3a69567e9d20161d2ba05d994a72e426f0a35397dd1f2f78861e65cc3b/labels.npy",
+          "sha256": "e29bfd9be08a588b4329fc183f46f224dcab21366167a88c9abb0a37321653d2"
+        }
+      ],
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-cf51cb3a69567e9d20161d2ba05d994a72e426f0a35397dd1f2f78861e65cc3b/metadata.json",
+        "sha256": "2205a1099c055ec896f28b6b2e1a078a8c523b8c58a345ffedd857de14dc608b"
+      }
+    },
+    "can-mirgu/Attack/Real_attacks/FCA_warning_attack": {
+      "arrays": [
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-8c045c639245579fcb336384529444a31b5edc726b13e21609603a3d8402f5c4/times.npy",
+          "sha256": "568c43b5b7e9cc176f1d3ee13d4420ed4c798666d79111a86a905d5e317ea080"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-8c045c639245579fcb336384529444a31b5edc726b13e21609603a3d8402f5c4/ids.npy",
+          "sha256": "0d281d0c6f9102ac8728a1b301fd4f636d00505e132256d416b3aa0d00db61a4"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-8c045c639245579fcb336384529444a31b5edc726b13e21609603a3d8402f5c4/payload.npy",
+          "sha256": "ac1769ac47ea918cdf7fef66f6a85a4709a5299881f9a06038c12ad231e0ddf0"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-8c045c639245579fcb336384529444a31b5edc726b13e21609603a3d8402f5c4/lengths.npy",
+          "sha256": "37e2f451b4c8c176e16da089eb56626d7c26c72136b317455aaae56abcd79751"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-8c045c639245579fcb336384529444a31b5edc726b13e21609603a3d8402f5c4/labels.npy",
+          "sha256": "46e37c71cf4c13bb4aaf1f2dc2c9c6bfcb537ae1024a627beb1307d71bf5e6f7"
+        }
+      ],
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-8c045c639245579fcb336384529444a31b5edc726b13e21609603a3d8402f5c4/metadata.json",
+        "sha256": "2c27338f6ad924fdaab758eeff56bc8bbe1c8481dc1a473a9253e424daef6324"
+      }
+    },
+    "can-mirgu/Attack/Real_attacks/Fuzzing_random_IDs": {
+      "arrays": [
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-971328b387012fcf4082ac7f58acf3d1d8717e5091c9aa9dc133d3014a7f4a2e/times.npy",
+          "sha256": "c6260fde88e162831ba288d8f2a9bd9cb651f7cc760eaa32a3ab3dab13712977"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-971328b387012fcf4082ac7f58acf3d1d8717e5091c9aa9dc133d3014a7f4a2e/ids.npy",
+          "sha256": "4a38b8c5927291ba16383d4624592fadae6a6e864bb623f7d1d3bc6b67a634e1"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-971328b387012fcf4082ac7f58acf3d1d8717e5091c9aa9dc133d3014a7f4a2e/payload.npy",
+          "sha256": "7e0cb48630f851036d37d62273cae8f3f1aa7bcc3de58807a3c9921d9e598c47"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-971328b387012fcf4082ac7f58acf3d1d8717e5091c9aa9dc133d3014a7f4a2e/lengths.npy",
+          "sha256": "52ddfff82cffc1353f7c7feafaeed51ad5d558ff2fc2945fe6ca6d7ced648ea8"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-971328b387012fcf4082ac7f58acf3d1d8717e5091c9aa9dc133d3014a7f4a2e/labels.npy",
+          "sha256": "03cad082204346f6bdbd83bc685e847954d514bc43a3e016262403a721672cf0"
+        }
+      ],
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-971328b387012fcf4082ac7f58acf3d1d8717e5091c9aa9dc133d3014a7f4a2e/metadata.json",
+        "sha256": "412b4b7204d185161de0dace26787e2a5cce3b33cbf26a6cebf969144d72b699"
+      }
+    },
+    "can-mirgu/Attack/Real_attacks/Fuzzing_valid_IDs": {
+      "arrays": [
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-1dfb8429116ecd68a7a3b2dda5d9cf98d2638e917fb7fab78956538b35768952/times.npy",
+          "sha256": "2f066a1161457c429d5577ebcf467da9b560790f06607594cd97b54183dd6637"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-1dfb8429116ecd68a7a3b2dda5d9cf98d2638e917fb7fab78956538b35768952/ids.npy",
+          "sha256": "7c5f3d0ceb14dbb09049b98962566e537c61b8e3bc98814decdf9db93f2b6bd8"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-1dfb8429116ecd68a7a3b2dda5d9cf98d2638e917fb7fab78956538b35768952/payload.npy",
+          "sha256": "933f99a3fb6c5590ac40af32f7af51cc20df90d76db3fb8bc67ed9d73c46dff6"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-1dfb8429116ecd68a7a3b2dda5d9cf98d2638e917fb7fab78956538b35768952/lengths.npy",
+          "sha256": "62269e21a337a9276866b754b46035b1efedd33edc9a708374f2e6e63821c0ee"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-1dfb8429116ecd68a7a3b2dda5d9cf98d2638e917fb7fab78956538b35768952/labels.npy",
+          "sha256": "70d566f50770b2d0b8803c9f0e03a33dc7ba424413e0d906f73f4f6722379396"
+        }
+      ],
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-1dfb8429116ecd68a7a3b2dda5d9cf98d2638e917fb7fab78956538b35768952/metadata.json",
+        "sha256": "1098cc989bc331f57d84c2629c14e1ec811612917bd3b83190f0d549ffb03961"
+      }
+    },
+    "can-mirgu/Attack/Real_attacks/Gear_shifter_attack_1": {
+      "arrays": [
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-431af3d02c9a11f1e97a01ae81943d862ef6c0bc02a6b4ffa14ef832523196d1/times.npy",
+          "sha256": "5456df045fa4f61cd7cb5272f43bbbbd3e30df256826da2a423a96ea1947282e"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-431af3d02c9a11f1e97a01ae81943d862ef6c0bc02a6b4ffa14ef832523196d1/ids.npy",
+          "sha256": "ed4f62144ac56b153f84e832c65bc210f5c3482da2146aa701bafdf106adccb0"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-431af3d02c9a11f1e97a01ae81943d862ef6c0bc02a6b4ffa14ef832523196d1/payload.npy",
+          "sha256": "b7ee68f97bfa11f850ed05e453c0fc197355f053aa2d7f38ce4c67f757503cd4"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-431af3d02c9a11f1e97a01ae81943d862ef6c0bc02a6b4ffa14ef832523196d1/lengths.npy",
+          "sha256": "6b47ca31b35db5f1ace16ff6a6edd605ebea729ad872a7b770b05cd573a98127"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-431af3d02c9a11f1e97a01ae81943d862ef6c0bc02a6b4ffa14ef832523196d1/labels.npy",
+          "sha256": "ed70ac642ea5ad549fd3d02e86f201e905b68c9d95d6a830394cd540777a91b5"
+        }
+      ],
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-431af3d02c9a11f1e97a01ae81943d862ef6c0bc02a6b4ffa14ef832523196d1/metadata.json",
+        "sha256": "aebe7bcd7a60869de76d74ca39d5e5f0eb39178746f720ba336f74ececaa8a8c"
+      }
+    },
+    "can-mirgu/Attack/Real_attacks/Gear_shifter_attack_2": {
+      "arrays": [
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-86df5fdc4a4600f50446a2021308223206bc61f85595a4f74ce1068bc4f210fa/times.npy",
+          "sha256": "3d848e9c7d540dec1268f06ed59b103b7a8cce784b63b274d1b99f71930a4477"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-86df5fdc4a4600f50446a2021308223206bc61f85595a4f74ce1068bc4f210fa/ids.npy",
+          "sha256": "b41b211db89aa168a230b3f72ae9633205975067b72d4e863ed5fb33dfa054f4"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-86df5fdc4a4600f50446a2021308223206bc61f85595a4f74ce1068bc4f210fa/payload.npy",
+          "sha256": "7684b11169d375974bdbdfbcd7ccece39808e3e8e72c84aabf49f4e83b7abbfb"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-86df5fdc4a4600f50446a2021308223206bc61f85595a4f74ce1068bc4f210fa/lengths.npy",
+          "sha256": "fe9381a4f6a183cf00bbd80a30fba8852e66574854676be2023a08812c5f1a73"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-86df5fdc4a4600f50446a2021308223206bc61f85595a4f74ce1068bc4f210fa/labels.npy",
+          "sha256": "af1acd574fa081cc15992d05e33af3c4421df032e9738cacdab5551a0b268d27"
+        }
+      ],
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-86df5fdc4a4600f50446a2021308223206bc61f85595a4f74ce1068bc4f210fa/metadata.json",
+        "sha256": "55f8d56bb62f78802e460792fdb98336718c0091c2dc7b262e1e1b0cd444b057"
+      }
+    },
+    "can-mirgu/Attack/Real_attacks/Max_speedometer_attack": {
+      "arrays": [
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-7edad491f2247a16b3a5a84c33df6db48a806a2a5aad4baba66cc60f6de015f9/times.npy",
+          "sha256": "903db85e8cfe3d4368dd8015f79816eac9118e35da301eb214eb2921a64866e3"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-7edad491f2247a16b3a5a84c33df6db48a806a2a5aad4baba66cc60f6de015f9/ids.npy",
+          "sha256": "8de9a01178799798ba9b5b80ca2658ac38b0b3135cb2efc53b8707d60f4dedb3"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-7edad491f2247a16b3a5a84c33df6db48a806a2a5aad4baba66cc60f6de015f9/payload.npy",
+          "sha256": "e0b20c242c24585b8866d225442e8c78d87614a732ac5439d7f1597972a34126"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-7edad491f2247a16b3a5a84c33df6db48a806a2a5aad4baba66cc60f6de015f9/lengths.npy",
+          "sha256": "cd1ea5bee196bb6793f4e46f767ead22d97ef76220cbfd8e77f7cf58b6ad78da"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-7edad491f2247a16b3a5a84c33df6db48a806a2a5aad4baba66cc60f6de015f9/labels.npy",
+          "sha256": "e2370c14f6d8ef642ca5e1c09a8e6787fa62dea55960d70abbcea18a7a51ca6e"
+        }
+      ],
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-7edad491f2247a16b3a5a84c33df6db48a806a2a5aad4baba66cc60f6de015f9/metadata.json",
+        "sha256": "042303f70e1d1c392042acfff0500629d9c1b5ea689ea3909f0936babb4f4d2d"
+      }
+    },
+    "can-mirgu/Attack/Real_attacks/Min_speedometer_attack_1": {
+      "arrays": [
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-a1b59f71a5e304bdbfb1992da91af8bcb198cf884c1110e4025053166843ea45/times.npy",
+          "sha256": "5c5e9079860d493b3afb5f42cc75173d0db602c292a8f57edd5ed09c629fd03f"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-a1b59f71a5e304bdbfb1992da91af8bcb198cf884c1110e4025053166843ea45/ids.npy",
+          "sha256": "8f947ed3578ab6acb919d791aa091589c8bd5ab1bc58a0e742abe4e424194312"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-a1b59f71a5e304bdbfb1992da91af8bcb198cf884c1110e4025053166843ea45/payload.npy",
+          "sha256": "3fea2e2dc183bfc1901f8572dea4ee251af69730486de21b4142064936195037"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-a1b59f71a5e304bdbfb1992da91af8bcb198cf884c1110e4025053166843ea45/lengths.npy",
+          "sha256": "4ca3b4be722acb8214cf7edbf52a30e726e8272d41333dfe6e6d6e562614bbfc"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-a1b59f71a5e304bdbfb1992da91af8bcb198cf884c1110e4025053166843ea45/labels.npy",
+          "sha256": "5b492fb7ea59b2a39dc47a637e47942a2ff853a06037ad39fd4277c151878423"
+        }
+      ],
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-a1b59f71a5e304bdbfb1992da91af8bcb198cf884c1110e4025053166843ea45/metadata.json",
+        "sha256": "f39b22fd9d95d2a5c0b488447f93f9f8c92f5082a475e879edc3ef3c8066469e"
+      }
+    },
+    "can-mirgu/Attack/Real_attacks/Min_speedometer_attack_2": {
+      "arrays": [
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-60904bd46cce7297640e1770a7acaaf43efde8d0e391f51d4223dd01c459c1e7/times.npy",
+          "sha256": "cb35425f1af85b69d26b9ed554eb3ed9ad608baecf32b0ef0d3ca11256fe054f"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-60904bd46cce7297640e1770a7acaaf43efde8d0e391f51d4223dd01c459c1e7/ids.npy",
+          "sha256": "6b6ccd43c996b16bf033dcae24182f94b9b1f9f0e5e91ec94640bcbc36742c36"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-60904bd46cce7297640e1770a7acaaf43efde8d0e391f51d4223dd01c459c1e7/payload.npy",
+          "sha256": "d45c1ffb9c03def8a1afb39a9e65ae1d7c4756ac28512e91c2eba1ef248dc2b0"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-60904bd46cce7297640e1770a7acaaf43efde8d0e391f51d4223dd01c459c1e7/lengths.npy",
+          "sha256": "d8f14ef3ed9283bca1e92de7c6d87e5434575919bfd18c60176396841cffaf14"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-60904bd46cce7297640e1770a7acaaf43efde8d0e391f51d4223dd01c459c1e7/labels.npy",
+          "sha256": "105889a44a5862eed6e18111d14f0726dd7ee973cb3cf68e6f48f6a7e65ef8db"
+        }
+      ],
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-60904bd46cce7297640e1770a7acaaf43efde8d0e391f51d4223dd01c459c1e7/metadata.json",
+        "sha256": "6eb82ea9f35ca9b029d2f9e49f82b88d9c3d5fc99beeea16da1d8a4be1df7120"
+      }
+    },
+    "can-mirgu/Attack/Real_attacks/Min_speedometer_attack_3": {
+      "arrays": [
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-cbe2ed59af824e7668a646a3809a29f7c1cf19c35bd7e48d2c15aba43cfdf5fb/times.npy",
+          "sha256": "19ef7dc699eef0fd5e27a050eafa4acef5826e48bb2df152e88a3669a18d3cb7"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-cbe2ed59af824e7668a646a3809a29f7c1cf19c35bd7e48d2c15aba43cfdf5fb/ids.npy",
+          "sha256": "d49abd3d0787fc74b6f7ad82ae00125f986cd04771c44a579b4d21a6c195f989"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-cbe2ed59af824e7668a646a3809a29f7c1cf19c35bd7e48d2c15aba43cfdf5fb/payload.npy",
+          "sha256": "bffd22fd222f68376f4345ea24c91292840c7cb934ff7d84ba83cb91ba28489b"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-cbe2ed59af824e7668a646a3809a29f7c1cf19c35bd7e48d2c15aba43cfdf5fb/lengths.npy",
+          "sha256": "57c01030a42dd22e645b18c1462ff1078978e3fab2795169b488db9b31e3a60d"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-cbe2ed59af824e7668a646a3809a29f7c1cf19c35bd7e48d2c15aba43cfdf5fb/labels.npy",
+          "sha256": "0cdeb3da274b8602c70c9a4247cc3f0f22655962039347c6c18ab19d5cf977a3"
+        }
+      ],
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-cbe2ed59af824e7668a646a3809a29f7c1cf19c35bd7e48d2c15aba43cfdf5fb/metadata.json",
+        "sha256": "9461612c660a839aab86f836ac2a09adc125fa10a080bafd5ed06aaabece0c60"
+      }
+    },
+    "can-mirgu/Attack/Real_attacks/Multiple_attacks_1": {
+      "arrays": [
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-c61c2e82ae4e1775b092bec833dddf0f3166cd31633fdc0139be01b4b19f4c47/times.npy",
+          "sha256": "3039829ce67c6fdc6b456c9177093c4f892f6f9e69eeb6cc63cb4334a53f10c9"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-c61c2e82ae4e1775b092bec833dddf0f3166cd31633fdc0139be01b4b19f4c47/ids.npy",
+          "sha256": "6fc2929a2f32fbaa96dba5b240d71427ce0d744fd3628050e44f3b0c94eeab45"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-c61c2e82ae4e1775b092bec833dddf0f3166cd31633fdc0139be01b4b19f4c47/payload.npy",
+          "sha256": "155729b4f5f5f5af5c5ebba81e74658c877b2829b3f49cab7b032b407a39a454"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-c61c2e82ae4e1775b092bec833dddf0f3166cd31633fdc0139be01b4b19f4c47/lengths.npy",
+          "sha256": "ffaaeaad6ffc34a3b07faf98cf0d6bdd2bcaa4476a5a1562d451e56227292f2b"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-c61c2e82ae4e1775b092bec833dddf0f3166cd31633fdc0139be01b4b19f4c47/labels.npy",
+          "sha256": "8b0734dd823f3fb84e6c7dfcabb4e20de760ab249a22ef5994afd0be62acffc0"
+        }
+      ],
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-c61c2e82ae4e1775b092bec833dddf0f3166cd31633fdc0139be01b4b19f4c47/metadata.json",
+        "sha256": "ee64001b8099013256ee848c7641785ec4036dfd1e93f772e36e4a94f516a7b8"
+      }
+    },
+    "can-mirgu/Attack/Real_attacks/Multiple_attacks_2": {
+      "arrays": [
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-e70dfd595500ae2fe8995def077afdf738d32f1647ee792b3964f7078d5e2c2b/times.npy",
+          "sha256": "06646ff374a38c8e278e9ab0382d8900c67faedd1acbf9f7a03be7b6ac5ac857"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-e70dfd595500ae2fe8995def077afdf738d32f1647ee792b3964f7078d5e2c2b/ids.npy",
+          "sha256": "c1b0f1e760413e4d81164d5d6d1fa5eb4bbd82a80810aeb11f970e4a19108229"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-e70dfd595500ae2fe8995def077afdf738d32f1647ee792b3964f7078d5e2c2b/payload.npy",
+          "sha256": "dfc53f38f4f4ac24c90a2907445c49ac65a44c97a4f71eb2971fc5baf5dfdd36"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-e70dfd595500ae2fe8995def077afdf738d32f1647ee792b3964f7078d5e2c2b/lengths.npy",
+          "sha256": "95a6ab7790f68778009a3fa73160dd0bf527268b0025ccbdd01949c89f4ad151"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-e70dfd595500ae2fe8995def077afdf738d32f1647ee792b3964f7078d5e2c2b/labels.npy",
+          "sha256": "cfbfa03e76457781f21d163322cc86bd5260d5185fac624a8c8a321fb1a97b11"
+        }
+      ],
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-e70dfd595500ae2fe8995def077afdf738d32f1647ee792b3964f7078d5e2c2b/metadata.json",
+        "sha256": "f04b261fc1722ec36be7f4fca8531f77c2904e30216f22d45b88634be2e2260b"
+      }
+    },
+    "can-mirgu/Attack/Real_attacks/Parking_break_attack": {
+      "arrays": [
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-0fba967799d251d1f10c6fc4f91952f1bd69668e55dcda61688a89dd2607b653/times.npy",
+          "sha256": "8302081804d73b2bf0bed942a56ebfc17727e1e942f6439c71fbc7f3b24574e4"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-0fba967799d251d1f10c6fc4f91952f1bd69668e55dcda61688a89dd2607b653/ids.npy",
+          "sha256": "1d0459bd5dfff7800a2a68ee4d69cf5481716887dee802cf6f93e29566c887ad"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-0fba967799d251d1f10c6fc4f91952f1bd69668e55dcda61688a89dd2607b653/payload.npy",
+          "sha256": "bb9562d059a0717a1a59a44ffcc9676435437960080eaf12b16e082f84c92419"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-0fba967799d251d1f10c6fc4f91952f1bd69668e55dcda61688a89dd2607b653/lengths.npy",
+          "sha256": "5bdd8854dcb8d4cf533ad0ebedaba20d9209b988c77e12e26c66a2ae616204bd"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-0fba967799d251d1f10c6fc4f91952f1bd69668e55dcda61688a89dd2607b653/labels.npy",
+          "sha256": "932fff660b9fb43a3b213279b2bdb00b2f8fe12eb0bf44e29839c69776b1bbbd"
+        }
+      ],
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-0fba967799d251d1f10c6fc4f91952f1bd69668e55dcda61688a89dd2607b653/metadata.json",
+        "sha256": "464176f876276c31bcf6d5a9a936f55eb5ed2caf2b57956cfc53939701b5e92c"
+      }
+    },
+    "can-mirgu/Attack/Real_attacks/Power_steering_attack": {
+      "arrays": [
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-bd28b27819cb7671c29d22c88a5f793de3bc7d42b68bcafd6289c94b7ad5fe16/times.npy",
+          "sha256": "d493d1330ba093ad0cf17e1ddc061cde661c408938ad752d7780c21c8707b7a4"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-bd28b27819cb7671c29d22c88a5f793de3bc7d42b68bcafd6289c94b7ad5fe16/ids.npy",
+          "sha256": "a4aaa14cde55794b47b0031f79d139a7b31419617d2ff1dec66abd888d1250e8"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-bd28b27819cb7671c29d22c88a5f793de3bc7d42b68bcafd6289c94b7ad5fe16/payload.npy",
+          "sha256": "a9d911602fb372340a2923411db6ac184b8a9e0256e8252c3c05479ac07f640f"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-bd28b27819cb7671c29d22c88a5f793de3bc7d42b68bcafd6289c94b7ad5fe16/lengths.npy",
+          "sha256": "d450da6cdc864221e63484513ae9608d832d221ea2fb31b29a03847592fe0736"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-bd28b27819cb7671c29d22c88a5f793de3bc7d42b68bcafd6289c94b7ad5fe16/labels.npy",
+          "sha256": "5129e92c68ed299bb26c2eb043f9bebc55e2038b97724be40665bff8ce626552"
+        }
+      ],
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-bd28b27819cb7671c29d22c88a5f793de3bc7d42b68bcafd6289c94b7ad5fe16/metadata.json",
+        "sha256": "915441053df86498290046aaa1e99c16f5eb5fb45c84f29c2a6178a993b7dcb7"
+      }
+    },
+    "can-mirgu/Attack/Real_attacks/Reverse_speedometer_fuzzing_attack": {
+      "arrays": [
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-df8b178fc790487fd057282c4260540b057651bf41eeac69df49e206d824ff08/times.npy",
+          "sha256": "d29313400fb67818979107e1b46d54c76f13d3cf4e020817271bed69562176d5"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-df8b178fc790487fd057282c4260540b057651bf41eeac69df49e206d824ff08/ids.npy",
+          "sha256": "b392ff6db4e1e01afcbbbe86dec18b3a5207f863caffd245957c8a49ce943e55"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-df8b178fc790487fd057282c4260540b057651bf41eeac69df49e206d824ff08/payload.npy",
+          "sha256": "d07984e0de22f6b9b55f1b181c0220eda9efbc5aad4bd4356e41b9d4a6db1721"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-df8b178fc790487fd057282c4260540b057651bf41eeac69df49e206d824ff08/lengths.npy",
+          "sha256": "83403f3822d57811a72ea3d44e144e1961c9057a76e3dd71eb5a3daf4ad79a18"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-df8b178fc790487fd057282c4260540b057651bf41eeac69df49e206d824ff08/labels.npy",
+          "sha256": "38587b9b34eb152cdd0b88895737f997f9f561d0108b612da52406cb598e6c0b"
+        }
+      ],
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-df8b178fc790487fd057282c4260540b057651bf41eeac69df49e206d824ff08/metadata.json",
+        "sha256": "b7b25fc7926398280230e734b2846accbbccfdce163cae16141bcd04ca40ffea"
+      }
+    },
+    "can-mirgu/Attack/Real_attacks/Steering_angle_attack": {
+      "arrays": [
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-420c51b244f88874c32e9598d82c6cd21513c12dcac178c72291ec2c3cd57c22/times.npy",
+          "sha256": "08753c8b234c50dcba5b815ea394ef425dfe1ff937037bb5a54e1622d66ac4bc"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-420c51b244f88874c32e9598d82c6cd21513c12dcac178c72291ec2c3cd57c22/ids.npy",
+          "sha256": "487cdbc15a8b5c0c7d14fcde4c112a722c38257d1afd3828aabbc10d0574cc98"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-420c51b244f88874c32e9598d82c6cd21513c12dcac178c72291ec2c3cd57c22/payload.npy",
+          "sha256": "1d20955f943d425b9550f6dddb989f65215f4c1ccc366a30641b7502bed0fff6"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-420c51b244f88874c32e9598d82c6cd21513c12dcac178c72291ec2c3cd57c22/lengths.npy",
+          "sha256": "3e159df52191c89ba6c9d23babbcfb2c873510e64212d99d82f5ae42d66d324c"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-420c51b244f88874c32e9598d82c6cd21513c12dcac178c72291ec2c3cd57c22/labels.npy",
+          "sha256": "f05f1cea2fcfec5bc66bb41d3630a89b4f47f50cfcd8478cd35394cf71a94fb2"
+        }
+      ],
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-420c51b244f88874c32e9598d82c6cd21513c12dcac178c72291ec2c3cd57c22/metadata.json",
+        "sha256": "fc0769579d65b035b232d7acc5e3775f7a96eadae9a04fb1ab852f0282234d6c"
+      }
+    },
+    "can-mirgu/Attack/Real_attacks/Steering_angle_replay": {
+      "arrays": [
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-d1be36275bfa89e4b47069da6a41406c45469f0ef2ae8783c90d70d66dcf10ee/times.npy",
+          "sha256": "da5a5ce3acdf4cdacf7c1f558133e26650272ba9266af73a9f62fa7e2da53343"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-d1be36275bfa89e4b47069da6a41406c45469f0ef2ae8783c90d70d66dcf10ee/ids.npy",
+          "sha256": "46017eb4a28b8887980e1536811721fa52c4acacd889566086831ddb102a9b8b"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-d1be36275bfa89e4b47069da6a41406c45469f0ef2ae8783c90d70d66dcf10ee/payload.npy",
+          "sha256": "b6620bcc43c958af5b47a77be2330548cdb4aff7ebe19930075c62c963e23000"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-d1be36275bfa89e4b47069da6a41406c45469f0ef2ae8783c90d70d66dcf10ee/lengths.npy",
+          "sha256": "7c8bc719ff0a88f366cdefaa5ed7241605d0dabb1d810f6f8f15db61d0c8933d"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-d1be36275bfa89e4b47069da6a41406c45469f0ef2ae8783c90d70d66dcf10ee/labels.npy",
+          "sha256": "03e1ce31ea1cfee915bb9114e42c5214d5cbb59e88a4b6874fb265612b3dc51a"
+        }
+      ],
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-d1be36275bfa89e4b47069da6a41406c45469f0ef2ae8783c90d70d66dcf10ee/metadata.json",
+        "sha256": "9afeff53e767a6a680ba540dda5746803f1c59edeac53d7a04e0aa419f7d5fbf"
+      }
+    },
+    "can-mirgu/Attack/Real_attacks/Wiper_warning_attack": {
+      "arrays": [
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-65ba8a474f5877360ce2116732e8c002d9d2e1bae08e0bc044e0bd2543139c5e/times.npy",
+          "sha256": "a15dbc0c0b187b49e837ce57d18d63ac298a7e1d9148b3693773b768d6a27b94"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-65ba8a474f5877360ce2116732e8c002d9d2e1bae08e0bc044e0bd2543139c5e/ids.npy",
+          "sha256": "42dfd15664c585d142460225cd7d9fbf9339f2cd7485691fd519ed667e0a1e0b"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-65ba8a474f5877360ce2116732e8c002d9d2e1bae08e0bc044e0bd2543139c5e/payload.npy",
+          "sha256": "071e4dc2d571356da546239a21695c45c06f94ffd8cc494a54393419bda07d2a"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-65ba8a474f5877360ce2116732e8c002d9d2e1bae08e0bc044e0bd2543139c5e/lengths.npy",
+          "sha256": "a86cef3521903a4d91157ddc78c6ced3302163f9d0ad17dfdf6d723aac8253c2"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-65ba8a474f5877360ce2116732e8c002d9d2e1bae08e0bc044e0bd2543139c5e/labels.npy",
+          "sha256": "21466322ae84853401ba656448bf848bd062301488d17645e4489c5b0d195277"
+        }
+      ],
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-65ba8a474f5877360ce2116732e8c002d9d2e1bae08e0bc044e0bd2543139c5e/metadata.json",
+        "sha256": "43af22c14bfe6225c39dd625cc84e608acbf57a043e87ce2ef3d8516080fadc3"
+      }
+    },
+    "can-mirgu/Benign/Day_1/Benign_day1_file1": {
+      "arrays": [
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-7dad7a8c9b5fde753fd9465a86075dcf55e15d0041d3ad20a1796d38aa7ac1cd/times.npy",
+          "sha256": "8683bb6d70fd70938bb717d1db3b97103a79f7a1d3d4f8a6f2f5c3019278b74e"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-7dad7a8c9b5fde753fd9465a86075dcf55e15d0041d3ad20a1796d38aa7ac1cd/ids.npy",
+          "sha256": "971cda6e68bf36f6e259770c468f9f594c3f7d1131e83ad1412c61e4fe1cb42b"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-7dad7a8c9b5fde753fd9465a86075dcf55e15d0041d3ad20a1796d38aa7ac1cd/payload.npy",
+          "sha256": "7d33d9e7be5017c6cc4f3157c74813fa012b653ec738c4c937c147baa40039e4"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-7dad7a8c9b5fde753fd9465a86075dcf55e15d0041d3ad20a1796d38aa7ac1cd/lengths.npy",
+          "sha256": "9bc312d05a739ee04a83f81b0f0ec85d31e63aef89a1cdd16c09e0af5d126708"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-7dad7a8c9b5fde753fd9465a86075dcf55e15d0041d3ad20a1796d38aa7ac1cd/labels.npy",
+          "sha256": "df9e0f0a26c15facc30613dc546d560bf05e39ae7e62b047c21f87c6bd4da8aa"
+        }
+      ],
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-7dad7a8c9b5fde753fd9465a86075dcf55e15d0041d3ad20a1796d38aa7ac1cd/metadata.json",
+        "sha256": "77460042738879663e40726cf20be11a0d7e9b815fb80fd83416e82641551502"
+      }
+    },
+    "can-mirgu/Benign/Day_1/Benign_day1_file2": {
+      "arrays": [
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-6345a41c4980218f95ee69090721d79a2c3a251ab65190eccb4c1a17c6966315/times.npy",
+          "sha256": "8851ac392be6d62db4ffc7e76f55ec9720e7546eaec98af1b769d50295c22d12"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-6345a41c4980218f95ee69090721d79a2c3a251ab65190eccb4c1a17c6966315/ids.npy",
+          "sha256": "8c1fa48a5c14a7ecee3a7927faa17bd07596aa7c86a14c58f0e6ab205e324a63"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-6345a41c4980218f95ee69090721d79a2c3a251ab65190eccb4c1a17c6966315/payload.npy",
+          "sha256": "39333907e8cbd3168dcd3c5c959dadc961cbfdcd22e94430684bbb9f84c112d2"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-6345a41c4980218f95ee69090721d79a2c3a251ab65190eccb4c1a17c6966315/lengths.npy",
+          "sha256": "227e9bb6966b966134e9d00e41465bebfb3db2b9df99ad01bf08ceb1601b8b08"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-6345a41c4980218f95ee69090721d79a2c3a251ab65190eccb4c1a17c6966315/labels.npy",
+          "sha256": "df9e0f0a26c15facc30613dc546d560bf05e39ae7e62b047c21f87c6bd4da8aa"
+        }
+      ],
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-6345a41c4980218f95ee69090721d79a2c3a251ab65190eccb4c1a17c6966315/metadata.json",
+        "sha256": "a9a172a7af199a85ddee106d5a49aa126dbf247abad1c93db64e66c0bae7979f"
+      }
+    },
+    "can-mirgu/Benign/Day_1/Benign_day1_file3": {
+      "arrays": [
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-6cc5df6dcbd934cf8719960da7b216ed59eb4da2a9546eac56515bab2a18fd41/times.npy",
+          "sha256": "3168c614b66c21e3b2979fffaab4848feae3d211bd6a3f90ca9cb373d44f9df1"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-6cc5df6dcbd934cf8719960da7b216ed59eb4da2a9546eac56515bab2a18fd41/ids.npy",
+          "sha256": "2f8bd988a38a03dcf34bbcbe57ef6e26c2ae98dd8aaf789121f99554c75b0617"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-6cc5df6dcbd934cf8719960da7b216ed59eb4da2a9546eac56515bab2a18fd41/payload.npy",
+          "sha256": "7fc5a6e1d25b480eb23573093699a07e119fa2d57dbee5164ec166d7f8f8c9b0"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-6cc5df6dcbd934cf8719960da7b216ed59eb4da2a9546eac56515bab2a18fd41/lengths.npy",
+          "sha256": "a12ced6f7ed1e54ab50de3c27039005ebcaca25488387d8eae4331fdeb1aa38b"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-6cc5df6dcbd934cf8719960da7b216ed59eb4da2a9546eac56515bab2a18fd41/labels.npy",
+          "sha256": "32b5cd478f939cbbcb792c1cc3fcffb20b0e16b0d747d2803dcb80d5ff55ca2b"
+        }
+      ],
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-6cc5df6dcbd934cf8719960da7b216ed59eb4da2a9546eac56515bab2a18fd41/metadata.json",
+        "sha256": "227751f2a0ec7a6a30b43a99571959bc6845361c18b091c576aec100f08ae782"
+      }
+    },
+    "can-mirgu/Benign/Day_1/Benign_day1_file4": {
+      "arrays": [
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-0f032ac283ac0225f2d602a3103ff6ea59fb1a50a868b873ece76466e3235bdb/times.npy",
+          "sha256": "87fa4100bb383fc90689531596ccc295c15f8334329a4f199be299ef7bf37f53"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-0f032ac283ac0225f2d602a3103ff6ea59fb1a50a868b873ece76466e3235bdb/ids.npy",
+          "sha256": "0dd76f0057a36c91ee3bbfbe4ed761fb243312e0f29996fbdda75fc92054c8f5"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-0f032ac283ac0225f2d602a3103ff6ea59fb1a50a868b873ece76466e3235bdb/payload.npy",
+          "sha256": "7896d65e62c89b7e389a0ed4ee57e6a88be4eaca931232ebfb52d646b14deace"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-0f032ac283ac0225f2d602a3103ff6ea59fb1a50a868b873ece76466e3235bdb/lengths.npy",
+          "sha256": "6a6aaae1c65ee13cd2f4f01be3e6dfac3c3baddadbf1fe39fa6ea2965bcfb87d"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-0f032ac283ac0225f2d602a3103ff6ea59fb1a50a868b873ece76466e3235bdb/labels.npy",
+          "sha256": "df9e0f0a26c15facc30613dc546d560bf05e39ae7e62b047c21f87c6bd4da8aa"
+        }
+      ],
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-0f032ac283ac0225f2d602a3103ff6ea59fb1a50a868b873ece76466e3235bdb/metadata.json",
+        "sha256": "41e07328f338ab35db9964da1c7903bd0327ad656b3167480d8e8cac514178b5"
+      }
+    },
+    "can-mirgu/Benign/Day_1/Benign_day1_file5": {
+      "arrays": [
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-6c4d4b74e5df9c815a1b97fcf016d82f910e741a25ca4a7a48b942487ae4b101/times.npy",
+          "sha256": "edbe51aa33af4ab5ee800647fa7405c71d8a2749efe9808b25a1170321a773fe"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-6c4d4b74e5df9c815a1b97fcf016d82f910e741a25ca4a7a48b942487ae4b101/ids.npy",
+          "sha256": "df8512d072120a117db9ca84460c29f62361d0ed2f776ddba8b27378638f87a2"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-6c4d4b74e5df9c815a1b97fcf016d82f910e741a25ca4a7a48b942487ae4b101/payload.npy",
+          "sha256": "caeb48a8fc0a77fb4092f2023a9af18c583db111449c0182d02184bedb51c357"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-6c4d4b74e5df9c815a1b97fcf016d82f910e741a25ca4a7a48b942487ae4b101/lengths.npy",
+          "sha256": "2bc611ab09859f0e95d3b3231e2d60b9b73c4c1997177e75cfc050397439aa68"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-6c4d4b74e5df9c815a1b97fcf016d82f910e741a25ca4a7a48b942487ae4b101/labels.npy",
+          "sha256": "5a891144ba8712a3b42da55e29a8828eeb8bd56fc192319e5834227000cd6aae"
+        }
+      ],
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-6c4d4b74e5df9c815a1b97fcf016d82f910e741a25ca4a7a48b942487ae4b101/metadata.json",
+        "sha256": "d5d5a488f35c6bec920710c37e6a9bf588a6f82126b6b2dc28e97af118e8cc8e"
+      }
+    },
+    "can-mirgu/Benign/Day_1/Benign_day1_file6": {
+      "arrays": [
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-1b5cfeec809ea1e99827210159b42dcf8556a4d2ac152ef98c50478a9642de76/times.npy",
+          "sha256": "56bcbd437380cc0cd16a7a94e8786bdd2017e21631b6d67333ca1a3df1fcca3a"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-1b5cfeec809ea1e99827210159b42dcf8556a4d2ac152ef98c50478a9642de76/ids.npy",
+          "sha256": "957a3ead720d13322f2aac326455b1f93a4fab69acee71abc3d97bd32ee2df23"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-1b5cfeec809ea1e99827210159b42dcf8556a4d2ac152ef98c50478a9642de76/payload.npy",
+          "sha256": "fbf1b889d8b10d1c59643b4d4712920b2f61a19314fb23813e1005949b2deda7"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-1b5cfeec809ea1e99827210159b42dcf8556a4d2ac152ef98c50478a9642de76/lengths.npy",
+          "sha256": "22392f2e533c04ae3ba4baeb84c58969bd79cc36dcf07eaafd9333b485877f3b"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-1b5cfeec809ea1e99827210159b42dcf8556a4d2ac152ef98c50478a9642de76/labels.npy",
+          "sha256": "7ce33fee5d8d08a3e0d1db4eccea4761b7bc43ad381b7e30f8a475e0397fa84d"
+        }
+      ],
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-1b5cfeec809ea1e99827210159b42dcf8556a4d2ac152ef98c50478a9642de76/metadata.json",
+        "sha256": "a6b8826613a396ba935bbc5d6a761c0a3b32478ce11381da393d789d60a8faf2"
+      }
+    },
+    "can-mirgu/Benign/Day_2/Benign_day2_file1": {
+      "arrays": [
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-b786fe33279f103d10729e2c418447353fc347be925f9338b3961ffb953adf97/times.npy",
+          "sha256": "33911bf95bbeb01a0b3e55d191014c80606af8f91449bfbb1c35fdaa6e0b38da"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-b786fe33279f103d10729e2c418447353fc347be925f9338b3961ffb953adf97/ids.npy",
+          "sha256": "fbca4ec5e03c130972dcabb1d0347f4369ba9f7cb393f13c4d4c1f974b928134"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-b786fe33279f103d10729e2c418447353fc347be925f9338b3961ffb953adf97/payload.npy",
+          "sha256": "a37bbe29a9916a63d69d486935d11112099e6aa31bbcd8d13f2bbd9f71469183"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-b786fe33279f103d10729e2c418447353fc347be925f9338b3961ffb953adf97/lengths.npy",
+          "sha256": "47bd9ed08af285b49a6397bcc7486dbb1f3b139a467d6c1011af7aa346dce13f"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-b786fe33279f103d10729e2c418447353fc347be925f9338b3961ffb953adf97/labels.npy",
+          "sha256": "01e0ea24de686c15144ee0139d1e2e69bd100ce4c08cb0381ace1e5fe150d8a2"
+        }
+      ],
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-b786fe33279f103d10729e2c418447353fc347be925f9338b3961ffb953adf97/metadata.json",
+        "sha256": "561ffdd8eeaf18bfbf9686df9ad13e82033b12ea36a9e29253eab4856512bd60"
+      }
+    },
+    "can-mirgu/Benign/Day_2/Benign_day2_file2": {
+      "arrays": [
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-50acc6914f94503df1fec6e0c1ee291c6ff910fd65ee3cdd7cbf8240130c3c9a/times.npy",
+          "sha256": "2efb6b6a111b2984a80218f7a30092a61dc9a3a2d6c56e2d4b7b62a7b15bf63d"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-50acc6914f94503df1fec6e0c1ee291c6ff910fd65ee3cdd7cbf8240130c3c9a/ids.npy",
+          "sha256": "d8d14b95463e409d8b5fa765635ba53d03c6ec6441f2fb436f2412f8e9361187"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-50acc6914f94503df1fec6e0c1ee291c6ff910fd65ee3cdd7cbf8240130c3c9a/payload.npy",
+          "sha256": "f4c41d734190ca0b0bdec1463e90ec2dbb56e34e306e2606c1c8ac76b8121bf6"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-50acc6914f94503df1fec6e0c1ee291c6ff910fd65ee3cdd7cbf8240130c3c9a/lengths.npy",
+          "sha256": "36c491653cafd436bb4d92f745314abfe7918810501813eecb5bd06eb8e6b1c9"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-50acc6914f94503df1fec6e0c1ee291c6ff910fd65ee3cdd7cbf8240130c3c9a/labels.npy",
+          "sha256": "2ffb8869706c7b17be7da13fe701b06999fb2beb12c9e6be3c3afbd04040962e"
+        }
+      ],
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-50acc6914f94503df1fec6e0c1ee291c6ff910fd65ee3cdd7cbf8240130c3c9a/metadata.json",
+        "sha256": "9f1dc07cb4b1cb402d38e88c378900b055d15d273633218ab2a6d4706bb87a83"
+      }
+    },
+    "can-mirgu/Benign/Day_3/Benign_day3_file1": {
+      "arrays": [
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-bf84607e14733d6da45238c7d9e24cb606347b685dd826abbfc6b011848ccc8d/times.npy",
+          "sha256": "9c2f50618169690b9e387bed3852cf5dd81364126a485968af69f0939d99d7ae"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-bf84607e14733d6da45238c7d9e24cb606347b685dd826abbfc6b011848ccc8d/ids.npy",
+          "sha256": "d54389282a7a7add33bbe554527bf75bf3036f29a3276f661ce5d07594fd732b"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-bf84607e14733d6da45238c7d9e24cb606347b685dd826abbfc6b011848ccc8d/payload.npy",
+          "sha256": "2d943b174d30823fe76133dc429df74c98482d5953d610cd5d5161f72466cf92"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-bf84607e14733d6da45238c7d9e24cb606347b685dd826abbfc6b011848ccc8d/lengths.npy",
+          "sha256": "279e445c0f6463cad1ad66d3a30eb58e242a0d9c6309b8b9259ce067056be1b9"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-bf84607e14733d6da45238c7d9e24cb606347b685dd826abbfc6b011848ccc8d/labels.npy",
+          "sha256": "977df0472bce78f712d283e3013a8a0f05ce3742b8d17600f50b801272595f74"
+        }
+      ],
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-bf84607e14733d6da45238c7d9e24cb606347b685dd826abbfc6b011848ccc8d/metadata.json",
+        "sha256": "3ccf7838990fc0d27a9ced27318191eae79cf678af9548762c7d0abbe04f1b08"
+      }
+    },
+    "can-mirgu/Benign/Day_4/Benign_day4_file1": {
+      "arrays": [
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-d7bd4fa74838e4e572df5a8f7cff4794e84a99dc07e7bbde06ec0d45b5c94708/times.npy",
+          "sha256": "69c5e9b4529dde177ec480aeab114c0cacf03c1a060f0997e1bf88ac93eb2358"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-d7bd4fa74838e4e572df5a8f7cff4794e84a99dc07e7bbde06ec0d45b5c94708/ids.npy",
+          "sha256": "c7a92d8d116e6c76b38f1fb4ef3f804e49ff41c535c0be66c1d4d4d0e5695f0f"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-d7bd4fa74838e4e572df5a8f7cff4794e84a99dc07e7bbde06ec0d45b5c94708/payload.npy",
+          "sha256": "d108c2d7fdc426d78c7b45e507da27072c468a2cd565c43eb23f5460c19e816a"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-d7bd4fa74838e4e572df5a8f7cff4794e84a99dc07e7bbde06ec0d45b5c94708/lengths.npy",
+          "sha256": "0efc3ea7c4dc9c17532251d6f8a9873359140bd84ba4f2748ff835f2afbca264"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-d7bd4fa74838e4e572df5a8f7cff4794e84a99dc07e7bbde06ec0d45b5c94708/labels.npy",
+          "sha256": "8ac9c5c389dc5f5e0530e6c57279492fe021c4f79c5e305c0fc6e33edc67d5fd"
+        }
+      ],
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-d7bd4fa74838e4e572df5a8f7cff4794e84a99dc07e7bbde06ec0d45b5c94708/metadata.json",
+        "sha256": "5a579803b89abc1bbc2d399e57eccf0dff4671f60b04e87b5ceb8e5c17358d1e"
+      }
+    },
+    "can-mirgu/Benign/Day_5/Benign_day5_file1": {
+      "arrays": [
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-a05f523b68e45ce6d62533b16e6602a35ecf7b209d00443d630dde4bedb42e63/times.npy",
+          "sha256": "e02d081f2a9d1d959a97ee93a0ffb4983c912d61217b0c3a686a654bc3e0aa55"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-a05f523b68e45ce6d62533b16e6602a35ecf7b209d00443d630dde4bedb42e63/ids.npy",
+          "sha256": "dae3a4f2bc7278da501ba66a951509836328dc80c0ef84d56122061279d366cc"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-a05f523b68e45ce6d62533b16e6602a35ecf7b209d00443d630dde4bedb42e63/payload.npy",
+          "sha256": "cb8b84ab72a5dba0a2c267a9b8dd6d1349adc84c00718a0381cc435f1a10bc1f"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-a05f523b68e45ce6d62533b16e6602a35ecf7b209d00443d630dde4bedb42e63/lengths.npy",
+          "sha256": "8b851bcd46460458266b1afc0cee35aa01ecbdd658b22869ed61e47e8e71cfc4"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-a05f523b68e45ce6d62533b16e6602a35ecf7b209d00443d630dde4bedb42e63/labels.npy",
+          "sha256": "0601a072d96f2029518b80d4862c469f7c01bd4b765f41c31089d867fae3e2e4"
+        }
+      ],
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-a05f523b68e45ce6d62533b16e6602a35ecf7b209d00443d630dde4bedb42e63/metadata.json",
+        "sha256": "0d7c58d72367dec6a182b7ef07f55eb9be14483f75016b6d8566b8eddfa9e850"
+      }
+    },
+    "can-mirgu/Benign/Day_6/Benign_day6_file1": {
+      "arrays": [
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-2d0a39dde247d9c13afbeb8ab11a3fd3dc2edf2d2e89cfc22759d0a3373cd587/times.npy",
+          "sha256": "803a544641b228ad6a897f6fb825c34ca0fa55000fb987cbfed787e8a8795fa2"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-2d0a39dde247d9c13afbeb8ab11a3fd3dc2edf2d2e89cfc22759d0a3373cd587/ids.npy",
+          "sha256": "05a85b318fcac2d329e6e9844ff74d723c8bb28f2c6f88be811da9ec341026b9"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-2d0a39dde247d9c13afbeb8ab11a3fd3dc2edf2d2e89cfc22759d0a3373cd587/payload.npy",
+          "sha256": "55cf82e4ab07069a108001896dabc07c0a67fcaf6f094e394ac97aa145e7b726"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-2d0a39dde247d9c13afbeb8ab11a3fd3dc2edf2d2e89cfc22759d0a3373cd587/lengths.npy",
+          "sha256": "7d09f7a853ab3f982445f7355eb4be526b2e0bc82f270592fac9e967680e31d4"
+        },
+        {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-2d0a39dde247d9c13afbeb8ab11a3fd3dc2edf2d2e89cfc22759d0a3373cd587/labels.npy",
+          "sha256": "e7ea655d528c0bbe170a577fda77834d36a4d5000e3765e96c1f7e3e9ffcddfc"
+        }
+      ],
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-2d0a39dde247d9c13afbeb8ab11a3fd3dc2edf2d2e89cfc22759d0a3373cd587/metadata.json",
+        "sha256": "a0fe057807177ff5ad9df68ad71147c772a5b8e141a2195a6af83997d6201dd1"
+      }
+    }
+  }
+}

@@ -1,0 +1,533 @@
+{
+  "schema_version": 1,
+  "status": "provenance_review_only_no_evaluation_approval",
+  "frozen_at": "2026-12-04T15:15:56.777671+00:00",
+  "review_root": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/evaluation-provenance-20261204T151115Z",
+  "readiness_sha256": "17d6287c4fb1fe657a1d1ba8aa792f21aa49b0dbb75608318243b2fd65d82532",
+  "publisher_mapping_evidence": {
+    "source": "https://api.figshare.com/v2/articles/24805533/versions/2",
+    "sha256": "0bf6e2a106ece5903cff5a34dc3c6da3234fab07f49190276a3aa2cd7969e7d9",
+    "published": "2026-11-19",
+    "limit": "Version-pinned publisher correction; per-file provenance still requires exact content verification."
+  },
+  "policy": {
+    "outcome_blind": true,
+    "raw_local_candidates_opened": false,
+    "remote_reads": "Stream commit-pinned normal logs for hash/clock/row metadata and conflicted label files for exact SHA256 only. No payload examples, label counts, model scores, fitting, adaptation or approval.",
+    "selection": "All 32 standard normal logs listed in the four pinned attack-free directories, and all 12 existing identity conflicts. No outcome-based selection.",
+    "independence": "Different filenames, collection times or lack of observed overlap alone do not prove independent acquisition; reconstruct replay origins and historical use before approval.",
+    "approved_roster": []
+  },
+  "normal_log_review": [
+    {
+      "source": "2011-chevrolet-impala/attack-free/accessory-1.log",
+      "repository": "can-dataset",
+      "commit": "c7e146cc75a5bac5d79e2a064e300e2276d24c51",
+      "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-dataset/src/c7e146cc75a5bac5d79e2a064e300e2276d24c51/2011-chevrolet-impala/attack-free/accessory-1.log",
+      "expected_bytes": 9069386,
+      "vehicle": "2011-chevrolet-impala",
+      "curated_record": "set_01/train_01_attack_free/accessory-1.csv",
+      "curated_status": "source_used_or_reuse_connected",
+      "listing_sha256": "a7d7e3b6f38192f240d9b81493a28568776f2716a34996034290faf968e38f77"
+    },
+    {
+      "source": "2011-chevrolet-impala/attack-free/accessory-2.log",
+      "repository": "can-dataset",
+      "commit": "c7e146cc75a5bac5d79e2a064e300e2276d24c51",
+      "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-dataset/src/c7e146cc75a5bac5d79e2a064e300e2276d24c51/2011-chevrolet-impala/attack-free/accessory-2.log",
+      "expected_bytes": 9877250,
+      "vehicle": "2011-chevrolet-impala",
+      "curated_record": "set_01/train_01_attack_free/accessory-2.csv",
+      "curated_status": "source_used_or_reuse_connected",
+      "listing_sha256": "a7d7e3b6f38192f240d9b81493a28568776f2716a34996034290faf968e38f77"
+    },
+    {
+      "source": "2011-chevrolet-impala/attack-free/accessory-3.log",
+      "repository": "can-dataset",
+      "commit": "c7e146cc75a5bac5d79e2a064e300e2276d24c51",
+      "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-dataset/src/c7e146cc75a5bac5d79e2a064e300e2276d24c51/2011-chevrolet-impala/attack-free/accessory-3.log",
+      "expected_bytes": 10982722,
+      "vehicle": "2011-chevrolet-impala",
+      "curated_record": null,
+      "curated_status": null,
+      "listing_sha256": "a7d7e3b6f38192f240d9b81493a28568776f2716a34996034290faf968e38f77"
+    },
+    {
+      "source": "2011-chevrolet-impala/attack-free/accessory-4.log",
+      "repository": "can-dataset",
+      "commit": "c7e146cc75a5bac5d79e2a064e300e2276d24c51",
+      "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-dataset/src/c7e146cc75a5bac5d79e2a064e300e2276d24c51/2011-chevrolet-impala/attack-free/accessory-4.log",
+      "expected_bytes": 28763442,
+      "vehicle": "2011-chevrolet-impala",
+      "curated_record": null,
+      "curated_status": null,
+      "listing_sha256": "a7d7e3b6f38192f240d9b81493a28568776f2716a34996034290faf968e38f77"
+    },
+    {
+      "source": "2011-chevrolet-impala/attack-free/attack-free-1.log",
+      "repository": "can-dataset",
+      "commit": "c7e146cc75a5bac5d79e2a064e300e2276d24c51",
+      "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-dataset/src/c7e146cc75a5bac5d79e2a064e300e2276d24c51/2011-chevrolet-impala/attack-free/attack-free-1.log",
+      "expected_bytes": 85265392,
+      "vehicle": "2011-chevrolet-impala",
+      "curated_record": "set_01/train_01_attack_free/attack-free-1.csv",
+      "curated_status": "source_used_or_reuse_connected",
+      "listing_sha256": "a7d7e3b6f38192f240d9b81493a28568776f2716a34996034290faf968e38f77"
+    },
+    {
+      "source": "2011-chevrolet-impala/attack-free/attack-free-2.log",
+      "repository": "can-dataset",
+      "commit": "c7e146cc75a5bac5d79e2a064e300e2276d24c51",
+      "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-dataset/src/c7e146cc75a5bac5d79e2a064e300e2276d24c51/2011-chevrolet-impala/attack-free/attack-free-2.log",
+      "expected_bytes": 55257244,
+      "vehicle": "2011-chevrolet-impala",
+      "curated_record": "set_01/train_01_attack_free/attack-free-2.csv",
+      "curated_status": "source_used_or_reuse_connected",
+      "listing_sha256": "a7d7e3b6f38192f240d9b81493a28568776f2716a34996034290faf968e38f77"
+    },
+    {
+      "source": "2011-chevrolet-impala/attack-free/attack-free-3.log",
+      "repository": "can-dataset",
+      "commit": "c7e146cc75a5bac5d79e2a064e300e2276d24c51",
+      "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-dataset/src/c7e146cc75a5bac5d79e2a064e300e2276d24c51/2011-chevrolet-impala/attack-free/attack-free-3.log",
+      "expected_bytes": 45111116,
+      "vehicle": "2011-chevrolet-impala",
+      "curated_record": null,
+      "curated_status": null,
+      "listing_sha256": "a7d7e3b6f38192f240d9b81493a28568776f2716a34996034290faf968e38f77"
+    },
+    {
+      "source": "2011-chevrolet-impala/attack-free/attack-free-4.log",
+      "repository": "can-dataset",
+      "commit": "c7e146cc75a5bac5d79e2a064e300e2276d24c51",
+      "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-dataset/src/c7e146cc75a5bac5d79e2a064e300e2276d24c51/2011-chevrolet-impala/attack-free/attack-free-4.log",
+      "expected_bytes": 48479274,
+      "vehicle": "2011-chevrolet-impala",
+      "curated_record": null,
+      "curated_status": null,
+      "listing_sha256": "a7d7e3b6f38192f240d9b81493a28568776f2716a34996034290faf968e38f77"
+    },
+    {
+      "source": "2011-chevrolet-traverse/attack-free/accessory-1.log",
+      "repository": "can-dataset",
+      "commit": "c7e146cc75a5bac5d79e2a064e300e2276d24c51",
+      "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-dataset/src/c7e146cc75a5bac5d79e2a064e300e2276d24c51/2011-chevrolet-traverse/attack-free/accessory-1.log",
+      "expected_bytes": 22655726,
+      "vehicle": "2011-chevrolet-traverse",
+      "curated_record": "set_02/train_01_attack_free/accessory-1.csv",
+      "curated_status": "historically_inspected_or_reuse_connected",
+      "listing_sha256": "3ccf8e2058bf0aa14d61729870e5ff0d5be1642dc30b92ad3a42c6b08dd3b43a"
+    },
+    {
+      "source": "2011-chevrolet-traverse/attack-free/accessory-2.log",
+      "repository": "can-dataset",
+      "commit": "c7e146cc75a5bac5d79e2a064e300e2276d24c51",
+      "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-dataset/src/c7e146cc75a5bac5d79e2a064e300e2276d24c51/2011-chevrolet-traverse/attack-free/accessory-2.log",
+      "expected_bytes": 13140910,
+      "vehicle": "2011-chevrolet-traverse",
+      "curated_record": "set_02/train_01_attack_free/accessory-2.csv",
+      "curated_status": "historically_inspected_or_reuse_connected",
+      "listing_sha256": "3ccf8e2058bf0aa14d61729870e5ff0d5be1642dc30b92ad3a42c6b08dd3b43a"
+    },
+    {
+      "source": "2011-chevrolet-traverse/attack-free/accessory-3.log",
+      "repository": "can-dataset",
+      "commit": "c7e146cc75a5bac5d79e2a064e300e2276d24c51",
+      "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-dataset/src/c7e146cc75a5bac5d79e2a064e300e2276d24c51/2011-chevrolet-traverse/attack-free/accessory-3.log",
+      "expected_bytes": 28821466,
+      "vehicle": "2011-chevrolet-traverse",
+      "curated_record": null,
+      "curated_status": null,
+      "listing_sha256": "3ccf8e2058bf0aa14d61729870e5ff0d5be1642dc30b92ad3a42c6b08dd3b43a"
+    },
+    {
+      "source": "2011-chevrolet-traverse/attack-free/accessory-4.log",
+      "repository": "can-dataset",
+      "commit": "c7e146cc75a5bac5d79e2a064e300e2276d24c51",
+      "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-dataset/src/c7e146cc75a5bac5d79e2a064e300e2276d24c51/2011-chevrolet-traverse/attack-free/accessory-4.log",
+      "expected_bytes": 31782672,
+      "vehicle": "2011-chevrolet-traverse",
+      "curated_record": null,
+      "curated_status": null,
+      "listing_sha256": "3ccf8e2058bf0aa14d61729870e5ff0d5be1642dc30b92ad3a42c6b08dd3b43a"
+    },
+    {
+      "source": "2011-chevrolet-traverse/attack-free/attack-free-1.log",
+      "repository": "can-dataset",
+      "commit": "c7e146cc75a5bac5d79e2a064e300e2276d24c51",
+      "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-dataset/src/c7e146cc75a5bac5d79e2a064e300e2276d24c51/2011-chevrolet-traverse/attack-free/attack-free-1.log",
+      "expected_bytes": 38059544,
+      "vehicle": "2011-chevrolet-traverse",
+      "curated_record": "set_02/train_01_attack_free/attack-free-1.csv",
+      "curated_status": "historically_inspected_or_reuse_connected",
+      "listing_sha256": "3ccf8e2058bf0aa14d61729870e5ff0d5be1642dc30b92ad3a42c6b08dd3b43a"
+    },
+    {
+      "source": "2011-chevrolet-traverse/attack-free/attack-free-2.log",
+      "repository": "can-dataset",
+      "commit": "c7e146cc75a5bac5d79e2a064e300e2276d24c51",
+      "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-dataset/src/c7e146cc75a5bac5d79e2a064e300e2276d24c51/2011-chevrolet-traverse/attack-free/attack-free-2.log",
+      "expected_bytes": 24562172,
+      "vehicle": "2011-chevrolet-traverse",
+      "curated_record": "set_02/train_01_attack_free/attack-free-2.csv",
+      "curated_status": "historically_inspected_or_reuse_connected",
+      "listing_sha256": "3ccf8e2058bf0aa14d61729870e5ff0d5be1642dc30b92ad3a42c6b08dd3b43a"
+    },
+    {
+      "source": "2011-chevrolet-traverse/attack-free/attack-free-3.log",
+      "repository": "can-dataset",
+      "commit": "c7e146cc75a5bac5d79e2a064e300e2276d24c51",
+      "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-dataset/src/c7e146cc75a5bac5d79e2a064e300e2276d24c51/2011-chevrolet-traverse/attack-free/attack-free-3.log",
+      "expected_bytes": 24152528,
+      "vehicle": "2011-chevrolet-traverse",
+      "curated_record": null,
+      "curated_status": null,
+      "listing_sha256": "3ccf8e2058bf0aa14d61729870e5ff0d5be1642dc30b92ad3a42c6b08dd3b43a"
+    },
+    {
+      "source": "2011-chevrolet-traverse/attack-free/attack-free-4.log",
+      "repository": "can-dataset",
+      "commit": "c7e146cc75a5bac5d79e2a064e300e2276d24c51",
+      "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-dataset/src/c7e146cc75a5bac5d79e2a064e300e2276d24c51/2011-chevrolet-traverse/attack-free/attack-free-4.log",
+      "expected_bytes": 16239302,
+      "vehicle": "2011-chevrolet-traverse",
+      "curated_record": null,
+      "curated_status": null,
+      "listing_sha256": "3ccf8e2058bf0aa14d61729870e5ff0d5be1642dc30b92ad3a42c6b08dd3b43a"
+    },
+    {
+      "source": "2016-chevrolet-silverado/attack-free/accessory-1.log",
+      "repository": "can-dataset",
+      "commit": "c7e146cc75a5bac5d79e2a064e300e2276d24c51",
+      "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-dataset/src/c7e146cc75a5bac5d79e2a064e300e2276d24c51/2016-chevrolet-silverado/attack-free/accessory-1.log",
+      "expected_bytes": 7143142,
+      "vehicle": "2016-chevrolet-silverado",
+      "curated_record": null,
+      "curated_status": null,
+      "listing_sha256": "6844a0a061a9be87cf47793a4bf20b47308785f7d55f4c8176f4b4c1713171c5"
+    },
+    {
+      "source": "2016-chevrolet-silverado/attack-free/accessory-2.log",
+      "repository": "can-dataset",
+      "commit": "c7e146cc75a5bac5d79e2a064e300e2276d24c51",
+      "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-dataset/src/c7e146cc75a5bac5d79e2a064e300e2276d24c51/2016-chevrolet-silverado/attack-free/accessory-2.log",
+      "expected_bytes": 6436938,
+      "vehicle": "2016-chevrolet-silverado",
+      "curated_record": null,
+      "curated_status": null,
+      "listing_sha256": "6844a0a061a9be87cf47793a4bf20b47308785f7d55f4c8176f4b4c1713171c5"
+    },
+    {
+      "source": "2016-chevrolet-silverado/attack-free/accessory-3.log",
+      "repository": "can-dataset",
+      "commit": "c7e146cc75a5bac5d79e2a064e300e2276d24c51",
+      "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-dataset/src/c7e146cc75a5bac5d79e2a064e300e2276d24c51/2016-chevrolet-silverado/attack-free/accessory-3.log",
+      "expected_bytes": 9311722,
+      "vehicle": "2016-chevrolet-silverado",
+      "curated_record": "set_03/train_01_attack_free/accessory-3.csv",
+      "curated_status": "source_used_or_reuse_connected",
+      "listing_sha256": "6844a0a061a9be87cf47793a4bf20b47308785f7d55f4c8176f4b4c1713171c5"
+    },
+    {
+      "source": "2016-chevrolet-silverado/attack-free/accessory-4.log",
+      "repository": "can-dataset",
+      "commit": "c7e146cc75a5bac5d79e2a064e300e2276d24c51",
+      "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-dataset/src/c7e146cc75a5bac5d79e2a064e300e2276d24c51/2016-chevrolet-silverado/attack-free/accessory-4.log",
+      "expected_bytes": 19194934,
+      "vehicle": "2016-chevrolet-silverado",
+      "curated_record": "set_03/train_01_attack_free/accessory-4.csv",
+      "curated_status": "source_used_or_reuse_connected",
+      "listing_sha256": "6844a0a061a9be87cf47793a4bf20b47308785f7d55f4c8176f4b4c1713171c5"
+    },
+    {
+      "source": "2016-chevrolet-silverado/attack-free/attack-free-1.log",
+      "repository": "can-dataset",
+      "commit": "c7e146cc75a5bac5d79e2a064e300e2276d24c51",
+      "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-dataset/src/c7e146cc75a5bac5d79e2a064e300e2276d24c51/2016-chevrolet-silverado/attack-free/attack-free-1.log",
+      "expected_bytes": 33592868,
+      "vehicle": "2016-chevrolet-silverado",
+      "curated_record": null,
+      "curated_status": null,
+      "listing_sha256": "6844a0a061a9be87cf47793a4bf20b47308785f7d55f4c8176f4b4c1713171c5"
+    },
+    {
+      "source": "2016-chevrolet-silverado/attack-free/attack-free-2.log",
+      "repository": "can-dataset",
+      "commit": "c7e146cc75a5bac5d79e2a064e300e2276d24c51",
+      "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-dataset/src/c7e146cc75a5bac5d79e2a064e300e2276d24c51/2016-chevrolet-silverado/attack-free/attack-free-2.log",
+      "expected_bytes": 33548856,
+      "vehicle": "2016-chevrolet-silverado",
+      "curated_record": null,
+      "curated_status": null,
+      "listing_sha256": "6844a0a061a9be87cf47793a4bf20b47308785f7d55f4c8176f4b4c1713171c5"
+    },
+    {
+      "source": "2016-chevrolet-silverado/attack-free/attack-free-3.log",
+      "repository": "can-dataset",
+      "commit": "c7e146cc75a5bac5d79e2a064e300e2276d24c51",
+      "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-dataset/src/c7e146cc75a5bac5d79e2a064e300e2276d24c51/2016-chevrolet-silverado/attack-free/attack-free-3.log",
+      "expected_bytes": 73586764,
+      "vehicle": "2016-chevrolet-silverado",
+      "curated_record": "set_03/train_01_attack_free/attack-free-3.csv",
+      "curated_status": "source_used_or_reuse_connected",
+      "listing_sha256": "6844a0a061a9be87cf47793a4bf20b47308785f7d55f4c8176f4b4c1713171c5"
+    },
+    {
+      "source": "2016-chevrolet-silverado/attack-free/attack-free-4.log",
+      "repository": "can-dataset",
+      "commit": "c7e146cc75a5bac5d79e2a064e300e2276d24c51",
+      "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-dataset/src/c7e146cc75a5bac5d79e2a064e300e2276d24c51/2016-chevrolet-silverado/attack-free/attack-free-4.log",
+      "expected_bytes": 55693054,
+      "vehicle": "2016-chevrolet-silverado",
+      "curated_record": "set_03/train_01_attack_free/attack-free-4.csv",
+      "curated_status": "source_used_or_reuse_connected",
+      "listing_sha256": "6844a0a061a9be87cf47793a4bf20b47308785f7d55f4c8176f4b4c1713171c5"
+    },
+    {
+      "source": "2017-subaru-forester/attack-free/accessory-1.log",
+      "repository": "can-dataset",
+      "commit": "c7e146cc75a5bac5d79e2a064e300e2276d24c51",
+      "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-dataset/src/c7e146cc75a5bac5d79e2a064e300e2276d24c51/2017-subaru-forester/attack-free/accessory-1.log",
+      "expected_bytes": 1093272,
+      "vehicle": "2017-subaru-forester",
+      "curated_record": null,
+      "curated_status": null,
+      "listing_sha256": "6bd980c7bf53813ad5d99f30a7900492f80b661cbe1a6c554b3398d4d455431e"
+    },
+    {
+      "source": "2017-subaru-forester/attack-free/accessory-2.log",
+      "repository": "can-dataset",
+      "commit": "c7e146cc75a5bac5d79e2a064e300e2276d24c51",
+      "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-dataset/src/c7e146cc75a5bac5d79e2a064e300e2276d24c51/2017-subaru-forester/attack-free/accessory-2.log",
+      "expected_bytes": 3155864,
+      "vehicle": "2017-subaru-forester",
+      "curated_record": null,
+      "curated_status": null,
+      "listing_sha256": "6bd980c7bf53813ad5d99f30a7900492f80b661cbe1a6c554b3398d4d455431e"
+    },
+    {
+      "source": "2017-subaru-forester/attack-free/accessory-3.log",
+      "repository": "can-dataset",
+      "commit": "c7e146cc75a5bac5d79e2a064e300e2276d24c51",
+      "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-dataset/src/c7e146cc75a5bac5d79e2a064e300e2276d24c51/2017-subaru-forester/attack-free/accessory-3.log",
+      "expected_bytes": 1416134,
+      "vehicle": "2017-subaru-forester",
+      "curated_record": "set_04/train_01_attack_free/accessory-3.csv",
+      "curated_status": "historically_inspected_or_reuse_connected",
+      "listing_sha256": "6bd980c7bf53813ad5d99f30a7900492f80b661cbe1a6c554b3398d4d455431e"
+    },
+    {
+      "source": "2017-subaru-forester/attack-free/accessory-4.log",
+      "repository": "can-dataset",
+      "commit": "c7e146cc75a5bac5d79e2a064e300e2276d24c51",
+      "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-dataset/src/c7e146cc75a5bac5d79e2a064e300e2276d24c51/2017-subaru-forester/attack-free/accessory-4.log",
+      "expected_bytes": 2378594,
+      "vehicle": "2017-subaru-forester",
+      "curated_record": "set_04/train_01_attack_free/accessory-4.csv",
+      "curated_status": "historically_inspected_or_reuse_connected",
+      "listing_sha256": "6bd980c7bf53813ad5d99f30a7900492f80b661cbe1a6c554b3398d4d455431e"
+    },
+    {
+      "source": "2017-subaru-forester/attack-free/attack-free-1.log",
+      "repository": "can-dataset",
+      "commit": "c7e146cc75a5bac5d79e2a064e300e2276d24c51",
+      "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-dataset/src/c7e146cc75a5bac5d79e2a064e300e2276d24c51/2017-subaru-forester/attack-free/attack-free-1.log",
+      "expected_bytes": 36451110,
+      "vehicle": "2017-subaru-forester",
+      "curated_record": null,
+      "curated_status": null,
+      "listing_sha256": "6bd980c7bf53813ad5d99f30a7900492f80b661cbe1a6c554b3398d4d455431e"
+    },
+    {
+      "source": "2017-subaru-forester/attack-free/attack-free-2.log",
+      "repository": "can-dataset",
+      "commit": "c7e146cc75a5bac5d79e2a064e300e2276d24c51",
+      "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-dataset/src/c7e146cc75a5bac5d79e2a064e300e2276d24c51/2017-subaru-forester/attack-free/attack-free-2.log",
+      "expected_bytes": 36528586,
+      "vehicle": "2017-subaru-forester",
+      "curated_record": null,
+      "curated_status": null,
+      "listing_sha256": "6bd980c7bf53813ad5d99f30a7900492f80b661cbe1a6c554b3398d4d455431e"
+    },
+    {
+      "source": "2017-subaru-forester/attack-free/attack-free-3.log",
+      "repository": "can-dataset",
+      "commit": "c7e146cc75a5bac5d79e2a064e300e2276d24c51",
+      "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-dataset/src/c7e146cc75a5bac5d79e2a064e300e2276d24c51/2017-subaru-forester/attack-free/attack-free-3.log",
+      "expected_bytes": 41537116,
+      "vehicle": "2017-subaru-forester",
+      "curated_record": "set_04/train_01_attack_free/attack-free-3.csv",
+      "curated_status": "historically_inspected_or_reuse_connected",
+      "listing_sha256": "6bd980c7bf53813ad5d99f30a7900492f80b661cbe1a6c554b3398d4d455431e"
+    },
+    {
+      "source": "2017-subaru-forester/attack-free/attack-free-4.log",
+      "repository": "can-dataset",
+      "commit": "c7e146cc75a5bac5d79e2a064e300e2276d24c51",
+      "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-dataset/src/c7e146cc75a5bac5d79e2a064e300e2276d24c51/2017-subaru-forester/attack-free/attack-free-4.log",
+      "expected_bytes": 15164934,
+      "vehicle": "2017-subaru-forester",
+      "curated_record": "set_04/train_01_attack_free/attack-free-4.csv",
+      "curated_status": "historically_inspected_or_reuse_connected",
+      "listing_sha256": "6bd980c7bf53813ad5d99f30a7900492f80b661cbe1a6c554b3398d4d455431e"
+    }
+  ],
+  "conflicted_label_identity_review": [
+    {
+      "local": "set_01/test_04_unknown_vehicle_unknown_attack/double-3.csv",
+      "aliases": [
+        "set_01/test_04_unknown_vehicle_unknown_attack/double-3.csv",
+        "set_02/test_01_known_vehicle_known_attack/double-3.csv"
+      ],
+      "source": "2011-chevrolet-traverse/post-attack-labeled/combined-attacks/double-3.csv",
+      "repository": "can-ml",
+      "commit": "7268a6f564b7a1d4ad2bec089b60abaf68e18bdf",
+      "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-ml/src/7268a6f564b7a1d4ad2bec089b60abaf68e18bdf/2011-chevrolet-traverse/post-attack-labeled/combined-attacks/double-3.csv",
+      "expected_sha256": "3d24a7fc708ca920580c72ff667d37df9c5037caf331471d0562a34d131d04b5",
+      "claimed_vehicle": "2011-chevrolet-traverse"
+    },
+    {
+      "local": "set_01/test_04_unknown_vehicle_unknown_attack/double-4.csv",
+      "aliases": [
+        "set_01/test_04_unknown_vehicle_unknown_attack/double-4.csv",
+        "set_02/test_01_known_vehicle_known_attack/double-4.csv"
+      ],
+      "source": "2011-chevrolet-traverse/post-attack-labeled/combined-attacks/double-4.csv",
+      "repository": "can-ml",
+      "commit": "7268a6f564b7a1d4ad2bec089b60abaf68e18bdf",
+      "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-ml/src/7268a6f564b7a1d4ad2bec089b60abaf68e18bdf/2011-chevrolet-traverse/post-attack-labeled/combined-attacks/double-4.csv",
+      "expected_sha256": "9e6248652f95b208bdff2f42b38d86e016510120b2e1493d56ca126c81e7bbb0",
+      "claimed_vehicle": "2011-chevrolet-traverse"
+    },
+    {
+      "local": "set_01/test_04_unknown_vehicle_unknown_attack/fuzzing-3.csv",
+      "aliases": [
+        "set_01/test_04_unknown_vehicle_unknown_attack/fuzzing-3.csv",
+        "set_02/test_01_known_vehicle_known_attack/fuzzing-3.csv"
+      ],
+      "source": "2011-chevrolet-traverse/post-attack-labeled/fuzzing-attacks/fuzzing-3.csv",
+      "repository": "can-ml",
+      "commit": "7268a6f564b7a1d4ad2bec089b60abaf68e18bdf",
+      "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-ml/src/7268a6f564b7a1d4ad2bec089b60abaf68e18bdf/2011-chevrolet-traverse/post-attack-labeled/fuzzing-attacks/fuzzing-3.csv",
+      "expected_sha256": "5e3f3d75efff9a7fcb1acae56fa2dfca5b8049cf33b0c3978bfa30e9f868ec85",
+      "claimed_vehicle": "2011-chevrolet-traverse"
+    },
+    {
+      "local": "set_01/test_04_unknown_vehicle_unknown_attack/fuzzing-4.csv",
+      "aliases": [
+        "set_01/test_04_unknown_vehicle_unknown_attack/fuzzing-4.csv",
+        "set_02/test_01_known_vehicle_known_attack/fuzzing-4.csv"
+      ],
+      "source": "2011-chevrolet-traverse/post-attack-labeled/fuzzing-attacks/fuzzing-4.csv",
+      "repository": "can-ml",
+      "commit": "7268a6f564b7a1d4ad2bec089b60abaf68e18bdf",
+      "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-ml/src/7268a6f564b7a1d4ad2bec089b60abaf68e18bdf/2011-chevrolet-traverse/post-attack-labeled/fuzzing-attacks/fuzzing-4.csv",
+      "expected_sha256": "af823272547f3356ef5dbba838e8f472b6ac0dcc5a046a91094bdc2092c45b6a",
+      "claimed_vehicle": "2011-chevrolet-traverse"
+    },
+    {
+      "local": "set_01/test_04_unknown_vehicle_unknown_attack/interval-3.csv",
+      "aliases": [
+        "set_01/test_04_unknown_vehicle_unknown_attack/interval-3.csv",
+        "set_02/test_01_known_vehicle_known_attack/interval-3.csv"
+      ],
+      "source": "2011-chevrolet-traverse/post-attack-labeled/interval-attacks/interval-3.csv",
+      "repository": "can-ml",
+      "commit": "7268a6f564b7a1d4ad2bec089b60abaf68e18bdf",
+      "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-ml/src/7268a6f564b7a1d4ad2bec089b60abaf68e18bdf/2011-chevrolet-traverse/post-attack-labeled/interval-attacks/interval-3.csv",
+      "expected_sha256": "1d15c1d078fe7bc91438f4b1855e62c408a9325c605d6ff1b88f71f7415a67cb",
+      "claimed_vehicle": "2011-chevrolet-traverse"
+    },
+    {
+      "local": "set_01/test_04_unknown_vehicle_unknown_attack/interval-4.csv",
+      "aliases": [
+        "set_01/test_04_unknown_vehicle_unknown_attack/interval-4.csv",
+        "set_02/test_01_known_vehicle_known_attack/interval-4.csv"
+      ],
+      "source": "2011-chevrolet-traverse/post-attack-labeled/interval-attacks/interval-4.csv",
+      "repository": "can-ml",
+      "commit": "7268a6f564b7a1d4ad2bec089b60abaf68e18bdf",
+      "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-ml/src/7268a6f564b7a1d4ad2bec089b60abaf68e18bdf/2011-chevrolet-traverse/post-attack-labeled/interval-attacks/interval-4.csv",
+      "expected_sha256": "07d8e41c9554c95a421e3aad9d8b7b185edbfd568acb36505da0b5fb2b51f1e3",
+      "claimed_vehicle": "2011-chevrolet-traverse"
+    },
+    {
+      "local": "set_01/test_04_unknown_vehicle_unknown_attack/speed-3.csv",
+      "aliases": [
+        "set_01/test_04_unknown_vehicle_unknown_attack/speed-3.csv",
+        "set_02/test_01_known_vehicle_known_attack/speed-3.csv"
+      ],
+      "source": "2011-chevrolet-traverse/post-attack-labeled/speed-attacks/speed-3.csv",
+      "repository": "can-ml",
+      "commit": "7268a6f564b7a1d4ad2bec089b60abaf68e18bdf",
+      "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-ml/src/7268a6f564b7a1d4ad2bec089b60abaf68e18bdf/2011-chevrolet-traverse/post-attack-labeled/speed-attacks/speed-3.csv",
+      "expected_sha256": "0925bcd53d764a4aa57bccbaed5873c32a29b35a97ca3bc3418f53cb2afcbc87",
+      "claimed_vehicle": "2011-chevrolet-traverse"
+    },
+    {
+      "local": "set_01/test_04_unknown_vehicle_unknown_attack/speed-4.csv",
+      "aliases": [
+        "set_01/test_04_unknown_vehicle_unknown_attack/speed-4.csv",
+        "set_02/test_01_known_vehicle_known_attack/speed-4.csv"
+      ],
+      "source": "2011-chevrolet-traverse/post-attack-labeled/speed-attacks/speed-4.csv",
+      "repository": "can-ml",
+      "commit": "7268a6f564b7a1d4ad2bec089b60abaf68e18bdf",
+      "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-ml/src/7268a6f564b7a1d4ad2bec089b60abaf68e18bdf/2011-chevrolet-traverse/post-attack-labeled/speed-attacks/speed-4.csv",
+      "expected_sha256": "122cfd410b0d2b4b55059bb75c26368e8337df776599d9d2cc39f3b0632cb043",
+      "claimed_vehicle": "2011-chevrolet-traverse"
+    },
+    {
+      "local": "set_01/test_04_unknown_vehicle_unknown_attack/systematic-3.csv",
+      "aliases": [
+        "set_01/test_04_unknown_vehicle_unknown_attack/systematic-3.csv",
+        "set_02/test_01_known_vehicle_known_attack/systematic-3.csv"
+      ],
+      "source": "2011-chevrolet-traverse/post-attack-labeled/systematic-attacks/systematic-3.csv",
+      "repository": "can-ml",
+      "commit": "7268a6f564b7a1d4ad2bec089b60abaf68e18bdf",
+      "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-ml/src/7268a6f564b7a1d4ad2bec089b60abaf68e18bdf/2011-chevrolet-traverse/post-attack-labeled/systematic-attacks/systematic-3.csv",
+      "expected_sha256": "bb4af22be82a9cc583184f9192ac30126196218338711050272612c516acd7aa",
+      "claimed_vehicle": "2011-chevrolet-traverse"
+    },
+    {
+      "local": "set_01/test_04_unknown_vehicle_unknown_attack/systematic-4.csv",
+      "aliases": [
+        "set_01/test_04_unknown_vehicle_unknown_attack/systematic-4.csv",
+        "set_02/test_01_known_vehicle_known_attack/systematic-4.csv"
+      ],
+      "source": "2011-chevrolet-traverse/post-attack-labeled/systematic-attacks/systematic-4.csv",
+      "repository": "can-ml",
+      "commit": "7268a6f564b7a1d4ad2bec089b60abaf68e18bdf",
+      "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-ml/src/7268a6f564b7a1d4ad2bec089b60abaf68e18bdf/2011-chevrolet-traverse/post-attack-labeled/systematic-attacks/systematic-4.csv",
+      "expected_sha256": "0687f61bf1c5093f98ccfc52c6810dfa95d13c5d96e105bff5a5efbf91d61585",
+      "claimed_vehicle": "2011-chevrolet-traverse"
+    },
+    {
+      "local": "set_01/test_04_unknown_vehicle_unknown_attack/triple-3.csv",
+      "aliases": [
+        "set_01/test_04_unknown_vehicle_unknown_attack/triple-3.csv",
+        "set_02/test_01_known_vehicle_known_attack/triple-3.csv"
+      ],
+      "source": "2011-chevrolet-traverse/post-attack-labeled/combined-attacks/triple-3.csv",
+      "repository": "can-ml",
+      "commit": "7268a6f564b7a1d4ad2bec089b60abaf68e18bdf",
+      "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-ml/src/7268a6f564b7a1d4ad2bec089b60abaf68e18bdf/2011-chevrolet-traverse/post-attack-labeled/combined-attacks/triple-3.csv",
+      "expected_sha256": "690d047141c7918bd6ec623d788e424c04b3305482272e4eccacfb194a5ed9a4",
+      "claimed_vehicle": "2011-chevrolet-traverse"
+    },
+    {
+      "local": "set_01/test_04_unknown_vehicle_unknown_attack/triple-4.csv",
+      "aliases": [
+        "set_01/test_04_unknown_vehicle_unknown_attack/triple-4.csv",
+        "set_02/test_01_known_vehicle_known_attack/triple-4.csv"
+      ],
+      "source": "2011-chevrolet-traverse/post-attack-labeled/combined-attacks/triple-4.csv",
+      "repository": "can-ml",
+      "commit": "7268a6f564b7a1d4ad2bec089b60abaf68e18bdf",
+      "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-ml/src/7268a6f564b7a1d4ad2bec089b60abaf68e18bdf/2011-chevrolet-traverse/post-attack-labeled/combined-attacks/triple-4.csv",
+      "expected_sha256": "122c3d6aebe4babc9e56a5e2e75b564e51734814714814ffc0e5bd0147530c5a",
+      "claimed_vehicle": "2011-chevrolet-traverse"
+    }
+  ]
+}

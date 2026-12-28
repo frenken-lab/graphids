@@ -3,31 +3,6 @@
 import numpy as np
 
 
-def fit_normal_id_profiles(recordings):
-    """Vehicle-local ID sets from verified-normal training queries only."""
-    profiles = {}
-    for events in recordings:
-        rec = events.recording
-        if rec.role != "train_query" or not rec.verified_normal:
-            continue
-        if not rec.vehicle:
-            raise ValueError("normal ID profiles need explicit vehicle identity")
-        if not np.all(events.arrays["labels"] == 0):
-            raise ValueError("verified-normal training contains nonnormal labels")
-        profile = profiles.setdefault(
-            rec.vehicle, dict(recordings=[], rows=0, ids=set())
-        )
-        profile["recordings"].append(rec.key)
-        profile["rows"] += len(events.arrays["ids"])
-        profile["ids"].update(map(int, np.unique(events.arrays["ids"])))
-    if not profiles:
-        raise ValueError("verified-normal training required")
-    return {
-        vehicle: profile | dict(ids=sorted(profile["ids"]))
-        for vehicle, profile in profiles.items()
-    }
-
-
 def id_novelty(ids, vehicle, profiles):
     """Fixed novelty rule; an unprofiled vehicle abstains on every frame."""
     profile = profiles.get(vehicle)
@@ -130,53 +105,3 @@ def fit_vehicle_timing_statistics(recordings, *, min_support=32):
         np.concatenate(statistics),
         np.asarray(fallbacks),
     )
-
-
-def fit_missing_timing_statistics(
-    recordings, existing_ids, *, min_support=32, max_pairs_per_recording=65536
-):
-    """Fit additional IDs using bounded per-ID normal-training pair samples.
-
-    This specialist extension leaves the historical global-stride fit intact.
-    Each recording resets predecessors. Sampling selects evenly spaced physical
-    same-ID pairs, retaining all pairs when below the cap.
-    """
-    if min_support < 1 or max_pairs_per_recording < min_support:
-        raise ValueError("pair cap must cover the positive minimum support")
-    excluded = set(map(int, existing_ids))
-    samples = {}
-    for events in recordings:
-        rec = events.recording
-        if rec.role != "train_query" or not rec.verified_normal:
-            continue
-        if not np.all(events.arrays["labels"] == 0):
-            raise ValueError("verified-normal training contains nonnormal labels")
-        ids, times = events.arrays["ids"], events.arrays["times"]
-        previous = events.previous_rows
-        if previous is None:
-            previous = previous_rows(ids)
-        for key in np.unique(ids):
-            if int(key) in excluded:
-                continue
-            rows = np.flatnonzero((ids == key) & (previous >= 0))
-            if not len(rows):
-                continue
-            indices = np.linspace(
-                0,
-                len(rows) - 1,
-                min(len(rows), max_pairs_per_recording),
-                dtype=np.int64,
-            )
-            chosen = rows[indices]
-            samples.setdefault(int(key), []).append(
-                times[chosen] - times[previous[chosen]]
-            )
-    keys, statistics = [], []
-    for key, parts in sorted(samples.items()):
-        gaps = np.concatenate(parts)
-        if len(gaps) >= min_support:
-            keys.append(key)
-            statistics.append(_timing_statistics(gaps))
-    return np.asarray(keys, dtype=np.int64), np.asarray(
-        statistics, dtype=np.float64
-    ).reshape(-1, 4)

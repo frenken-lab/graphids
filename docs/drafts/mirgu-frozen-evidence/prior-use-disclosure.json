@@ -1,0 +1,9 @@
+{
+  "agent_inspection_disclosed": "CAN-MIRGU publisher metadata and complete raw/canonical ingestion inspected during assessment preparation before this disclosure; zero target model predictions.",
+  "interpretation": "In response to whether GraphIDS previously used CAN-MIRGU: no; prior project datasets were HCRL and CAN-Train-and-Test.",
+  "recorded_at": "2026-12-15T20:58:39.515660+00:00",
+  "scope": "Project owner disclosure, corroborated only by the bounded retained MLflow metadata search; no independent certification of every unrecorded team activity.",
+  "speaker": "project owner in this conversation",
+  "untouched_claim": false,
+  "verbatim": "no used hcrl and can-train-and-test"
+}

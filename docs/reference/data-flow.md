@@ -1,32 +1,34 @@
-# Pipeline Data Flow
+# Event data flow
 
-> Historical event-model architecture. The current path is documented in [Graph Mamba](graph-mamba.md).
-
-The live training data flow is temporal:
+Every observed CAN frame is retained in physical order:
 
 ```text
-raw CAN CSV rows
-  -> load and normalize CAN columns
-  -> parse payload bytes and entropy
-  -> map arbitration IDs through the configured vocabulary policy
-  -> build one temporal event per row
-  -> add chronological train/validation/test split masks
-  -> pack PyG TemporalData tensors
-  -> serve batches with TemporalDataLoader
-  -> train temporal Lightning module directly
+immutable CAN CSV + reviewed recording manifest
+  → corpus-specific parsing and provenance validation
+  → lossless event arrays keyed by recording identity
+  → chronological chunks with separate recording state
+  → payload, identifier and causal timing features
+  → shared Mamba encoder
+  → attention over earlier CAN-ID states
+  → current-frame classifier score
+  → score artifacts with exact row-coverage checks
 ```
 
-Key invariants:
+`graphids/data/recordings.py` defines recording identities and permitted roles.
+`graphids/data/events.py` owns cache construction and stream scheduling;
+`graphids/models/event_graph_mamba.py` owns features, learned state and prediction.
+`graphids/evaluation.py` publishes score artifacts and checks coverage.
 
-- `representation_cfg.kind` is `temporal`.
-- Batch size means events per batch.
-- `stream_id` identifies chronological continuity.
-- `reset_after` marks stream or slice boundaries for stateful models.
-- `is_warmup` and `is_scored` separate state warmup from metric accounting.
-- Unknown IDs are explicit: `0` is `UNK`, with unknown flags and hash buckets in
-  event features.
+The active representation is `can_event`. Equal timestamps and duplicate frames
+remain present; decreasing clocks fail ingestion. Labels supervise losses and
+metrics and never enter the model's feature vector. Unknown-label frames advance
+history without supervised classification loss. State resets per recording and
+continues across chunks; gradients stop at chunk boundaries. Timing normalization
+uses verified-normal training traffic and stays frozen during evaluation.
 
-Historical windowed graph materialization, graph-size budgeting, and
-snapshot-sequence split embargoes are no longer part of the primary training
-path.
+The public test loader reuses the source validation role. Independent target
+assessment uses a separate reviewed roster and acquisition checks.
 
+See the [repository walkthrough](repository-walkthrough.md),
+[event data architecture](data-architecture.md) and
+[model contract](graph-mamba-events.md) for the owning interfaces.

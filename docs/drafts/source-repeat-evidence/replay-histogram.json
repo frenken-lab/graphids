@@ -1,0 +1,39 @@
+{
+  "checked_methods": [
+    "histogram"
+  ],
+  "declared_methods": [
+    "histogram",
+    "gru",
+    "graph_mamba",
+    "graph_mamba_no_graph"
+  ],
+  "implementation": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/replay_source.py",
+    "sha256": "3156560242fcac2fab188b41edb399a26ad6fa486d72d19734ae94887c64d920"
+  },
+  "plan": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/replay-plan.json",
+    "sha256": "5483402975d51f3b3e9f5c37b0df3bed038c5ac6f0d484b0f92af9df6ffea3e4"
+  },
+  "runs": [
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/replay-histogram/histogram-seed42.json",
+      "sha256": "d3e9a5b0e4c25912a7c4906eeb8b7aa1d16893c20586c33e66ba28dd52b37512"
+    },
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/replay-histogram/histogram-seed43.json",
+      "sha256": "8dc271febb302bb07ebd10e28b5aafa4632ab2de4f39bc719d4975abca932333"
+    },
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/replay-histogram/histogram-seed44.json",
+      "sha256": "cc919bc16eae65232d7b47ac2c36209e22549fc06346d520f6c9b4f87b73f28e"
+    }
+  ],
+  "status": "partial_passed",
+  "study": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/repeats/study.json",
+    "sha256": "5caba8f9a52e6a441899af61a1dbf091ad254593fe1797f2066c3bd08fa1bd81"
+  },
+  "target_predictions": 0
+}

@@ -14,7 +14,11 @@ from torch.nn import functional as F
 
 
 class ReferenceMamba(nn.Module):
-    def __init__(self, d_model, d_state=16, d_conv=4, expand=2):
+    """Serial Mamba-1 equations with the official parameter names and shapes."""
+
+    def __init__(
+        self, d_model: int, d_state: int = 16, d_conv: int = 4, expand: int = 2
+    ) -> None:
         super().__init__()
         self.d_inner, self.d_state, self.d_conv = d_model * expand, d_state, d_conv
         self.dt_rank = math.ceil(d_model / 16)
@@ -32,14 +36,29 @@ class ReferenceMamba(nn.Module):
         self.D = nn.Parameter(torch.ones(self.d_inner))
         self.out_proj = nn.Linear(self.d_inner, d_model, bias=False)
 
-    def allocate_inference_cache(self, batch_size, max_seqlen, **kwargs):
+    def allocate_inference_cache(
+        self, batch_size: int, max_seqlen: int, **kwargs: object
+    ) -> tuple[torch.Tensor, torch.Tensor]:
+        """Allocate zero convolution and SSM histories on the parameter device.
+
+        Shapes are [B, d_inner, d_conv] and [B, d_inner, d_state]. max_seqlen
+        and extra options retain the official backend's cache-allocation API.
+        """
         p = self.in_proj.weight
         return (
             p.new_zeros(batch_size, self.d_inner, self.d_conv),
             p.new_zeros(batch_size, self.d_inner, self.d_state),
         )
 
-    def _update(self, x, z, state):
+    def _update(
+        self, x: torch.Tensor, z: torch.Tensor, state: torch.Tensor
+    ) -> tuple[torch.Tensor, torch.Tensor]:
+        """Advance one selective SSM step from convolved x and gate z [B, d_inner].
+
+        Return the projected output [B, d_model] and state [B, d_inner, d_state].
+        A is the negative decay rate; B and C are input-dependent state vectors;
+        delta is the learned positive step size, rather than a measured bus gap.
+        """
         parts = self.x_proj(x)
         delta, B, C = torch.split(
             parts, [self.dt_rank, self.d_state, self.d_state], dim=-1
@@ -52,7 +71,8 @@ class ReferenceMamba(nn.Module):
         y = (state * C.unsqueeze(1)).sum(-1) + self.D * x
         return self.out_proj(y * F.silu(z)), state
 
-    def forward(self, x):
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        """Encode [B, T, d_model] from zero history, retaining every time step."""
         projected, z = self.in_proj(x).chunk(2, -1)
         convolved = F.silu(
             self.conv1d(projected.transpose(1, 2))[..., : x.shape[1]]
@@ -64,7 +84,10 @@ class ReferenceMamba(nn.Module):
             outputs.append(out)
         return torch.stack(outputs, 1)
 
-    def step(self, x, conv_state, ssm_state):
+    def step(
+        self, x: torch.Tensor, conv_state: torch.Tensor, ssm_state: torch.Tensor
+    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+        """Encode x [B, 1, d_model] and update both caller-owned caches in place."""
         projected, z = self.in_proj(x[:, 0]).chunk(2, -1)
         conv_state.copy_(torch.roll(conv_state, -1, -1))
         conv_state[:, :, -1] = projected

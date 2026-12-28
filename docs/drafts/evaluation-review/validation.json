@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "remote_review_job": "58149731",
+  "final_validation_job": "58149773",
+  "focused_tests_passed": 19,
+  "commit_pinned_remote_checks_passed": 44,
+  "checks": [
+    "exact identity corrections recounted",
+    "group exclusions reproduced without erasing prior use",
+    "empty approved roster verified",
+    "original publication hashes unchanged",
+    "review bundle hashes",
+    "publisher/listing metadata hashes",
+    "Ruff lint and formatting",
+    "docs lint",
+    "strict MkDocs build",
+    "Typst results manuscript compilation",
+    "CLI help"
+  ],
+  "source_hashes": {
+    "scripts/event_evaluation_review.py": "314fd145615b72e4ccb594a5517587081e378a2e2dc168ac607fbde73fb15f45",
+    "tests/test_event_evaluation_review.py": "3e379c71ebca875ff1fcc25d55c15bf0ba6fc87ee54a8f8c522f06a1a72beb9d",
+    "configs/recording_reviews/ctat_evaluation_provenance_v1.json": "2563c192a40ef381d3ba9bcf16406aef11ca1bb8eb51b26beed5ded8ff19e93b"
+  },
+  "external_receipts": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/evaluation-provenance-20261204T151115Z",
+  "limits": "No independent acquisition approval, target scoring, calibration, normalizer fitting or neural training."
+}

@@ -1,0 +1,46 @@
+{
+  "checked_methods": [
+    "histogram",
+    "gru",
+    "graph_mamba",
+    "graph_mamba_no_graph"
+  ],
+  "declared_methods": [
+    "histogram",
+    "gru",
+    "graph_mamba",
+    "graph_mamba_no_graph"
+  ],
+  "implementation": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/replay_source.py",
+    "sha256": "3156560242fcac2fab188b41edb399a26ad6fa486d72d19734ae94887c64d920"
+  },
+  "plan": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/replay-plan.json",
+    "sha256": "5483402975d51f3b3e9f5c37b0df3bed038c5ac6f0d484b0f92af9df6ffea3e4"
+  },
+  "runs": [
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/replay-multicorpus-reviewed/histogram-seed42.json",
+      "sha256": "7959f083b7f34dba7f04b3d05f919d0a51fcbbe5eae2092d06df7317f024b225"
+    },
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/replay-multicorpus-reviewed/gru-seed42.json",
+      "sha256": "2a3760a5957e94b4c1cd53282a80d299b22c5fbad35542dc800c36920feed0e0"
+    },
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/replay-multicorpus-reviewed/graph_mamba-seed42.json",
+      "sha256": "c1d37d8c6110ed77d2e79c51f5c04d5b8b17ef170e4053583034b9dd6813b32d"
+    },
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/replay-multicorpus-reviewed/graph_mamba_no_graph-seed42.json",
+      "sha256": "fca1d3f095cabf1cc54033b52b10e4ca103ff6451966c88473e6a41518fb579f"
+    }
+  ],
+  "status": "passed",
+  "study": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/multicorpus-reviewed/study.json",
+    "sha256": "2750b63ae98854278e00d35d054f3506db5378c27eb9a5e764f70545e3991e1c"
+  },
+  "target_predictions": 0
+}

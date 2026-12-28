@@ -1,0 +1,62 @@
+{
+  "compiler": "typst 0.14.2 (b33de9de)",
+  "files": {
+    "evaluation-review/review.json": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-completion-20261215T173140Z/manuscript-source/evaluation-review/review.json",
+      "sha256": "5993e54a71dd834f1c517495654b6ac4a9e3dad04de0320409b5d2d80e93bf6e"
+    },
+    "model-methodology.bib": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-completion-20261215T173140Z/manuscript-source/model-methodology.bib",
+      "sha256": "715e252bb725225ffcf89630540f0c605dc5a5d51824b4e242844610273b1445"
+    },
+    "model-methodology.typ": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-completion-20261215T173140Z/manuscript-source/model-methodology.typ",
+      "sha256": "2a385c0683bd5935d203c68565d7663a23ffa21ab4c6a9d7dc50e93ddcd76211"
+    },
+    "model-results.typ": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-completion-20261215T173140Z/manuscript-source/model-results.typ",
+      "sha256": "1d54647a71dc1bcd704592f208ad80343ee87556c766d42dbd1c3d8de052080a"
+    },
+    "model-variants.typ": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-completion-20261215T173140Z/manuscript-source/model-variants.typ",
+      "sha256": "7960e8b91036603733c6cda110e1af5ee5c8a31e583e1db721e07fdfa84b1fa6"
+    },
+    "paper.typ": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-completion-20261215T173140Z/manuscript-source/paper.typ",
+      "sha256": "54215314ae9d1ce22cdb36225c3452ac55d00d6eacbd7535b26d1f5f5a9d73a1"
+    },
+    "publication-completion-evidence/pooled-summary.json": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-completion-20261215T173140Z/manuscript-source/publication-completion-evidence/pooled-summary.json",
+      "sha256": "8a386cd3506955443356b77def66c3a42383cd6eeb7bfa66b059c4112ad15619"
+    },
+    "publication-completion-evidence/repeats-summary.json": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-completion-20261215T173140Z/manuscript-source/publication-completion-evidence/repeats-summary.json",
+      "sha256": "5ecd3a67889bb351542aa3093700df2a37f51cc30af442f6cfa837bca6f35a09"
+    },
+    "publication-evidence/evaluation-protocol.json": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-completion-20261215T173140Z/manuscript-source/publication-evidence/evaluation-protocol.json",
+      "sha256": "45902fbd4e3afaae49dcb9bdb2714c08b526c46215deaa9fb5d71fb1e77f41b5"
+    },
+    "publication-evidence/evidence.json": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-completion-20261215T173140Z/manuscript-source/publication-evidence/evidence.json",
+      "sha256": "0db763433169186152cd18a73780e6de8d2a06510db51d16ba78f36c661bd190"
+    },
+    "publication-evidence/learning-curves.svg": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-completion-20261215T173140Z/manuscript-source/publication-evidence/learning-curves.svg",
+      "sha256": "db5513f71f6054df78a1b3cbebdbdf7fd8811cdcc663caa38e62d5a74661c017"
+    },
+    "shared-comparison-evidence/graph_mamba.json": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-completion-20261215T173140Z/manuscript-source/shared-comparison-evidence/graph_mamba.json",
+      "sha256": "70395ddaaa47f37deb3cea88f4992f0db8a58ac26e5bde1913c09c8e169e1fcb"
+    },
+    "shared-comparison-evidence/gru.json": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-completion-20261215T173140Z/manuscript-source/shared-comparison-evidence/gru.json",
+      "sha256": "43d5528669c18a0bce1481d6c5cce4f957678f55b09eeab6f7fb7767e0c1ba98"
+    },
+    "shared-comparison-evidence/histogram.json": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-completion-20261215T173140Z/manuscript-source/shared-comparison-evidence/histogram.json",
+      "sha256": "3a4db5cd231da8d8b82dad7ed46978064fae56bad7e437ac7adacb6ed6d9b5c8"
+    }
+  },
+  "scope": "Final manuscript sources and numerical/figure dependencies; separate from the earlier analysis-code validation snapshot."
+}

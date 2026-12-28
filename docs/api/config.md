@@ -21,9 +21,7 @@ callbacks use `class_path` with optional `init_args`. Config builders and direct
 data/model constructors share validation; checkpoint reconstruction uses the
 same model settings.
 
-Python imports use the domain packages above. The old `graphids.core` and
-`graphids.primitives*` modules have been removed without forwarding aliases.
-Input YAML and checkpoint contracts are preserved. Current run manifests use
+Python imports use the domain packages above. Current run manifests use
 schema 2 for saved results; readers also accept historical manifests and MLflow
 ingest payloads. Configuration objects do not write files or format tracking data.
 

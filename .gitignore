@@ -113,6 +113,9 @@ site/
 *.jpeg
 *.pdf
 *.svg
+# Curated manuscript figure generated from the checked-in evidence export.
+!docs/drafts/publication-evidence/learning-curves.svg
+!docs/drafts/publication-evidence/learning-curves.pdf
 
 # ===== DENO NOTEBOOKS =====
 notebooks/node_modules/

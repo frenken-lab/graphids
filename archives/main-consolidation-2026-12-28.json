@@ -1,0 +1,243 @@
+{
+  "date": "2026-12-28",
+  "previous_main": "a8b505f1b8567fea991530334bf56efd8a748889",
+  "work_branch": "3c47adb7b26c76a8f0da870a61f66bd73dcfff82",
+  "archive": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/main-consolidation-20261228-9xagv484/previous-main.tar.gz",
+  "sha256": "89019f498bed9b4fd80057f2b374f586cfd1a1c087a48c60897d6dc00c46fc68",
+  "reason": "Consolidate the work branch into main while retaining its current module layout, archived-workflow retirements, study evidence and paper. Preserve earlier main study records verbatim and archive its superseded runtime.",
+  "preserved_records": [
+    "docs/empirical-notes/2026-12-07-detection-consolidation.md",
+    "docs/empirical-notes/2026-12-07-detection-consolidation.json",
+    "docs/empirical-notes/2026-12-07-payload-calibration.md",
+    "docs/empirical-notes/2026-12-07-payload-calibration.json"
+  ],
+  "previous_main_changes": [
+    {
+      "path": "NEXT_STEPS.md",
+      "sha256": "7ab3f68ce2e2009c58c9969e7069a7ec8a47c09ba54193319fbfc6cbdb4d8f42",
+      "disposition": "superseded_by_current_work_branch"
+    },
+    {
+      "path": "docs/empirical-notes/2026-12-07-detection-consolidation.json",
+      "sha256": "0679f241e1fc857ca002c293e485144fb4760b96ee449433b0fe89ab7ed1d8b3",
+      "disposition": "retained_historical_record"
+    },
+    {
+      "path": "docs/empirical-notes/2026-12-07-detection-consolidation.md",
+      "sha256": "053ded9da68a897fcb0b62fead804400b52a6fd77bedcdd058926c4b6897c55a",
+      "disposition": "retained_historical_record"
+    },
+    {
+      "path": "docs/empirical-notes/2026-12-07-payload-calibration.json",
+      "sha256": "212c56a8ba912b18c237faa8ca9e9c96c0126a297ef41531f68c121c193b08ba",
+      "disposition": "retained_historical_record"
+    },
+    {
+      "path": "docs/empirical-notes/2026-12-07-payload-calibration.md",
+      "sha256": "3334b0a11e504f21e2b320625341113d0907018a67310d439f7fde2e71392973",
+      "disposition": "retained_historical_record"
+    },
+    {
+      "path": "docs/reference/dataset-selection.md",
+      "sha256": "d89a9ace044be6398d0642201db75b38cf91a737a829d3ca731b13d3da4fcfd8",
+      "disposition": "archived_historical_guide",
+      "retained_as": "docs/drafts/archive/dataset-selection-2026-12-07.md"
+    },
+    {
+      "path": "docs/reference/independent-detection.md",
+      "sha256": "22c69f6039c00644530f1e44dfc50903992bdad718a78e4d33dc48891805c7fb",
+      "disposition": "superseded_by_current_work_branch"
+    },
+    {
+      "path": "graphids/data/dataset_audit.py",
+      "sha256": "30074ce1a67eefd4c65190416b03128b37f48c3d80907498842b943b9bb65a94",
+      "disposition": "superseded_by_current_work_branch"
+    },
+    {
+      "path": "graphids/detection/__init__.py",
+      "sha256": "b5e02173945308ad1a85b7a9318b56c8c0fd3f143dab06b0fde905e025280f3a",
+      "disposition": "superseded_by_current_work_branch"
+    },
+    {
+      "path": "graphids/detection/analysis.py",
+      "sha256": "b956fdc504a429e189ca7486bf738bfb8483db3a52e90412564d5ac120abb68f",
+      "disposition": "superseded_by_current_work_branch"
+    },
+    {
+      "path": "graphids/detection/artifacts.py",
+      "sha256": "38f959e791e90c921c60f23cd4179c1f5f1cda23a7a0dc9f4365f9fe00088876",
+      "disposition": "superseded_by_current_work_branch"
+    },
+    {
+      "path": "graphids/detection/assessment.py",
+      "sha256": "09c6b63c8a815c9d1a1ae459c727181e2f644d5ad8ce37f450baf205de97fc7e",
+      "disposition": "superseded_by_current_work_branch"
+    },
+    {
+      "path": "graphids/detection/core.py",
+      "sha256": "369599e2fc8829f6f14df4e2310bf6404c62898e3ec8995aaed2875327bbe73c",
+      "disposition": "superseded_by_current_work_branch"
+    },
+    {
+      "path": "graphids/detection/profiles.py",
+      "sha256": "5ecc85359e5002040809ad45146c794853025ec1946689ae47fd22c548152ef7",
+      "disposition": "superseded_by_current_work_branch"
+    },
+    {
+      "path": "graphids/detection/source.py",
+      "sha256": "c638f32fc0aa6bffeab1636b6655adfde0e6208716c8393404ca2d552f923cfb",
+      "disposition": "superseded_by_current_work_branch"
+    },
+    {
+      "path": "graphids/detection/workflows/__init__.py",
+      "sha256": "ba91df350ad529ece736725a6ac8a63f0c03f422c8cab15cd856262fb5e9319b",
+      "disposition": "superseded_by_current_work_branch"
+    },
+    {
+      "path": "graphids/detection/workflows/bundle.py",
+      "sha256": "709b214184f492daf829938b5e2fa31d255dd08dae6bcb9d19e388bda66331be",
+      "disposition": "superseded_by_current_work_branch"
+    },
+    {
+      "path": "graphids/detection/workflows/reports.py",
+      "sha256": "55760b2a19babb8f9af0a4b3c2c286c2a2e81f6931e0a76b9d65a830caf17661",
+      "disposition": "superseded_by_current_work_branch"
+    },
+    {
+      "path": "graphids/detection/workflows/studies.py",
+      "sha256": "dcd3f957319f663e28e94d91cc8c66abb1a9bcfd1827e7e7eedb3193c5c54a0d",
+      "disposition": "superseded_by_current_work_branch"
+    },
+    {
+      "path": "graphids/detection_assessment.py",
+      "sha256": "7396319d7c7166ef3cb6619ec74e15c3923de3383e26d69779fe639b9e364663",
+      "disposition": "superseded_by_current_work_branch"
+    },
+    {
+      "path": "graphids/detection_calibration.py",
+      "sha256": "a23ff98185f3874ed0857b674269c819bd6c7cf5f04a545c164f2f3403411bbc",
+      "disposition": "superseded_by_current_work_branch"
+    },
+    {
+      "path": "graphids/detection_context.py",
+      "sha256": "ed652378585db547674e8ea76e3df171eddcbbc63923ea44faca60f9d69ac73a",
+      "disposition": "superseded_by_current_work_branch"
+    },
+    {
+      "path": "graphids/detection_diagnostics.py",
+      "sha256": "4eb0f4d8d0385cc2a68fe23cffcdd02320564e360afcc57ffeba74c7367e6eda",
+      "disposition": "superseded_by_current_work_branch"
+    },
+    {
+      "path": "graphids/detection_io.py",
+      "sha256": "9b0c385ddf245ecab4eece824da8bf2af66887f57700c7480de48ab8774130d3",
+      "disposition": "superseded_by_current_work_branch"
+    },
+    {
+      "path": "graphids/detection_parallel.py",
+      "sha256": "bbe6292b003d1153633059a32846bdbe59dab3361bdbfbce27b7c0b653ca2900",
+      "disposition": "superseded_by_current_work_branch"
+    },
+    {
+      "path": "graphids/detection_profiles.py",
+      "sha256": "940595f0d93f15a3c893c001b77e6e01315a15bc37d8b93dbfc0326019633c1f",
+      "disposition": "superseded_by_current_work_branch"
+    },
+    {
+      "path": "graphids/provenance.py",
+      "sha256": "ca658a4b4041ef8c3ce6b086b6bdf91b08053aba6a5b51e5183d721e922c2c96",
+      "disposition": "superseded_by_current_work_branch"
+    },
+    {
+      "path": "mkdocs.yml",
+      "sha256": "d9c98742fc89fcc596d227486e214c6b38f4d541b7f7fae70abf43121d25321f",
+      "disposition": "superseded_by_current_work_branch"
+    },
+    {
+      "path": "scripts/event_dataset_audit.py",
+      "sha256": "e583f59e524461015b429a3f258fc32a160e3de2e31c799758b7e43c3dabfc25",
+      "disposition": "superseded_by_current_work_branch"
+    },
+    {
+      "path": "scripts/event_detection_additive.py",
+      "sha256": "cab84f722406b64b6cfc79cc65471c63b3435d746a0f9241c8a7aa8a0638e947",
+      "disposition": "superseded_by_current_work_branch"
+    },
+    {
+      "path": "scripts/event_detection_bundle.py",
+      "sha256": "c5384471d85c77ec2ce7d28a984a4d453f5aecf668abbbd2863f430959d07858",
+      "disposition": "superseded_by_current_work_branch"
+    },
+    {
+      "path": "scripts/event_detection_calibration.py",
+      "sha256": "7a9fcc6741d1f8ef2b5d8c4ae15b6802ab4e151bfbba8026958a13bf6644ab9f",
+      "disposition": "superseded_by_current_work_branch"
+    },
+    {
+      "path": "scripts/event_detection_context.py",
+      "sha256": "9071bb0cff952b7e53c4f3609dd34d6f8304ef6ab250f222a2bc925740b47f5a",
+      "disposition": "superseded_by_current_work_branch"
+    },
+    {
+      "path": "scripts/event_detection_diagnostics.py",
+      "sha256": "d1917ccd31c491118f7cba2ffd3f9489b540196367718480bd2143e17de24528",
+      "disposition": "superseded_by_current_work_branch"
+    },
+    {
+      "path": "scripts/event_detection_evaluate.py",
+      "sha256": "4f4dffd10c0b0646e9ead8a0c58fd7986aaef573dd6df00a7ce3f15db59d649a",
+      "disposition": "superseded_by_current_work_branch"
+    },
+    {
+      "path": "scripts/event_detection_refinement.py",
+      "sha256": "a70dbd1004862cda81e2a6e56f54894388ee2c50719e3cb08e3e4641c508a14b",
+      "disposition": "superseded_by_current_work_branch"
+    },
+    {
+      "path": "scripts/event_detection_report.py",
+      "sha256": "f4a943c92ab85f834c088f1f144949ee4518a24825f1e54c801025fa1e3b1676",
+      "disposition": "superseded_by_current_work_branch"
+    },
+    {
+      "path": "scripts/event_detection_retention.py",
+      "sha256": "1968186756f60050410e1ebabd7ace1fe6066713c4aa4218245248943807598f",
+      "disposition": "superseded_by_current_work_branch"
+    },
+    {
+      "path": "scripts/event_model_gate.py",
+      "sha256": "6f522d52252077389c9efabaf2c0bdd7451c3eb35d047ba1182c5fa13beee477",
+      "disposition": "superseded_by_current_work_branch"
+    },
+    {
+      "path": "scripts/event_repeat_report.py",
+      "sha256": "8661d6b3ea8275f2d6874a58b945aa297214ee55a1809d1f40408d7d9a33da53",
+      "disposition": "superseded_by_current_work_branch"
+    },
+    {
+      "path": "tests/test_dataset_audit.py",
+      "sha256": "95749dcad43e79a3f2cf0e53e7cb7bf05ebc43efc3f14bed87f43df8498181f1",
+      "disposition": "superseded_by_current_work_branch"
+    },
+    {
+      "path": "tests/test_detection_bundle.py",
+      "sha256": "14c823ba5afdea7ddc89f798f78a384735ebdd02f85d769e21c4865730a9e15a",
+      "disposition": "superseded_by_current_work_branch"
+    },
+    {
+      "path": "tests/test_detection_calibration.py",
+      "sha256": "c747cd4b4414d95cb113883e07f0d38c548dae03d87f96e4f175efcacb7d8fd9",
+      "disposition": "superseded_by_current_work_branch"
+    },
+    {
+      "path": "tests/test_detection_compatibility.py",
+      "sha256": "472e7c795dce9c69088e210440dfc2aebc3de6bcda81249ea89bcf4e16f15ecf",
+      "disposition": "superseded_by_current_work_branch"
+    },
+    {
+      "path": "tests/test_detection_report.py",
+      "sha256": "9de1d0c57a3c082e447c55053c470e6e130360afb7cb8a682e9d9335370c2801",
+      "disposition": "superseded_by_current_work_branch"
+    }
+  ],
+  "runtime_validation": "not_run_compute_budget_deferred"
+}

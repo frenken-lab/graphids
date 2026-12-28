@@ -1,0 +1,580 @@
+{
+  "status": "complete_ingestion_qc_not_label_or_acquisition_approval",
+  "job": "58347983",
+  "plan_sha256": "f0d24cb9259d4102af7875a309725e29fab467df850eb38eb9fa52fe41158703",
+  "records": [
+    {
+      "capture": "ambient_dyno_drive_basic_long",
+      "member": "road/ambient/ambient_dyno_drive_basic_long.log",
+      "proposed_role": "calibration",
+      "modality": "normal",
+      "sha256": "38b6cf1b806dbff515ce31f287d445ae6148db513d58c79509b2311d62bcffe7",
+      "sequence_sha256": "261cf0f69a3a59315dd5069974bbc11d36397144619b1bb32a2f5b41557675e3",
+      "rows": 2991272,
+      "first_timestamp": 1110000000.0,
+      "last_timestamp": 1110001250.943529,
+      "span_seconds": 1250.9435288906097,
+      "bad_clock_rows": 0,
+      "bad_frame_rows": 0,
+      "tied_timestamps": 42183,
+      "interfaces": [
+        "can0"
+      ],
+      "sender_labels_verified": false,
+      "approved": false
+    },
+    {
+      "capture": "ambient_dyno_drive_basic_short",
+      "member": "road/ambient/ambient_dyno_drive_basic_short.log",
+      "proposed_role": "calibration",
+      "modality": "normal",
+      "sha256": "c9f65e0050dfbbce10105a48d7da6aae9facb1d3d499b8968262c29cff9612bb",
+      "sequence_sha256": "9bed98f6826414ccff4cefecb36ee280dc8684fec5d430b7ffe6658ef807aecb",
+      "rows": 1063624,
+      "first_timestamp": 1030000000.0,
+      "last_timestamp": 1030000444.75061,
+      "span_seconds": 444.75060999393463,
+      "bad_clock_rows": 0,
+      "bad_frame_rows": 0,
+      "tied_timestamps": 16640,
+      "interfaces": [
+        "can0"
+      ],
+      "sender_labels_verified": false,
+      "approved": false
+    },
+    {
+      "capture": "ambient_dyno_drive_benign_anomaly",
+      "member": "road/ambient/ambient_dyno_drive_benign_anomaly.log",
+      "proposed_role": "evaluation",
+      "modality": "normal",
+      "sha256": "2578f97340613b93b62a222769332019e78e4014278840c5e569f6b395b4d10d",
+      "sequence_sha256": "a633ec9d472832d2929ead3f4e765eef76a67c7ae9934c45211dd0b6a3f86e7f",
+      "rows": 771519,
+      "first_timestamp": 1060000000.0,
+      "last_timestamp": 1060000456.455964,
+      "span_seconds": 456.45596396923065,
+      "bad_clock_rows": 0,
+      "bad_frame_rows": 0,
+      "tied_timestamps": 9751,
+      "interfaces": [
+        "can0"
+      ],
+      "sender_labels_verified": false,
+      "approved": false
+    },
+    {
+      "capture": "ambient_dyno_drive_extended_long",
+      "member": "road/ambient/ambient_dyno_drive_extended_long.log",
+      "proposed_role": "calibration",
+      "modality": "normal",
+      "sha256": "f06d22c9f67ce5bf42945441b9b0f48b677a4fc3004cb67147cffb1a58c72788",
+      "sequence_sha256": "3a67e3ee1cab6000e2c34dbcf34e2fe4deada51e063159f15355b2a02f3a8af4",
+      "rows": 1424208,
+      "first_timestamp": 1090000000.0,
+      "last_timestamp": 1090000657.876345,
+      "span_seconds": 657.8763449192047,
+      "bad_clock_rows": 0,
+      "bad_frame_rows": 0,
+      "tied_timestamps": 20759,
+      "interfaces": [
+        "can0"
+      ],
+      "sender_labels_verified": false,
+      "approved": false
+    },
+    {
+      "capture": "ambient_dyno_drive_extended_short",
+      "member": "road/ambient/ambient_dyno_drive_extended_short.log",
+      "proposed_role": "calibration",
+      "modality": "normal",
+      "sha256": "ddc11a7ed5dcb85b7de063c609638b123eaf59b52939da55ea8a0cbfe6fe24b0",
+      "sequence_sha256": "7e088c7282218a81c5d42a4079fe2791a2b07fc41257d6a4c71594891a2a7c27",
+      "rows": 790442,
+      "first_timestamp": 1040000000.0,
+      "last_timestamp": 1040000359.809907,
+      "span_seconds": 359.8099069595337,
+      "bad_clock_rows": 0,
+      "bad_frame_rows": 0,
+      "tied_timestamps": 10764,
+      "interfaces": [
+        "can0"
+      ],
+      "sender_labels_verified": false,
+      "approved": false
+    },
+    {
+      "capture": "ambient_dyno_drive_radio_infotainment",
+      "member": "road/ambient/ambient_dyno_drive_radio_infotainment.log",
+      "proposed_role": "evaluation",
+      "modality": "normal",
+      "sha256": "8e06679eaa54d627a9346ab400a6fc51bba9313ed3f50883aeb4ca9ad0365ff4",
+      "sequence_sha256": "1a0fbf90b3e6e96a3c057bc9d741880c7dbcd09da4d0bc11645c6209a1552360",
+      "rows": 932852,
+      "first_timestamp": 1100000000.0,
+      "last_timestamp": 1100000390.45563,
+      "span_seconds": 390.4556300640106,
+      "bad_clock_rows": 0,
+      "bad_frame_rows": 0,
+      "tied_timestamps": 10156,
+      "interfaces": [
+        "can0"
+      ],
+      "sender_labels_verified": false,
+      "approved": false
+    },
+    {
+      "capture": "ambient_dyno_drive_winter",
+      "member": "road/ambient/ambient_dyno_drive_winter.log",
+      "proposed_role": "evaluation",
+      "modality": "normal",
+      "sha256": "29868df8bdab5380ed7b643ebc4bcfdd6c11cca3486830b7b326ff4745433894",
+      "sequence_sha256": "0e805d61159a78c363cab1436be277b29bd84bf0511507f9f062398eb9169a03",
+      "rows": 114148,
+      "first_timestamp": 1050000000.0,
+      "last_timestamp": 1050000047.730522,
+      "span_seconds": 47.73052203655243,
+      "bad_clock_rows": 0,
+      "bad_frame_rows": 0,
+      "tied_timestamps": 1503,
+      "interfaces": [
+        "can0"
+      ],
+      "sender_labels_verified": false,
+      "approved": false
+    },
+    {
+      "capture": "ambient_dyno_exercise_all_bits",
+      "member": "road/ambient/ambient_dyno_exercise_all_bits.log",
+      "proposed_role": "calibration",
+      "modality": "normal",
+      "sha256": "710d0deff388686b05765573b36bccdbbc175fa693caafd6f18fadec0f226cd7",
+      "sequence_sha256": "bcc1ecb2396aa8aa37cc18765e6a3132c983bfeff862d2aba1cd1662505a54a1",
+      "rows": 4419422,
+      "first_timestamp": 1050000000.0,
+      "last_timestamp": 1050002172.804312,
+      "span_seconds": 2172.804311990738,
+      "bad_clock_rows": 0,
+      "bad_frame_rows": 0,
+      "tied_timestamps": 49580,
+      "interfaces": [
+        "can0"
+      ],
+      "sender_labels_verified": false,
+      "approved": false
+    },
+    {
+      "capture": "ambient_dyno_idle_radio_infotainment",
+      "member": "road/ambient/ambient_dyno_idle_radio_infotainment.log",
+      "proposed_role": "evaluation",
+      "modality": "normal",
+      "sha256": "a410eb564cab15a3de84f97f4b8d84753c7fcaaed24da7eb05074ac7ef4d800c",
+      "sequence_sha256": "0158cc6f1e6bda8f9edb9364463d01d4bd894a5ddc9d199e90c7c6861e77ae0c",
+      "rows": 1572318,
+      "first_timestamp": 1050000000.0,
+      "last_timestamp": 1050000660.784025,
+      "span_seconds": 660.7840249538422,
+      "bad_clock_rows": 0,
+      "bad_frame_rows": 0,
+      "tied_timestamps": 17149,
+      "interfaces": [
+        "can0"
+      ],
+      "sender_labels_verified": false,
+      "approved": false
+    },
+    {
+      "capture": "ambient_dyno_reverse",
+      "member": "road/ambient/ambient_dyno_reverse.log",
+      "proposed_role": "evaluation",
+      "modality": "normal",
+      "sha256": "c21004cd476155bde8459d7a96b87a8eec996d7410d294f51ee66c3217a13001",
+      "sequence_sha256": "07a1e884665545d708ddddfd0138bc754d058d2cbb71c3581e3a572390df1473",
+      "rows": 123047,
+      "first_timestamp": 1080000000.0,
+      "last_timestamp": 1080000051.434144,
+      "span_seconds": 51.434144020080566,
+      "bad_clock_rows": 0,
+      "bad_frame_rows": 0,
+      "tied_timestamps": 1100,
+      "interfaces": [
+        "can0"
+      ],
+      "sender_labels_verified": false,
+      "approved": false
+    },
+    {
+      "capture": "ambient_highway_street_driving_diagnostics",
+      "member": "road/ambient/ambient_highway_street_driving_diagnostics.log",
+      "proposed_role": "evaluation",
+      "modality": "normal",
+      "sha256": "95ccdc033aadf9156dc055f09ede2ca849b7c69a889c61c74107016c4956fa54",
+      "sequence_sha256": "074e7542e2508e2ea79e3fc88310a10bb63a9a19e82c94b9594b2be1f947c074",
+      "rows": 1124751,
+      "first_timestamp": 1070000000.0,
+      "last_timestamp": 1070000469.941703,
+      "span_seconds": 469.9417029619217,
+      "bad_clock_rows": 0,
+      "bad_frame_rows": 0,
+      "tied_timestamps": 14077,
+      "interfaces": [
+        "can0"
+      ],
+      "sender_labels_verified": false,
+      "approved": false
+    },
+    {
+      "capture": "ambient_highway_street_driving_long",
+      "member": "road/ambient/ambient_highway_street_driving_long.log",
+      "proposed_role": "calibration",
+      "modality": "normal",
+      "sha256": "5d4d2715dfac8089fdea4e3bfd39609f1e863336657379a705c9ce790efcfc76",
+      "sequence_sha256": "6a8d3ffca72b7e9f2d74608401f4479f4ad86bc00fccdda6039d22997a132209",
+      "rows": 8821916,
+      "first_timestamp": 1110000000.0,
+      "last_timestamp": 1110003764.317591,
+      "span_seconds": 3764.3175909519196,
+      "bad_clock_rows": 0,
+      "bad_frame_rows": 0,
+      "tied_timestamps": 103838,
+      "interfaces": [
+        "can0"
+      ],
+      "sender_labels_verified": false,
+      "approved": false
+    },
+    {
+      "capture": "correlated_signal_attack_1",
+      "member": "road/attacks/correlated_signal_attack_1.log",
+      "proposed_role": "evaluation",
+      "modality": "injection",
+      "sha256": "46f1c4ecd3392515f8e9b4d6ef8d7ebc5890f6695258dc45ece896ad99cd06f1",
+      "sequence_sha256": "559aeb4f32c0517b153198d26d5429569267fea17eac312ed31ef9ba1fdd64bc",
+      "rows": 81262,
+      "first_timestamp": 1030000000.0,
+      "last_timestamp": 1030000033.101852,
+      "span_seconds": 33.10185205936432,
+      "bad_clock_rows": 0,
+      "bad_frame_rows": 0,
+      "tied_timestamps": 893,
+      "interfaces": [
+        "can0"
+      ],
+      "sender_labels_verified": false,
+      "approved": false
+    },
+    {
+      "capture": "correlated_signal_attack_2",
+      "member": "road/attacks/correlated_signal_attack_2.log",
+      "proposed_role": "evaluation",
+      "modality": "injection",
+      "sha256": "d0f659b172554110e9b67f9951ac478d67ce37481efd6a2dd9ef53b8e305e421",
+      "sequence_sha256": "170697531ecb8b6180be63df123715d056b74ea3d4bb9763babfaf5f9fb24f22",
+      "rows": 69657,
+      "first_timestamp": 1040000000.0,
+      "last_timestamp": 1040000028.226893,
+      "span_seconds": 28.226892948150635,
+      "bad_clock_rows": 0,
+      "bad_frame_rows": 0,
+      "tied_timestamps": 617,
+      "interfaces": [
+        "can0"
+      ],
+      "sender_labels_verified": false,
+      "approved": false
+    },
+    {
+      "capture": "correlated_signal_attack_3",
+      "member": "road/attacks/correlated_signal_attack_3.log",
+      "proposed_role": "evaluation",
+      "modality": "injection",
+      "sha256": "ef8c97a6a4bd6eaaf14dfc6ff5908c38c02676d3a384e9bcf5b857fe71866110",
+      "sequence_sha256": "5839ae8a47d49547a3b6d658a46b2b1708b95687e098fddfcb2c9257a21e3fc6",
+      "rows": 41829,
+      "first_timestamp": 1050000000.0,
+      "last_timestamp": 1050000016.963905,
+      "span_seconds": 16.963904976844788,
+      "bad_clock_rows": 0,
+      "bad_frame_rows": 0,
+      "tied_timestamps": 430,
+      "interfaces": [
+        "can0"
+      ],
+      "sender_labels_verified": false,
+      "approved": false
+    },
+    {
+      "capture": "fuzzing_attack_1",
+      "member": "road/attacks/fuzzing_attack_1.log",
+      "proposed_role": "evaluation",
+      "modality": "injection",
+      "sha256": "04173a8403e8fc9996d3228889685b93f8327240fcbb84965e64ed853b3d39bc",
+      "sequence_sha256": "4557e50ee2e84636e2421fc8788fd6e2f96452406a3516b15c552661c5be899b",
+      "rows": 49342,
+      "first_timestamp": 1000000000.0,
+      "last_timestamp": 1000000020.338949,
+      "span_seconds": 20.338948965072632,
+      "bad_clock_rows": 0,
+      "bad_frame_rows": 0,
+      "tied_timestamps": 541,
+      "interfaces": [
+        "can0"
+      ],
+      "sender_labels_verified": false,
+      "approved": false
+    },
+    {
+      "capture": "fuzzing_attack_2",
+      "member": "road/attacks/fuzzing_attack_2.log",
+      "proposed_role": "evaluation",
+      "modality": "injection",
+      "sha256": "99f9ca4c9ebb0fbdebb1bedd3c0ff51869c9efeb8aba6dd8e8006083b7bd9e4f",
+      "sequence_sha256": "3aaaff3326a7c864891bb32cb3be826db75b9991940bde8fa1539c9847958f11",
+      "rows": 32351,
+      "first_timestamp": 1010000000.0,
+      "last_timestamp": 1010000013.365329,
+      "span_seconds": 13.365329027175903,
+      "bad_clock_rows": 0,
+      "bad_frame_rows": 0,
+      "tied_timestamps": 366,
+      "interfaces": [
+        "can0"
+      ],
+      "sender_labels_verified": false,
+      "approved": false
+    },
+    {
+      "capture": "fuzzing_attack_3",
+      "member": "road/attacks/fuzzing_attack_3.log",
+      "proposed_role": "evaluation",
+      "modality": "injection",
+      "sha256": "53a67622b04e0ff0c63ca10b567a8ee31f17effbb96af8d369b8bbaadc0040aa",
+      "sequence_sha256": "67fad2a156e14436d8d146a7612e5c645b03e1c7bf7808b74741d867dce3f06f",
+      "rows": 13238,
+      "first_timestamp": 1020000000.0,
+      "last_timestamp": 1020000005.482837,
+      "span_seconds": 5.482836961746216,
+      "bad_clock_rows": 0,
+      "bad_frame_rows": 0,
+      "tied_timestamps": 142,
+      "interfaces": [
+        "can0"
+      ],
+      "sender_labels_verified": false,
+      "approved": false
+    },
+    {
+      "capture": "max_engine_coolant_temp_attack",
+      "member": "road/attacks/max_engine_coolant_temp_attack.log",
+      "proposed_role": "evaluation",
+      "modality": "injection",
+      "sha256": "0f907546586b3f9401772df4d7642e995f30e764baa86f0aec46b72598e2b541",
+      "sequence_sha256": "7f49ec7b75a13092ccc5b1fb1082f590c774b4a3abb2173fd3313f27a4adc736",
+      "rows": 61923,
+      "first_timestamp": 1090000000.0,
+      "last_timestamp": 1090000025.875548,
+      "span_seconds": 25.875547885894775,
+      "bad_clock_rows": 0,
+      "bad_frame_rows": 0,
+      "tied_timestamps": 746,
+      "interfaces": [
+        "can0"
+      ],
+      "sender_labels_verified": false,
+      "approved": false
+    },
+    {
+      "capture": "max_speedometer_attack_1",
+      "member": "road/attacks/max_speedometer_attack_1.log",
+      "proposed_role": "evaluation",
+      "modality": "injection",
+      "sha256": "6d36e0985dc7e962f600f328d2056d013f759df8a4daeb2db1505274fcecaca1",
+      "sequence_sha256": "2da417f928bfef8ceed0d3859a68b96414156f6815ac4f158fa7389f9f93cbd7",
+      "rows": 213397,
+      "first_timestamp": 1110000000.0,
+      "last_timestamp": 1110000088.021577,
+      "span_seconds": 88.02157688140869,
+      "bad_clock_rows": 0,
+      "bad_frame_rows": 0,
+      "tied_timestamps": 2389,
+      "interfaces": [
+        "can0"
+      ],
+      "sender_labels_verified": false,
+      "approved": false
+    },
+    {
+      "capture": "max_speedometer_attack_2",
+      "member": "road/attacks/max_speedometer_attack_2.log",
+      "proposed_role": "evaluation",
+      "modality": "injection",
+      "sha256": "20e8877307407de41b66c84d29205e99329590cbf47c1894ffe4713bd29d68dd",
+      "sequence_sha256": "c0b23e11356cfceb19030f422f13e206a57b50448d074036dba37b1433601e4b",
+      "rows": 145894,
+      "first_timestamp": 1120000000.0,
+      "last_timestamp": 1120000059.696973,
+      "span_seconds": 59.69697308540344,
+      "bad_clock_rows": 0,
+      "bad_frame_rows": 0,
+      "tied_timestamps": 1389,
+      "interfaces": [
+        "can0"
+      ],
+      "sender_labels_verified": false,
+      "approved": false
+    },
+    {
+      "capture": "max_speedometer_attack_3",
+      "member": "road/attacks/max_speedometer_attack_3.log",
+      "proposed_role": "evaluation",
+      "modality": "injection",
+      "sha256": "dff0445e7941722227668865e10947e6c7a7bb15d1bf39b9425de4347288bd10",
+      "sequence_sha256": "7185f3c7058a47cf3a602b2d10df252426ead13402896abf894afa199c55504a",
+      "rows": 213551,
+      "first_timestamp": 1130000000.0,
+      "last_timestamp": 1130000086.766667,
+      "span_seconds": 86.76666688919067,
+      "bad_clock_rows": 0,
+      "bad_frame_rows": 0,
+      "tied_timestamps": 2283,
+      "interfaces": [
+        "can0"
+      ],
+      "sender_labels_verified": false,
+      "approved": false
+    },
+    {
+      "capture": "reverse_light_off_attack_1",
+      "member": "road/attacks/reverse_light_off_attack_1.log",
+      "proposed_role": "evaluation",
+      "modality": "injection",
+      "sha256": "0e253c574f6c8ba2a03c39f7fbbdb2c450bf2c4c072ac817f22c961d32996560",
+      "sequence_sha256": "643cedde1490b8602368285c09dbc9af880528759f73b88f6bc76739dd16eee1",
+      "rows": 67902,
+      "first_timestamp": 1170000000.0,
+      "last_timestamp": 1170000028.109869,
+      "span_seconds": 28.1098690032959,
+      "bad_clock_rows": 0,
+      "bad_frame_rows": 0,
+      "tied_timestamps": 702,
+      "interfaces": [
+        "can0"
+      ],
+      "sender_labels_verified": false,
+      "approved": false
+    },
+    {
+      "capture": "reverse_light_off_attack_2",
+      "member": "road/attacks/reverse_light_off_attack_2.log",
+      "proposed_role": "evaluation",
+      "modality": "injection",
+      "sha256": "e2247262c4ff7b2d3f9b509916c8c18487a4e5dc8ee0c282ba5c7da0d321ba48",
+      "sequence_sha256": "eb57d27f0a62d405ea790debac20971a06ccb290f8fe37407630426c496b4a69",
+      "rows": 99628,
+      "first_timestamp": 1180000000.0,
+      "last_timestamp": 1180000040.665296,
+      "span_seconds": 40.66529607772827,
+      "bad_clock_rows": 0,
+      "bad_frame_rows": 0,
+      "tied_timestamps": 1036,
+      "interfaces": [
+        "can0"
+      ],
+      "sender_labels_verified": false,
+      "approved": false
+    },
+    {
+      "capture": "reverse_light_off_attack_3",
+      "member": "road/attacks/reverse_light_off_attack_3.log",
+      "proposed_role": "evaluation",
+      "modality": "injection",
+      "sha256": "b359e592f92775a9f10540b83f29a2e3de89e77b6828dee698fec3f9a8ee29ad",
+      "sequence_sha256": "73e55892053f522e77f8e30fd9809deb213d5b7970094e5c3e99d98417fa83b6",
+      "rows": 140855,
+      "first_timestamp": 1190000000.0,
+      "last_timestamp": 1190000057.884882,
+      "span_seconds": 57.8848819732666,
+      "bad_clock_rows": 0,
+      "bad_frame_rows": 0,
+      "tied_timestamps": 1632,
+      "interfaces": [
+        "can0"
+      ],
+      "sender_labels_verified": false,
+      "approved": false
+    },
+    {
+      "capture": "reverse_light_on_attack_1",
+      "member": "road/attacks/reverse_light_on_attack_1.log",
+      "proposed_role": "evaluation",
+      "modality": "injection",
+      "sha256": "c5c34833e27241ced63b0b6e074d80651897a505f8f4fd6d005f859432384c82",
+      "sequence_sha256": "8deb95cad23734af2021083ad674166825071ebf30fb783182aa178672b70c00",
+      "rows": 133237,
+      "first_timestamp": 1230000000.0,
+      "last_timestamp": 1230000054.850207,
+      "span_seconds": 54.85020709037781,
+      "bad_clock_rows": 0,
+      "bad_frame_rows": 0,
+      "tied_timestamps": 1496,
+      "interfaces": [
+        "can0"
+      ],
+      "sender_labels_verified": false,
+      "approved": false
+    },
+    {
+      "capture": "reverse_light_on_attack_2",
+      "member": "road/attacks/reverse_light_on_attack_2.log",
+      "proposed_role": "evaluation",
+      "modality": "injection",
+      "sha256": "1f8bb86b754127e61149cecee33ce924a66f1d7e3f7b06890715c240c6843fd3",
+      "sequence_sha256": "e0a40bc6ad21b2bbaaf756a957778610449fcd133a5b3b8c606934c6e8f06b44",
+      "rows": 175945,
+      "first_timestamp": 1240000000.0,
+      "last_timestamp": 1240000072.020905,
+      "span_seconds": 72.02090501785278,
+      "bad_clock_rows": 0,
+      "bad_frame_rows": 0,
+      "tied_timestamps": 1818,
+      "interfaces": [
+        "can0"
+      ],
+      "sender_labels_verified": false,
+      "approved": false
+    },
+    {
+      "capture": "reverse_light_on_attack_3",
+      "member": "road/attacks/reverse_light_on_attack_3.log",
+      "proposed_role": "evaluation",
+      "modality": "injection",
+      "sha256": "8ad277b7b19e66a4744f8309c02e4c7a9c149ce4c3b141f557780baefe9dcb8e",
+      "sequence_sha256": "85589d0ea9f93d11c152f67d7a2aa709332e22fd7a0d792c62ed2ba26c7cce4d",
+      "rows": 156052,
+      "first_timestamp": 1250000000.0,
+      "last_timestamp": 1250000064.258771,
+      "span_seconds": 64.25877094268799,
+      "bad_clock_rows": 0,
+      "bad_frame_rows": 0,
+      "tied_timestamps": 1729,
+      "interfaces": [
+        "can0"
+      ],
+      "sender_labels_verified": false,
+      "approved": false
+    }
+  ],
+  "whole_sequence_duplicates": [],
+  "counts": {
+    "captures": 28,
+    "rows": 25845582,
+    "bad_clock_rows": 0,
+    "bad_frame_rows": 0
+  },
+  "limitations": [
+    "Nonoverlapping clocks and absence of exact sequence duplicates do not prove acquisition independence.",
+    "Metadata ID/payload patterns are not verified per-frame sender labels.",
+    "No labels were inferred; no predictions were computed."
+  ],
+  "approved_roster": []
+}

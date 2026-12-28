@@ -16,9 +16,7 @@ The project's November 2 diagnostic ID-novelty rule detected 163 of 172 fuzzing
 frames and zero false-positive frames among 12,722,481 source-validation
 negatives. These are reused source-selection observations with known vehicle
 profiles, not independent confirmation or a certified false-alert rate. See
-the [causal-control evidence](../empirical-notes/2026-11-02-causal-source-controls.md).
-The new study compares this mechanism with the later saved classifier scores;
-it does not assume the old detector comparison still describes the new weights.
+the [causal-control evidence](https://github.com/frenken-lab/graphids/blob/main/docs/empirical-notes/2026-11-02-causal-source-controls.md).
 
 The December 2 saved-score study (**CPU job 17499088**) aligned all 12,758,965
 validation frames for each seed-42 comparator. At the 0.01% empirical normal-frame
@@ -39,22 +37,14 @@ the neural classifier's AP. Evidence and input/output hashes are under
 in `classifier-novelty/` and `joint-novelty/`.
 
 EMA is motivated by variation across training checkpoints, documented in the
-[training-stability note](../empirical-notes/2026-11-06-training-stability-and-task-sharing.md).
+[training-stability note](https://github.com/frenken-lab/graphids/blob/main/docs/empirical-notes/2026-11-06-training-stability-and-task-sharing.md).
 Classifier-only training already improved late stability. EMA's benefit on this
 core remains unmeasured; a new training run would be needed to measure it.
 Best/final historical checkpoints cannot reconstruct an exact per-update EMA.
 
-Final implementation verification passed **181 CPU tests** (job **17499207**) and
-**208 A100 tests** (job **8848247**), including live-weight/RNG parity, skipped
-updates, independent stream state, resume, dual checkpoint selection, score
-retention and test-time device moves followed by training. Both EMA and plain-core
-bounded/public launch checks passed. An independent saved-score recount verified
-the novelty decisions, budgets and artifact hashes. These checks add no full-fit
-or independent-generalization evidence.
+## Historical fixed ID-novelty study
 
-## Fixed ID-novelty study
-
-`scripts.event_novelty_report` reads a completed candidate suite, its reviewed
+The archived `scripts.reports.novelty` command reads a completed candidate suite, its reviewed
 source caches and its existing earliest aggregate-classifier-AP winner. The
 prediction reader checks every physical row's recording, source identity,
 timestamp, ID, label and support against those caches. Original classifier
@@ -64,7 +54,7 @@ The normal profile for each vehicle is the union of IDs in its verified-normal
 `train_query` recordings. Validation, attack-training, reference and target
 roles never fit the profiles. Query frames do not update them. An unprofiled
 vehicle abstains; unfamiliar source IDs are not automatically anomalous on a
-different vehicle. Numeric IDs are not assumed to have shared semantics [7].
+different vehicle. Numeric IDs are not assumed to have shared semantics [4].
 
 For a profiled vehicle, novelty is true exactly when the current ID is absent
 from the frozen profile. Combined decisions use
@@ -88,24 +78,17 @@ Reports cover the aggregate, non-DoS, normal exposure, families and recordings.
 Unknown labels remain in physical coverage but not TP/FP denominators; novelty
 abstentions remain in recall denominators. Counts are frames, not merged alerts.
 
-Run inside a CPU Slurm allocation, using a new output directory:
-
-```bash
-python -m scripts.event_novelty_report --suite EXISTING_SUITE --output NEW_DIRECTORY
-```
-
-The output includes frozen `profiles.json`, `report.json`, `report.md`, source
-and dependency provenance, input hashes and artifact hashes. Historical suites
-and predictions are read-only. No neural training, target scoring or production
-calibration occurs. A positive diagnostic result does not automatically install
-a novelty rule in the deployed classifier.
+The [December 16 archived source](snapshot-archive.md#source-workflow-retirement)
+retains this workflow's command, profiles and report contracts. Its diagnostic
+result does not install a novelty rule in the neural classifier. Current frozen
+composite-system assessment uses the [detector pipeline](independent-detection.md).
 
 ## Optional EMA classifier
 
 `configs/experiments/graph_mamba_events_classifier_ema.yml` extends the classifier
 core and sets `ema_decay: 0.999`. Model configuration defaults to `None`, disabling
-EMA. Enabled decay must be finite and strictly between zero and one; the initial
-implementation accepts classifier-only execution. The value 0.999 is an
+EMA. Enabled decay must be finite and strictly between zero and one and requires
+classifier-only execution. The value 0.999 is an
 engineering default, not an optimum established by [2].
 
 Let `theta_t` denote live parameters after actual optimizer update `t`. Initialize
@@ -145,32 +128,9 @@ scores both variants. Resume rejects a changed EMA setting, missing/corrupt shad
 state or an update count inconsistent with saved optimizer steps. Historical
 checkpoints without EMA configuration retain the disabled default.
 
-## Deferred research candidates
-
-- **Per-ID recurrent payload history:** CANet [4] uses ID-specific recurrent
-  subnetworks, while Temporal Graph Networks [5] combine memory with graph
-  operators. A shared-cell adaptation could maintain separate state per ID
-  without a fixed learned ID vocabulary. The current graph stores global encoder
-  states; no local recurrent encoder is added here. Prior transition controls
-  did not repair every weak capture, and first-occurrence fuzzing has no history.
-  CANet's decoded signals and ID-specific weights differ from this proposed
-  shared-cell raw-frame adaptation.
-- **Focal loss:** [6] dynamically downweights easy examples, unlike a fixed
-  positive-class weight. It can emphasize difficult negatives as well as rare
-  attacks; the earlier weak balance results do not justify an automatic switch.
-  This change retains ordinary BCE.
-- **More normal coverage:** the score-tail audit found legitimate validation
-  byte values absent from training. Additional reviewed operating modes require
-  a separate provenance/split decision. Arbitrary payload jitter, time warping or
-  ID permutation is not assumed to preserve attack labels. No population is
-  expanded or target record relabeled in this implementation.
-
 ## Sources
 
 1. [FIDS: Filtering-Based Intrusion Detection System for In-Vehicle CAN, 2023](https://www.techscience.com/iasc/v37n3/54135/html).
 2. [Morales-Brotons et al., Exponential Moving Average of Weights in Deep Learning: Dynamics and Benefits, 2024](https://arxiv.org/abs/2411.18704).
 3. [Cha et al., SWAD: Domain Generalization by Seeking Flat Minima, NeurIPS 2021](https://arxiv.org/abs/2102.08604).
-4. [Hanselmann et al., CANet: An Unsupervised Intrusion Detection System for High Dimensional CAN Bus Data, 2019](https://arxiv.org/abs/1906.02492).
-5. [Rossi et al., Temporal Graph Networks for Deep Learning on Dynamic Graphs, 2020](https://arxiv.org/abs/2006.10637).
-6. [Lin et al., Focal Loss for Dense Object Detection, ICCV 2017](https://arxiv.org/abs/1708.02002).
-7. [Kidmose et al., can-sleuth: Sleuthing out the capabilities, limitations, and performance impacts of automotive intrusion detection datasets, 2025](https://link.springer.com/article/10.1007/s10207-025-01038-8).
+4. [Kidmose et al., can-sleuth: Sleuthing out the capabilities, limitations, and performance impacts of automotive intrusion detection datasets, 2025](https://link.springer.com/article/10.1007/s10207-025-01038-8).

@@ -10,11 +10,12 @@ and `docs/responsibilities.md` for the active module map.
   and the project `.venv`; source `scripts/slurm/_preamble.sh` inside the job.
 - CPU development suite: `python -m pytest -m 'not gpu and not slurm'`.
 - Full suite: `python -m pytest`. CUDA cases need the pinned Mamba extra.
-- Docs: `python scripts/lint_docs.py` and `mkdocs build --strict`.
+- Docs: `python scripts/maintenance/lint_docs.py` and `mkdocs build --strict`.
 
 ## Active architecture
 
-- YAML → `ExperimentConfig` → `RunConfig` → Ray/SLURM → Lightning `fit`/`test`.
+- YAML → `ExperimentConfig` → `RunConfig` → Lightning `fit`/`test`, directly
+  or through a Slurm job.
 - `graphids/exp/config.py` owns YAML inheritance and launch validation;
   `graphids/exp/run.py` constructs built-in and class-path components.
 - `graphids/data/config.py` and `graphids/models/config.py` own component configs
@@ -27,7 +28,8 @@ and `docs/responsibilities.md` for the active module map.
 - `graphids/models/event_graph_mamba.py` owns learned state, loss normalization,
   truncated backpropagation, and epoch-boundary checkpoints.
 - `graphids/evaluation.py` owns packed frame scores and coverage validation.
-- The Typer commands are in `graphids/cli/exp.py` and `graphids/cli/can.py`.
+- The shared Typer surface is `gx exp`, `gx can`, `gx comparison` and `gx detector`,
+  owned by `graphids/cli`. Scientific workflows do not get standalone scripts.
 - Workers journal authoritative status and results under `.graphids/`.
   `gx exp ingest` serializes shared MLflow writes after jobs complete.
 - Retired snapshot experiments are reproduced from `archives/`, not live shims.

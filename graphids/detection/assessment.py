@@ -1,4 +1,4 @@
-"""Prospectively reviewed calibration and evaluation of frozen systems."""
+"""Prospectively approved calibration/evaluation without the training datamodule."""
 
 from __future__ import annotations
 
@@ -6,58 +6,34 @@ import json
 import resource
 import time
 from dataclasses import asdict
-from typing import Literal
 
 import numpy as np
-from pydantic import BaseModel, ConfigDict, Field
 
-from graphids.data.recordings import Recording
-from graphids.detection.analysis import describe_policy, ranking_report
-from graphids.detection.artifacts import (
-    Artifact,
+from graphids.artifacts import link, verify_link
+from graphids.data.recordings import AssessmentRoster, Recording
+from graphids.detection.io import (
     flatten,
-    link,
     load_normal_profiles,
     save_decisions,
     save_evidence,
     statistical_evidence,
-    verify_link,
     write_json,
 )
-from graphids.detection.core import Evidence, Policy, apply_policy, fit_policy
-from graphids.detection.profiles import (
+from graphids.detection.parallel import (
     calibrate_additive,
     calibrate_parallel,
     load_parallel,
     score_parallel,
     validate_additive,
 )
-
-
-class AssessmentRecording(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    recording: Recording
-    family: str = Field(min_length=1)
-    modality: Literal["normal", "injection", "suppression", "masquerade"]
-    role: str = Field(pattern=r"^(calibration|evaluation)$")
-    relationship: str = Field(pattern=r"^(known_vehicle|held_out_vehicle)$")
-    acquisition_groups: list[str] = Field(min_length=1)
-    approved: bool = False
-    ingestion_reviewed: bool = False
-    prior_use_disclosed: bool = False
-    untouched: bool = False
-
-
-class AssessmentRoster(BaseModel):
-    """Explicit reviewed group mapping; no automatic acquisition approval."""
-
-    model_config = ConfigDict(extra="forbid")
-    schema_version: int = Field(default=1, ge=1, le=1)
-    source_manifest_digest: str
-    reviewer: str = ""
-    review_evidence: list[Artifact] = Field(default_factory=list)
-    source_groups: dict[str, list[str]] = Field(default_factory=dict)
-    records: list[AssessmentRecording] = Field(default_factory=list)
+from graphids.detection.policy import (
+    Evidence,
+    Policy,
+    apply_policy,
+    describe_policy,
+    fit_policy,
+    ranking_report,
+)
 
 
 def roster_readiness(system, roster, phase):

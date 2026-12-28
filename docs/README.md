@@ -10,10 +10,14 @@ docs/
   decisions/    # ADRs — final verdicts, permanent
   reference/    # Living docs for current architecture
   drafts/       # Work-in-progress (not site-rendered)
+    archive/    # Dated model progress; obsolete proposals live in source archives
+  empirical-notes/ # Dated evidence and receipts (not site-rendered)
   api/          # Auto-generated from docstrings
 ```
 
-Work items are tracked as **GitHub issues** (`gh issue list`), not files.
+Work items are tracked as **GitHub issues** (`gh issue list`). The root
+`NEXT_STEPS.md` is the short current-session handoff and links to those records
+and evidence. It should not accumulate completed session narratives.
 
 ## Lifecycle Rules
 
@@ -51,9 +55,20 @@ Work items are tracked as **GitHub issues** (`gh issue list`), not files.
 | Plan for a session | `PLAN.md` (root), not docs/ |
 | Implementation was completed | Close the issue. Update reference if architecture changed |
 
+### Empirical notes and historical plans
+
+- `empirical-notes/` preserves completed measurements, evidence paths and receipts.
+  Date each record and state its population and interpretation limits.
+- Keep timestamped progress and evidence records. Remove superseded proposals
+  and guides from the checkout; use frozen source archives for historical
+  implementation instructions.
+- Current behavior belongs in reference docs; current priorities belong in the
+  short root handoff. Link to dated records rather than repeating their history.
+
 ## Anti-Patterns
 
 - **Don't mark files "RESOLVED" and keep them.** Delete them
 - **Don't write implementation plans that outlive implementation.** They become stale instantly
 - **Don't duplicate what's in code.** Config structure, file layouts, CLI commands — read the code
-- **Don't accumulate session logs in docs/.** That's `PLAN.md`'s job
+- **Don't accumulate session logs in living references or the current handoff.**
+  Preserve completed evidence in dated empirical notes.

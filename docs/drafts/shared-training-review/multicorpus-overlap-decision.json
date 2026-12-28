@@ -1,0 +1,7 @@
+{
+  "status": "declared_before_overlap_results_and_model_fit",
+  "rule": "If any label-independent physical frame identity occurs across an HCRL fitting and selection capture, exclude every HCRL selection capture from the pooled study, retaining the originally planned HCRL normal/DoS/gear training captures and the unchanged CTAT training/selection cohort. Do not remove individual shared frames or reinterpret their labels to retain a favorable split.",
+  "no_overlap": "Retain the original whole-capture design as source development only; no verified independent-acquisition claim follows from absent exact overlap.",
+  "fallback_scope": "The fallback trains one model across two corpora and three source vehicles but measures selection effectiveness on CTAT only. It supplies no HCRL or held-out-corpus performance result. Excluded HCRL RPM/fuzzing remain outside model fitting/selection and are not approved as independent evaluation acquisitions.",
+  "publication": "Retain the original provisional study and review receipts, freeze a new reviewed study before fitting, and report the selected cohort rule, overlap count, training/selection exposure and limitations. No model outcomes may choose this design."
+}

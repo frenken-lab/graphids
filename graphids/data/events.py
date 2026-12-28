@@ -126,6 +126,13 @@ class _TensorFields:
 
 @dataclass
 class EventRouting(_TensorFields):
+    """CPU-prepared causal indices plus source and incoming-history identity.
+
+    The history bank contains incoming_ids first, then this chunk's T temporal
+    states. For N encountered IDs, previous [T, N] and own [T] select only
+    preceding states; -1 means absent. final [N] selects the outgoing ID memory.
+    """
+
     recording: str
     source_digest: str
     row_start: int
@@ -179,6 +186,13 @@ class EventLocalContext(_TensorFields):
 
 @dataclass
 class CANEventBatch(_TensorFields):
+    """T consecutive physical frames from one recording, without aggregation.
+
+    ids, lengths, labels and scored have shape [T]; timestamps are FP64 [T].
+    row_start and source_digest bind scores and carried state to physical rows.
+    Routing and timing context describe history preceding each current frame.
+    """
+
     recording: str
     source_digest: str
     row_start: int

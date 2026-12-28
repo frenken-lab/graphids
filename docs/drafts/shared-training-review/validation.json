@@ -1,0 +1,133 @@
+{
+  "checked_at": "2026-12-12T17:26:11.609691+00:00",
+  "claim_limit": "Neural fits pending; no real target score, interval, new publication-quality effectiveness claim or independent approval.",
+  "cuda_oracle_and_repeat_prefix_gate": {
+    "job": "9016729",
+    "status": "passed"
+  },
+  "documentation": "strict MkDocs and two Typst manuscript compiles passed in 58350240; final document refresh follows this receipt",
+  "focused_final": {
+    "gpu_deselected": 1,
+    "job": "58350317",
+    "passed": 20
+  },
+  "full_cpu_suite": {
+    "deselected": 47,
+    "job": "58350240",
+    "passed": 261
+  },
+  "implementation": {
+    "graphids/comparison.py": "8ba064848fc5c4fa00a2b23cd31f40eecb2a0af0f5c53b24eb050f7908a26e41",
+    "graphids/comparison_assessment.py": "60e1b1a984a604a5ff6313fae2fcc2a22ba98420e05aef2e817d906b28f72857",
+    "graphids/comparison_uncertainty.py": "3c0a7bcb2bd5956845d1a17a81dc322e72a622f6a4cbd60f38a7d295f623398e",
+    "graphids/data/hcrl.py": "500def721309a7b02c219fbc737a42a529465495785bad2cdb2708cf5e0bddbd",
+    "graphids/exp/comparison.py": "7236572268d56361a2b82824bf299cf94bf2e1b742ddabde775f552f72ef769f",
+    "graphids/exp/comparison_training.py": "3f34908c1f8d41f8f7f2a37bc6d439dedab7264100ffe56141b3d47f64b4b21c",
+    "scripts/shared_vehicle_comparison.py": "c10d3b1d1472e843f5f0394b67223cc59469f43ff192f117b397ae4fdd8029de",
+    "tests/test_comparison_uncertainty.py": "b277c45bb6066ef363a2ef0e3ec2461ff6ad9cc429a1fd437d134e652a9cb7ed",
+    "tests/test_hcrl.py": "d0077627e904d9f5972dcd4cad1ee906e0b97272880921090310af0431d1a9f3",
+    "tests/test_shared_comparison.py": "b8f6b422d7cb3d5d7a6b9a9c15bde2abdca92bcd6c804ba5a974102e1ed25790"
+  },
+  "jobs": {
+    "ascend": [
+      {
+        "elapsed": "00:00:57",
+        "exit_code": "0:0",
+        "job_id": "9016729",
+        "state": "COMPLETED"
+      },
+      {
+        "elapsed": "00:00:00",
+        "exit_code": "0:0",
+        "job_id": "9016751",
+        "state": "PENDING"
+      },
+      {
+        "elapsed": "00:00:00",
+        "exit_code": "0:0",
+        "job_id": "9016898",
+        "state": "PENDING"
+      },
+      {
+        "elapsed": "00:00:00",
+        "exit_code": "0:0",
+        "job_id": "9016901",
+        "state": "PENDING"
+      }
+    ],
+    "pitzer": [
+      {
+        "elapsed": "00:01:02",
+        "exit_code": "0:0",
+        "job_id": "58349763",
+        "state": "COMPLETED"
+      },
+      {
+        "elapsed": "00:01:47",
+        "exit_code": "0:0",
+        "job_id": "58349775",
+        "state": "COMPLETED"
+      },
+      {
+        "elapsed": "00:04:59",
+        "exit_code": "0:0",
+        "job_id": "58350018",
+        "state": "COMPLETED"
+      },
+      {
+        "elapsed": "00:04:54",
+        "exit_code": "0:0",
+        "job_id": "58350235",
+        "state": "COMPLETED"
+      },
+      {
+        "elapsed": "00:05:01",
+        "exit_code": "0:0",
+        "job_id": "58350003",
+        "state": "COMPLETED"
+      },
+      {
+        "elapsed": "00:02:33",
+        "exit_code": "0:0",
+        "job_id": "58350240",
+        "state": "COMPLETED"
+      },
+      {
+        "elapsed": "00:08:03",
+        "exit_code": "0:0",
+        "job_id": "58350264",
+        "state": "COMPLETED"
+      },
+      {
+        "elapsed": "00:00:21",
+        "exit_code": "0:0",
+        "job_id": "58350317",
+        "state": "COMPLETED"
+      },
+      {
+        "elapsed": "00:01:52",
+        "exit_code": "0:0",
+        "job_id": "58350578",
+        "state": "COMPLETED"
+      },
+      {
+        "elapsed": "00:00:44",
+        "exit_code": "0:0",
+        "job_id": "58350592",
+        "state": "COMPLETED"
+      },
+      {
+        "elapsed": "00:02:26",
+        "exit_code": "0:0",
+        "job_id": "58350611",
+        "state": "RUNNING"
+      }
+    ]
+  },
+  "original_evidence": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/evidence-verification.json",
+    "sha256": "c68bc408146ea04e68790a7882f6ec67e05f336849cdc3782f536c9230784396"
+  },
+  "status": "passed",
+  "unapproved_roster_rejected_all_four_conditions": true
+}

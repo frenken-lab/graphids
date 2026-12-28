@@ -1,0 +1,147 @@
+{
+  "method": "graph_mamba_no_graph",
+  "model": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/repeats/graph_mamba_no_graph-seed42/best.pt",
+    "sha256": "7cf80828b60f738a351af2571fc29cbe1da6f773074e7807732f490a702104a3"
+  },
+  "records": [
+    {
+      "differing_score_values": 0,
+      "differing_source_threshold_decisions": 0,
+      "frames": 311045,
+      "maximum_absolute_error": 0.0,
+      "recording": "2011-chevrolet-impala/DoS-2",
+      "replay_value_sha256": "138d8a48a4c3203ffcf796448d84ffde148de07f245be7d69cce5171272556f8",
+      "score_artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/repeats/graph_mamba_no_graph-seed42/scores/000.npy",
+        "sha256": "2abaa1ec7ed979873d8fda3266b86616f420794624515039abd553251d8067ef"
+      }
+    },
+    {
+      "differing_score_values": 0,
+      "differing_source_threshold_decisions": 0,
+      "frames": 1952833,
+      "maximum_absolute_error": 0.0,
+      "recording": "2011-chevrolet-impala/attack-free-1",
+      "replay_value_sha256": "57a38bc734f40646d3081e3eef33f590dd7387ddbe03ca6775dffdb6c6b21157",
+      "score_artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/repeats/graph_mamba_no_graph-seed42/scores/001.npy",
+        "sha256": "34e19f077056075ca7c9f8c8d8861cc64c87acfdb13caeab6b4702fd6c1890f6"
+      }
+    },
+    {
+      "differing_score_values": 0,
+      "differing_source_threshold_decisions": 0,
+      "frames": 998485,
+      "maximum_absolute_error": 0.0,
+      "recording": "2011-chevrolet-impala/force-neutral-2",
+      "replay_value_sha256": "6f398738535b11d3c32e26baf85de69cb1ac4406854de8ba21e014b772d327b6",
+      "score_artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/repeats/graph_mamba_no_graph-seed42/scores/002.npy",
+        "sha256": "684ab436e43aa4e7bda820cc40fbef02c8957d2b81fd68df9ea219312d68ff9d"
+      }
+    },
+    {
+      "differing_score_values": 0,
+      "differing_source_threshold_decisions": 0,
+      "frames": 822459,
+      "maximum_absolute_error": 0.0,
+      "recording": "2011-chevrolet-impala/rpm-2",
+      "replay_value_sha256": "bc9ec84f4834bbaecd3b0ee1ffe89154dcc95a6b57f2354db312ea9e4372b32b",
+      "score_artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/repeats/graph_mamba_no_graph-seed42/scores/003.npy",
+        "sha256": "fbc42c7765224b070810579e9c7c4a6b1a1287682e5846cb0d05da3904e363b7"
+      }
+    },
+    {
+      "differing_score_values": 0,
+      "differing_source_threshold_decisions": 0,
+      "frames": 1955048,
+      "maximum_absolute_error": 0.0,
+      "recording": "2011-chevrolet-impala/standstill-1",
+      "replay_value_sha256": "a098db042385d9d5a6623adde45d68193012ee4124552eebdf8d544d9b51465b",
+      "score_artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/repeats/graph_mamba_no_graph-seed42/scores/004.npy",
+        "sha256": "63653db2cabda028e8ff4316e25de8995ffdf44870bf9f2769f6bdf3d2e84557"
+      }
+    },
+    {
+      "differing_score_values": 0,
+      "differing_source_threshold_decisions": 0,
+      "frames": 689028,
+      "maximum_absolute_error": 0.0,
+      "recording": "2016-chevrolet-silverado/DoS-4",
+      "replay_value_sha256": "a4e78c0ca4e2301ac6a72693ac8d8de0d5c2cb3c5b73ce410dd781ff498cc839",
+      "score_artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/repeats/graph_mamba_no_graph-seed42/scores/005.npy",
+        "sha256": "5f2e3fb83607f6e7ee52b3b920f9c7f2bd9f83a183a218f636f4ca9e30408606"
+      }
+    },
+    {
+      "differing_score_values": 0,
+      "differing_source_threshold_decisions": 0,
+      "frames": 1295306,
+      "maximum_absolute_error": 0.0,
+      "recording": "2016-chevrolet-silverado/attack-free-4",
+      "replay_value_sha256": "77bf5c071f28eaa652528b5f3459c1ac6b81e977edbb5d5892c00b15143f47a3",
+      "score_artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/repeats/graph_mamba_no_graph-seed42/scores/006.npy",
+        "sha256": "b628b1f369f27ff9f9716cf8460fe57340dfd3bb51c6b6ae289ade870b51fd8d"
+      }
+    },
+    {
+      "differing_score_values": 0,
+      "differing_source_threshold_decisions": 0,
+      "frames": 1646538,
+      "maximum_absolute_error": 0.0,
+      "recording": "2016-chevrolet-silverado/double-4",
+      "replay_value_sha256": "1d337d333d844a9321e422a8fef04c752db111dd766104ca6bf33c55a682de3b",
+      "score_artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/repeats/graph_mamba_no_graph-seed42/scores/007.npy",
+        "sha256": "e6bd5038893849383e38e6005ea472fa6ff0835ad9220701b0303cdfee51d681"
+      }
+    },
+    {
+      "differing_score_values": 0,
+      "differing_source_threshold_decisions": 0,
+      "frames": 1646238,
+      "maximum_absolute_error": 0.0,
+      "recording": "2016-chevrolet-silverado/force-neutral-4",
+      "replay_value_sha256": "a51893a382c8c768f8e0220e82153304ce5552d7b7554fc4b6c16c38f891d5c0",
+      "score_artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/repeats/graph_mamba_no_graph-seed42/scores/008.npy",
+        "sha256": "09601cf763e48f63d69b4a3f589bcb590601fbbc1c69b417a435508308887e6a"
+      }
+    },
+    {
+      "differing_score_values": 0,
+      "differing_source_threshold_decisions": 0,
+      "frames": 795457,
+      "maximum_absolute_error": 0.0,
+      "recording": "2016-chevrolet-silverado/fuzzing-4",
+      "replay_value_sha256": "07d4fa8fd31aabe2ad84497a54e4a8503ec45239271fe998228484e056eee660",
+      "score_artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/repeats/graph_mamba_no_graph-seed42/scores/009.npy",
+        "sha256": "a66063a649f4e2ed6d1ddfa54311c2685a0f1d636b0ec2f908c828e09168fe51"
+      }
+    },
+    {
+      "differing_score_values": 0,
+      "differing_source_threshold_decisions": 0,
+      "frames": 646528,
+      "maximum_absolute_error": 0.0,
+      "recording": "2016-chevrolet-silverado/triple-4",
+      "replay_value_sha256": "2a18b0c383700da6161819f9b8e1b5623448f563665a9f4fefa7001a33c71e65",
+      "score_artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/repeats/graph_mamba_no_graph-seed42/scores/010.npy",
+        "sha256": "02e892918462befbcd43cbb09c64f5fb6f4787d6de2f8050ae3745e3b79e6b24"
+      }
+    }
+  ],
+  "seed": 42,
+  "source_report": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/repeats/graph_mamba_no_graph-seed42/report.json",
+    "sha256": "f0ebbfebbbfc77acab52f39b374560118b7327f71fbbf1f8e29c6c5bce0c3757"
+  },
+  "status": "passed"
+}

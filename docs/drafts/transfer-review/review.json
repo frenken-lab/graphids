@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "status": "complete_review_independent_assessment_not_ready",
+  "target_scoring_completed": false,
+  "approved_roster": [],
+  "model_protocol": {
+    "path": "/users/PAS2022/rf15/projects/lab/graphids/configs/experiments/shared_transfer_assessment_v1.json",
+    "sha256": "7c6cdf44d2122dabfb9e515336dc5a1b9b40a277a5f61ca561e9db3c0bc562a1"
+  },
+  "external_artifacts": {
+    "locked-assessment-protocol.json": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/evaluation-followup-20261212T140630Z/locked-assessment-protocol.json",
+      "sha256": "7c6cdf44d2122dabfb9e515336dc5a1b9b40a277a5f61ca561e9db3c0bc562a1"
+    },
+    "source-family-review.json": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/evaluation-followup-20261212T140630Z/source-family-review.json",
+      "sha256": "6d9dc3800e1b915fa5ca23a460ca94a253f88be10f17a1f3e98deb1502507bd5"
+    },
+    "source-group-declarations.json": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/evaluation-followup-20261212T140630Z/source-group-declarations.json",
+      "sha256": "7a9b93bbbdb5dc14037d40a94db28a4682ddaf76523a25f8d7a208c6552f037b"
+    },
+    "assessment-roster-pending.json": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/evaluation-followup-20261212T140630Z/assessment-roster-pending.json",
+      "sha256": "14fe6fa57635ddaa09d73403b2cac623c881f0432d5379934bd7179cb25405d5"
+    },
+    "review-plan.json": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/evaluation-followup-20261212T140630Z/review-plan.json",
+      "sha256": "535d129ca06c95632b8374501e40178f0bb542f257449a23ee44160ed5b3a87a"
+    },
+    "historical-review/report.json": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/evaluation-followup-20261212T140630Z/historical-review/report.json",
+      "sha256": "47bc254e6c070a8c1d207e0363ba1c2ef7311432d3d0d0d4769a51e84c89eafc"
+    },
+    "historical-review/cache-inputs.json": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/evaluation-followup-20261212T140630Z/historical-review/cache-inputs.json",
+      "sha256": "a43a0ef9015e90a5df4da98c192d603827e4bd4cc8740f3b1b61516fd59c9f5f"
+    },
+    "historical-review/inventory-projection.json": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/evaluation-followup-20261212T140630Z/historical-review/inventory-projection.json",
+      "sha256": "5da2a112fef072f23b08b35ddeadd829236e1ce2b6557a9a0653dfcc0279d84e"
+    },
+    "historical-review/historical-metadata.json": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/evaluation-followup-20261212T140630Z/historical-review/historical-metadata.json",
+      "sha256": "247dcc1c1a10d7bf548b863318a2838ea6449de8bc70a77c4a4d0a05f668c978"
+    },
+    "upstream/index.json": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/evaluation-followup-20261212T140630Z/upstream/index.json",
+      "sha256": "8db014f13292bc6d1dd28945dc0c64344e7d6b5b7ddb3f3adde78f9031857e1b"
+    },
+    "upstream/index-stage2.json": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/evaluation-followup-20261212T140630Z/upstream/index-stage2.json",
+      "sha256": "e78610a77d29f21bbdd8c9d935a3834a4115cb09982836af94f7ef1726fe4bb3"
+    },
+    "upstream/index-stage3.json": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/evaluation-followup-20261212T140630Z/upstream/index-stage3.json",
+      "sha256": "da0271f7260463eaa0ebf565cab1fb4d5edc51657690ad8468ca14e997422ba2"
+    },
+    "upstream/index-stage4.json": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/evaluation-followup-20261212T140630Z/upstream/index-stage4.json",
+      "sha256": "462a7f0056254f2830c4bd0fe9f8a26cf2311d70338b5349cf1e1205c37b5f5c"
+    },
+    "preimage-plan.json": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/evaluation-followup-20261212T140630Z/preimage-plan.json",
+      "sha256": "b5fd7af8a2b88a6d39b4524703431741ceb80a5b2c9510ae07ca44698404a69e"
+    },
+    "preimage-identities.json": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/evaluation-followup-20261212T140630Z/preimage-identities.json",
+      "sha256": "b191bd343353dc9f3234e7044b1024cfd3bea8f5e1dd9aa35ad553a3b0301305"
+    },
+    "preimage-identities-retry.json": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/evaluation-followup-20261212T140630Z/preimage-identities-retry.json",
+      "sha256": "224c8001f82107cd0a3c662592b0f58b5298ca09c1088e2de9f7a328d6030f17"
+    },
+    "road-metadata/receipt.json": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/evaluation-followup-20261212T140630Z/road-metadata/receipt.json",
+      "sha256": "af6893cef3ad1c4f90593deb8d05bea3c2fb8dffcad86c7d547d7bbf8c6d083f"
+    },
+    "road-metadata/ingestion-plan.json": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/evaluation-followup-20261212T140630Z/road-metadata/ingestion-plan.json",
+      "sha256": "e2eaa23f209aa1da75e6320bf6b10844e93739ef2dd4c44afcdbd264219c24f9"
+    },
+    "road-assessment-candidates.json": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/evaluation-followup-20261212T140630Z/road-assessment-candidates.json",
+      "sha256": "32d093b276937ae4bb989fb3d109cf026ba5cdab4c1d071002cbb0ea3e8b5cba"
+    },
+    "road-qc-plan.json": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/evaluation-followup-20261212T140630Z/road-qc-plan.json",
+      "sha256": "f0d24cb9259d4102af7875a309725e29fab467df850eb38eb9fa52fe41158703"
+    },
+    "road-ingestion-qc.json": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/evaluation-followup-20261212T140630Z/road-ingestion-qc.json",
+      "sha256": "33c00d8bc15aac5d69bef90e45b808901d03f6221d68a7b1cabe0c4518702fef"
+    }
+  },
+  "findings": {
+    "historical_evaluation_runs": 131,
+    "historical_ctat_runs": 99,
+    "historical_hcrl_sa_runs": 32,
+    "ctat_exact_input_declarations": 70,
+    "ctat_path_input_declarations": 76,
+    "ctat_directory_preparation_references": 232,
+    "retained_cross_vehicle_manifests": 13,
+    "preimage_hashes_verified": 10,
+    "preimage_hashes_unresolved_rate_limited": 18,
+    "extra_impala_normal_backgrounds_verified": 4,
+    "road_qc_captures": 28,
+    "road_qc_frames": 25845582,
+    "road_clock_defects": 0,
+    "road_format_defects": 0
+  },
+  "remaining_requirements": [
+    "Original acquisition/session and replay/derivation groups",
+    "Project prior-use/inspection disclosure",
+    "Verified attacker-origin frame labels; interval annotations alone do not suffice",
+    "Separate calibration and evaluation acquisitions",
+    "Hash-bound approved roster before target scoring"
+  ]
+}

@@ -1,0 +1,166 @@
+"""Hash-bound detector bundles and exact row-aligned evidence sidecars."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import numpy as np
+
+from graphids._fs import atomic_write_json
+from graphids.artifacts import link, verify_link
+from graphids.detection.policy import Evidence, apply_policy
+from graphids.detection.profiles import control_scores, payload_scores
+
+
+def write_json(path, value):
+    atomic_write_json(Path(path), value, allow_nan=False)
+
+
+def load_normal_profiles(entry):
+    path = verify_link(entry)
+    index = json.loads(path.read_text())
+    payload = {}
+    for vehicle, summary in index["payload"].items():
+        with np.load(verify_link(summary["artifact"]), allow_pickle=False) as arrays:
+            payload[vehicle] = {name: arrays[name] for name in arrays.files}
+    return index["timing"], payload
+
+
+def statistical_evidence(events, timing, payload):
+    values = control_scores(events, timing)
+    result = dict(
+        novelty=Evidence(values["id_novelty"], values["id_novelty_supported"]),
+        gap=Evidence(values["gap"], values["gap_supported"]),
+    )
+    values = payload_scores(events, payload)
+    result.update(
+        {
+            name: Evidence(values[name], values["byte_supported"])
+            for name in ("byte_marginal", "byte_transition")
+        }
+    )
+    return result
+
+
+def save_evidence(directory, records, evidence):
+    """Publish one sidecar per recording/component without changing EventScores."""
+    directory.mkdir()
+    entries = []
+    for number, (key, events) in enumerate(records.items()):
+        components = {}
+        for name, component in evidence[key].items():
+            path = directory / f"{number:03d}-{name}.npy"
+            values = np.lib.format.open_memmap(
+                path, mode="w+", dtype="float64", shape=(events.count, 2)
+            )
+            values[:, 0], values[:, 1] = component.score, component.supported
+            values.flush()
+            components[name] = link(path)
+        entries.append(
+            dict(
+                recording=key,
+                source_digest=events.digest,
+                row_start=0,
+                count=events.count,
+                components=components,
+            )
+        )
+    path = directory / "index.json"
+    write_json(path, dict(schema_version=1, records=entries))
+    return link(path)
+
+
+def read_evidence(
+    entry,
+    records,
+    *,
+    required_components=("classifier", "novelty", "gap", "byte_transition"),
+):
+    """Validate frozen sidecars against exact source identities and row coverage."""
+    index = json.loads(verify_link(entry).read_text())
+    if index.get("schema_version") != 1:
+        raise ValueError("unsupported evidence index")
+    result = {}
+    components = None
+    for row in index["records"]:
+        key = row["recording"]
+        if key not in records or key in result:
+            raise ValueError("duplicate/unexpected evidence recording")
+        events = records[key]
+        if (
+            row["source_digest"] != events.digest
+            or row["row_start"] != 0
+            or row["count"] != events.count
+        ):
+            raise ValueError("evidence source/row coverage differs")
+        if components is not None and set(row["components"]) != components:
+            raise ValueError("evidence component sets differ")
+        components = set(row["components"])
+        if not set(required_components) <= components:
+            raise ValueError("required evidence components missing")
+        result[key] = {}
+        for name, artifact in row["components"].items():
+            values = np.load(verify_link(artifact), mmap_mode="r", allow_pickle=False)
+            if (
+                values.shape != (events.count, 2)
+                or values.dtype != np.dtype("float64")
+                or not np.isin(values[:, 1], [0, 1]).all()
+            ):
+                raise ValueError("invalid evidence shape/dtype/support")
+            result[key][name] = Evidence(values[:, 0], values[:, 1].astype(bool))
+    if set(result) != set(records):
+        raise ValueError("incomplete evidence recording coverage")
+    return result
+
+
+def flatten(records, evidence):
+    """Keep repeated strings as object references, not huge Unicode matrices."""
+    components = set(next(iter(evidence.values())))
+    if any(set(v) != components for v in evidence.values()):
+        raise ValueError("recording component sets differ")
+    scores = {
+        name: Evidence(
+            np.concatenate([evidence[k][name].score for k in records]),
+            np.concatenate([evidence[k][name].supported for k in records]),
+        )
+        for name in sorted(components)
+    }
+    labels = np.concatenate([events.arrays["labels"] for events in records.values()])
+    vehicles = np.concatenate(
+        [np.full(e.count, e.recording.vehicle, dtype=object) for e in records.values()]
+    )
+    keys = np.concatenate(
+        [np.full(e.count, k, dtype=object) for k, e in records.items()]
+    )
+    normal = np.concatenate(
+        [np.full(e.count, e.recording.verified_normal, bool) for e in records.values()]
+    )
+    return scores, labels, vehicles, keys, normal
+
+
+def save_decisions(directory, records, evidence, policies):
+    directory.mkdir()
+    entries = []
+    for number, (name, policy) in enumerate(policies.items()):
+        for recording_number, (key, events) in enumerate(records.items()):
+            predicted, reasons = apply_policy(evidence[key], policy)
+            names = ["decision", *reasons]
+            path = directory / f"{number:02d}-{recording_number:03d}.npy"
+            np.save(
+                path,
+                np.column_stack([predicted, *reasons.values()]),
+                allow_pickle=False,
+            )
+            entries.append(
+                dict(
+                    policy=name,
+                    recording=key,
+                    source_digest=events.digest,
+                    row_start=0,
+                    count=events.count,
+                    columns=names,
+                    artifact=link(path),
+                )
+            )
+    write_json(directory / "index.json", dict(schema_version=1, records=entries))

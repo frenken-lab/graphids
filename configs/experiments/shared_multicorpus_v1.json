@@ -1,0 +1,14 @@
+{
+  "source_manifest": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/multicorpus-reviewed-source-manifest.json",
+  "cache_root": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache",
+  "datasets": ["set_01", "set_03", "hcrl_ch_original"],
+  "corpus_by_dataset": {
+    "set_01": "ctat",
+    "set_03": "ctat",
+    "hcrl_ch_original": "hcrl_car_hacking"
+  },
+  "methods": ["histogram", "gru", "graph_mamba", "graph_mamba_no_graph"],
+  "seeds": [42],
+  "epochs": 100,
+  "graph_backend": "official"
+}

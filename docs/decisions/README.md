@@ -1,7 +1,10 @@
 # Architecture Decision Log
 
-Consolidated 2026-04-09. Full rationale for each decision is in git history
-(search by ADR number). Decisions are permanent — if reversed, add a note here.
+Consolidated 2026-04-09. This is a dated decision log for retired implementations;
+its references to adopted packages and current entrypoints describe those
+sessions. Use the [current module map](../responsibilities.md) and
+[configuration guide](../reference/config-architecture.md) for today's design.
+Full rationale is in Git history (search by ADR number).
 
 ## Decisions
 

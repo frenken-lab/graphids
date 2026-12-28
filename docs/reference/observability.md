@@ -65,6 +65,9 @@ Run names are `RunConfig.name`, normally the experiment name.
 
 ```text
 graphids.stage
+graphids.phase
+graphids.group
+graphids.variant
 graphids.run_dir
 graphids.git_sha
 graphids.dataset
@@ -87,7 +90,7 @@ graphids.run_dir
 graphids.representation
 graphids.representation_cfg/*
 graphids.payload/*
-graphids.resource/*
+graphids.resource.<field>
 ```
 
 Nested payload fields are flattened by `gx exp ingest`.
@@ -109,24 +112,43 @@ label availability; exceptions discard unfinished counters.
 
 ## SLURM Logs
 
-Current jobs write under:
+`graphids.paths.slurm_log_dir()` resolves the configured log root. Submitted
+experiment jobs write:
 
 ```text
-/fs/ess/PAS1266/graphids/slurm_logs/
-  scripts/{experiment_name}.sbatch
-  {experiment_name}_{job_id}.out
-  {experiment_name}_{job_id}.err
+{slurm_log_dir}/
+  scripts/train-{experiment_name}.sbatch
+  scripts/{experiment_name}-{config_hash}.yml
+  train-{experiment_name}_{job_id}.out
+  train-{experiment_name}_{job_id}.err
 ```
 
 Examples:
 
 ```bash
-tail -n 80 /fs/ess/PAS1266/graphids/slurm_logs/graph_mamba_events_source_seed42_47912353.err
-sacct -j 47912353 --format=JobID,JobName%36,State,ExitCode,Elapsed -P
-squeue -j 47912353 -o '%i %j %T %M %R'
+tail -n 80 "$GRAPHIDS_SLURM_LOG_DIR/train-${experiment_name}_${job_id}.err"
+sacct -j "$job_id" --format=JobID,JobName%36,State,ExitCode,Elapsed -P
+squeue -j "$job_id" -o '%i %j %T %M %R'
 ```
 
 ## Querying MLflow
+
+The default command uses the `graph_mamba` fit view and queries `pooled_can`
+alongside the historical `hcrl_sa` and `set_01` through `set_04` datasets:
+
+```bash
+gx exp results
+gx exp results --view graph_mamba --dataset pooled_can
+```
+
+An explicit `--dataset` replaces that list; repeat it to select several datasets.
+The `any` view retains its historical test-run filter and metric-name fallbacks:
+
+```bash
+gx exp results --view any --dataset hcrl_sa
+```
+
+Comparison studies publish their own `report.json` artifacts.
 
 ```python
 from graphids.exp.tracking import configure_tracking_uri

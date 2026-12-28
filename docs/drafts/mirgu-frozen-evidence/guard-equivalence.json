@@ -1,0 +1,21 @@
+{
+  "changed_logits": 0,
+  "execution_limits": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/graph-execution-limits.json",
+    "sha256": "27631ee2d003d23b59d1f16f14220a84bdaf919074e3c6f0287a28edbc033196"
+  },
+  "maximum_absolute_difference": 0.0,
+  "model": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/shared-comparison-20261211T172048Z/study/graph_mamba-seed42/best.pt",
+    "sha256": "a8b1e9985e639cef9bffa80dff48ab7987703e539186368a556371c134daeafd"
+  },
+  "slurm_job_id": "9089270",
+  "source_recording": "2011-chevrolet-impala/DoS-1",
+  "source_rows": 65536,
+  "status": "exact",
+  "target_predictions": 0,
+  "timing": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/shared-comparison-20261211T172048Z/study/graph_mamba-seed42/timing.npz",
+    "sha256": "7f734a02d73994901d5c6c5cb950af946ab2924f0b011fe8b01b3ab82febed8f"
+  }
+}

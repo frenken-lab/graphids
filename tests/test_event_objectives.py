@@ -6,9 +6,7 @@ import lightning.pytorch as pl
 import pytest
 import torch
 
-from graphids.callbacks import ObjectiveGradientLogger, Sha256ModelCheckpoint
-from graphids.exp.config import ExperimentConfig, RunPayload
-from graphids.exp.run import trainer_components
+from graphids.callbacks import ObjectiveGradientLogger
 from graphids.models.config import EventGraphMambaConfig
 from tests.event_fixtures import event_record, model, schedule_dm
 
@@ -63,25 +61,6 @@ def test_objectives_validate_and_legacy_checkpoint_defaults_restore():
         )
     )
     assert net.hparams.classification_weight == 1
-
-
-def test_independent_presets_select_trained_heads_and_disable_extra_checkpoint():
-    for name, classification, payload, metric in [
-        ("classification", 1, 0, "classification"),
-        ("payload", 0, 1, "payload"),
-    ]:
-        cfg = ExperimentConfig.from_yaml(
-            f"configs/experiments/graph_mamba_events_{name}_only.yml"
-        )
-        weights = EventGraphMambaConfig.model_validate(cfg.config["model"])
-        assert (weights.classification_weight, weights.payload_weight) == (
-            classification,
-            payload,
-        )
-        callbacks = trainer_components(RunPayload(**cfg.config))["callbacks"]
-        checkpoints = [c for c in callbacks if isinstance(c, Sha256ModelCheckpoint)]
-        assert len(checkpoints) == 1
-        assert checkpoints[0].monitor == f"val/{metric}_frame_ap"
 
 
 @pytest.mark.slurm

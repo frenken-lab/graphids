@@ -1,0 +1,4 @@
+{
+  "max_graph_tokens": 16777216,
+  "node_capacity": 1024
+}

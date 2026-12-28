@@ -1,7 +1,4 @@
-"""New experiment-facing CLI.
-
-This is the first replacement surface for the old row/submit mental model.
-"""
+"""Inspect, launch, track and query YAML-configured Lightning experiments."""
 
 from __future__ import annotations
 
@@ -32,11 +29,13 @@ console = Console()
 @exp_app.command("config")
 def config(
     path: Annotated[
-        Path, typer.Argument(help="YAML config file to validate as ExperimentConfig")
+        Path, typer.Argument(help="YAML experiment config to validate for launch")
     ],
 ) -> None:
-    """Load a YAML config and validate it as ``ExperimentConfig``."""
-    console.print_json(data=ExperimentConfig.from_yaml(path).model_dump(mode="json"))
+    """Validate launch settings and print the expanded experiment config."""
+    experiment = ExperimentConfig.from_yaml(path)
+    experiment.build_run()
+    console.print_json(data=experiment.model_dump(mode="json"))
 
 
 @exp_app.command("status")
@@ -84,12 +83,7 @@ def launch(
 ) -> None:
     """Execute one experiment directly with Lightning."""
     exp_cfg = ExperimentConfig.from_yaml(path)
-    run = exp_cfg.build_run(
-        name=exp_cfg.experiment_name,
-        stage=exp_cfg.stage,
-        config=exp_cfg.config,
-        run_dir=run_dir,
-    )
+    run = exp_cfg.build_run(run_dir=run_dir)
 
     try:
         result = launch_run(run)
@@ -154,7 +148,7 @@ def results(
     view: Annotated[
         str,
         typer.Option("--view", "-v", help="Result view in configs/result_views.yml"),
-    ] = "any",
+    ] = "graph_mamba",
     dataset: Annotated[
         list[str] | None,
         typer.Option(
@@ -179,23 +173,31 @@ def results(
     ] = "table",
 ) -> None:
     """Query configured MLflow result views."""
-    from graphids.exp.results import query_result_view, result_rows_as_json, sort_rows
+    from graphids.exp.results import query_result_view
 
     if tracking_uri:
         import mlflow
 
         mlflow.set_tracking_uri(tracking_uri)
-    datasets = dataset or ["hcrl_sa", "set_01", "set_02", "set_03", "set_04"]
-    rows = sort_rows(
+    datasets = dataset or [
+        "pooled_can",
+        "hcrl_sa",
+        "set_01",
+        "set_02",
+        "set_03",
+        "set_04",
+    ]
+    rows = sorted(
         query_result_view(
             view=view,
             datasets=datasets,
             variants=variant,
             latest=not all_runs,
-        )
+        ),
+        key=lambda row: (row.dataset, row.variant, row.start_time or 0),
     )
     if output_format == "json":
-        console.print_json(data=result_rows_as_json(rows))
+        console.print_json(data=[row.flat() for row in rows])
         return
     if output_format != "table":
         raise typer.BadParameter("--format must be table or json")

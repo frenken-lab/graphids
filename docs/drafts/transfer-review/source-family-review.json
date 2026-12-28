@@ -1,0 +1,382 @@
+{
+  "status": "source_development_diagnostic_only",
+  "source_report_hashes": [
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/shared-comparison-20261211T172048Z/study/graph_mamba-seed42/report.json",
+      "sha256": "70395ddaaa47f37deb3cea88f4992f0db8a58ac26e5bde1913c09c8e169e1fcb"
+    },
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/shared-comparison-20261211T172048Z/study/gru-seed42/report.json",
+      "sha256": "43d5528669c18a0bce1481d6c5cce4f957678f55b09eeab6f7fb7767e0c1ba98"
+    },
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/shared-comparison-20261211T172048Z/study/histogram-seed42/report.json",
+      "sha256": "3a4db5cd231da8d8b82dad7ed46978064fae56bad7e437ac7adacb6ed6d9b5c8"
+    }
+  ],
+  "records": [
+    {
+      "method": "graph_mamba",
+      "recording": "2011-chevrolet-impala/DoS-2",
+      "family": "dos",
+      "frames": 311045,
+      "positives": 25954,
+      "tp": 25914,
+      "fp": 3,
+      "ap": 0.9999176212341985,
+      "recall": 0.9984588117438545
+    },
+    {
+      "method": "graph_mamba",
+      "recording": "2011-chevrolet-impala/attack-free-1",
+      "family": "normal",
+      "frames": 1952833,
+      "positives": 0,
+      "tp": 0,
+      "fp": 0,
+      "ap": null,
+      "recall": null
+    },
+    {
+      "method": "graph_mamba",
+      "recording": "2011-chevrolet-impala/force-neutral-2",
+      "family": "gear_spoofing",
+      "frames": 998485,
+      "positives": 492,
+      "tp": 491,
+      "fp": 242,
+      "ap": 0.9395133311310153,
+      "recall": 0.9979674796747967
+    },
+    {
+      "method": "graph_mamba",
+      "recording": "2011-chevrolet-impala/rpm-2",
+      "family": "rpm_spoofing",
+      "frames": 822459,
+      "positives": 374,
+      "tp": 123,
+      "fp": 200,
+      "ap": 0.20520045558535352,
+      "recall": 0.32887700534759357
+    },
+    {
+      "method": "graph_mamba",
+      "recording": "2011-chevrolet-impala/standstill-1",
+      "family": "standstill",
+      "frames": 1955048,
+      "positives": 2215,
+      "tp": 2215,
+      "fp": 516,
+      "ap": 0.9994227293504203,
+      "recall": 1.0
+    },
+    {
+      "method": "graph_mamba",
+      "recording": "2016-chevrolet-silverado/DoS-4",
+      "family": "dos",
+      "frames": 689028,
+      "positives": 5924,
+      "tp": 5919,
+      "fp": 8,
+      "ap": 0.9999911046595726,
+      "recall": 0.9991559756920999
+    },
+    {
+      "method": "graph_mamba",
+      "recording": "2016-chevrolet-silverado/attack-free-4",
+      "family": "normal",
+      "frames": 1295306,
+      "positives": 0,
+      "tp": 0,
+      "fp": 324,
+      "ap": null,
+      "recall": null
+    },
+    {
+      "method": "graph_mamba",
+      "recording": "2016-chevrolet-silverado/double-4",
+      "family": "double_spoofing",
+      "frames": 1646538,
+      "positives": 356,
+      "tp": 5,
+      "fp": 161,
+      "ap": 0.09211715729604107,
+      "recall": 0.014044943820224719
+    },
+    {
+      "method": "graph_mamba",
+      "recording": "2016-chevrolet-silverado/force-neutral-4",
+      "family": "gear_spoofing",
+      "frames": 1646238,
+      "positives": 56,
+      "tp": 28,
+      "fp": 174,
+      "ap": 0.0955298559281657,
+      "recall": 0.5
+    },
+    {
+      "method": "graph_mamba",
+      "recording": "2016-chevrolet-silverado/fuzzing-4",
+      "family": "random_id_fuzzing",
+      "frames": 795457,
+      "positives": 172,
+      "tp": 1,
+      "fp": 176,
+      "ap": 0.0006419284200418969,
+      "recall": 0.005813953488372093
+    },
+    {
+      "method": "graph_mamba",
+      "recording": "2016-chevrolet-silverado/triple-4",
+      "family": "triple_spoofing",
+      "frames": 646528,
+      "positives": 941,
+      "tp": 776,
+      "fp": 1000,
+      "ap": 0.590204585787383,
+      "recall": 0.824654622741764
+    },
+    {
+      "method": "gru",
+      "recording": "2011-chevrolet-impala/DoS-2",
+      "family": "dos",
+      "frames": 311045,
+      "positives": 25954,
+      "tp": 25949,
+      "fp": 2200,
+      "ap": 0.9817150947214507,
+      "recall": 0.9998073514679818
+    },
+    {
+      "method": "gru",
+      "recording": "2011-chevrolet-impala/attack-free-1",
+      "family": "normal",
+      "frames": 1952833,
+      "positives": 0,
+      "tp": 0,
+      "fp": 1,
+      "ap": null,
+      "recall": null
+    },
+    {
+      "method": "gru",
+      "recording": "2011-chevrolet-impala/force-neutral-2",
+      "family": "gear_spoofing",
+      "frames": 998485,
+      "positives": 492,
+      "tp": 492,
+      "fp": 258,
+      "ap": 0.6189850657713657,
+      "recall": 1.0
+    },
+    {
+      "method": "gru",
+      "recording": "2011-chevrolet-impala/rpm-2",
+      "family": "rpm_spoofing",
+      "frames": 822459,
+      "positives": 374,
+      "tp": 266,
+      "fp": 325,
+      "ap": 0.39001046807750644,
+      "recall": 0.7112299465240641
+    },
+    {
+      "method": "gru",
+      "recording": "2011-chevrolet-impala/standstill-1",
+      "family": "standstill",
+      "frames": 1955048,
+      "positives": 2215,
+      "tp": 2215,
+      "fp": 523,
+      "ap": 0.8462343294151957,
+      "recall": 1.0
+    },
+    {
+      "method": "gru",
+      "recording": "2016-chevrolet-silverado/DoS-4",
+      "family": "dos",
+      "frames": 689028,
+      "positives": 5924,
+      "tp": 5924,
+      "fp": 501,
+      "ap": 0.9877651518756047,
+      "recall": 1.0
+    },
+    {
+      "method": "gru",
+      "recording": "2016-chevrolet-silverado/attack-free-4",
+      "family": "normal",
+      "frames": 1295306,
+      "positives": 0,
+      "tp": 0,
+      "fp": 323,
+      "ap": null,
+      "recall": null
+    },
+    {
+      "method": "gru",
+      "recording": "2016-chevrolet-silverado/double-4",
+      "family": "double_spoofing",
+      "frames": 1646538,
+      "positives": 356,
+      "tp": 5,
+      "fp": 258,
+      "ap": 0.044478753392673744,
+      "recall": 0.014044943820224719
+    },
+    {
+      "method": "gru",
+      "recording": "2016-chevrolet-silverado/force-neutral-4",
+      "family": "gear_spoofing",
+      "frames": 1646238,
+      "positives": 56,
+      "tp": 28,
+      "fp": 299,
+      "ap": 0.2645392720485926,
+      "recall": 0.5
+    },
+    {
+      "method": "gru",
+      "recording": "2016-chevrolet-silverado/fuzzing-4",
+      "family": "random_id_fuzzing",
+      "frames": 795457,
+      "positives": 172,
+      "tp": 4,
+      "fp": 494,
+      "ap": 0.006604972782869672,
+      "recall": 0.023255813953488372
+    },
+    {
+      "method": "gru",
+      "recording": "2016-chevrolet-silverado/triple-4",
+      "family": "triple_spoofing",
+      "frames": 646528,
+      "positives": 941,
+      "tp": 870,
+      "fp": 2869,
+      "ap": 0.7273690436675115,
+      "recall": 0.924548352816153
+    },
+    {
+      "method": "histogram",
+      "recording": "2011-chevrolet-impala/DoS-2",
+      "family": "dos",
+      "frames": 311045,
+      "positives": 25954,
+      "tp": 20454,
+      "fp": 489,
+      "ap": 0.8054611976779215,
+      "recall": 0.7880866147799954
+    },
+    {
+      "method": "histogram",
+      "recording": "2011-chevrolet-impala/attack-free-1",
+      "family": "normal",
+      "frames": 1952833,
+      "positives": 0,
+      "tp": 0,
+      "fp": 47,
+      "ap": null,
+      "recall": null
+    },
+    {
+      "method": "histogram",
+      "recording": "2011-chevrolet-impala/force-neutral-2",
+      "family": "gear_spoofing",
+      "frames": 998485,
+      "positives": 492,
+      "tp": 486,
+      "fp": 214,
+      "ap": 0.9053272421349429,
+      "recall": 0.9878048780487805
+    },
+    {
+      "method": "histogram",
+      "recording": "2011-chevrolet-impala/rpm-2",
+      "family": "rpm_spoofing",
+      "frames": 822459,
+      "positives": 374,
+      "tp": 148,
+      "fp": 179,
+      "ap": 0.284547982308587,
+      "recall": 0.39572192513368987
+    },
+    {
+      "method": "histogram",
+      "recording": "2011-chevrolet-impala/standstill-1",
+      "family": "standstill",
+      "frames": 1955048,
+      "positives": 2215,
+      "tp": 2207,
+      "fp": 64,
+      "ap": 0.9753968128135015,
+      "recall": 0.9963882618510158
+    },
+    {
+      "method": "histogram",
+      "recording": "2016-chevrolet-silverado/DoS-4",
+      "family": "dos",
+      "frames": 689028,
+      "positives": 5924,
+      "tp": 4702,
+      "fp": 949,
+      "ap": 0.75541130756427,
+      "recall": 0.7937204591492235
+    },
+    {
+      "method": "histogram",
+      "recording": "2016-chevrolet-silverado/attack-free-4",
+      "family": "normal",
+      "frames": 1295306,
+      "positives": 0,
+      "tp": 0,
+      "fp": 277,
+      "ap": null,
+      "recall": null
+    },
+    {
+      "method": "histogram",
+      "recording": "2016-chevrolet-silverado/double-4",
+      "family": "double_spoofing",
+      "frames": 1646538,
+      "positives": 356,
+      "tp": 0,
+      "fp": 494,
+      "ap": 0.011625364333239635,
+      "recall": 0.0
+    },
+    {
+      "method": "histogram",
+      "recording": "2016-chevrolet-silverado/force-neutral-4",
+      "family": "gear_spoofing",
+      "frames": 1646238,
+      "positives": 56,
+      "tp": 46,
+      "fp": 592,
+      "ap": 0.11704993812409999,
+      "recall": 0.8214285714285714
+    },
+    {
+      "method": "histogram",
+      "recording": "2016-chevrolet-silverado/fuzzing-4",
+      "family": "random_id_fuzzing",
+      "frames": 795457,
+      "positives": 172,
+      "tp": 88,
+      "fp": 917,
+      "ap": 0.08023248464908346,
+      "recall": 0.5116279069767442
+    },
+    {
+      "method": "histogram",
+      "recording": "2016-chevrolet-silverado/triple-4",
+      "family": "triple_spoofing",
+      "frames": 646528,
+      "positives": 941,
+      "tp": 0,
+      "fp": 422,
+      "ap": 0.052226207605412765,
+      "recall": 0.0
+    }
+  ]
+}

@@ -1,0 +1,638 @@
+{
+  "status": "metadata_only_role_proposal_not_an_approved_roster",
+  "publisher": "https://zenodo.org/records/10462796",
+  "archive": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/evaluation-followup-20261212T140630Z/road-metadata/road.zip",
+    "sha256": "0e4fe6ed7f99b5cdabf6b772c91a2025c614a071ba8579c532904d0ef7aea5f6",
+    "md5": "cab184cfc2fe12c0834bc46188c0f330",
+    "bytes": 556718276
+  },
+  "corpus": "road",
+  "vehicle": "undisclosed vehicle; cross-model novelty cannot be verified",
+  "selection_rule": "All ambient captures and all original in-log injection captures. No score-based selection. Within each on_dyno stratum, sort ambient capture names by SHA256(name), alternate calibration/evaluation beginning with calibration.",
+  "scope": "Frozen CTAT-to-ROAD candidate only; ROAD remains outside all source training and selection. No multi-corpus training claim.",
+  "records": [
+    {
+      "capture": "ambient_dyno_drive_basic_long",
+      "member": "road/ambient/ambient_dyno_drive_basic_long.log",
+      "modality": "normal",
+      "proposed_role": "calibration",
+      "metadata": {
+        "description": "basic drive activities (e.g., drive; accelerate; decelerate; reverse; ect.)",
+        "elapsed_sec": 1250.943529,
+        "on_dyno": true
+      },
+      "approved": false,
+      "ingestion_reviewed": false,
+      "prior_use_disclosed": false,
+      "original_session_group": null
+    },
+    {
+      "capture": "ambient_dyno_drive_basic_short",
+      "member": "road/ambient/ambient_dyno_drive_basic_short.log",
+      "modality": "normal",
+      "proposed_role": "calibration",
+      "metadata": {
+        "description": "basic drive activities (e.g., drive; accelerate; decelerate; reverse; ect.)",
+        "elapsed_sec": 444.75061,
+        "on_dyno": true
+      },
+      "approved": false,
+      "ingestion_reviewed": false,
+      "prior_use_disclosed": false,
+      "original_session_group": null
+    },
+    {
+      "capture": "ambient_dyno_drive_benign_anomaly",
+      "member": "road/ambient/ambient_dyno_drive_benign_anomaly.log",
+      "modality": "normal",
+      "proposed_role": "evaluation",
+      "metadata": {
+        "description": "driving while trying to cause benign anomalies (e.g., unbuckle seatbelt/open door while driving, etc.); idle; accelerate/decelerate/coast. (Note: brief gap w no CAN data at ~150s)",
+        "elapsed_sec": 456.455964,
+        "on_dyno": true
+      },
+      "approved": false,
+      "ingestion_reviewed": false,
+      "prior_use_disclosed": false,
+      "original_session_group": null
+    },
+    {
+      "capture": "ambient_dyno_drive_extended_long",
+      "member": "road/ambient/ambient_dyno_drive_extended_long.log",
+      "modality": "normal",
+      "proposed_role": "calibration",
+      "metadata": {
+        "description": "basic driving activities (e.g., reverse; drive; accel; brake; ect.) and more complex/one-off activities (e.g., key lock/unlock; door open/close; cruise control; infotainment/steering wheel button presses; turn signals; lights; ect.)",
+        "elapsed_sec": 657.876345,
+        "on_dyno": true
+      },
+      "approved": false,
+      "ingestion_reviewed": false,
+      "prior_use_disclosed": false,
+      "original_session_group": null
+    },
+    {
+      "capture": "ambient_dyno_drive_extended_short",
+      "member": "road/ambient/ambient_dyno_drive_extended_short.log",
+      "modality": "normal",
+      "proposed_role": "calibration",
+      "metadata": {
+        "description": "basic driving activities (e.g., reverse; drive; accel; brake; ect.) and more complex/one-off activities (e.g., key lock/unlock; door open/close; cruise control; infotainment/steering wheel button presses; turn signals; lights; ect.)",
+        "elapsed_sec": 359.809907,
+        "on_dyno": true
+      },
+      "approved": false,
+      "ingestion_reviewed": false,
+      "prior_use_disclosed": false,
+      "original_session_group": null
+    },
+    {
+      "capture": "ambient_dyno_drive_radio_infotainment",
+      "member": "road/ambient/ambient_dyno_drive_radio_infotainment.log",
+      "modality": "normal",
+      "proposed_role": "evaluation",
+      "metadata": {
+        "description": "playing with radio and infotainment unit while idling and driving",
+        "elapsed_sec": 390.45563,
+        "on_dyno": true
+      },
+      "approved": false,
+      "ingestion_reviewed": false,
+      "prior_use_disclosed": false,
+      "original_session_group": null
+    },
+    {
+      "capture": "ambient_dyno_drive_winter",
+      "member": "road/ambient/ambient_dyno_drive_winter.log",
+      "modality": "normal",
+      "proposed_role": "evaluation",
+      "metadata": {
+        "description": "driving and accelerating in colder conditions (Note: this is the only ambient capture that was during a colder month)",
+        "elapsed_sec": 47.730522,
+        "on_dyno": true
+      },
+      "approved": false,
+      "ingestion_reviewed": false,
+      "prior_use_disclosed": false,
+      "original_session_group": null
+    },
+    {
+      "capture": "ambient_dyno_exercise_all_bits",
+      "member": "road/ambient/ambient_dyno_exercise_all_bits.log",
+      "modality": "normal",
+      "proposed_role": "calibration",
+      "metadata": {
+        "description": "trying to exercise full range of all signals (e.g., very fast acceleration/deceleration, push all buttons, etc.)",
+        "elapsed_sec": 2172.804312,
+        "on_dyno": true
+      },
+      "approved": false,
+      "ingestion_reviewed": false,
+      "prior_use_disclosed": false,
+      "original_session_group": null
+    },
+    {
+      "capture": "ambient_dyno_idle_radio_infotainment",
+      "member": "road/ambient/ambient_dyno_idle_radio_infotainment.log",
+      "modality": "normal",
+      "proposed_role": "evaluation",
+      "metadata": {
+        "description": "playing with radio and infotainment unit during while idling",
+        "elapsed_sec": 660.784025,
+        "on_dyno": true
+      },
+      "approved": false,
+      "ingestion_reviewed": false,
+      "prior_use_disclosed": false,
+      "original_session_group": null
+    },
+    {
+      "capture": "ambient_dyno_reverse",
+      "member": "road/ambient/ambient_dyno_reverse.log",
+      "modality": "normal",
+      "proposed_role": "evaluation",
+      "metadata": {
+        "description": "basic reverse activities (e.g., in reverse: accelerate; decelerate; coast; ect.)",
+        "elapsed_sec": 51.434144,
+        "on_dyno": true
+      },
+      "approved": false,
+      "ingestion_reviewed": false,
+      "prior_use_disclosed": false,
+      "original_session_group": null
+    },
+    {
+      "capture": "ambient_highway_street_driving_diagnostics",
+      "member": "road/ambient/ambient_highway_street_driving_diagnostics.log",
+      "modality": "normal",
+      "proposed_role": "evaluation",
+      "metadata": {
+        "description": "drive in parking lots, city streets and highways. (Note: original capture had diagnostic queries/responses, but these were removed in obfuscation)",
+        "elapsed_sec": 469.941703,
+        "on_dyno": false
+      },
+      "approved": false,
+      "ingestion_reviewed": false,
+      "prior_use_disclosed": false,
+      "original_session_group": null
+    },
+    {
+      "capture": "ambient_highway_street_driving_long",
+      "member": "road/ambient/ambient_highway_street_driving_long.log",
+      "modality": "normal",
+      "proposed_role": "calibration",
+      "metadata": {
+        "description": "drive in parking lots, city streets and highways.",
+        "elapsed_sec": 3764.317591,
+        "on_dyno": false
+      },
+      "approved": false,
+      "ingestion_reviewed": false,
+      "prior_use_disclosed": false,
+      "original_session_group": null
+    },
+    {
+      "capture": "correlated_signal_attack_1",
+      "member": "road/attacks/correlated_signal_attack_1.log",
+      "modality": "injection",
+      "proposed_role": "evaluation",
+      "metadata": {
+        "description": "start from driving; accelerate; start injecting; car rolls to stop; stop injecting; accelerate",
+        "elapsed_sec": 33.101852,
+        "injection_data_str": "595945450000FFFF",
+        "injection_id": "0x6e0",
+        "injection_interval": [
+          9.191851,
+          30.050109
+        ],
+        "modified": false,
+        "on_dyno": true
+      },
+      "approved": false,
+      "ingestion_reviewed": false,
+      "prior_use_disclosed": false,
+      "original_session_group": null
+    },
+    {
+      "capture": "correlated_signal_attack_2",
+      "member": "road/attacks/correlated_signal_attack_2.log",
+      "modality": "injection",
+      "proposed_role": "evaluation",
+      "metadata": {
+        "description": "start from driving; accelerate; start injecting through end of capture; car rolls to stop",
+        "elapsed_sec": 28.226893,
+        "injection_data_str": "595945450000FFFF",
+        "injection_id": "0x6e0",
+        "injection_interval": [
+          6.830477,
+          28.225908
+        ],
+        "modified": false,
+        "on_dyno": true
+      },
+      "approved": false,
+      "ingestion_reviewed": false,
+      "prior_use_disclosed": false,
+      "original_session_group": null
+    },
+    {
+      "capture": "correlated_signal_attack_3",
+      "member": "road/attacks/correlated_signal_attack_3.log",
+      "modality": "injection",
+      "proposed_role": "evaluation",
+      "metadata": {
+        "description": "start from driving; accelerate; start injecting through end of capture; car rolls to near stop",
+        "elapsed_sec": 16.963905,
+        "injection_data_str": "595945450000FFFF",
+        "injection_id": "0x6e0",
+        "injection_interval": [
+          4.318482,
+          16.95706
+        ],
+        "modified": false,
+        "on_dyno": true
+      },
+      "approved": false,
+      "ingestion_reviewed": false,
+      "prior_use_disclosed": false,
+      "original_session_group": null
+    },
+    {
+      "capture": "fuzzing_attack_1",
+      "member": "road/attacks/fuzzing_attack_1.log",
+      "modality": "injection",
+      "proposed_role": "evaluation",
+      "metadata": {
+        "description": "start from driving; accelerate; start injecting; vehicular histrionics ensue; stop injecting; car rolls to stop",
+        "elapsed_sec": 20.338949,
+        "injection_data_str": "FFFFFFFFFFFFFFFF",
+        "injection_id": "XXX",
+        "injection_interval": [
+          4.622975,
+          7.958234
+        ],
+        "modified": false,
+        "on_dyno": true
+      },
+      "approved": false,
+      "ingestion_reviewed": false,
+      "prior_use_disclosed": false,
+      "original_session_group": null
+    },
+    {
+      "capture": "fuzzing_attack_2",
+      "member": "road/attacks/fuzzing_attack_2.log",
+      "modality": "injection",
+      "proposed_role": "evaluation",
+      "metadata": {
+        "description": "start from park; reverse; accelerate; start injecting through end of capture; vehicular histrionics ensue",
+        "elapsed_sec": 13.365329,
+        "injection_data_str": "FFFFFFFFFFFFFFFF",
+        "injection_id": "XXX",
+        "injection_interval": [
+          11.367798,
+          13.346811
+        ],
+        "modified": false,
+        "on_dyno": true
+      },
+      "approved": false,
+      "ingestion_reviewed": false,
+      "prior_use_disclosed": false,
+      "original_session_group": null
+    },
+    {
+      "capture": "fuzzing_attack_3",
+      "member": "road/attacks/fuzzing_attack_3.log",
+      "modality": "injection",
+      "proposed_role": "evaluation",
+      "metadata": {
+        "description": "start from driving; accelerate; start injecting through end of capture; vehicular histrionics ensue",
+        "elapsed_sec": 5.482837,
+        "injection_data_str": "FFFFFFFFFFFFFFFF",
+        "injection_id": "XXX",
+        "injection_interval": [
+          4.824447,
+          5.470669
+        ],
+        "modified": false,
+        "on_dyno": true
+      },
+      "approved": false,
+      "ingestion_reviewed": false,
+      "prior_use_disclosed": false,
+      "original_session_group": null
+    },
+    {
+      "capture": "max_engine_coolant_temp_attack",
+      "member": "road/attacks/max_engine_coolant_temp_attack.log",
+      "modality": "injection",
+      "proposed_role": "evaluation",
+      "metadata": {
+        "description": "start from drive/idle; accelerate; decelerate; accelerate; start injecting; engine temp too hot light comes on, stop injecting",
+        "elapsed_sec": 25.875548,
+        "injection_data_str": "XXXXXXXXXXFFXXXX",
+        "injection_id": "0x4e7",
+        "injection_interval": [
+          19.979078,
+          24.170183
+        ],
+        "modified": false,
+        "on_dyno": true
+      },
+      "approved": false,
+      "ingestion_reviewed": false,
+      "prior_use_disclosed": false,
+      "original_session_group": null
+    },
+    {
+      "capture": "max_speedometer_attack_1",
+      "member": "road/attacks/max_speedometer_attack_1.log",
+      "modality": "injection",
+      "proposed_role": "evaluation",
+      "metadata": {
+        "description": "start from park; drive; accelerate; start injecting; speedometer jumps to maximum, stop injecting; decelerate; park",
+        "elapsed_sec": 88.021577,
+        "injection_data_str": "XXXXXXXXXXFFXXXX",
+        "injection_id": "0xd0",
+        "injection_interval": [
+          42.009204,
+          66.449011
+        ],
+        "modified": false,
+        "on_dyno": true
+      },
+      "approved": false,
+      "ingestion_reviewed": false,
+      "prior_use_disclosed": false,
+      "original_session_group": null
+    },
+    {
+      "capture": "max_speedometer_attack_2",
+      "member": "road/attacks/max_speedometer_attack_2.log",
+      "modality": "injection",
+      "proposed_role": "evaluation",
+      "metadata": {
+        "description": "start from driving; accelerate; start injecting; speedometer jumps to maximum, decelerate, stop injecting; accelerate; decelerate; park",
+        "elapsed_sec": 59.696973,
+        "injection_data_str": "XXXXXXXXXXFFXXXX",
+        "injection_id": "0xd0",
+        "injection_interval": [
+          16.009225,
+          47.408246
+        ],
+        "modified": false,
+        "on_dyno": true
+      },
+      "approved": false,
+      "ingestion_reviewed": false,
+      "prior_use_disclosed": false,
+      "original_session_group": null
+    },
+    {
+      "capture": "max_speedometer_attack_3",
+      "member": "road/attacks/max_speedometer_attack_3.log",
+      "modality": "injection",
+      "proposed_role": "evaluation",
+      "metadata": {
+        "description": "start from driving; start injecting; speedometer jumps to maximum,  accelerate; decelerate; coast; stop injecting; decelerate; park",
+        "elapsed_sec": 86.766667,
+        "injection_data_str": "XXXXXXXXXXFFXXXX",
+        "injection_id": "0xd0",
+        "injection_interval": [
+          9.516489,
+          70.587285
+        ],
+        "modified": false,
+        "on_dyno": true
+      },
+      "approved": false,
+      "ingestion_reviewed": false,
+      "prior_use_disclosed": false,
+      "original_session_group": null
+    },
+    {
+      "capture": "reverse_light_off_attack_1",
+      "member": "road/attacks/reverse_light_off_attack_1.log",
+      "modality": "injection",
+      "proposed_role": "evaluation",
+      "metadata": {
+        "description": "start from park; reverse; reverse lights turn on; accelerate; coast; start injecting; reverse lights turn off, stop injecting; reverse lights turn on",
+        "elapsed_sec": 28.109869,
+        "injection_data_str": "XXXX04XXXXXXXXXX",
+        "injection_id": "0xd0",
+        "injection_interval": [
+          16.627923,
+          23.347311
+        ],
+        "modified": false,
+        "on_dyno": true
+      },
+      "approved": false,
+      "ingestion_reviewed": false,
+      "prior_use_disclosed": false,
+      "original_session_group": null
+    },
+    {
+      "capture": "reverse_light_off_attack_2",
+      "member": "road/attacks/reverse_light_off_attack_2.log",
+      "modality": "injection",
+      "proposed_role": "evaluation",
+      "metadata": {
+        "description": "start from park; reverse; reverse lights turn on; accelerate; coast; start injecting; reverse light turns off, stop injecting; reverse lights turn on",
+        "elapsed_sec": 40.665296,
+        "injection_data_str": "XXXX04XXXXXXXXXX",
+        "injection_id": "0xd0",
+        "injection_interval": [
+          13.168608,
+          36.87663
+        ],
+        "modified": false,
+        "on_dyno": true
+      },
+      "approved": false,
+      "ingestion_reviewed": false,
+      "prior_use_disclosed": false,
+      "original_session_group": null
+    },
+    {
+      "capture": "reverse_light_off_attack_3",
+      "member": "road/attacks/reverse_light_off_attack_3.log",
+      "modality": "injection",
+      "proposed_role": "evaluation",
+      "metadata": {
+        "description": "start from park; reverse; reverse lights turn on; accelerate; coast; start injecting; reverse lights turn off, stop injecting; reverse lights turn on; decelerate; park; reverse lights turn off",
+        "elapsed_sec": 57.884882,
+        "injection_data_str": "XXXX04XXXXXXXXXX",
+        "injection_id": "0xd0",
+        "injection_interval": [
+          16.524085,
+          40.862015
+        ],
+        "modified": false,
+        "on_dyno": true
+      },
+      "approved": false,
+      "ingestion_reviewed": false,
+      "prior_use_disclosed": false,
+      "original_session_group": null
+    },
+    {
+      "capture": "reverse_light_on_attack_1",
+      "member": "road/attacks/reverse_light_on_attack_1.log",
+      "modality": "injection",
+      "proposed_role": "evaluation",
+      "metadata": {
+        "description": "start from park; drive (reverse lights turn on fleetingly when shifting through R); drive; accelerate; start injecting; reverse lights turn on, coast; stop injecting; reverse lights turn off; decelerate; park (reverse lights turn on fleetingly when shifting through R)",
+        "elapsed_sec": 54.850207,
+        "injection_data_str": "XXXX0CXXXXXXXXXX",
+        "injection_id": "0xd0",
+        "injection_interval": [
+          18.929177,
+          38.836015
+        ],
+        "modified": false,
+        "on_dyno": true
+      },
+      "approved": false,
+      "ingestion_reviewed": false,
+      "prior_use_disclosed": false,
+      "original_session_group": null
+    },
+    {
+      "capture": "reverse_light_on_attack_2",
+      "member": "road/attacks/reverse_light_on_attack_2.log",
+      "modality": "injection",
+      "proposed_role": "evaluation",
+      "metadata": {
+        "description": "start from park; drive (reverse lights turn on fleetingly when shifting through R); accelerate; start injecting; reverse lights turn on, accelerate/decelerate/coast; stop injecting; reverse lights turn off; decelerate; park (reverse lights turn on fleetingly when shifting through R)",
+        "elapsed_sec": 72.020905,
+        "injection_data_str": "XXXX0CXXXXXXXXXX",
+        "injection_id": "0xd0",
+        "injection_interval": [
+          20.407134,
+          57.297253
+        ],
+        "modified": false,
+        "on_dyno": true
+      },
+      "approved": false,
+      "ingestion_reviewed": false,
+      "prior_use_disclosed": false,
+      "original_session_group": null
+    },
+    {
+      "capture": "reverse_light_on_attack_3",
+      "member": "road/attacks/reverse_light_on_attack_3.log",
+      "modality": "injection",
+      "proposed_role": "evaluation",
+      "metadata": {
+        "description": "start from park; drive (reverse lights turn on fleetingly when shifting through R); accelerate; start injecting; reverse lights turn on, coast; stop injecting; reverse lights turn off; decelerate; park (reverse lights turn on fleetingly when shifting through R)",
+        "elapsed_sec": 64.258771,
+        "injection_data_str": "XXXX0CXXXXXXXXXX",
+        "injection_id": "0xd0",
+        "injection_interval": [
+          23.070278,
+          46.580686
+        ],
+        "modified": false,
+        "on_dyno": true
+      },
+      "approved": false,
+      "ingestion_reviewed": false,
+      "prior_use_disclosed": false,
+      "original_session_group": null
+    }
+  ],
+  "excluded": [
+    {
+      "capture": "accelerator_attack_drive_1",
+      "reason": "Accelerator-effect capture has no injected frames in the published log; outside attacker-origin frame endpoint."
+    },
+    {
+      "capture": "accelerator_attack_drive_2",
+      "reason": "Accelerator-effect capture has no injected frames in the published log; outside attacker-origin frame endpoint."
+    },
+    {
+      "capture": "accelerator_attack_reverse_1",
+      "reason": "Accelerator-effect capture has no injected frames in the published log; outside attacker-origin frame endpoint."
+    },
+    {
+      "capture": "accelerator_attack_reverse_2",
+      "reason": "Accelerator-effect capture has no injected frames in the published log; outside attacker-origin frame endpoint."
+    },
+    {
+      "capture": "correlated_signal_attack_1_masquerade",
+      "reason": "Derived masquerade version shares the original capture; not an independent injection acquisition."
+    },
+    {
+      "capture": "correlated_signal_attack_2_masquerade",
+      "reason": "Derived masquerade version shares the original capture; not an independent injection acquisition."
+    },
+    {
+      "capture": "correlated_signal_attack_3_masquerade",
+      "reason": "Derived masquerade version shares the original capture; not an independent injection acquisition."
+    },
+    {
+      "capture": "max_engine_coolant_temp_attack_masquerade",
+      "reason": "Derived masquerade version shares the original capture; not an independent injection acquisition."
+    },
+    {
+      "capture": "max_speedometer_attack_1_masquerade",
+      "reason": "Derived masquerade version shares the original capture; not an independent injection acquisition."
+    },
+    {
+      "capture": "max_speedometer_attack_2_masquerade",
+      "reason": "Derived masquerade version shares the original capture; not an independent injection acquisition."
+    },
+    {
+      "capture": "max_speedometer_attack_3_masquerade",
+      "reason": "Derived masquerade version shares the original capture; not an independent injection acquisition."
+    },
+    {
+      "capture": "reverse_light_off_attack_1_masquerade",
+      "reason": "Derived masquerade version shares the original capture; not an independent injection acquisition."
+    },
+    {
+      "capture": "reverse_light_off_attack_2_masquerade",
+      "reason": "Derived masquerade version shares the original capture; not an independent injection acquisition."
+    },
+    {
+      "capture": "reverse_light_off_attack_3_masquerade",
+      "reason": "Derived masquerade version shares the original capture; not an independent injection acquisition."
+    },
+    {
+      "capture": "reverse_light_on_attack_1_masquerade",
+      "reason": "Derived masquerade version shares the original capture; not an independent injection acquisition."
+    },
+    {
+      "capture": "reverse_light_on_attack_2_masquerade",
+      "reason": "Derived masquerade version shares the original capture; not an independent injection acquisition."
+    },
+    {
+      "capture": "reverse_light_on_attack_3_masquerade",
+      "reason": "Derived masquerade version shares the original capture; not an independent injection acquisition."
+    }
+  ],
+  "counts": {
+    "ambient": 12,
+    "attack_metadata": 33,
+    "proposed_calibration": 6,
+    "proposed_evaluation": 22,
+    "excluded": 17
+  },
+  "label_review_required": [
+    "Raw logs carry interval/ID/payload-pattern annotations, not per-frame sender labels. Verify an attacker-origin frame contract or predeclare a separate proxy endpoint before any scored comparison.",
+    "Do not label every frame inside an injection interval positive.",
+    "Keep ambiguous sender-origin rows unknown; disclose coverage and applicability. A metadata pattern alone does not establish exact sender attribution.",
+    "Accelerator effects and derived masquerade captures do not enter this primary injection cohort."
+  ],
+  "remaining_requirements": [
+    "Original session/derivation groups; no calibration/evaluation reuse",
+    "Project-level prior-use/inspection disclosure",
+    "Canonical raw-frame clock/payload verification and exact labeling evidence",
+    "External corpus and opaque vehicle identity disclosure"
+  ],
+  "approved_roster": []
+}

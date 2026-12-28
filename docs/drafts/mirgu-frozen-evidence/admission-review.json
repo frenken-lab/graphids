@@ -1,0 +1,102 @@
+{
+  "calibration": "Not admitted: independent normal calibration remains unavailable; frozen source thresholds only.",
+  "created_at": "2026-12-15T20:58:39.518462+00:00",
+  "derivatives": "All 10 publisher-derived suspension/masquerade traces remain excluded. All original proposed captures retained except the predeclared mixed DoS/fuzzing endpoint exclusion, unchanged before scores.",
+  "endpoint": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/endpoint-proposal.json",
+    "sha256": "4122fe400df1013db76bfc636f3513e90154d6c52f98cec140ad90d296c03493"
+  },
+  "endpoint_scope": "37 recordings, 12 benign and 25 injection, one pure DoS secondary capture and 24 non-DoS attack captures. State resets at each original published recording as locked; no traffic concatenation.",
+  "execution_adjustment": {
+    "departure": "Explicit pre-score execution-resource amendment. Do not describe this as the entirely unchanged runtime configuration.",
+    "distinct_ids": {
+      "CAN-MIRGU/Attack/Real_attacks/Break_and_fog_light_attack.log": 56,
+      "CAN-MIRGU/Attack/Real_attacks/Break_warning_attack.log": 56,
+      "CAN-MIRGU/Attack/Real_attacks/DoS_attack.log": 55,
+      "CAN-MIRGU/Attack/Real_attacks/Door_open_warning_attack.log": 54,
+      "CAN-MIRGU/Attack/Real_attacks/Drive_mode_changing_attack.log": 56,
+      "CAN-MIRGU/Attack/Real_attacks/EMS_attack.log": 56,
+      "CAN-MIRGU/Attack/Real_attacks/EMS_replay_attack.log": 56,
+      "CAN-MIRGU/Attack/Real_attacks/EMS_replay_long_attack.log": 54,
+      "CAN-MIRGU/Attack/Real_attacks/FCA_warning_attack.log": 56,
+      "CAN-MIRGU/Attack/Real_attacks/Fuzzing_random_IDs.log": 646,
+      "CAN-MIRGU/Attack/Real_attacks/Fuzzing_valid_IDs.log": 56,
+      "CAN-MIRGU/Attack/Real_attacks/Fuzzing_valid_IDs_DoS.log": 55,
+      "CAN-MIRGU/Attack/Real_attacks/Gear_shifter_attack_1.log": 54,
+      "CAN-MIRGU/Attack/Real_attacks/Gear_shifter_attack_2.log": 54,
+      "CAN-MIRGU/Attack/Real_attacks/Max_speedometer_attack.log": 56,
+      "CAN-MIRGU/Attack/Real_attacks/Min_speedometer_attack_1.log": 54,
+      "CAN-MIRGU/Attack/Real_attacks/Min_speedometer_attack_2.log": 54,
+      "CAN-MIRGU/Attack/Real_attacks/Min_speedometer_attack_3.log": 54,
+      "CAN-MIRGU/Attack/Real_attacks/Multiple_attacks_1.log": 54,
+      "CAN-MIRGU/Attack/Real_attacks/Multiple_attacks_2.log": 620,
+      "CAN-MIRGU/Attack/Real_attacks/Parking_break_attack.log": 56,
+      "CAN-MIRGU/Attack/Real_attacks/Power_steering_attack.log": 56,
+      "CAN-MIRGU/Attack/Real_attacks/Reverse_speedometer_fuzzing_attack.log": 54,
+      "CAN-MIRGU/Attack/Real_attacks/Steering_angle_attack.log": 56,
+      "CAN-MIRGU/Attack/Real_attacks/Steering_angle_replay.log": 56,
+      "CAN-MIRGU/Attack/Real_attacks/Wiper_warning_attack.log": 56,
+      "CAN-MIRGU/Benign/Day_1/Benign_day1_file1.log": 56,
+      "CAN-MIRGU/Benign/Day_1/Benign_day1_file2.log": 56,
+      "CAN-MIRGU/Benign/Day_1/Benign_day1_file3.log": 56,
+      "CAN-MIRGU/Benign/Day_1/Benign_day1_file4.log": 56,
+      "CAN-MIRGU/Benign/Day_1/Benign_day1_file5.log": 56,
+      "CAN-MIRGU/Benign/Day_1/Benign_day1_file6.log": 56,
+      "CAN-MIRGU/Benign/Day_2/Benign_day2_file1.log": 56,
+      "CAN-MIRGU/Benign/Day_2/Benign_day2_file2.log": 56,
+      "CAN-MIRGU/Benign/Day_3/Benign_day3_file1.log": 56,
+      "CAN-MIRGU/Benign/Day_4/Benign_day4_file1.log": 56,
+      "CAN-MIRGU/Benign/Day_5/Benign_day5_file1.log": 56,
+      "CAN-MIRGU/Benign/Day_6/Benign_day6_file1.log": 56
+    },
+    "effect": "Increase two rejection guards only; unchanged weights, timing buffers, frame features, state retention, chunk length, attention arithmetic, scores and thresholds on already supported streams. Verify exact equality on supported inputs before scoring; no ID eviction or recording exclusion.",
+    "limits": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/graph-execution-limits.json",
+      "sha256": "27631ee2d003d23b59d1f16f14220a84bdaf919074e3c6f0287a28edbc033196"
+    },
+    "reason": "Outcome-blind ingestion finds 646 and 620 distinct IDs in two included captures, exceeding default 512 nodes; 16384-frame chunks also exceed default token guard when all IDs retained."
+  },
+  "frame_contract": "Retained publisher 0/1 labels and serialized payload byte lengths; no authenticated sender or independent wire-DLC claim.",
+  "ingestion": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/review.json",
+    "sha256": "8ec33181b7d2bb566e72095a63362a3f0d7ec0afe41cc1e91e383a32197624c2"
+  },
+  "locked_protocol": {
+    "path": "/users/PAS2022/rf15/projects/lab/graphids/configs/experiments/shared_transfer_assessment_v1.json",
+    "sha256": "7c6cdf44d2122dabfb9e515336dc5a1b9b40a277a5f61ca561e9db3c0bc562a1"
+  },
+  "original_collection": "Publisher describes one anonymous 2016 fully electric vehicle, benign collection on UK public roads over six weeks and injection collection at Horiba MIRA proving ground. This is a distinct acquisition corpus from the locked CTAT Impala/Silverado source; no identifiable make/model extrapolation is asserted.",
+  "prior_use": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/prior-use-disclosure.json",
+    "sha256": "a4020cc9d7243af814fa8d3e9095966808566337cc476e20217c70eebdfb63e9"
+  },
+  "prior_use_interpretation": "User disclosure resolves project use disposition. Prior agent ingestion/metadata inspection is disclosed; untouched remains false for every record.",
+  "prohibited": "No target weight/timing fitting, threshold/checkpoint/model/cohort selection from scores; report every result and failure.",
+  "proposed_roster": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/assessment-roster-proposed.json",
+    "sha256": "f690af234090898f8e9783845e0578cbc73aa730cf1dfa0deb7f7aec05cf7ad1"
+  },
+  "publisher_sources": [
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/publisher-paper-web-extract.json",
+        "sha256": "3dccefdebdd1daba07ddf75ea4a6c3764cf95d4d58429fd7edcc65533eee8fe8"
+      },
+      "sections": "IV-A collection; IV-B original versus derived attacks; IV-C label contract",
+      "url": "https://www.ndss-symposium.org/wp-content/uploads/vehiclesec2024-43-paper.pdf"
+    },
+    {
+      "artifact": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/publisher-readme.md",
+        "sha256": "c3859a789760d572b010d0bd2a3da51cc6806017b8ba1390866f85c92db9de3a"
+      },
+      "sections": "Author link and original/derived folder hierarchy",
+      "url": "https://github.com/sampathrajapaksha/CAN-MIRGU"
+    }
+  ],
+  "reviewer": "Codex evidence review using project-owner disclosure; not publisher or independent human certification",
+  "session_resolution": "Exact sessions and replay ancestry within CAN-MIRGU remain unresolved. All admitted targets and related original variants share a single conservative union unit. This is not certification of one real acquisition. No target unit enters fitting, selection or calibration.",
+  "status": "approved_for_frozen_external_dataset_point_assessment_only",
+  "target_predictions_at_admission": 0,
+  "uncertainty": "One conservative group: insufficient acquisition support under locked minimum five and minimum two per vehicle; no CI or statistical superiority claim."
+}

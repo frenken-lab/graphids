@@ -1,5 +1,9 @@
 # 0012 - Use PBRS-compliant fusion reward
 
+> Historical decision for the retired GAT/VGAE fusion stack. The decision and
+> original related documents are preserved in the
+> [source archive](../reference/snapshot-archive.md#documentation-cleanup).
+
 ## Context
 
 Fusion RL runs were collapsing toward benign-majority equilibria and
@@ -36,5 +40,5 @@ equilibrium too attractive on the current datasets.
 
 ## Related docs
 
-- [`docs/reference/fusion-state.md`](../reference/fusion-state.md)
-- [`docs/drafts/fusion-improvement-plan.md`](../drafts/fusion-improvement-plan.md)
+- Original `docs/reference/fusion-state.md` and
+  `docs/drafts/fusion-improvement-plan.md` in the source archive above.

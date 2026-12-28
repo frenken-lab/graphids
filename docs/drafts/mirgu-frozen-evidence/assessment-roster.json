@@ -1,0 +1,1121 @@
+{
+  "records": [
+    {
+      "acquisition_groups": [
+        "can-mirgu:all-original-captures:conservative-unresolved-session-unit"
+      ],
+      "approved": true,
+      "family": "spoofing",
+      "ingestion_reviewed": true,
+      "modality": "injection",
+      "prior_use_disclosed": true,
+      "recording": {
+        "attack_intervals": [],
+        "dataset": "can_mirgu_original_v1",
+        "key": "can-mirgu/Attack/Real_attacks/Break_and_fog_light_attack",
+        "labels_verified": true,
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/Break_and_fog_light_attack.csv",
+        "payload_length_verified": true,
+        "role": "target_attack_test",
+        "session": "conservative_whole_corpus_group",
+        "sha256": "a8287e65efe9acc618cbeee2d0711483961138df3322df5c7ab5e5b978a0b5f5",
+        "timestamp_unit": "seconds",
+        "vehicle": "can_mirgu_anonymous_2016_ev",
+        "verified_normal": false
+      },
+      "relationship": "held_out_vehicle",
+      "role": "evaluation",
+      "untouched": false
+    },
+    {
+      "acquisition_groups": [
+        "can-mirgu:all-original-captures:conservative-unresolved-session-unit"
+      ],
+      "approved": true,
+      "family": "spoofing",
+      "ingestion_reviewed": true,
+      "modality": "injection",
+      "prior_use_disclosed": true,
+      "recording": {
+        "attack_intervals": [],
+        "dataset": "can_mirgu_original_v1",
+        "key": "can-mirgu/Attack/Real_attacks/Break_warning_attack",
+        "labels_verified": true,
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/Break_warning_attack.csv",
+        "payload_length_verified": true,
+        "role": "target_attack_test",
+        "session": "conservative_whole_corpus_group",
+        "sha256": "694a67042744f96a056882d7e4b6675c80709996e3b69c1e47081ddcd02e7576",
+        "timestamp_unit": "seconds",
+        "vehicle": "can_mirgu_anonymous_2016_ev",
+        "verified_normal": false
+      },
+      "relationship": "held_out_vehicle",
+      "role": "evaluation",
+      "untouched": false
+    },
+    {
+      "acquisition_groups": [
+        "can-mirgu:all-original-captures:conservative-unresolved-session-unit"
+      ],
+      "approved": true,
+      "family": "dos",
+      "ingestion_reviewed": true,
+      "modality": "injection",
+      "prior_use_disclosed": true,
+      "recording": {
+        "attack_intervals": [],
+        "dataset": "can_mirgu_original_v1",
+        "key": "can-mirgu/Attack/Real_attacks/DoS_attack",
+        "labels_verified": true,
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/DoS_attack.csv",
+        "payload_length_verified": true,
+        "role": "target_attack_test",
+        "session": "conservative_whole_corpus_group",
+        "sha256": "d50e78f456c66c34e6f83df9855be4eebac67e7828ae5d5edbeedea0a1c6bd88",
+        "timestamp_unit": "seconds",
+        "vehicle": "can_mirgu_anonymous_2016_ev",
+        "verified_normal": false
+      },
+      "relationship": "held_out_vehicle",
+      "role": "evaluation",
+      "untouched": false
+    },
+    {
+      "acquisition_groups": [
+        "can-mirgu:all-original-captures:conservative-unresolved-session-unit"
+      ],
+      "approved": true,
+      "family": "spoofing",
+      "ingestion_reviewed": true,
+      "modality": "injection",
+      "prior_use_disclosed": true,
+      "recording": {
+        "attack_intervals": [],
+        "dataset": "can_mirgu_original_v1",
+        "key": "can-mirgu/Attack/Real_attacks/Door_open_warning_attack",
+        "labels_verified": true,
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/Door_open_warning_attack.csv",
+        "payload_length_verified": true,
+        "role": "target_attack_test",
+        "session": "conservative_whole_corpus_group",
+        "sha256": "9aee96d611634cf7234671bfa29faa3232090bea8f5dafaa6e3941257db91428",
+        "timestamp_unit": "seconds",
+        "vehicle": "can_mirgu_anonymous_2016_ev",
+        "verified_normal": false
+      },
+      "relationship": "held_out_vehicle",
+      "role": "evaluation",
+      "untouched": false
+    },
+    {
+      "acquisition_groups": [
+        "can-mirgu:all-original-captures:conservative-unresolved-session-unit"
+      ],
+      "approved": true,
+      "family": "spoofing",
+      "ingestion_reviewed": true,
+      "modality": "injection",
+      "prior_use_disclosed": true,
+      "recording": {
+        "attack_intervals": [],
+        "dataset": "can_mirgu_original_v1",
+        "key": "can-mirgu/Attack/Real_attacks/Drive_mode_changing_attack",
+        "labels_verified": true,
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/Drive_mode_changing_attack.csv",
+        "payload_length_verified": true,
+        "role": "target_attack_test",
+        "session": "conservative_whole_corpus_group",
+        "sha256": "0768f78f2bd3162645a53c2d443cf98159833f35ef43d2c90e8d0ab5cd573b12",
+        "timestamp_unit": "seconds",
+        "vehicle": "can_mirgu_anonymous_2016_ev",
+        "verified_normal": false
+      },
+      "relationship": "held_out_vehicle",
+      "role": "evaluation",
+      "untouched": false
+    },
+    {
+      "acquisition_groups": [
+        "can-mirgu:all-original-captures:conservative-unresolved-session-unit"
+      ],
+      "approved": true,
+      "family": "spoofing",
+      "ingestion_reviewed": true,
+      "modality": "injection",
+      "prior_use_disclosed": true,
+      "recording": {
+        "attack_intervals": [],
+        "dataset": "can_mirgu_original_v1",
+        "key": "can-mirgu/Attack/Real_attacks/EMS_attack",
+        "labels_verified": true,
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/EMS_attack.csv",
+        "payload_length_verified": true,
+        "role": "target_attack_test",
+        "session": "conservative_whole_corpus_group",
+        "sha256": "19ae976a2c8974b02311e03017b5f2b5d032a5b512101fe9d34bd67971fd895d",
+        "timestamp_unit": "seconds",
+        "vehicle": "can_mirgu_anonymous_2016_ev",
+        "verified_normal": false
+      },
+      "relationship": "held_out_vehicle",
+      "role": "evaluation",
+      "untouched": false
+    },
+    {
+      "acquisition_groups": [
+        "can-mirgu:all-original-captures:conservative-unresolved-session-unit"
+      ],
+      "approved": true,
+      "family": "replay",
+      "ingestion_reviewed": true,
+      "modality": "injection",
+      "prior_use_disclosed": true,
+      "recording": {
+        "attack_intervals": [],
+        "dataset": "can_mirgu_original_v1",
+        "key": "can-mirgu/Attack/Real_attacks/EMS_replay_attack",
+        "labels_verified": true,
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/EMS_replay_attack.csv",
+        "payload_length_verified": true,
+        "role": "target_attack_test",
+        "session": "conservative_whole_corpus_group",
+        "sha256": "81a4dfcff3f16093c3603c0b82f215c4e95d5a541c8bd5130e13a5d2b34a1c51",
+        "timestamp_unit": "seconds",
+        "vehicle": "can_mirgu_anonymous_2016_ev",
+        "verified_normal": false
+      },
+      "relationship": "held_out_vehicle",
+      "role": "evaluation",
+      "untouched": false
+    },
+    {
+      "acquisition_groups": [
+        "can-mirgu:all-original-captures:conservative-unresolved-session-unit"
+      ],
+      "approved": true,
+      "family": "replay",
+      "ingestion_reviewed": true,
+      "modality": "injection",
+      "prior_use_disclosed": true,
+      "recording": {
+        "attack_intervals": [],
+        "dataset": "can_mirgu_original_v1",
+        "key": "can-mirgu/Attack/Real_attacks/EMS_replay_long_attack",
+        "labels_verified": true,
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/EMS_replay_long_attack.csv",
+        "payload_length_verified": true,
+        "role": "target_attack_test",
+        "session": "conservative_whole_corpus_group",
+        "sha256": "7b264dba0b5f0499efc7fbf60d4841a6f50b7e0cc09a3a81b311012deadd83c6",
+        "timestamp_unit": "seconds",
+        "vehicle": "can_mirgu_anonymous_2016_ev",
+        "verified_normal": false
+      },
+      "relationship": "held_out_vehicle",
+      "role": "evaluation",
+      "untouched": false
+    },
+    {
+      "acquisition_groups": [
+        "can-mirgu:all-original-captures:conservative-unresolved-session-unit"
+      ],
+      "approved": true,
+      "family": "spoofing",
+      "ingestion_reviewed": true,
+      "modality": "injection",
+      "prior_use_disclosed": true,
+      "recording": {
+        "attack_intervals": [],
+        "dataset": "can_mirgu_original_v1",
+        "key": "can-mirgu/Attack/Real_attacks/FCA_warning_attack",
+        "labels_verified": true,
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/FCA_warning_attack.csv",
+        "payload_length_verified": true,
+        "role": "target_attack_test",
+        "session": "conservative_whole_corpus_group",
+        "sha256": "3acfef2df6e6bb4b0ebb661037fcf6377a30c9a34dc867e7afd1566607c73597",
+        "timestamp_unit": "seconds",
+        "vehicle": "can_mirgu_anonymous_2016_ev",
+        "verified_normal": false
+      },
+      "relationship": "held_out_vehicle",
+      "role": "evaluation",
+      "untouched": false
+    },
+    {
+      "acquisition_groups": [
+        "can-mirgu:all-original-captures:conservative-unresolved-session-unit"
+      ],
+      "approved": true,
+      "family": "fuzzing",
+      "ingestion_reviewed": true,
+      "modality": "injection",
+      "prior_use_disclosed": true,
+      "recording": {
+        "attack_intervals": [],
+        "dataset": "can_mirgu_original_v1",
+        "key": "can-mirgu/Attack/Real_attacks/Fuzzing_random_IDs",
+        "labels_verified": true,
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/Fuzzing_random_IDs.csv",
+        "payload_length_verified": true,
+        "role": "target_attack_test",
+        "session": "conservative_whole_corpus_group",
+        "sha256": "f1f8e4b3cc1f1446a15acceea2f12030bcefa335d2216bf1f0a1256ff6d650ff",
+        "timestamp_unit": "seconds",
+        "vehicle": "can_mirgu_anonymous_2016_ev",
+        "verified_normal": false
+      },
+      "relationship": "held_out_vehicle",
+      "role": "evaluation",
+      "untouched": false
+    },
+    {
+      "acquisition_groups": [
+        "can-mirgu:all-original-captures:conservative-unresolved-session-unit"
+      ],
+      "approved": true,
+      "family": "fuzzing",
+      "ingestion_reviewed": true,
+      "modality": "injection",
+      "prior_use_disclosed": true,
+      "recording": {
+        "attack_intervals": [],
+        "dataset": "can_mirgu_original_v1",
+        "key": "can-mirgu/Attack/Real_attacks/Fuzzing_valid_IDs",
+        "labels_verified": true,
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/Fuzzing_valid_IDs.csv",
+        "payload_length_verified": true,
+        "role": "target_attack_test",
+        "session": "conservative_whole_corpus_group",
+        "sha256": "316d61ae3dea23bce4b5b2dc563f4f1e5abbed9086138a18868cd58db8ed7581",
+        "timestamp_unit": "seconds",
+        "vehicle": "can_mirgu_anonymous_2016_ev",
+        "verified_normal": false
+      },
+      "relationship": "held_out_vehicle",
+      "role": "evaluation",
+      "untouched": false
+    },
+    {
+      "acquisition_groups": [
+        "can-mirgu:all-original-captures:conservative-unresolved-session-unit"
+      ],
+      "approved": true,
+      "family": "spoofing",
+      "ingestion_reviewed": true,
+      "modality": "injection",
+      "prior_use_disclosed": true,
+      "recording": {
+        "attack_intervals": [],
+        "dataset": "can_mirgu_original_v1",
+        "key": "can-mirgu/Attack/Real_attacks/Gear_shifter_attack_1",
+        "labels_verified": true,
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/Gear_shifter_attack_1.csv",
+        "payload_length_verified": true,
+        "role": "target_attack_test",
+        "session": "conservative_whole_corpus_group",
+        "sha256": "5cd9d34e54ac50fe87220563c9a0609746f667d6bbf681418b0aa6c9595db4d3",
+        "timestamp_unit": "seconds",
+        "vehicle": "can_mirgu_anonymous_2016_ev",
+        "verified_normal": false
+      },
+      "relationship": "held_out_vehicle",
+      "role": "evaluation",
+      "untouched": false
+    },
+    {
+      "acquisition_groups": [
+        "can-mirgu:all-original-captures:conservative-unresolved-session-unit"
+      ],
+      "approved": true,
+      "family": "spoofing",
+      "ingestion_reviewed": true,
+      "modality": "injection",
+      "prior_use_disclosed": true,
+      "recording": {
+        "attack_intervals": [],
+        "dataset": "can_mirgu_original_v1",
+        "key": "can-mirgu/Attack/Real_attacks/Gear_shifter_attack_2",
+        "labels_verified": true,
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/Gear_shifter_attack_2.csv",
+        "payload_length_verified": true,
+        "role": "target_attack_test",
+        "session": "conservative_whole_corpus_group",
+        "sha256": "372d181f29bcb992060cd6177308626c53b535eeb98fc11d50971ef119823373",
+        "timestamp_unit": "seconds",
+        "vehicle": "can_mirgu_anonymous_2016_ev",
+        "verified_normal": false
+      },
+      "relationship": "held_out_vehicle",
+      "role": "evaluation",
+      "untouched": false
+    },
+    {
+      "acquisition_groups": [
+        "can-mirgu:all-original-captures:conservative-unresolved-session-unit"
+      ],
+      "approved": true,
+      "family": "spoofing",
+      "ingestion_reviewed": true,
+      "modality": "injection",
+      "prior_use_disclosed": true,
+      "recording": {
+        "attack_intervals": [],
+        "dataset": "can_mirgu_original_v1",
+        "key": "can-mirgu/Attack/Real_attacks/Max_speedometer_attack",
+        "labels_verified": true,
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/Max_speedometer_attack.csv",
+        "payload_length_verified": true,
+        "role": "target_attack_test",
+        "session": "conservative_whole_corpus_group",
+        "sha256": "a1c313108aecfba2da0b06c286379d5ea8df556d34a40e3a1677b55e552cab3a",
+        "timestamp_unit": "seconds",
+        "vehicle": "can_mirgu_anonymous_2016_ev",
+        "verified_normal": false
+      },
+      "relationship": "held_out_vehicle",
+      "role": "evaluation",
+      "untouched": false
+    },
+    {
+      "acquisition_groups": [
+        "can-mirgu:all-original-captures:conservative-unresolved-session-unit"
+      ],
+      "approved": true,
+      "family": "spoofing",
+      "ingestion_reviewed": true,
+      "modality": "injection",
+      "prior_use_disclosed": true,
+      "recording": {
+        "attack_intervals": [],
+        "dataset": "can_mirgu_original_v1",
+        "key": "can-mirgu/Attack/Real_attacks/Min_speedometer_attack_1",
+        "labels_verified": true,
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/Min_speedometer_attack_1.csv",
+        "payload_length_verified": true,
+        "role": "target_attack_test",
+        "session": "conservative_whole_corpus_group",
+        "sha256": "5d0bb22bf7218218ee3cd611a6a7c913fba83a40f452809e29d3a655b2d0dc21",
+        "timestamp_unit": "seconds",
+        "vehicle": "can_mirgu_anonymous_2016_ev",
+        "verified_normal": false
+      },
+      "relationship": "held_out_vehicle",
+      "role": "evaluation",
+      "untouched": false
+    },
+    {
+      "acquisition_groups": [
+        "can-mirgu:all-original-captures:conservative-unresolved-session-unit"
+      ],
+      "approved": true,
+      "family": "spoofing",
+      "ingestion_reviewed": true,
+      "modality": "injection",
+      "prior_use_disclosed": true,
+      "recording": {
+        "attack_intervals": [],
+        "dataset": "can_mirgu_original_v1",
+        "key": "can-mirgu/Attack/Real_attacks/Min_speedometer_attack_2",
+        "labels_verified": true,
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/Min_speedometer_attack_2.csv",
+        "payload_length_verified": true,
+        "role": "target_attack_test",
+        "session": "conservative_whole_corpus_group",
+        "sha256": "2d3337de2a35012fbe0e090d7ad013601e13d55ef86340a0cad527796407c819",
+        "timestamp_unit": "seconds",
+        "vehicle": "can_mirgu_anonymous_2016_ev",
+        "verified_normal": false
+      },
+      "relationship": "held_out_vehicle",
+      "role": "evaluation",
+      "untouched": false
+    },
+    {
+      "acquisition_groups": [
+        "can-mirgu:all-original-captures:conservative-unresolved-session-unit"
+      ],
+      "approved": true,
+      "family": "spoofing",
+      "ingestion_reviewed": true,
+      "modality": "injection",
+      "prior_use_disclosed": true,
+      "recording": {
+        "attack_intervals": [],
+        "dataset": "can_mirgu_original_v1",
+        "key": "can-mirgu/Attack/Real_attacks/Min_speedometer_attack_3",
+        "labels_verified": true,
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/Min_speedometer_attack_3.csv",
+        "payload_length_verified": true,
+        "role": "target_attack_test",
+        "session": "conservative_whole_corpus_group",
+        "sha256": "b0e0d6c0cea0a3ac966885facea1dda0a69cec4e0f1bd9a574c02e2d9f02869a",
+        "timestamp_unit": "seconds",
+        "vehicle": "can_mirgu_anonymous_2016_ev",
+        "verified_normal": false
+      },
+      "relationship": "held_out_vehicle",
+      "role": "evaluation",
+      "untouched": false
+    },
+    {
+      "acquisition_groups": [
+        "can-mirgu:all-original-captures:conservative-unresolved-session-unit"
+      ],
+      "approved": true,
+      "family": "mixed_spoofing",
+      "ingestion_reviewed": true,
+      "modality": "injection",
+      "prior_use_disclosed": true,
+      "recording": {
+        "attack_intervals": [],
+        "dataset": "can_mirgu_original_v1",
+        "key": "can-mirgu/Attack/Real_attacks/Multiple_attacks_1",
+        "labels_verified": true,
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/Multiple_attacks_1.csv",
+        "payload_length_verified": true,
+        "role": "target_attack_test",
+        "session": "conservative_whole_corpus_group",
+        "sha256": "a4714428af87eea633e8add9b1faf6f88a96c6235bacb9bf43175f55e74319da",
+        "timestamp_unit": "seconds",
+        "vehicle": "can_mirgu_anonymous_2016_ev",
+        "verified_normal": false
+      },
+      "relationship": "held_out_vehicle",
+      "role": "evaluation",
+      "untouched": false
+    },
+    {
+      "acquisition_groups": [
+        "can-mirgu:all-original-captures:conservative-unresolved-session-unit"
+      ],
+      "approved": true,
+      "family": "mixed_spoofing_fuzzing",
+      "ingestion_reviewed": true,
+      "modality": "injection",
+      "prior_use_disclosed": true,
+      "recording": {
+        "attack_intervals": [],
+        "dataset": "can_mirgu_original_v1",
+        "key": "can-mirgu/Attack/Real_attacks/Multiple_attacks_2",
+        "labels_verified": true,
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/Multiple_attacks_2.csv",
+        "payload_length_verified": true,
+        "role": "target_attack_test",
+        "session": "conservative_whole_corpus_group",
+        "sha256": "f8d5064c5f9605d96d61353784bed849ebffde3324431dce1f586e52864f1c23",
+        "timestamp_unit": "seconds",
+        "vehicle": "can_mirgu_anonymous_2016_ev",
+        "verified_normal": false
+      },
+      "relationship": "held_out_vehicle",
+      "role": "evaluation",
+      "untouched": false
+    },
+    {
+      "acquisition_groups": [
+        "can-mirgu:all-original-captures:conservative-unresolved-session-unit"
+      ],
+      "approved": true,
+      "family": "spoofing",
+      "ingestion_reviewed": true,
+      "modality": "injection",
+      "prior_use_disclosed": true,
+      "recording": {
+        "attack_intervals": [],
+        "dataset": "can_mirgu_original_v1",
+        "key": "can-mirgu/Attack/Real_attacks/Parking_break_attack",
+        "labels_verified": true,
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/Parking_break_attack.csv",
+        "payload_length_verified": true,
+        "role": "target_attack_test",
+        "session": "conservative_whole_corpus_group",
+        "sha256": "2ab3ee0b0f5d5970057887cf57d02e62badaecb28138006ac8cd64465e3eb9c4",
+        "timestamp_unit": "seconds",
+        "vehicle": "can_mirgu_anonymous_2016_ev",
+        "verified_normal": false
+      },
+      "relationship": "held_out_vehicle",
+      "role": "evaluation",
+      "untouched": false
+    },
+    {
+      "acquisition_groups": [
+        "can-mirgu:all-original-captures:conservative-unresolved-session-unit"
+      ],
+      "approved": true,
+      "family": "spoofing",
+      "ingestion_reviewed": true,
+      "modality": "injection",
+      "prior_use_disclosed": true,
+      "recording": {
+        "attack_intervals": [],
+        "dataset": "can_mirgu_original_v1",
+        "key": "can-mirgu/Attack/Real_attacks/Power_steering_attack",
+        "labels_verified": true,
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/Power_steering_attack.csv",
+        "payload_length_verified": true,
+        "role": "target_attack_test",
+        "session": "conservative_whole_corpus_group",
+        "sha256": "d9a192f2d6431049f6d2c42f44b02b5db5313c8475361dd94da7d85697cda7de",
+        "timestamp_unit": "seconds",
+        "vehicle": "can_mirgu_anonymous_2016_ev",
+        "verified_normal": false
+      },
+      "relationship": "held_out_vehicle",
+      "role": "evaluation",
+      "untouched": false
+    },
+    {
+      "acquisition_groups": [
+        "can-mirgu:all-original-captures:conservative-unresolved-session-unit"
+      ],
+      "approved": true,
+      "family": "mixed_spoofing_fuzzing",
+      "ingestion_reviewed": true,
+      "modality": "injection",
+      "prior_use_disclosed": true,
+      "recording": {
+        "attack_intervals": [],
+        "dataset": "can_mirgu_original_v1",
+        "key": "can-mirgu/Attack/Real_attacks/Reverse_speedometer_fuzzing_attack",
+        "labels_verified": true,
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/Reverse_speedometer_fuzzing_attack.csv",
+        "payload_length_verified": true,
+        "role": "target_attack_test",
+        "session": "conservative_whole_corpus_group",
+        "sha256": "55e23e92ec4e11b84e5498806f39fc094f4bcb04af5738acb985c9d95801b23e",
+        "timestamp_unit": "seconds",
+        "vehicle": "can_mirgu_anonymous_2016_ev",
+        "verified_normal": false
+      },
+      "relationship": "held_out_vehicle",
+      "role": "evaluation",
+      "untouched": false
+    },
+    {
+      "acquisition_groups": [
+        "can-mirgu:all-original-captures:conservative-unresolved-session-unit"
+      ],
+      "approved": true,
+      "family": "spoofing",
+      "ingestion_reviewed": true,
+      "modality": "injection",
+      "prior_use_disclosed": true,
+      "recording": {
+        "attack_intervals": [],
+        "dataset": "can_mirgu_original_v1",
+        "key": "can-mirgu/Attack/Real_attacks/Steering_angle_attack",
+        "labels_verified": true,
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/Steering_angle_attack.csv",
+        "payload_length_verified": true,
+        "role": "target_attack_test",
+        "session": "conservative_whole_corpus_group",
+        "sha256": "56e068b86b3089cf1f6ce354fc01a21abcc949b7df31e7f259f0028c427fefc4",
+        "timestamp_unit": "seconds",
+        "vehicle": "can_mirgu_anonymous_2016_ev",
+        "verified_normal": false
+      },
+      "relationship": "held_out_vehicle",
+      "role": "evaluation",
+      "untouched": false
+    },
+    {
+      "acquisition_groups": [
+        "can-mirgu:all-original-captures:conservative-unresolved-session-unit"
+      ],
+      "approved": true,
+      "family": "replay",
+      "ingestion_reviewed": true,
+      "modality": "injection",
+      "prior_use_disclosed": true,
+      "recording": {
+        "attack_intervals": [],
+        "dataset": "can_mirgu_original_v1",
+        "key": "can-mirgu/Attack/Real_attacks/Steering_angle_replay",
+        "labels_verified": true,
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/Steering_angle_replay.csv",
+        "payload_length_verified": true,
+        "role": "target_attack_test",
+        "session": "conservative_whole_corpus_group",
+        "sha256": "23cb27cded074dad10db05c1ea901a0fb7d193dd71c0ec01dd144da4c39a4878",
+        "timestamp_unit": "seconds",
+        "vehicle": "can_mirgu_anonymous_2016_ev",
+        "verified_normal": false
+      },
+      "relationship": "held_out_vehicle",
+      "role": "evaluation",
+      "untouched": false
+    },
+    {
+      "acquisition_groups": [
+        "can-mirgu:all-original-captures:conservative-unresolved-session-unit"
+      ],
+      "approved": true,
+      "family": "spoofing",
+      "ingestion_reviewed": true,
+      "modality": "injection",
+      "prior_use_disclosed": true,
+      "recording": {
+        "attack_intervals": [],
+        "dataset": "can_mirgu_original_v1",
+        "key": "can-mirgu/Attack/Real_attacks/Wiper_warning_attack",
+        "labels_verified": true,
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/Wiper_warning_attack.csv",
+        "payload_length_verified": true,
+        "role": "target_attack_test",
+        "session": "conservative_whole_corpus_group",
+        "sha256": "71469f1e27e547d338248d9f4ace8219f549d23f1e982172789255e69837d2f9",
+        "timestamp_unit": "seconds",
+        "vehicle": "can_mirgu_anonymous_2016_ev",
+        "verified_normal": false
+      },
+      "relationship": "held_out_vehicle",
+      "role": "evaluation",
+      "untouched": false
+    },
+    {
+      "acquisition_groups": [
+        "can-mirgu:all-original-captures:conservative-unresolved-session-unit"
+      ],
+      "approved": true,
+      "family": "normal",
+      "ingestion_reviewed": true,
+      "modality": "normal",
+      "prior_use_disclosed": true,
+      "recording": {
+        "attack_intervals": [],
+        "dataset": "can_mirgu_original_v1",
+        "key": "can-mirgu/Benign/Day_1/Benign_day1_file1",
+        "labels_verified": true,
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Benign/Day_1/Benign_day1_file1.csv",
+        "payload_length_verified": true,
+        "role": "target_normal_test",
+        "session": "conservative_whole_corpus_group",
+        "sha256": "2a2800103ffbbc95158ccfb501df5742b60ab7452a315eabdb07b6569ba32856",
+        "timestamp_unit": "seconds",
+        "vehicle": "can_mirgu_anonymous_2016_ev",
+        "verified_normal": true
+      },
+      "relationship": "held_out_vehicle",
+      "role": "evaluation",
+      "untouched": false
+    },
+    {
+      "acquisition_groups": [
+        "can-mirgu:all-original-captures:conservative-unresolved-session-unit"
+      ],
+      "approved": true,
+      "family": "normal",
+      "ingestion_reviewed": true,
+      "modality": "normal",
+      "prior_use_disclosed": true,
+      "recording": {
+        "attack_intervals": [],
+        "dataset": "can_mirgu_original_v1",
+        "key": "can-mirgu/Benign/Day_1/Benign_day1_file2",
+        "labels_verified": true,
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Benign/Day_1/Benign_day1_file2.csv",
+        "payload_length_verified": true,
+        "role": "target_normal_test",
+        "session": "conservative_whole_corpus_group",
+        "sha256": "4f9dbd41e2fcb7ce6decb3a79d961563f0e4e28955de526980cba40c07e9dd91",
+        "timestamp_unit": "seconds",
+        "vehicle": "can_mirgu_anonymous_2016_ev",
+        "verified_normal": true
+      },
+      "relationship": "held_out_vehicle",
+      "role": "evaluation",
+      "untouched": false
+    },
+    {
+      "acquisition_groups": [
+        "can-mirgu:all-original-captures:conservative-unresolved-session-unit"
+      ],
+      "approved": true,
+      "family": "normal",
+      "ingestion_reviewed": true,
+      "modality": "normal",
+      "prior_use_disclosed": true,
+      "recording": {
+        "attack_intervals": [],
+        "dataset": "can_mirgu_original_v1",
+        "key": "can-mirgu/Benign/Day_1/Benign_day1_file3",
+        "labels_verified": true,
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Benign/Day_1/Benign_day1_file3.csv",
+        "payload_length_verified": true,
+        "role": "target_normal_test",
+        "session": "conservative_whole_corpus_group",
+        "sha256": "44f18f38da3106f12a2e6f4dda899d46ad85b21dcc6dce293879c79381fe466b",
+        "timestamp_unit": "seconds",
+        "vehicle": "can_mirgu_anonymous_2016_ev",
+        "verified_normal": true
+      },
+      "relationship": "held_out_vehicle",
+      "role": "evaluation",
+      "untouched": false
+    },
+    {
+      "acquisition_groups": [
+        "can-mirgu:all-original-captures:conservative-unresolved-session-unit"
+      ],
+      "approved": true,
+      "family": "normal",
+      "ingestion_reviewed": true,
+      "modality": "normal",
+      "prior_use_disclosed": true,
+      "recording": {
+        "attack_intervals": [],
+        "dataset": "can_mirgu_original_v1",
+        "key": "can-mirgu/Benign/Day_1/Benign_day1_file4",
+        "labels_verified": true,
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Benign/Day_1/Benign_day1_file4.csv",
+        "payload_length_verified": true,
+        "role": "target_normal_test",
+        "session": "conservative_whole_corpus_group",
+        "sha256": "046e698b44194c1a697c2ad385520a8d6b96b1ae2b9bcddbd1b3a79862999b85",
+        "timestamp_unit": "seconds",
+        "vehicle": "can_mirgu_anonymous_2016_ev",
+        "verified_normal": true
+      },
+      "relationship": "held_out_vehicle",
+      "role": "evaluation",
+      "untouched": false
+    },
+    {
+      "acquisition_groups": [
+        "can-mirgu:all-original-captures:conservative-unresolved-session-unit"
+      ],
+      "approved": true,
+      "family": "normal",
+      "ingestion_reviewed": true,
+      "modality": "normal",
+      "prior_use_disclosed": true,
+      "recording": {
+        "attack_intervals": [],
+        "dataset": "can_mirgu_original_v1",
+        "key": "can-mirgu/Benign/Day_1/Benign_day1_file5",
+        "labels_verified": true,
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Benign/Day_1/Benign_day1_file5.csv",
+        "payload_length_verified": true,
+        "role": "target_normal_test",
+        "session": "conservative_whole_corpus_group",
+        "sha256": "d811f2c4240fb6f8b5fe4404feaaa52cbf0bbace7a51163cbd647164c8a56e01",
+        "timestamp_unit": "seconds",
+        "vehicle": "can_mirgu_anonymous_2016_ev",
+        "verified_normal": true
+      },
+      "relationship": "held_out_vehicle",
+      "role": "evaluation",
+      "untouched": false
+    },
+    {
+      "acquisition_groups": [
+        "can-mirgu:all-original-captures:conservative-unresolved-session-unit"
+      ],
+      "approved": true,
+      "family": "normal",
+      "ingestion_reviewed": true,
+      "modality": "normal",
+      "prior_use_disclosed": true,
+      "recording": {
+        "attack_intervals": [],
+        "dataset": "can_mirgu_original_v1",
+        "key": "can-mirgu/Benign/Day_1/Benign_day1_file6",
+        "labels_verified": true,
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Benign/Day_1/Benign_day1_file6.csv",
+        "payload_length_verified": true,
+        "role": "target_normal_test",
+        "session": "conservative_whole_corpus_group",
+        "sha256": "ac0405b3f30962b970bd99b661d0709185dce0a9720a00819adfd10076167078",
+        "timestamp_unit": "seconds",
+        "vehicle": "can_mirgu_anonymous_2016_ev",
+        "verified_normal": true
+      },
+      "relationship": "held_out_vehicle",
+      "role": "evaluation",
+      "untouched": false
+    },
+    {
+      "acquisition_groups": [
+        "can-mirgu:all-original-captures:conservative-unresolved-session-unit"
+      ],
+      "approved": true,
+      "family": "normal",
+      "ingestion_reviewed": true,
+      "modality": "normal",
+      "prior_use_disclosed": true,
+      "recording": {
+        "attack_intervals": [],
+        "dataset": "can_mirgu_original_v1",
+        "key": "can-mirgu/Benign/Day_2/Benign_day2_file1",
+        "labels_verified": true,
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Benign/Day_2/Benign_day2_file1.csv",
+        "payload_length_verified": true,
+        "role": "target_normal_test",
+        "session": "conservative_whole_corpus_group",
+        "sha256": "b08ebe30fda304f488b49427ac0b55bd7f60046dc83d7e3be67016739fc9272a",
+        "timestamp_unit": "seconds",
+        "vehicle": "can_mirgu_anonymous_2016_ev",
+        "verified_normal": true
+      },
+      "relationship": "held_out_vehicle",
+      "role": "evaluation",
+      "untouched": false
+    },
+    {
+      "acquisition_groups": [
+        "can-mirgu:all-original-captures:conservative-unresolved-session-unit"
+      ],
+      "approved": true,
+      "family": "normal",
+      "ingestion_reviewed": true,
+      "modality": "normal",
+      "prior_use_disclosed": true,
+      "recording": {
+        "attack_intervals": [],
+        "dataset": "can_mirgu_original_v1",
+        "key": "can-mirgu/Benign/Day_2/Benign_day2_file2",
+        "labels_verified": true,
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Benign/Day_2/Benign_day2_file2.csv",
+        "payload_length_verified": true,
+        "role": "target_normal_test",
+        "session": "conservative_whole_corpus_group",
+        "sha256": "a3e8a0aab4951b767db7289afb4f64472c9c5daae31f1ae8baca72e9c923d70f",
+        "timestamp_unit": "seconds",
+        "vehicle": "can_mirgu_anonymous_2016_ev",
+        "verified_normal": true
+      },
+      "relationship": "held_out_vehicle",
+      "role": "evaluation",
+      "untouched": false
+    },
+    {
+      "acquisition_groups": [
+        "can-mirgu:all-original-captures:conservative-unresolved-session-unit"
+      ],
+      "approved": true,
+      "family": "normal",
+      "ingestion_reviewed": true,
+      "modality": "normal",
+      "prior_use_disclosed": true,
+      "recording": {
+        "attack_intervals": [],
+        "dataset": "can_mirgu_original_v1",
+        "key": "can-mirgu/Benign/Day_3/Benign_day3_file1",
+        "labels_verified": true,
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Benign/Day_3/Benign_day3_file1.csv",
+        "payload_length_verified": true,
+        "role": "target_normal_test",
+        "session": "conservative_whole_corpus_group",
+        "sha256": "0abc769173e731128206228000f40f7bee7162226c3fefb701b130398e8f761a",
+        "timestamp_unit": "seconds",
+        "vehicle": "can_mirgu_anonymous_2016_ev",
+        "verified_normal": true
+      },
+      "relationship": "held_out_vehicle",
+      "role": "evaluation",
+      "untouched": false
+    },
+    {
+      "acquisition_groups": [
+        "can-mirgu:all-original-captures:conservative-unresolved-session-unit"
+      ],
+      "approved": true,
+      "family": "normal",
+      "ingestion_reviewed": true,
+      "modality": "normal",
+      "prior_use_disclosed": true,
+      "recording": {
+        "attack_intervals": [],
+        "dataset": "can_mirgu_original_v1",
+        "key": "can-mirgu/Benign/Day_4/Benign_day4_file1",
+        "labels_verified": true,
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Benign/Day_4/Benign_day4_file1.csv",
+        "payload_length_verified": true,
+        "role": "target_normal_test",
+        "session": "conservative_whole_corpus_group",
+        "sha256": "50135a52e8a479d415594e45d81d1d1023e9cbbd983e112bcc177f1a75313f21",
+        "timestamp_unit": "seconds",
+        "vehicle": "can_mirgu_anonymous_2016_ev",
+        "verified_normal": true
+      },
+      "relationship": "held_out_vehicle",
+      "role": "evaluation",
+      "untouched": false
+    },
+    {
+      "acquisition_groups": [
+        "can-mirgu:all-original-captures:conservative-unresolved-session-unit"
+      ],
+      "approved": true,
+      "family": "normal",
+      "ingestion_reviewed": true,
+      "modality": "normal",
+      "prior_use_disclosed": true,
+      "recording": {
+        "attack_intervals": [],
+        "dataset": "can_mirgu_original_v1",
+        "key": "can-mirgu/Benign/Day_5/Benign_day5_file1",
+        "labels_verified": true,
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Benign/Day_5/Benign_day5_file1.csv",
+        "payload_length_verified": true,
+        "role": "target_normal_test",
+        "session": "conservative_whole_corpus_group",
+        "sha256": "41431c7eeb8857967bb14323dcb02805b96a4ca93a2ce6138eec07af1863115d",
+        "timestamp_unit": "seconds",
+        "vehicle": "can_mirgu_anonymous_2016_ev",
+        "verified_normal": true
+      },
+      "relationship": "held_out_vehicle",
+      "role": "evaluation",
+      "untouched": false
+    },
+    {
+      "acquisition_groups": [
+        "can-mirgu:all-original-captures:conservative-unresolved-session-unit"
+      ],
+      "approved": true,
+      "family": "normal",
+      "ingestion_reviewed": true,
+      "modality": "normal",
+      "prior_use_disclosed": true,
+      "recording": {
+        "attack_intervals": [],
+        "dataset": "can_mirgu_original_v1",
+        "key": "can-mirgu/Benign/Day_6/Benign_day6_file1",
+        "labels_verified": true,
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Benign/Day_6/Benign_day6_file1.csv",
+        "payload_length_verified": true,
+        "role": "target_normal_test",
+        "session": "conservative_whole_corpus_group",
+        "sha256": "657757d9dd5d73a72f418408c3d192c99c09c7cb216ce6de2f031602fca9ea68",
+        "timestamp_unit": "seconds",
+        "vehicle": "can_mirgu_anonymous_2016_ev",
+        "verified_normal": true
+      },
+      "relationship": "held_out_vehicle",
+      "role": "evaluation",
+      "untouched": false
+    }
+  ],
+  "review_evidence": [
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/plan.json",
+      "sha256": "f30a6b2751118b6aaca9439722eb307cbfff39a3cf382c52691ea8b9eb352b04"
+    },
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/review.json",
+      "sha256": "8ec33181b7d2bb566e72095a63362a3f0d7ec0afe41cc1e91e383a32197624c2"
+    },
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/publisher-metadata-audit.json",
+      "sha256": "850adc3002c3d629dfddb1eb364b76391e27854a4bc71f8b56667de94586137f"
+    },
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/historical-use-search.json",
+      "sha256": "afd0f872b8dc0bd5b163c905ff94992fd58c30207a6288f8ce7d3fad3e3c1d23"
+    },
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/prior-use-disclosure.json",
+      "sha256": "a4020cc9d7243af814fa8d3e9095966808566337cc476e20217c70eebdfb63e9"
+    },
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/graph-execution-limits.json",
+      "sha256": "27631ee2d003d23b59d1f16f14220a84bdaf919074e3c6f0287a28edbc033196"
+    },
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/admission-review.json",
+      "sha256": "a5d3e2e5ef8f397baac0d288453c866485a835c99289202d0e86e4c3e8db4af7"
+    },
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/publisher-paper-web-extract.json",
+      "sha256": "3dccefdebdd1daba07ddf75ea4a6c3764cf95d4d58429fd7edcc65533eee8fe8"
+    },
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/publisher-readme.md",
+      "sha256": "c3859a789760d572b010d0bd2a3da51cc6806017b8ba1390866f85c92db9de3a"
+    }
+  ],
+  "reviewer": "Codex bounded frozen external-dataset admission review; project-owner prior-use disclosure; unresolved target sessions unioned",
+  "schema_version": 1,
+  "source_groups": {
+    "2011-chevrolet-impala/DoS-1": [
+      "capture-group:set_01/train_02_with_attacks/DoS-1.csv"
+    ],
+    "2011-chevrolet-impala/DoS-2": [
+      "capture-group:set_01/train_02_with_attacks/DoS-2.csv"
+    ],
+    "2011-chevrolet-impala/accessory-1": [
+      "capture-group:set_01/train_01_attack_free/accessory-1.csv"
+    ],
+    "2011-chevrolet-impala/accessory-2": [
+      "capture-group:set_01/train_01_attack_free/accessory-2.csv"
+    ],
+    "2011-chevrolet-impala/attack-free-1": [
+      "capture-group:set_01/train_01_attack_free/attack-free-1.csv"
+    ],
+    "2011-chevrolet-impala/attack-free-2": [
+      "capture-group:set_01/test_06_masquerade/masquerade-timed-3.csv"
+    ],
+    "2011-chevrolet-impala/force-neutral-1": [
+      "capture-group:set_01/train_02_with_attacks/force-neutral-1.csv"
+    ],
+    "2011-chevrolet-impala/force-neutral-2": [
+      "capture-group:set_01/test_05_suppress/suppress-2.csv"
+    ],
+    "2011-chevrolet-impala/rpm-1": [
+      "capture-group:set_01/train_02_with_attacks/rpm-1.csv"
+    ],
+    "2011-chevrolet-impala/rpm-2": [
+      "capture-group:set_01/train_02_with_attacks/rpm-2.csv"
+    ],
+    "2011-chevrolet-impala/standstill-1": [
+      "capture-group:set_01/train_01_attack_free/attack-free-1.csv"
+    ],
+    "2011-chevrolet-impala/standstill-2": [
+      "capture-group:set_01/test_06_masquerade/masquerade-timed-3.csv"
+    ],
+    "2016-chevrolet-silverado/DoS-3": [
+      "capture-group:set_01/test_02_unknown_vehicle_known_attack/DoS-3.csv"
+    ],
+    "2016-chevrolet-silverado/DoS-4": [
+      "capture-group:set_01/test_02_unknown_vehicle_known_attack/DoS-4.csv"
+    ],
+    "2016-chevrolet-silverado/accessory-3": [
+      "capture-group:set_03/train_01_attack_free/accessory-3.csv"
+    ],
+    "2016-chevrolet-silverado/accessory-4": [
+      "capture-group:set_03/train_01_attack_free/accessory-4.csv"
+    ],
+    "2016-chevrolet-silverado/attack-free-3": [
+      "capture-group:set_03/test_06_masquerade/masquerade-timed-3.csv"
+    ],
+    "2016-chevrolet-silverado/attack-free-4": [
+      "capture-group:set_03/test_06_masquerade/masquerade-timed-4.csv"
+    ],
+    "2016-chevrolet-silverado/double-3": [
+      "capture-group:set_01/test_02_unknown_vehicle_known_attack/force-neutral-3.csv"
+    ],
+    "2016-chevrolet-silverado/double-4": [
+      "capture-group:set_01/test_02_unknown_vehicle_known_attack/force-neutral-4.csv"
+    ],
+    "2016-chevrolet-silverado/force-neutral-3": [
+      "capture-group:set_01/test_02_unknown_vehicle_known_attack/force-neutral-3.csv"
+    ],
+    "2016-chevrolet-silverado/force-neutral-4": [
+      "capture-group:set_01/test_02_unknown_vehicle_known_attack/force-neutral-4.csv"
+    ],
+    "2016-chevrolet-silverado/fuzzing-4": [
+      "capture-group:set_03/train_02_with_attacks/fuzzing-4.csv"
+    ],
+    "2016-chevrolet-silverado/triple-3": [
+      "capture-group:set_01/test_02_unknown_vehicle_known_attack/rpm-3.csv"
+    ],
+    "2016-chevrolet-silverado/triple-4": [
+      "capture-group:set_01/test_02_unknown_vehicle_known_attack/rpm-4.csv"
+    ]
+  },
+  "source_manifest_digest": "efabe26bb686c5976bf8a37d205735bf2f353ba3dadf5d919c3b8d333ad747e5"
+}

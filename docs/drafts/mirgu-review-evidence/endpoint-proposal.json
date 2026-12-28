@@ -1,0 +1,640 @@
+{
+  "ingestion": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/review.json",
+    "sha256": "8ec33181b7d2bb566e72095a63362a3f0d7ec0afe41cc1e91e383a32197624c2"
+  },
+  "locked_models": {
+    "path": "/users/PAS2022/rf15/projects/lab/graphids/configs/experiments/shared_transfer_assessment_v1.json",
+    "sha256": "7c6cdf44d2122dabfb9e515336dc5a1b9b40a277a5f61ca561e9db3c0bc562a1"
+  },
+  "metadata_audit": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/publisher-metadata-audit.json",
+    "sha256": "850adc3002c3d629dfddb1eb364b76391e27854a4bc71f8b56667de94586137f"
+  },
+  "normal_calibrated_condition": "Not proposed until original-session and calibration/evaluation separation evidence is available.",
+  "plan": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/plan.json",
+    "sha256": "f30a6b2751118b6aaca9439722eb307cbfff39a3cf382c52691ea8b9eb352b04"
+  },
+  "proposed_frozen_condition": "All main captures in one conservative target acquisition unit; no target calibration, no claim of independent captures or identifiable held-out make/model.",
+  "proposed_injection_recordings": 25,
+  "proposed_main_recordings": 37,
+  "proposed_non_dos_recordings": 24,
+  "proposed_normal_recordings": 12,
+  "recorded_utc_dates_by_benign_folder": {
+    "CAN-MIRGU/Benign/Day_1": [
+      "2023-05-04",
+      "2023-05-05"
+    ],
+    "CAN-MIRGU/Benign/Day_2": [
+      "2023-05-11"
+    ],
+    "CAN-MIRGU/Benign/Day_3": [
+      "2023-05-16"
+    ],
+    "CAN-MIRGU/Benign/Day_4": [
+      "2023-05-19"
+    ],
+    "CAN-MIRGU/Benign/Day_5": [
+      "2023-05-24"
+    ],
+    "CAN-MIRGU/Benign/Day_6": [
+      "2023-06-01"
+    ]
+  },
+  "records": [
+    {
+      "ambiguous_metadata_fields": [],
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/Break_and_fog_light_attack.csv",
+        "sha256": "a8287e65efe9acc618cbeee2d0711483961138df3322df5c7ab5e5b978a0b5f5"
+      },
+      "elapsed_difference_us": 0,
+      "family": "spoofing",
+      "frames": 508148,
+      "included_in_proposed_main_roster": true,
+      "measured_elapsed_us": 266008802,
+      "positive_labels": 118,
+      "primary_non_dos": true,
+      "publisher_declared_elapsed_us": 266008802,
+      "publisher_metadata_key": "Break_and_fog_light_attack",
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/Break_and_fog_light_attack.log"
+    },
+    {
+      "ambiguous_metadata_fields": [],
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/Break_warning_attack.csv",
+        "sha256": "694a67042744f96a056882d7e4b6675c80709996e3b69c1e47081ddcd02e7576"
+      },
+      "elapsed_difference_us": 0,
+      "family": "spoofing",
+      "frames": 588592,
+      "included_in_proposed_main_roster": true,
+      "measured_elapsed_us": 302424109,
+      "positive_labels": 10936,
+      "primary_non_dos": true,
+      "publisher_declared_elapsed_us": 302424109,
+      "publisher_metadata_key": "Break_warning_attack",
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/Break_warning_attack.log"
+    },
+    {
+      "ambiguous_metadata_fields": [],
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/DoS_attack.csv",
+        "sha256": "d50e78f456c66c34e6f83df9855be4eebac67e7828ae5d5edbeedea0a1c6bd88"
+      },
+      "elapsed_difference_us": 0,
+      "family": "dos",
+      "frames": 341787,
+      "included_in_proposed_main_roster": true,
+      "measured_elapsed_us": 173894856,
+      "positive_labels": 11533,
+      "primary_non_dos": false,
+      "publisher_declared_elapsed_us": 173894856,
+      "publisher_metadata_key": "DoS_attack",
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/DoS_attack.log"
+    },
+    {
+      "ambiguous_metadata_fields": [],
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/Door_open_warning_attack.csv",
+        "sha256": "9aee96d611634cf7234671bfa29faa3232090bea8f5dafaa6e3941257db91428"
+      },
+      "elapsed_difference_us": 0,
+      "family": "spoofing",
+      "frames": 406609,
+      "included_in_proposed_main_roster": true,
+      "measured_elapsed_us": 209072355,
+      "positive_labels": 9661,
+      "primary_non_dos": true,
+      "publisher_declared_elapsed_us": 209072355,
+      "publisher_metadata_key": "Door_open_warning_attack",
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/Door_open_warning_attack.log"
+    },
+    {
+      "ambiguous_metadata_fields": [],
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/Drive_mode_changing_attack.csv",
+        "sha256": "0768f78f2bd3162645a53c2d443cf98159833f35ef43d2c90e8d0ab5cd573b12"
+      },
+      "elapsed_difference_us": 0,
+      "family": "spoofing",
+      "frames": 238877,
+      "included_in_proposed_main_roster": true,
+      "measured_elapsed_us": 123605818,
+      "positive_labels": 2702,
+      "primary_non_dos": true,
+      "publisher_declared_elapsed_us": 123605818,
+      "publisher_metadata_key": "Drive_mode_changing_attack",
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/Drive_mode_changing_attack.log"
+    },
+    {
+      "ambiguous_metadata_fields": [],
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/EMS_attack.csv",
+        "sha256": "19ae976a2c8974b02311e03017b5f2b5d032a5b512101fe9d34bd67971fd895d"
+      },
+      "elapsed_difference_us": 0,
+      "family": "spoofing",
+      "frames": 325678,
+      "included_in_proposed_main_roster": true,
+      "measured_elapsed_us": 166409611,
+      "positive_labels": 7738,
+      "primary_non_dos": true,
+      "publisher_declared_elapsed_us": 166409611,
+      "publisher_metadata_key": "EMS_attack",
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/EMS_attack.log"
+    },
+    {
+      "ambiguous_metadata_fields": [],
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/EMS_replay_attack.csv",
+        "sha256": "81a4dfcff3f16093c3603c0b82f215c4e95d5a541c8bd5130e13a5d2b34a1c51"
+      },
+      "elapsed_difference_us": 0,
+      "family": "replay",
+      "frames": 324147,
+      "included_in_proposed_main_roster": true,
+      "measured_elapsed_us": 166379374,
+      "positive_labels": 6406,
+      "primary_non_dos": true,
+      "publisher_declared_elapsed_us": 166379374,
+      "publisher_metadata_key": "EMS_replay_attack",
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/EMS_replay_attack.log"
+    },
+    {
+      "ambiguous_metadata_fields": [],
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/EMS_replay_long_attack.csv",
+        "sha256": "7b264dba0b5f0499efc7fbf60d4841a6f50b7e0cc09a3a81b311012deadd83c6"
+      },
+      "elapsed_difference_us": 0,
+      "family": "replay",
+      "frames": 2051085,
+      "included_in_proposed_main_roster": true,
+      "measured_elapsed_us": 1058974900,
+      "positive_labels": 40759,
+      "primary_non_dos": true,
+      "publisher_declared_elapsed_us": 1058974900,
+      "publisher_metadata_key": "EMS_replay_long_attack",
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/EMS_replay_long_attack.log"
+    },
+    {
+      "ambiguous_metadata_fields": [],
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/FCA_warning_attack.csv",
+        "sha256": "3acfef2df6e6bb4b0ebb661037fcf6377a30c9a34dc867e7afd1566607c73597"
+      },
+      "elapsed_difference_us": 0,
+      "family": "spoofing",
+      "frames": 581637,
+      "included_in_proposed_main_roster": true,
+      "measured_elapsed_us": 298643430,
+      "positive_labels": 11348,
+      "primary_non_dos": true,
+      "publisher_declared_elapsed_us": 298643430,
+      "publisher_metadata_key": "FCA_warning_attack",
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/FCA_warning_attack.log"
+    },
+    {
+      "ambiguous_metadata_fields": [],
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/Fuzzing_random_IDs.csv",
+        "sha256": "f1f8e4b3cc1f1446a15acceea2f12030bcefa335d2216bf1f0a1256ff6d650ff"
+      },
+      "elapsed_difference_us": 0,
+      "family": "fuzzing",
+      "frames": 729007,
+      "included_in_proposed_main_roster": true,
+      "measured_elapsed_us": 377627200,
+      "positive_labels": 7546,
+      "primary_non_dos": true,
+      "publisher_declared_elapsed_us": 377627200,
+      "publisher_metadata_key": "Fuzzing_random_IDs",
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/Fuzzing_random_IDs.log"
+    },
+    {
+      "ambiguous_metadata_fields": [],
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/Fuzzing_valid_IDs.csv",
+        "sha256": "316d61ae3dea23bce4b5b2dc563f4f1e5abbed9086138a18868cd58db8ed7581"
+      },
+      "elapsed_difference_us": 0,
+      "family": "fuzzing",
+      "frames": 257413,
+      "included_in_proposed_main_roster": true,
+      "measured_elapsed_us": 134016241,
+      "positive_labels": 1432,
+      "primary_non_dos": true,
+      "publisher_declared_elapsed_us": 134016241,
+      "publisher_metadata_key": "Fuzzing_valid_IDs",
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/Fuzzing_valid_IDs.log"
+    },
+    {
+      "ambiguous_metadata_fields": [],
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/Fuzzing_valid_IDs_DoS.csv",
+        "sha256": "9f232e0d62a7f1ee469e83645a4357b3d6d10f90de0c422c3db182de4ed4ef49"
+      },
+      "elapsed_difference_us": 1,
+      "exclusion_reason": "Publisher explicitly mixes fuzzing and DoS; no per-frame attack-family labels. Keep outside the main non-DoS protocol pending a separately declared mixed-family stress endpoint; retain raw/canonical capture.",
+      "family": "mixed_fuzzing_dos",
+      "frames": 441332,
+      "included_in_proposed_main_roster": false,
+      "measured_elapsed_us": 232154915,
+      "positive_labels": 606,
+      "primary_non_dos": false,
+      "publisher_declared_elapsed_us": 232154914,
+      "publisher_metadata_key": "Fuzzing_valid_IDs_and_DoS_attack",
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/Fuzzing_valid_IDs_DoS.log"
+    },
+    {
+      "ambiguous_metadata_fields": [],
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/Gear_shifter_attack_1.csv",
+        "sha256": "5cd9d34e54ac50fe87220563c9a0609746f667d6bbf681418b0aa6c9595db4d3"
+      },
+      "elapsed_difference_us": 0,
+      "family": "spoofing",
+      "frames": 438213,
+      "included_in_proposed_main_roster": true,
+      "measured_elapsed_us": 221688076,
+      "positive_labels": 17566,
+      "primary_non_dos": true,
+      "publisher_declared_elapsed_us": 221688076,
+      "publisher_metadata_key": "Gear_shifter_attack_1",
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/Gear_shifter_attack_1.log"
+    },
+    {
+      "ambiguous_metadata_fields": [],
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/Gear_shifter_attack_2.csv",
+        "sha256": "372d181f29bcb992060cd6177308626c53b535eeb98fc11d50971ef119823373"
+      },
+      "elapsed_difference_us": 0,
+      "family": "spoofing",
+      "frames": 406438,
+      "included_in_proposed_main_roster": true,
+      "measured_elapsed_us": 208340552,
+      "positive_labels": 10829,
+      "primary_non_dos": true,
+      "publisher_declared_elapsed_us": 208340552,
+      "publisher_metadata_key": "Gear_shifter_attack_2",
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/Gear_shifter_attack_2.log"
+    },
+    {
+      "ambiguous_metadata_fields": [],
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/Max_speedometer_attack.csv",
+        "sha256": "a1c313108aecfba2da0b06c286379d5ea8df556d34a40e3a1677b55e552cab3a"
+      },
+      "elapsed_difference_us": 0,
+      "family": "spoofing",
+      "frames": 417094,
+      "included_in_proposed_main_roster": true,
+      "measured_elapsed_us": 216432840,
+      "positive_labels": 2249,
+      "primary_non_dos": true,
+      "publisher_declared_elapsed_us": 216432840,
+      "publisher_metadata_key": "Max_speedometer_attack",
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/Max_speedometer_attack.log"
+    },
+    {
+      "ambiguous_metadata_fields": [],
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/Min_speedometer_attack_1.csv",
+        "sha256": "5d0bb22bf7218218ee3cd611a6a7c913fba83a40f452809e29d3a655b2d0dc21"
+      },
+      "elapsed_difference_us": 0,
+      "family": "spoofing",
+      "frames": 545604,
+      "included_in_proposed_main_roster": true,
+      "measured_elapsed_us": 283422522,
+      "positive_labels": 7521,
+      "primary_non_dos": true,
+      "publisher_declared_elapsed_us": 283422522,
+      "publisher_metadata_key": "Min_speedometer_attack_1",
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/Min_speedometer_attack_1.log"
+    },
+    {
+      "ambiguous_metadata_fields": [],
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/Min_speedometer_attack_2.csv",
+        "sha256": "2d3337de2a35012fbe0e090d7ad013601e13d55ef86340a0cad527796407c819"
+      },
+      "elapsed_difference_us": 0,
+      "family": "spoofing",
+      "frames": 578618,
+      "included_in_proposed_main_roster": true,
+      "measured_elapsed_us": 300926023,
+      "positive_labels": 7254,
+      "primary_non_dos": true,
+      "publisher_declared_elapsed_us": 300926023,
+      "publisher_metadata_key": "Min_speedometer_attack_2",
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/Min_speedometer_attack_2.log"
+    },
+    {
+      "ambiguous_metadata_fields": [],
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/Min_speedometer_attack_3.csv",
+        "sha256": "b0e0d6c0cea0a3ac966885facea1dda0a69cec4e0f1bd9a574c02e2d9f02869a"
+      },
+      "elapsed_difference_us": 0,
+      "family": "spoofing",
+      "frames": 279517,
+      "included_in_proposed_main_roster": true,
+      "measured_elapsed_us": 146289314,
+      "positive_labels": 1538,
+      "primary_non_dos": true,
+      "publisher_declared_elapsed_us": 146289314,
+      "publisher_metadata_key": "Min_speedometer_attack_3",
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/Min_speedometer_attack_3.log"
+    },
+    {
+      "ambiguous_metadata_fields": [],
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/Multiple_attacks_1.csv",
+        "sha256": "a4714428af87eea633e8add9b1faf6f88a96c6235bacb9bf43175f55e74319da"
+      },
+      "elapsed_difference_us": 0,
+      "family": "mixed_spoofing",
+      "frames": 1672671,
+      "included_in_proposed_main_roster": true,
+      "measured_elapsed_us": 872579076,
+      "positive_labels": 15745,
+      "primary_non_dos": true,
+      "publisher_declared_elapsed_us": 872579076,
+      "publisher_metadata_key": "Multiple_attacks_1",
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/Multiple_attacks_1.log"
+    },
+    {
+      "ambiguous_metadata_fields": [
+        "injection_interval_5"
+      ],
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/Multiple_attacks_2.csv",
+        "sha256": "f8d5064c5f9605d96d61353784bed849ebffde3324431dce1f586e52864f1c23"
+      },
+      "elapsed_difference_us": -613,
+      "family": "mixed_spoofing_fuzzing",
+      "frames": 2093747,
+      "included_in_proposed_main_roster": true,
+      "measured_elapsed_us": 1085431751,
+      "positive_labels": 32179,
+      "primary_non_dos": true,
+      "publisher_declared_elapsed_us": 1085432364,
+      "publisher_metadata_key": "Multiple_attacks_2",
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/Multiple_attacks_2.log"
+    },
+    {
+      "ambiguous_metadata_fields": [],
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/Parking_break_attack.csv",
+        "sha256": "2ab3ee0b0f5d5970057887cf57d02e62badaecb28138006ac8cd64465e3eb9c4"
+      },
+      "elapsed_difference_us": 0,
+      "family": "spoofing",
+      "frames": 146664,
+      "included_in_proposed_main_roster": true,
+      "measured_elapsed_us": 76243699,
+      "positive_labels": 1076,
+      "primary_non_dos": true,
+      "publisher_declared_elapsed_us": 76243699,
+      "publisher_metadata_key": "Parking_break_attack",
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/Parking_break_attack.log"
+    },
+    {
+      "ambiguous_metadata_fields": [],
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/Power_steering_attack.csv",
+        "sha256": "d9a192f2d6431049f6d2c42f44b02b5db5313c8475361dd94da7d85697cda7de"
+      },
+      "elapsed_difference_us": 0,
+      "family": "spoofing",
+      "frames": 361198,
+      "included_in_proposed_main_roster": true,
+      "measured_elapsed_us": 187484292,
+      "positive_labels": 3107,
+      "primary_non_dos": true,
+      "publisher_declared_elapsed_us": 187484292,
+      "publisher_metadata_key": "Power_steering_attack",
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/Power_steering_attack.log"
+    },
+    {
+      "ambiguous_metadata_fields": [],
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/Reverse_speedometer_fuzzing_attack.csv",
+        "sha256": "55e23e92ec4e11b84e5498806f39fc094f4bcb04af5738acb985c9d95801b23e"
+      },
+      "elapsed_difference_us": 1,
+      "family": "mixed_spoofing_fuzzing",
+      "frames": 177130,
+      "included_in_proposed_main_roster": true,
+      "measured_elapsed_us": 92542630,
+      "positive_labels": 1182,
+      "primary_non_dos": true,
+      "publisher_declared_elapsed_us": 92542629,
+      "publisher_metadata_key": "Reverse_speedometer_and_fuzzing_attack",
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/Reverse_speedometer_fuzzing_attack.log"
+    },
+    {
+      "ambiguous_metadata_fields": [],
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/Steering_angle_attack.csv",
+        "sha256": "56e068b86b3089cf1f6ce354fc01a21abcc949b7df31e7f259f0028c427fefc4"
+      },
+      "elapsed_difference_us": 0,
+      "family": "spoofing",
+      "frames": 369630,
+      "included_in_proposed_main_roster": true,
+      "measured_elapsed_us": 190264094,
+      "positive_labels": 6281,
+      "primary_non_dos": true,
+      "publisher_declared_elapsed_us": 190264094,
+      "publisher_metadata_key": "Steering_angle_attack",
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/Steering_angle_attack.log"
+    },
+    {
+      "ambiguous_metadata_fields": [],
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/Steering_angle_replay.csv",
+        "sha256": "23cb27cded074dad10db05c1ea901a0fb7d193dd71c0ec01dd144da4c39a4878"
+      },
+      "elapsed_difference_us": 0,
+      "family": "replay",
+      "frames": 475808,
+      "included_in_proposed_main_roster": true,
+      "measured_elapsed_us": 243840814,
+      "positive_labels": 10096,
+      "primary_non_dos": true,
+      "publisher_declared_elapsed_us": 243840814,
+      "publisher_metadata_key": "Steering_angle_replay_attack",
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/Steering_angle_replay.log"
+    },
+    {
+      "ambiguous_metadata_fields": [],
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Attack/Real_attacks/Wiper_warning_attack.csv",
+        "sha256": "71469f1e27e547d338248d9f4ace8219f549d23f1e982172789255e69837d2f9"
+      },
+      "elapsed_difference_us": 0,
+      "family": "spoofing",
+      "frames": 233555,
+      "included_in_proposed_main_roster": true,
+      "measured_elapsed_us": 122107031,
+      "positive_labels": 327,
+      "primary_non_dos": true,
+      "publisher_declared_elapsed_us": 122107031,
+      "publisher_metadata_key": "Wiper_warning_attack",
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/Wiper_warning_attack.log"
+    },
+    {
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Benign/Day_1/Benign_day1_file1.csv",
+        "sha256": "2a2800103ffbbc95158ccfb501df5742b60ab7452a315eabdb07b6569ba32856"
+      },
+      "family": "normal",
+      "frames": 10000000,
+      "included_in_proposed_main_roster": true,
+      "positive_labels": 0,
+      "primary_non_dos": false,
+      "publisher_path": "CAN-MIRGU/Benign/Day_1/Benign_day1_file1.log"
+    },
+    {
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Benign/Day_1/Benign_day1_file2.csv",
+        "sha256": "4f9dbd41e2fcb7ce6decb3a79d961563f0e4e28955de526980cba40c07e9dd91"
+      },
+      "family": "normal",
+      "frames": 10000000,
+      "included_in_proposed_main_roster": true,
+      "positive_labels": 0,
+      "primary_non_dos": false,
+      "publisher_path": "CAN-MIRGU/Benign/Day_1/Benign_day1_file2.log"
+    },
+    {
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Benign/Day_1/Benign_day1_file3.csv",
+        "sha256": "44f18f38da3106f12a2e6f4dda899d46ad85b21dcc6dce293879c79381fe466b"
+      },
+      "family": "normal",
+      "frames": 8494995,
+      "included_in_proposed_main_roster": true,
+      "positive_labels": 0,
+      "primary_non_dos": false,
+      "publisher_path": "CAN-MIRGU/Benign/Day_1/Benign_day1_file3.log"
+    },
+    {
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Benign/Day_1/Benign_day1_file4.csv",
+        "sha256": "046e698b44194c1a697c2ad385520a8d6b96b1ae2b9bcddbd1b3a79862999b85"
+      },
+      "family": "normal",
+      "frames": 10000000,
+      "included_in_proposed_main_roster": true,
+      "positive_labels": 0,
+      "primary_non_dos": false,
+      "publisher_path": "CAN-MIRGU/Benign/Day_1/Benign_day1_file4.log"
+    },
+    {
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Benign/Day_1/Benign_day1_file5.csv",
+        "sha256": "d811f2c4240fb6f8b5fe4404feaaa52cbf0bbace7a51163cbd647164c8a56e01"
+      },
+      "family": "normal",
+      "frames": 7000000,
+      "included_in_proposed_main_roster": true,
+      "positive_labels": 0,
+      "primary_non_dos": false,
+      "publisher_path": "CAN-MIRGU/Benign/Day_1/Benign_day1_file5.log"
+    },
+    {
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Benign/Day_1/Benign_day1_file6.csv",
+        "sha256": "ac0405b3f30962b970bd99b661d0709185dce0a9720a00819adfd10076167078"
+      },
+      "family": "normal",
+      "frames": 589705,
+      "included_in_proposed_main_roster": true,
+      "positive_labels": 0,
+      "primary_non_dos": false,
+      "publisher_path": "CAN-MIRGU/Benign/Day_1/Benign_day1_file6.log"
+    },
+    {
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Benign/Day_2/Benign_day2_file1.csv",
+        "sha256": "b08ebe30fda304f488b49427ac0b55bd7f60046dc83d7e3be67016739fc9272a"
+      },
+      "family": "normal",
+      "frames": 10110000,
+      "included_in_proposed_main_roster": true,
+      "positive_labels": 0,
+      "primary_non_dos": false,
+      "publisher_path": "CAN-MIRGU/Benign/Day_2/Benign_day2_file1.log"
+    },
+    {
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Benign/Day_2/Benign_day2_file2.csv",
+        "sha256": "a3e8a0aab4951b767db7289afb4f64472c9c5daae31f1ae8baca72e9c923d70f"
+      },
+      "family": "normal",
+      "frames": 10094091,
+      "included_in_proposed_main_roster": true,
+      "positive_labels": 0,
+      "primary_non_dos": false,
+      "publisher_path": "CAN-MIRGU/Benign/Day_2/Benign_day2_file2.log"
+    },
+    {
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Benign/Day_3/Benign_day3_file1.csv",
+        "sha256": "0abc769173e731128206228000f40f7bee7162226c3fefb701b130398e8f761a"
+      },
+      "family": "normal",
+      "frames": 9807445,
+      "included_in_proposed_main_roster": true,
+      "positive_labels": 0,
+      "primary_non_dos": false,
+      "publisher_path": "CAN-MIRGU/Benign/Day_3/Benign_day3_file1.log"
+    },
+    {
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Benign/Day_4/Benign_day4_file1.csv",
+        "sha256": "50135a52e8a479d415594e45d81d1d1023e9cbbd983e112bcc177f1a75313f21"
+      },
+      "family": "normal",
+      "frames": 9670832,
+      "included_in_proposed_main_roster": true,
+      "positive_labels": 0,
+      "primary_non_dos": false,
+      "publisher_path": "CAN-MIRGU/Benign/Day_4/Benign_day4_file1.log"
+    },
+    {
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Benign/Day_5/Benign_day5_file1.csv",
+        "sha256": "41431c7eeb8857967bb14323dcb02805b96a4ca93a2ce6138eec07af1863115d"
+      },
+      "family": "normal",
+      "frames": 10435392,
+      "included_in_proposed_main_roster": true,
+      "positive_labels": 0,
+      "primary_non_dos": false,
+      "publisher_path": "CAN-MIRGU/Benign/Day_5/Benign_day5_file1.log"
+    },
+    {
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-assessment-prep-20261215T180659Z/ingestion/canonical/CAN-MIRGU/Benign/Day_6/Benign_day6_file1.csv",
+        "sha256": "657757d9dd5d73a72f418408c3d192c99c09c7cb216ce6de2f031602fca9ea68"
+      },
+      "family": "normal",
+      "frames": 10276962,
+      "included_in_proposed_main_roster": true,
+      "positive_labels": 0,
+      "primary_non_dos": false,
+      "publisher_path": "CAN-MIRGU/Benign/Day_6/Benign_day6_file1.log"
+    }
+  ],
+  "remaining_admission": "Project/team prior-use disclosure and reviewer evidence for acquisition separation from source; absent search matches are not clearance.",
+  "status": "declared_before_any_target_scoring_unapproved",
+  "target_predictions": 0,
+  "uncertainty": "One conservative target unit cannot support the locked acquisition bootstrap; report insufficient support without an interval."
+}

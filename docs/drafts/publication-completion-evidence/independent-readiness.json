@@ -1,0 +1,432 @@
+{
+  "status": "not_ready_no_targets_approved",
+  "created_at": "2026-12-15",
+  "locked_protocol": {
+    "path": "/users/PAS2022/rf15/projects/lab/graphids/configs/experiments/shared_transfer_assessment_v1.json",
+    "sha256": "7c6cdf44d2122dabfb9e515336dc5a1b9b40a277a5f61ca561e9db3c0bc562a1"
+  },
+  "inventory": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/author-inventory.json",
+    "sha256": "303942a2ccf892a5b02a85282102177c7447456c173746e26980edfeb0183700"
+  },
+  "publisher_frame_contract": "Injection captures have publisher 0/1 frame labels; suspension uses window labels and is excluded. No label reconstruction from malformed metadata.",
+  "proposal": "Review all original real-injection logs and benign days before any outcome. Freeze calibration/evaluation acquisition roles only after original-session closure; day folders are leads, not verified acquisition IDs.",
+  "requirements": [
+    "Original acquisition/session IDs and all replay/derived links, closed before assigning roles",
+    "Project/team prior training, selection, scoring and inspection disclosure; absence of records is not clearance",
+    "Whole-corpus exact raw hashes, payload lengths, frame labels, clock and overlap review",
+    "Predeclared pure/mixed-DoS capture endpoint mapping; malformed/duplicate metadata keys cannot silently define families",
+    "Separate approved normal calibration and evaluation acquisitions; no role choice from target scores"
+  ],
+  "approved_recordings": 0,
+  "target_predictions": 0,
+  "acquisition_bootstrap": "Not run; independent acquisition support remains unknown. At least five eligible non-DoS acquisition groups and two per vehicle stratum are needed for protocol intervals.",
+  "candidate_files": [
+    {
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/Break_and_fog_light_attack.log",
+      "publisher_identity": "1peZYBrYoFdzS-ohKUrrIJG7Mg1IDBwA3",
+      "approved": false,
+      "original_acquisition_groups": null,
+      "project_prior_use": "awaiting_disclosure",
+      "family_endpoint": "requires_metadata_review",
+      "reviewed_format_only": false
+    },
+    {
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/Break_warning_attack.log",
+      "publisher_identity": "1AZ2_OaFcWM4knfQ6Cjb_8Paq0flEmSrL",
+      "approved": false,
+      "original_acquisition_groups": null,
+      "project_prior_use": "awaiting_disclosure",
+      "family_endpoint": "requires_metadata_review",
+      "reviewed_format_only": false
+    },
+    {
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/Door_open_warning_attack.log",
+      "publisher_identity": "1pmMaSeipjtdI19X1wxqImYkJoDqHnK-t",
+      "approved": false,
+      "original_acquisition_groups": null,
+      "project_prior_use": "awaiting_disclosure",
+      "family_endpoint": "requires_metadata_review",
+      "reviewed_format_only": false
+    },
+    {
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/DoS_attack.log",
+      "publisher_identity": "1Q6oYClbhFJIt3BCjy-T424S0tnOR_kzy",
+      "approved": false,
+      "original_acquisition_groups": null,
+      "project_prior_use": "awaiting_disclosure",
+      "family_endpoint": "requires_metadata_review",
+      "reviewed_format_only": false
+    },
+    {
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/Drive_mode_changing_attack.log",
+      "publisher_identity": "1xu4fgL2rmXrrGB9LZ6MJ-1ynBqTFpq8j",
+      "approved": false,
+      "original_acquisition_groups": null,
+      "project_prior_use": "awaiting_disclosure",
+      "family_endpoint": "requires_metadata_review",
+      "reviewed_format_only": false
+    },
+    {
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/EMS_attack.log",
+      "publisher_identity": "1ozrTxKKMyyh_ZwfjV7-YZFTTROAB8GwA",
+      "approved": false,
+      "original_acquisition_groups": null,
+      "project_prior_use": "awaiting_disclosure",
+      "family_endpoint": "requires_metadata_review",
+      "reviewed_format_only": false
+    },
+    {
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/EMS_replay_attack.log",
+      "publisher_identity": "1mpqhD_DPQF8eBf_aOxfCewfDki_Tc6hW",
+      "approved": false,
+      "original_acquisition_groups": null,
+      "project_prior_use": "awaiting_disclosure",
+      "family_endpoint": "requires_metadata_review",
+      "reviewed_format_only": false
+    },
+    {
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/EMS_replay_long_attack.log",
+      "publisher_identity": "1FacAvgJ1Ae6KLNaWsGLDjZLQz2oNr5L9",
+      "approved": false,
+      "original_acquisition_groups": null,
+      "project_prior_use": "awaiting_disclosure",
+      "family_endpoint": "requires_metadata_review",
+      "reviewed_format_only": false
+    },
+    {
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/FCA_warning_attack.log",
+      "publisher_identity": "1FMi9LW3_H7uVVdbUzw-AXOrVmgLCc2pk",
+      "approved": false,
+      "original_acquisition_groups": null,
+      "project_prior_use": "awaiting_disclosure",
+      "family_endpoint": "requires_metadata_review",
+      "reviewed_format_only": false
+    },
+    {
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/Fuzzing_random_IDs.log",
+      "publisher_identity": "1Z64eq-IPHxV6-hY8Qgx_0v42vicMl-iN",
+      "approved": false,
+      "original_acquisition_groups": null,
+      "project_prior_use": "awaiting_disclosure",
+      "family_endpoint": "requires_metadata_review",
+      "reviewed_format_only": false
+    },
+    {
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/Fuzzing_valid_IDs_DoS.log",
+      "publisher_identity": "1M6gtokRpOw0ruYY4Ut9P5XF3slydNAgJ",
+      "approved": false,
+      "original_acquisition_groups": null,
+      "project_prior_use": "awaiting_disclosure",
+      "family_endpoint": "requires_metadata_review",
+      "reviewed_format_only": false
+    },
+    {
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/Fuzzing_valid_IDs.log",
+      "publisher_identity": "1WVSMPL1yuWCxaqjI3qwynfexCcoa48Jn",
+      "approved": false,
+      "original_acquisition_groups": null,
+      "project_prior_use": "awaiting_disclosure",
+      "family_endpoint": "requires_metadata_review",
+      "reviewed_format_only": false
+    },
+    {
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/Gear_shifter_attack_1.log",
+      "publisher_identity": "16Q0woxJrp8uMmjK5kzBvBMOx2kpt0t0Q",
+      "approved": false,
+      "original_acquisition_groups": null,
+      "project_prior_use": "awaiting_disclosure",
+      "family_endpoint": "requires_metadata_review",
+      "reviewed_format_only": false
+    },
+    {
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/Gear_shifter_attack_2.log",
+      "publisher_identity": "1Ru8MhYkd5B-gclwvdIQNKAeYxAIyqx9w",
+      "approved": false,
+      "original_acquisition_groups": null,
+      "project_prior_use": "awaiting_disclosure",
+      "family_endpoint": "requires_metadata_review",
+      "reviewed_format_only": false
+    },
+    {
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/Max_speedometer_attack.log",
+      "publisher_identity": "1HUI7-jGfv5Moqq9EvWdAwKSjwAeXJFYj",
+      "approved": false,
+      "original_acquisition_groups": null,
+      "project_prior_use": "awaiting_disclosure",
+      "family_endpoint": "requires_metadata_review",
+      "reviewed_format_only": false
+    },
+    {
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/Min_speedometer_attack_1.log",
+      "publisher_identity": "1DygDoNdcWAKwm81Px-L7MCi46st4YbOD",
+      "approved": false,
+      "original_acquisition_groups": null,
+      "project_prior_use": "awaiting_disclosure",
+      "family_endpoint": "requires_metadata_review",
+      "reviewed_format_only": false
+    },
+    {
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/Min_speedometer_attack_2.log",
+      "publisher_identity": "1GTxHuViYrTBlt1rjAp1PyEb2Keg-Q460",
+      "approved": false,
+      "original_acquisition_groups": null,
+      "project_prior_use": "awaiting_disclosure",
+      "family_endpoint": "requires_metadata_review",
+      "reviewed_format_only": false
+    },
+    {
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/Min_speedometer_attack_3.log",
+      "publisher_identity": "1bcY6z_4HUcvpLCTgyPIL1-IEDcqOW7us",
+      "approved": false,
+      "original_acquisition_groups": null,
+      "project_prior_use": "awaiting_disclosure",
+      "family_endpoint": "requires_metadata_review",
+      "reviewed_format_only": false
+    },
+    {
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/Multiple_attacks_1.log",
+      "publisher_identity": "1yjUxMMvn4gQBJU2qwJ3uoZaisBi9QBI_",
+      "approved": false,
+      "original_acquisition_groups": null,
+      "project_prior_use": "awaiting_disclosure",
+      "family_endpoint": "requires_metadata_review",
+      "reviewed_format_only": false
+    },
+    {
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/Multiple_attacks_2.log",
+      "publisher_identity": "1JN13jfxxWss-cMGDD5WqO9K_EwcqugvT",
+      "approved": false,
+      "original_acquisition_groups": null,
+      "project_prior_use": "awaiting_disclosure",
+      "family_endpoint": "requires_metadata_review",
+      "reviewed_format_only": false
+    },
+    {
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/Parking_break_attack.log",
+      "publisher_identity": "1MGgapZNHFUrvC9EU4z2s6N8gL1sD9yJz",
+      "approved": false,
+      "original_acquisition_groups": null,
+      "project_prior_use": "awaiting_disclosure",
+      "family_endpoint": "requires_metadata_review",
+      "reviewed_format_only": true,
+      "format_receipt": {
+        "source": {
+          "identity": "1MGgapZNHFUrvC9EU4z2s6N8gL1sD9yJz",
+          "name": "Parking_break_attack.log",
+          "bytes": 6834566,
+          "path": "CAN-MIRGU/Attack/Real_attacks/Parking_break_attack.log"
+        },
+        "url": "https://drive.google.com/uc?export=download&id=1MGgapZNHFUrvC9EU4z2s6N8gL1sD9yJz",
+        "artifact": {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/Parking_break_attack.log",
+          "sha256": "d21a36ef6dda8b1da4b49c5125f060eff2f781f57a2865ef2497ab8e6ec36d71"
+        },
+        "labels": {
+          "0": 145588,
+          "1": 1076
+        },
+        "frames": 146664,
+        "interfaces": [
+          "can0"
+        ],
+        "payload_lengths": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "clock_regressions": 0,
+        "status": "passed_format_only"
+      }
+    },
+    {
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/Power_steering_attack.log",
+      "publisher_identity": "1aicCy_ukX1imwcBAQDv_u2zsdiu5csjP",
+      "approved": false,
+      "original_acquisition_groups": null,
+      "project_prior_use": "awaiting_disclosure",
+      "family_endpoint": "requires_metadata_review",
+      "reviewed_format_only": false
+    },
+    {
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/Reverse_speedometer_fuzzing_attack.log",
+      "publisher_identity": "1fKzlB9IYqUha7yNa3tCJa6R77IJiGcUP",
+      "approved": false,
+      "original_acquisition_groups": null,
+      "project_prior_use": "awaiting_disclosure",
+      "family_endpoint": "requires_metadata_review",
+      "reviewed_format_only": false
+    },
+    {
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/Steering_angle_attack.log",
+      "publisher_identity": "1OvXNMqVjGl18tw4O33BY0CxfX8bf-Ffr",
+      "approved": false,
+      "original_acquisition_groups": null,
+      "project_prior_use": "awaiting_disclosure",
+      "family_endpoint": "requires_metadata_review",
+      "reviewed_format_only": false
+    },
+    {
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/Steering_angle_replay.log",
+      "publisher_identity": "1s61OurYqYGtx163T0YiOYHKOIjKvNPKk",
+      "approved": false,
+      "original_acquisition_groups": null,
+      "project_prior_use": "awaiting_disclosure",
+      "family_endpoint": "requires_metadata_review",
+      "reviewed_format_only": false
+    },
+    {
+      "publisher_path": "CAN-MIRGU/Attack/Real_attacks/Wiper_warning_attack.log",
+      "publisher_identity": "1ffmbI7Nk6Z712AS71Fy7gOHlMNrfNvsf",
+      "approved": false,
+      "original_acquisition_groups": null,
+      "project_prior_use": "awaiting_disclosure",
+      "family_endpoint": "requires_metadata_review",
+      "reviewed_format_only": false
+    },
+    {
+      "publisher_path": "CAN-MIRGU/Benign/Day_1/Benign_day1_file1.log",
+      "publisher_identity": "1DIPT8SIn5w4CzHmjV3tZbxtmFweT92Pw",
+      "approved": false,
+      "original_acquisition_groups": null,
+      "project_prior_use": "awaiting_disclosure",
+      "family_endpoint": "normal",
+      "reviewed_format_only": false
+    },
+    {
+      "publisher_path": "CAN-MIRGU/Benign/Day_1/Benign_day1_file2.log",
+      "publisher_identity": "1eoOWGUKQIixKEXqa0bCBig2Dy2VUsMQc",
+      "approved": false,
+      "original_acquisition_groups": null,
+      "project_prior_use": "awaiting_disclosure",
+      "family_endpoint": "normal",
+      "reviewed_format_only": false
+    },
+    {
+      "publisher_path": "CAN-MIRGU/Benign/Day_1/Benign_day1_file3.log",
+      "publisher_identity": "1OWwz6DKPjJK-SqFLYiH0_6WoNQS1nFpa",
+      "approved": false,
+      "original_acquisition_groups": null,
+      "project_prior_use": "awaiting_disclosure",
+      "family_endpoint": "normal",
+      "reviewed_format_only": false
+    },
+    {
+      "publisher_path": "CAN-MIRGU/Benign/Day_1/Benign_day1_file4.log",
+      "publisher_identity": "1nIC87nPGTqzbxoBki-oBjRCf8leoGWKU",
+      "approved": false,
+      "original_acquisition_groups": null,
+      "project_prior_use": "awaiting_disclosure",
+      "family_endpoint": "normal",
+      "reviewed_format_only": false
+    },
+    {
+      "publisher_path": "CAN-MIRGU/Benign/Day_1/Benign_day1_file5.log",
+      "publisher_identity": "11-mrNwJ3KvwqThzs-U2E0zOFummO_iw6",
+      "approved": false,
+      "original_acquisition_groups": null,
+      "project_prior_use": "awaiting_disclosure",
+      "family_endpoint": "normal",
+      "reviewed_format_only": false
+    },
+    {
+      "publisher_path": "CAN-MIRGU/Benign/Day_1/Benign_day1_file6.log",
+      "publisher_identity": "1k81mBAefglDun26GlU9w-J8IZcOZxFj8",
+      "approved": false,
+      "original_acquisition_groups": null,
+      "project_prior_use": "awaiting_disclosure",
+      "family_endpoint": "normal",
+      "reviewed_format_only": true,
+      "format_receipt": {
+        "source": {
+          "identity": "1k81mBAefglDun26GlU9w-J8IZcOZxFj8",
+          "name": "Benign_day1_file6.log",
+          "bytes": 27520644,
+          "path": "CAN-MIRGU/Benign/Day_1/Benign_day1_file6.log"
+        },
+        "url": "https://drive.google.com/uc?export=download&id=1k81mBAefglDun26GlU9w-J8IZcOZxFj8",
+        "artifact": {
+          "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/source-results-review-20261212T203825Z/can-mirgu/Benign_day1_file6.log",
+          "sha256": "206c7d727a847804e415efe1e9bcc581463351e890541791ad901c94e2be5266"
+        },
+        "labels": {
+          "0": 589705,
+          "1": 0
+        },
+        "frames": 589705,
+        "interfaces": [
+          "can0"
+        ],
+        "payload_lengths": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "clock_regressions": 0,
+        "status": "passed_format_only"
+      }
+    },
+    {
+      "publisher_path": "CAN-MIRGU/Benign/Day_2/Benign_day2_file1.log",
+      "publisher_identity": "1ZHoZyt50kAFb3UsS2hObAr6JiXs7ydio",
+      "approved": false,
+      "original_acquisition_groups": null,
+      "project_prior_use": "awaiting_disclosure",
+      "family_endpoint": "normal",
+      "reviewed_format_only": false
+    },
+    {
+      "publisher_path": "CAN-MIRGU/Benign/Day_2/Benign_day2_file2.log",
+      "publisher_identity": "1S8AmnQ-WoRnICdgMD0jf7NZbIOibriSi",
+      "approved": false,
+      "original_acquisition_groups": null,
+      "project_prior_use": "awaiting_disclosure",
+      "family_endpoint": "normal",
+      "reviewed_format_only": false
+    },
+    {
+      "publisher_path": "CAN-MIRGU/Benign/Day_3/Benign_day3_file1.log",
+      "publisher_identity": "13aWF80Yu7Gbo2JqRw_IYP__U5IuTDbN_",
+      "approved": false,
+      "original_acquisition_groups": null,
+      "project_prior_use": "awaiting_disclosure",
+      "family_endpoint": "normal",
+      "reviewed_format_only": false
+    },
+    {
+      "publisher_path": "CAN-MIRGU/Benign/Day_4/Benign_day4_file1.log",
+      "publisher_identity": "1BN49E-IU0bK63lYS_Zz76h0px9BFxeeK",
+      "approved": false,
+      "original_acquisition_groups": null,
+      "project_prior_use": "awaiting_disclosure",
+      "family_endpoint": "normal",
+      "reviewed_format_only": false
+    },
+    {
+      "publisher_path": "CAN-MIRGU/Benign/Day_5/Benign_day5_file1.log",
+      "publisher_identity": "1LRslbkIqC5ZQU7orp5gRwgwy0JcfqQdV",
+      "approved": false,
+      "original_acquisition_groups": null,
+      "project_prior_use": "awaiting_disclosure",
+      "family_endpoint": "normal",
+      "reviewed_format_only": false
+    },
+    {
+      "publisher_path": "CAN-MIRGU/Benign/Day_6/Benign_day6_file1.log",
+      "publisher_identity": "1etLTQpXopEJTcOh5kVX-VZLlzoVOPoi4",
+      "approved": false,
+      "original_acquisition_groups": null,
+      "project_prior_use": "awaiting_disclosure",
+      "family_endpoint": "normal",
+      "reviewed_format_only": false
+    }
+  ]
+}

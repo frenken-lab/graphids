@@ -1,0 +1,56 @@
+{
+  "status": "passed",
+  "job_id": "58348014",
+  "cluster": "pitzer",
+  "slurm_state": "COMPLETED",
+  "exit_code": "0:0",
+  "cpu_tests": {
+    "passed": 15,
+    "deselected_gpu": 1,
+    "seconds": 37.35
+  },
+  "checks": [
+    "Ruff format and full graphids/tests/scripts lint",
+    "Outcome-blind historical SQL authorizer and immutable database check",
+    "Exact/path/directory provenance evidence separation without approval",
+    "Existing remote identity and synthetic three-model assessment workflows",
+    "All three model/report/timing identities and exact frozen thresholds",
+    "Original 19 publication/provenance artifact hashes unchanged",
+    "All four mode/axis readiness checks refuse the unapproved roster",
+    "ROAD QC and deterministic proposed-role counts recounted",
+    "Documentation lint and strict MkDocs build",
+    "Both Typst manuscripts compile"
+  ],
+  "inputs": {
+    "batch_script": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/evaluation-followup-20261212T140630Z/validation.sbatch",
+      "sha256": "ed58274dbb2136bfe3dbdf9cc1e0eb614604d5e5a6398e1fa902beff6b25849c"
+    },
+    "validation_log": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/evaluation-followup-20261212T140630Z/validation.log",
+      "sha256": "cf41eafe9b4f27660a1a7646878d1cfd90804e84b7fa05d2aedb70f4b166e950"
+    },
+    "verification": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/evaluation-followup-20261212T140630Z/verification.json",
+      "sha256": "43f088c316ef29c9a5d62c0657f7687fc082329f2020a6aea55cfbdee2c4b808"
+    },
+    "runner": {
+      "path": "/users/PAS2022/rf15/projects/lab/graphids/scripts/event_transfer_review.py",
+      "sha256": "7733237001fbdc33b7f9475c4def9c2c8aab7f93a43fce473d02dec0e867c7d1"
+    },
+    "tests": {
+      "path": "/users/PAS2022/rf15/projects/lab/graphids/tests/test_event_transfer_review.py",
+      "sha256": "bc2ac866b9e4d8b973b56642ed66b87f5b625fde3c1e38bcb41852bb2212b937"
+    }
+  },
+  "outputs": {
+    "methodology": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/evaluation-followup-20261212T140630Z/model-methodology.pdf",
+      "sha256": "c17555d2d218854a511cc89000ec396adf9dd827a3c9d070f806da6a30c99d87"
+    },
+    "results": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/evaluation-followup-20261212T140630Z/model-results.pdf",
+      "sha256": "5f0e5f4a878aa3cd5b68046385a3eb46b7743d70ed916c92a1a8251af4c93aa2"
+    }
+  }
+}

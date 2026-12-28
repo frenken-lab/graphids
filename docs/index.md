@@ -1,18 +1,30 @@
 # GraphIDS
 
-CAN bus intrusion detection with graph–Mamba models. New learning work uses
-[message-preserving inputs](reference/graph-mamba-events.md): individual CAN
-frames enter a bus-sequence Mamba encoder and learned causal graph readout.
-The [snapshot implementation](reference/graph-mamba.md) is archived for reproduction.
-The active Lightning/Slurm experiment path uses continuous event history and
-independent recording streams on one GPU.
+GraphIDS studies attacker-origin detection for individual CAN frames. Payload,
+identifier and timing features enter a shared Mamba encoder in bus order. Causal
+attention retrieves the latest earlier state per CAN ID before classification.
+Start with the [model explanation and three-frame example](reference/graph-mamba-events.md).
+
+The classifier core is the current implementation baseline, with completed
+three-seed source comparisons and a frozen external-dataset assessment.
+GraphIDS has mixed source rankings and poor frozen CAN-MIRGU transfer; see the
+[assessment record](https://github.com/frenken-lab/graphids/blob/main/docs/empirical-notes/2026-12-15-mirgu-frozen-assessment.md).
+Historical comparisons remain separate;
+the optional EMA has implementation checks but no measured quality benefit. Source
+validation has been reused for selection and diagnostic thresholds. Independent
+acquisition uncertainty and independent normal calibration remain unresolved;
+the public test loader currently reuses validation.
 
 ## Where to start
 
+- **[Repository walkthrough](reference/repository-walkthrough.md)** — follow a
+  recording through the model and understand the two training workflows.
+- **[Model and evidence](reference/graph-mamba-events.md)** — architecture,
+  state, training and which variants have been measured.
 - **[Module responsibilities](responsibilities.md)** — one-page map of
   what every layer owns from experiment YAML through runtime execution.
 - **[Config system](reference/config-architecture.md)** — how an
-  experiment YAML becomes a cache build, training run, or analysis job.
+  experiment YAML becomes a validated run, including how to inspect inheritance.
 - **[Data architecture](reference/data-architecture.md)** — raw rows,
   explicit representations, materialized views, and discovery/hypotheses.
 - **[Decisions](decisions/README.md)** — the ADR log. Permanent

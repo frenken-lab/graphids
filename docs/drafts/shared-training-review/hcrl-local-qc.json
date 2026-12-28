@@ -1,0 +1,163 @@
+{
+  "independent_approval": false,
+  "labels_verified": false,
+  "reason": "Canonical binary fields parse; original T/R and DLC mapping and capture lineage still require upstream evidence.",
+  "records": [
+    {
+      "counts": [
+        776163,
+        223836
+      ],
+      "first": 1478198376.389427,
+      "last": 1478199224.614432,
+      "normalized_sha256": "643f86ceb66c33df640c2c760195b3c7cf4fd279cedc650bb009c9d27b465096",
+      "path": "/fs/ess/PAS1266/graphids/raw/hcrl_ch/test_01_DoS/DoS-test.csv",
+      "payload_lengths": [
+        2,
+        8
+      ],
+      "sha256": "33c5bf2ac9bc8601d69d6ee08f849a85c1d29116fd24b3930351d963c24f5a28"
+    },
+    {
+      "counts": [
+        812260,
+        187739
+      ],
+      "first": 1478195721.903877,
+      "last": 1478196433.918585,
+      "normalized_sha256": "4580d29e79f3593597e0b9fb701df2490e638c85555045b43a1d73938fec227e",
+      "path": "/fs/ess/PAS1266/graphids/raw/hcrl_ch/test_02_fuzzing/fuzzing-test.csv",
+      "payload_lengths": [
+        2,
+        5,
+        8
+      ],
+      "sha256": "c8e9cb461795ec0e7b4912e2e7dc09c85315f2ebf63779247558681a14892d2e"
+    },
+    {
+      "counts": [
+        826792,
+        173207
+      ],
+      "first": 1478193190.056566,
+      "last": 1478193720.683635,
+      "normalized_sha256": "e2243b3e82170692df441f69ee3ca027a7b152cd07290f8ebd1e76fc99898574",
+      "path": "/fs/ess/PAS1266/graphids/raw/hcrl_ch/test_03_gear_spoofing/gear-test.csv",
+      "payload_lengths": [
+        2,
+        8
+      ],
+      "sha256": "c473dc206dce0f1da6494786f34c7847c0a7ffc70f714917e374074848a4061c"
+    },
+    {
+      "counts": [
+        830393,
+        169606
+      ],
+      "first": 1478191030.045114,
+      "last": 1478191580.110707,
+      "normalized_sha256": "a3ed3b9b5b57c18176f93c437dfe36ca3b73eaa89418c72b844fce22b7e4cb28",
+      "path": "/fs/ess/PAS1266/graphids/raw/hcrl_ch/test_04_rpm_spoofing/rpm-test.csv",
+      "payload_lengths": [
+        2,
+        8
+      ],
+      "sha256": "a60a9a8b8f20c7cc3a888a7f1905747983319f01f5a7b4afaa206945a49f0d99"
+    },
+    {
+      "counts": [
+        988871,
+        0
+      ],
+      "first": 1479121434.850202,
+      "last": 1479121941.286773,
+      "normalized_sha256": "5a44c8530d38136e798bee630dd61f612ef8684a5d8542f13d53ace04d546091",
+      "path": "/fs/ess/PAS1266/graphids/raw/hcrl_ch/train_01_attack_free/attack-free.csv",
+      "payload_lengths": [
+        1,
+        4,
+        7
+      ],
+      "sha256": "aecb5d38f670a9382a4c5df853bb724445bf5820a297b566d17d715ce55f0ab1"
+    },
+    {
+      "counts": [
+        2302088,
+        363685
+      ],
+      "first": 1478199224.614432,
+      "last": 1478201209.058944,
+      "normalized_sha256": "82bbd18efaa95fd45b5b5c75b833cfa1deaaedd4bb4044bc3796b22d2974b928",
+      "path": "/fs/ess/PAS1266/graphids/raw/hcrl_ch/train_02_with_attacks/DoS-train.csv",
+      "payload_lengths": [
+        2,
+        8
+      ],
+      "sha256": "551ead5b51087887ba4171a9dffb630124643ebd9d4e1142a802497fa5f412e9"
+    },
+    {
+      "counts": [
+        988871,
+        0
+      ],
+      "first": 1479121434.850202,
+      "last": 1479121941.286773,
+      "normalized_sha256": "5a44c8530d38136e798bee630dd61f612ef8684a5d8542f13d53ace04d546091",
+      "path": "/fs/ess/PAS1266/graphids/raw/hcrl_ch/train_02_with_attacks/attack-free.csv",
+      "payload_lengths": [
+        1,
+        4,
+        7
+      ],
+      "sha256": "aecb5d38f670a9382a4c5df853bb724445bf5820a297b566d17d715ce55f0ab1"
+    },
+    {
+      "counts": [
+        2534754,
+        304108
+      ],
+      "first": 1478196433.918585,
+      "last": 1478201209.058944,
+      "normalized_sha256": "39064249705e91d8c066a5cf3db64c607e5f64ceaf8adcf4c1ca081a1c9e9ca5",
+      "path": "/fs/ess/PAS1266/graphids/raw/hcrl_ch/train_02_with_attacks/fuzzing-train.csv",
+      "payload_lengths": [
+        2,
+        5,
+        6,
+        8
+      ],
+      "sha256": "a319b124fe198fb3aa98c4e247cfceba85bb22e0df087aa46f24828300624e64"
+    },
+    {
+      "counts": [
+        3019099,
+        424045
+      ],
+      "first": 1478193720.683635,
+      "last": 1478201209.058944,
+      "normalized_sha256": "fb953040a8b2fe51f6d4d864a69a131ccb56d77d05b92d2ff05778ee1ed978f9",
+      "path": "/fs/ess/PAS1266/graphids/raw/hcrl_ch/train_02_with_attacks/gear-train.csv",
+      "payload_lengths": [
+        2,
+        8
+      ],
+      "sha256": "90f20d9cfc8d03ce7895c429635682cd2e5edbb571847e64c582624c18e7490c"
+    },
+    {
+      "counts": [
+        3136413,
+        485291
+      ],
+      "first": 1478191580.110707,
+      "last": 1478201209.058944,
+      "normalized_sha256": "d8ecba4bd08e47d4d5494b0d58870da0a7cb27c17d8e75078ef7bbfa8c380c79",
+      "path": "/fs/ess/PAS1266/graphids/raw/hcrl_ch/train_02_with_attacks/rpm-train.csv",
+      "payload_lengths": [
+        2,
+        8
+      ],
+      "sha256": "e1fdbfefffddbb995931ba4a28d3a0636acf790538c9688b375dda748da010df"
+    }
+  ],
+  "status": "ingestion_only"
+}

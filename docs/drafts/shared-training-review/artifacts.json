@@ -1,0 +1,10 @@
+{
+  "README.md": "2a45d148c46ece8532275e12174da610783a9651bd7d8bc0f208a23beb2b7b62",
+  "hcrl-frame-overlap.json": "e1c84a9834d329c93f2bc078746126200e90dd9600f9f48b6e0dc4aec4c7f4dc",
+  "hcrl-local-qc.json": "d6d4ed43e42466fb68fa2cb4d03bb2bba24feb63e7fef91a6eaff0b5199c5615",
+  "hcrl-original-ingestion.json": "3d1728e160ac1f50e09b553a1778644b4aa9a0b7f1b4335bde43c479c5dc3cff",
+  "multicorpus-overlap-decision.json": "5a51b155f7249d72198a2ccc5cdf6584674ab01ddd0ece610baa0e379d72a5bd",
+  "multicorpus-split-review.json": "7bd9d8a9806d1c448f1d1f7555de183ff70927709c967a6c9e73341ff3a86269",
+  "source-studies.json": "996802584b444a3827def65f4735de959e0426c09a90562dd028cbc3e63dbd21",
+  "validation.json": "50e59bf76c449e3240118fca4d6d0feb283784c56ea62135833f31dfa4776121"
+}

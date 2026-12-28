@@ -1,0 +1,58 @@
+[
+  {
+    "name": "figshare-v2",
+    "url": "https://api.figshare.com/v2/articles/24805533/versions/2",
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/evaluation-provenance-20261204T151115Z/upstream-metadata/figshare-v2",
+    "sha256": "0bf6e2a106ece5903cff5a34dc3c6da3234fab07f49190276a3aa2cd7969e7d9",
+    "content_type": "application/json",
+    "bytes": 6160
+  },
+  {
+    "name": "figshare-v1",
+    "url": "https://api.figshare.com/v2/articles/24805533/versions/1",
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/evaluation-provenance-20261204T151115Z/upstream-metadata/figshare-v1",
+    "sha256": "5bfbc022b8eec38ff52e2478748d20e3c30e958348e0b395fe770d655dd8ab2b",
+    "content_type": "application/json",
+    "bytes": 6185
+  },
+  {
+    "name": "ctat-readme",
+    "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-train-and-test/src/2d293b6d0439c9a3d73c2e24b57943f9a6032162/README.md",
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/evaluation-provenance-20261204T151115Z/upstream-metadata/ctat-readme",
+    "sha256": "49903d1ab6856cb0033d7f74b3aa97cd2dceda587468f41dd6b2fa730d9392a4",
+    "content_type": "text/plain",
+    "bytes": 2272
+  },
+  {
+    "name": "can-dataset-2011-chevrolet-impala-normal-listing",
+    "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-dataset/src/c7e146cc75a5bac5d79e2a064e300e2276d24c51/2011-chevrolet-impala/attack-free/?pagelen=100",
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/evaluation-provenance-20261204T151115Z/upstream-metadata/can-dataset-2011-chevrolet-impala-normal-listing",
+    "sha256": "a7d7e3b6f38192f240d9b81493a28568776f2716a34996034290faf968e38f77",
+    "content_type": "application/json",
+    "bytes": 17886
+  },
+  {
+    "name": "can-dataset-2011-chevrolet-traverse-normal-listing",
+    "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-dataset/src/c7e146cc75a5bac5d79e2a064e300e2276d24c51/2011-chevrolet-traverse/attack-free/?pagelen=100",
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/evaluation-provenance-20261204T151115Z/upstream-metadata/can-dataset-2011-chevrolet-traverse-normal-listing",
+    "sha256": "3ccf8e2058bf0aa14d61729870e5ff0d5be1642dc30b92ad3a42c6b08dd3b43a",
+    "content_type": "application/json",
+    "bytes": 18051
+  },
+  {
+    "name": "can-dataset-2016-chevrolet-silverado-normal-listing",
+    "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-dataset/src/c7e146cc75a5bac5d79e2a064e300e2276d24c51/2016-chevrolet-silverado/attack-free/?pagelen=100",
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/evaluation-provenance-20261204T151115Z/upstream-metadata/can-dataset-2016-chevrolet-silverado-normal-listing",
+    "sha256": "6844a0a061a9be87cf47793a4bf20b47308785f7d55f4c8176f4b4c1713171c5",
+    "content_type": "application/json",
+    "bytes": 18934
+  },
+  {
+    "name": "can-dataset-2017-subaru-forester-normal-listing",
+    "url": "https://api.bitbucket.org/2.0/repositories/brooke-lampe/can-dataset/src/c7e146cc75a5bac5d79e2a064e300e2276d24c51/2017-subaru-forester/attack-free/?pagelen=100",
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/evaluation-provenance-20261204T151115Z/upstream-metadata/can-dataset-2017-subaru-forester-normal-listing",
+    "sha256": "6bd980c7bf53813ad5d99f30a7900492f80b661cbe1a6c554b3398d4d455431e",
+    "content_type": "application/json",
+    "bytes": 18599
+  }
+]

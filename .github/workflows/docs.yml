@@ -39,7 +39,7 @@ jobs:
         run: pip install -r requirements-docs.txt
       - name: Build site
         # mkdocstrings uses static Griffe analysis (allow_inspection: false in
-        # mkdocs.yml) — the package is never imported, so no torch/PyG in CI.
+        # mkdocs.yml) — the package is never imported during the docs build.
         run: mkdocs build --strict
       - name: Upload artifact
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'

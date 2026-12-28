@@ -1,0 +1,817 @@
+{
+  "scope": "Available local MLflow metadata; metric names only, no numeric outcomes or prediction arrays read. Includes deleted and failed runs conservatively. Missing file-level references never certify absence of earlier use.",
+  "job": "58149706",
+  "source_report": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/evaluation-provenance-20261204T151115Z/historical-inspection.json",
+    "sha256": "028ccaaccb065f38f2c78c061f456bd3c0fe2b843e700cd378e5ac56fe0ceac2"
+  },
+  "databases": [
+    {
+      "path": "/fs/ess/PAS1266/graphids/mlflow.db",
+      "bytes": 1797586944,
+      "mtime_ns": 1790610960986666520,
+      "unchanged": true,
+      "evaluation_runs": [
+        {
+          "run_uuid": "6c48d1a675bd46f58e8f707264898598",
+          "experiment": "graphids/set_01/fusion",
+          "name": "fusion_weighted_avg_set_01_seed42",
+          "status": "FINISHED",
+          "start_time": 1778119433446,
+          "evaluation_metric_key_count": 35
+        },
+        {
+          "run_uuid": "b14697d856314b7ca694aceec3e799b8",
+          "experiment": "graphids/set_01/fusion",
+          "name": "fusion_mlp_set_01_seed42",
+          "status": "FINISHED",
+          "start_time": 1778119509473,
+          "evaluation_metric_key_count": 35
+        },
+        {
+          "run_uuid": "946f415904e74221ab449ec98b8aafdb",
+          "experiment": "graphids/set_01/fusion",
+          "name": "fusion_dqn_set_01_seed42",
+          "status": "FINISHED",
+          "start_time": 1778122971639,
+          "evaluation_metric_key_count": 35
+        },
+        {
+          "run_uuid": "b6cf545afee04bd6a7097d50f43a32f2",
+          "experiment": "graphids/set_01/fusion",
+          "name": "fusion_bandit_set_01_seed42",
+          "status": "FINISHED",
+          "start_time": 1778130908857,
+          "evaluation_metric_key_count": 35
+        },
+        {
+          "run_uuid": "2a4f1f9df62b47268831f5fc41aa4b06",
+          "experiment": "graphids/set_01/fusion",
+          "name": "fusion_weighted_avg_set_01_seed42",
+          "status": "FINISHED",
+          "start_time": 1778143014915,
+          "evaluation_metric_key_count": 35
+        },
+        {
+          "run_uuid": "70b6016fc2da4a1ebbecdadd821c7cd6",
+          "experiment": "graphids/set_01/fusion",
+          "name": "fusion_moe_noaux_set_01_seed42",
+          "status": "FINISHED",
+          "start_time": 1778194527264,
+          "evaluation_metric_key_count": 41
+        },
+        {
+          "run_uuid": "458f34e2fff048e0a5643398f5f2fb26",
+          "experiment": "graphids/set_01/fusion",
+          "name": "fusion_moe_set_01_seed42",
+          "status": "FINISHED",
+          "start_time": 1778194829545,
+          "evaluation_metric_key_count": 41
+        },
+        {
+          "run_uuid": "2e328604584440cc916714ab307abce2",
+          "experiment": "graphids/set_01/fusion",
+          "name": "fusion_mlp_set_01_seed42",
+          "status": "FINISHED",
+          "start_time": 1778199116821,
+          "evaluation_metric_key_count": 209
+        },
+        {
+          "run_uuid": "b36e17f42c15453a9531af1bbfb82830",
+          "experiment": "graphids/set_01/fusion",
+          "name": "fusion_weighted_avg_set_01_seed42",
+          "status": "FINISHED",
+          "start_time": 1778199116986,
+          "evaluation_metric_key_count": 209
+        },
+        {
+          "run_uuid": "cec93b7faeed4e49ae4c71914d686845",
+          "experiment": "graphids/set_01/fusion",
+          "name": "fusion_moe_noaux_set_01_seed42",
+          "status": "FINISHED",
+          "start_time": 1778199117040,
+          "evaluation_metric_key_count": 212
+        },
+        {
+          "run_uuid": "9e80108cc9334a138aa59234109adb53",
+          "experiment": "graphids/set_01/fusion",
+          "name": "fusion_dqn_set_01_seed42",
+          "status": "FINISHED",
+          "start_time": 1778199117931,
+          "evaluation_metric_key_count": 211
+        },
+        {
+          "run_uuid": "7a2ed4296c7a447c9d8ada882d2dedca",
+          "experiment": "graphids/set_01/fusion",
+          "name": "fusion_bandit_set_01_seed42",
+          "status": "FINISHED",
+          "start_time": 1778199122705,
+          "evaluation_metric_key_count": 211
+        },
+        {
+          "run_uuid": "9ff2aa71551341d984922ce09965f977",
+          "experiment": "graphids/set_01/fusion",
+          "name": "fusion_moe_set_01_seed42",
+          "status": "FINISHED",
+          "start_time": 1778199543634,
+          "evaluation_metric_key_count": 209
+        },
+        {
+          "run_uuid": "87a79147bbb646749111d34f76adee29",
+          "experiment": "graphids/set_01/gat_loss",
+          "name": "gat_loss_focal_set_01_seed42",
+          "status": "FINISHED",
+          "start_time": 1778112345657,
+          "evaluation_metric_key_count": 210
+        },
+        {
+          "run_uuid": "7295344cea0d4f19ae32b3f2ff3aade2",
+          "experiment": "graphids/set_01/gat_loss",
+          "name": "gat_loss_ce_set_01_seed42",
+          "status": "FINISHED",
+          "start_time": 1778112439533,
+          "evaluation_metric_key_count": 208
+        },
+        {
+          "run_uuid": "1e0ec51a973c4d5c8f31548bac370c8e",
+          "experiment": "graphids/set_01/gat_loss",
+          "name": "gat_loss_weighted_ce_set_01_seed42",
+          "status": "FINISHED",
+          "start_time": 1778112715292,
+          "evaluation_metric_key_count": 208
+        },
+        {
+          "run_uuid": "bbe8e2ad6ba5477d82dcd9ee229acf06",
+          "experiment": "graphids/set_01/gat_sampling",
+          "name": "gat_sampling_none_set_01_seed42",
+          "status": "FAILED",
+          "start_time": 1778108128601,
+          "evaluation_metric_key_count": 244
+        },
+        {
+          "run_uuid": "3db3cd9d720f4a9c9916869408ea6f9d",
+          "experiment": "graphids/set_01/gat_sampling",
+          "name": "gat_sampling_curriculum_vgae_set_01_seed42",
+          "status": "FINISHED",
+          "start_time": 1778110478581,
+          "evaluation_metric_key_count": 454
+        },
+        {
+          "run_uuid": "54f81026143646d18054604374c727dc",
+          "experiment": "graphids/set_01/gat_sampling",
+          "name": "gat_sampling_none_set_01_seed42",
+          "status": "FINISHED",
+          "start_time": 1778113639321,
+          "evaluation_metric_key_count": 209
+        },
+        {
+          "run_uuid": "24c19aab1797482983cae77a00729196",
+          "experiment": "graphids/set_01/id_encoding",
+          "name": "id_encoding_hash_set_01_seed42",
+          "status": "FINISHED",
+          "start_time": 1778109404343,
+          "evaluation_metric_key_count": 454
+        },
+        {
+          "run_uuid": "5afa76dbe5a544afbded8693b990aeb1",
+          "experiment": "graphids/set_01/id_encoding",
+          "name": "id_encoding_lookup_set_01_seed42",
+          "status": "FINISHED",
+          "start_time": 1778115324723,
+          "evaluation_metric_key_count": 210
+        },
+        {
+          "run_uuid": "315252bf74924c488be59e04d8c0b67b",
+          "experiment": "graphids/set_01/student_nokd",
+          "name": "student_nokd_student_vgae_nokd_set_01_seed42",
+          "status": "FINISHED",
+          "start_time": 1778213957963,
+          "evaluation_metric_key_count": 98
+        },
+        {
+          "run_uuid": "d3215a97fd11434ea40213f5c792c340",
+          "experiment": "graphids/set_01/student_nokd",
+          "name": "student_nokd_student_gat_nokd_set_01_seed42",
+          "status": "FINISHED",
+          "start_time": 1778214065141,
+          "evaluation_metric_key_count": 210
+        },
+        {
+          "run_uuid": "70bc4c55f06943178d1bff17d6e927c7",
+          "experiment": "graphids/set_01/unsupervised",
+          "name": "unsupervised_vgae_set_01_seed42",
+          "status": "FINISHED",
+          "start_time": 1778101342461,
+          "evaluation_metric_key_count": 342
+        },
+        {
+          "run_uuid": "5c58eccd7d284415a025b1797ff3b5a9",
+          "experiment": "graphids/set_02/fusion",
+          "name": "fusion_dqn_set_02_seed42",
+          "status": "FINISHED",
+          "start_time": 1778119388805,
+          "evaluation_metric_key_count": 35
+        },
+        {
+          "run_uuid": "b35e3223ec824a48a0d19f8dbc85cdea",
+          "experiment": "graphids/set_02/fusion",
+          "name": "fusion_weighted_avg_set_02_seed42",
+          "status": "FINISHED",
+          "start_time": 1778119477968,
+          "evaluation_metric_key_count": 35
+        },
+        {
+          "run_uuid": "4c4f2154cfda48ff8510d5b4d44d295b",
+          "experiment": "graphids/set_02/fusion",
+          "name": "fusion_mlp_set_02_seed42",
+          "status": "FINISHED",
+          "start_time": 1778119601647,
+          "evaluation_metric_key_count": 35
+        },
+        {
+          "run_uuid": "2eb65ed8077e492d8e92d47cde2cc3ec",
+          "experiment": "graphids/set_02/fusion",
+          "name": "fusion_bandit_set_02_seed42",
+          "status": "FINISHED",
+          "start_time": 1778128598664,
+          "evaluation_metric_key_count": 35
+        },
+        {
+          "run_uuid": "f3f7d0cbdb57491d95b54a3d1969363f",
+          "experiment": "graphids/set_02/fusion",
+          "name": "fusion_weighted_avg_set_02_seed42",
+          "status": "FINISHED",
+          "start_time": 1778143999697,
+          "evaluation_metric_key_count": 35
+        },
+        {
+          "run_uuid": "55d19471e5794c9e8646b68262ead58d",
+          "experiment": "graphids/set_02/fusion",
+          "name": "fusion_moe_noaux_set_02_seed42",
+          "status": "FINISHED",
+          "start_time": 1778194142921,
+          "evaluation_metric_key_count": 42
+        },
+        {
+          "run_uuid": "43a0db4cfe364a0bacf6e2bc8ef1b118",
+          "experiment": "graphids/set_02/fusion",
+          "name": "fusion_moe_set_02_seed42",
+          "status": "FINISHED",
+          "start_time": 1778194315692,
+          "evaluation_metric_key_count": 42
+        },
+        {
+          "run_uuid": "251f00c8fa5f4eecb9fcfed65d6a5144",
+          "experiment": "graphids/set_02/fusion",
+          "name": "fusion_weighted_avg_set_02_seed42",
+          "status": "FINISHED",
+          "start_time": 1778199117834,
+          "evaluation_metric_key_count": 207
+        },
+        {
+          "run_uuid": "53059e30df0c47b7b7507e991b579913",
+          "experiment": "graphids/set_02/fusion",
+          "name": "fusion_mlp_set_02_seed42",
+          "status": "FINISHED",
+          "start_time": 1778199117947,
+          "evaluation_metric_key_count": 208
+        },
+        {
+          "run_uuid": "417eb9acd9ac4356a96ebb70e1a5e85f",
+          "experiment": "graphids/set_02/fusion",
+          "name": "fusion_bandit_set_02_seed42",
+          "status": "FINISHED",
+          "start_time": 1778199117705,
+          "evaluation_metric_key_count": 208
+        },
+        {
+          "run_uuid": "e1a62e148cbc4f5d8e3098fc3471dbbf",
+          "experiment": "graphids/set_02/fusion",
+          "name": "fusion_dqn_set_02_seed42",
+          "status": "FINISHED",
+          "start_time": 1778199117454,
+          "evaluation_metric_key_count": 208
+        },
+        {
+          "run_uuid": "a75c796b7cca446d8d998a4c727c93c0",
+          "experiment": "graphids/set_02/fusion",
+          "name": "fusion_moe_noaux_set_02_seed42",
+          "status": "FINISHED",
+          "start_time": 1778199117445,
+          "evaluation_metric_key_count": 208
+        },
+        {
+          "run_uuid": "4d8b6bf6c13c469dbace544aef02df0e",
+          "experiment": "graphids/set_02/fusion",
+          "name": "fusion_moe_set_02_seed42",
+          "status": "FINISHED",
+          "start_time": 1778199537590,
+          "evaluation_metric_key_count": 208
+        },
+        {
+          "run_uuid": "4f40702d6b1a4b6a8e68277fcf64d859",
+          "experiment": "graphids/set_02/gat_loss",
+          "name": "gat_loss_focal_set_02_seed42",
+          "status": "FINISHED",
+          "start_time": 1778109523118,
+          "evaluation_metric_key_count": 452
+        },
+        {
+          "run_uuid": "50da17c6646b47ea90696e24ccf10064",
+          "experiment": "graphids/set_02/gat_loss",
+          "name": "gat_loss_weighted_ce_set_02_seed42",
+          "status": "FINISHED",
+          "start_time": 1778110668531,
+          "evaluation_metric_key_count": 453
+        },
+        {
+          "run_uuid": "68ab736fba9f4a90bc04d7ab835ee962",
+          "experiment": "graphids/set_02/gat_loss",
+          "name": "gat_loss_ce_set_02_seed42",
+          "status": "FINISHED",
+          "start_time": 1778114338164,
+          "evaluation_metric_key_count": 208
+        },
+        {
+          "run_uuid": "feaeb1bf2a7a4e1eb8e823d199219ecd",
+          "experiment": "graphids/set_02/gat_sampling",
+          "name": "gat_sampling_curriculum_random_set_02_seed42",
+          "status": "FINISHED",
+          "start_time": 1778110686072,
+          "evaluation_metric_key_count": 453
+        },
+        {
+          "run_uuid": "528d790ac9804e1a825fa75fee3306bb",
+          "experiment": "graphids/set_02/gat_sampling",
+          "name": "gat_sampling_curriculum_vgae_set_02_seed42",
+          "status": "FINISHED",
+          "start_time": 1778111884135,
+          "evaluation_metric_key_count": 452
+        },
+        {
+          "run_uuid": "798eaa8fb4184a6a87377f87ae254532",
+          "experiment": "graphids/set_02/gat_sampling",
+          "name": "gat_sampling_none_set_02_seed42",
+          "status": "FINISHED",
+          "start_time": 1778116796256,
+          "evaluation_metric_key_count": 208
+        },
+        {
+          "run_uuid": "9bfb99b115794bc9968fb0e404ee78b9",
+          "experiment": "graphids/set_02/id_encoding",
+          "name": "id_encoding_hash_set_02_seed42",
+          "status": "FINISHED",
+          "start_time": 1778117121372,
+          "evaluation_metric_key_count": 208
+        },
+        {
+          "run_uuid": "428075f96dd24fbc89a067793b48b390",
+          "experiment": "graphids/set_02/id_encoding",
+          "name": "id_encoding_lookup_set_02_seed42",
+          "status": "FINISHED",
+          "start_time": 1778117135719,
+          "evaluation_metric_key_count": 208
+        },
+        {
+          "run_uuid": "aa2ed8649f534b47b85aa96922a81432",
+          "experiment": "graphids/set_02/student_nokd",
+          "name": "student_nokd_student_gat_nokd_set_02_seed42",
+          "status": "FINISHED",
+          "start_time": 1778214417801,
+          "evaluation_metric_key_count": 208
+        },
+        {
+          "run_uuid": "8101cb49de574a0a9347b6034d0990cc",
+          "experiment": "graphids/set_02/student_nokd",
+          "name": "student_nokd_student_vgae_nokd_set_02_seed42",
+          "status": "FINISHED",
+          "start_time": 1778214819424,
+          "evaluation_metric_key_count": 98
+        },
+        {
+          "run_uuid": "1446b20f82e947ef81c6fea163faeb93",
+          "experiment": "graphids/set_02/unsupervised",
+          "name": "unsupervised_vgae_set_02_seed42",
+          "status": "FINISHED",
+          "start_time": 1778097275661,
+          "evaluation_metric_key_count": 98
+        },
+        {
+          "run_uuid": "7d87b06a6f294a79901ff2d332f85063",
+          "experiment": "graphids/set_02/unsupervised",
+          "name": "unsupervised_vgae_set_02_seed42",
+          "status": "FINISHED",
+          "start_time": 1778099554577,
+          "evaluation_metric_key_count": 342
+        },
+        {
+          "run_uuid": "2701e533d55042a4b31b442a23ec68b6",
+          "experiment": "graphids/set_02/unsupervised",
+          "name": "unsupervised_vgae_set_02_seed42",
+          "status": "FINISHED",
+          "start_time": 1778102076916,
+          "evaluation_metric_key_count": 342
+        },
+        {
+          "run_uuid": "83893dc684f8464bae2c9c4bcbabdc23",
+          "experiment": "graphids/set_03/fusion",
+          "name": "fusion_dqn_set_03_seed42",
+          "status": "FINISHED",
+          "start_time": 1778119357671,
+          "evaluation_metric_key_count": 35
+        },
+        {
+          "run_uuid": "2e33cf25be724c3981adfe94647657a0",
+          "experiment": "graphids/set_03/fusion",
+          "name": "fusion_weighted_avg_set_03_seed42",
+          "status": "FINISHED",
+          "start_time": 1778119448526,
+          "evaluation_metric_key_count": 35
+        },
+        {
+          "run_uuid": "7189f48f66ee44b889f96542c85c8dc5",
+          "experiment": "graphids/set_03/fusion",
+          "name": "fusion_mlp_set_03_seed42",
+          "status": "FINISHED",
+          "start_time": 1778119539777,
+          "evaluation_metric_key_count": 35
+        },
+        {
+          "run_uuid": "a90f9dd34c4840be941e8b0878459248",
+          "experiment": "graphids/set_03/fusion",
+          "name": "fusion_bandit_set_03_seed42",
+          "status": "FINISHED",
+          "start_time": 1778126086410,
+          "evaluation_metric_key_count": 35
+        },
+        {
+          "run_uuid": "346a886fc40042559097dbce559105a3",
+          "experiment": "graphids/set_03/fusion",
+          "name": "fusion_weighted_avg_set_03_seed42",
+          "status": "FINISHED",
+          "start_time": 1778153935610,
+          "evaluation_metric_key_count": 35
+        },
+        {
+          "run_uuid": "3f223babc014476a97d05323d2b85005",
+          "experiment": "graphids/set_03/fusion",
+          "name": "fusion_moe_set_03_seed42",
+          "status": "FINISHED",
+          "start_time": 1778194527908,
+          "evaluation_metric_key_count": 42
+        },
+        {
+          "run_uuid": "b565f45ebad74c2287c3851707de64d5",
+          "experiment": "graphids/set_03/fusion",
+          "name": "fusion_moe_noaux_set_03_seed42",
+          "status": "FINISHED",
+          "start_time": 1778194830000,
+          "evaluation_metric_key_count": 42
+        },
+        {
+          "run_uuid": "3c131ae88e65496fae2a0d14bee6793b",
+          "experiment": "graphids/set_03/fusion",
+          "name": "fusion_bandit_set_03_seed42",
+          "status": "FINISHED",
+          "start_time": 1778199117444,
+          "evaluation_metric_key_count": 216
+        },
+        {
+          "run_uuid": "b2272006851d4446b735657ecb35f73b",
+          "experiment": "graphids/set_03/fusion",
+          "name": "fusion_moe_noaux_set_03_seed42",
+          "status": "FINISHED",
+          "start_time": 1778199117528,
+          "evaluation_metric_key_count": 215
+        },
+        {
+          "run_uuid": "380f978b4da349e2afa88d792b79f992",
+          "experiment": "graphids/set_03/fusion",
+          "name": "fusion_weighted_avg_set_03_seed42",
+          "status": "FINISHED",
+          "start_time": 1778199117529,
+          "evaluation_metric_key_count": 216
+        },
+        {
+          "run_uuid": "4728537f3fda4d97983f1bad51604c95",
+          "experiment": "graphids/set_03/fusion",
+          "name": "fusion_mlp_set_03_seed42",
+          "status": "FINISHED",
+          "start_time": 1778199117494,
+          "evaluation_metric_key_count": 215
+        },
+        {
+          "run_uuid": "f362cfa9ed1c4b28aa60c42e48f5c361",
+          "experiment": "graphids/set_03/fusion",
+          "name": "fusion_dqn_set_03_seed42",
+          "status": "FINISHED",
+          "start_time": 1778199117444,
+          "evaluation_metric_key_count": 216
+        },
+        {
+          "run_uuid": "a0e1b7d9c4384df8afb32ca214264b82",
+          "experiment": "graphids/set_03/fusion",
+          "name": "fusion_moe_set_03_seed42",
+          "status": "FINISHED",
+          "start_time": 1778199537607,
+          "evaluation_metric_key_count": 214
+        },
+        {
+          "run_uuid": "95a6c21f5a774f2dbd80493af0df0c88",
+          "experiment": "graphids/set_03/gat_loss",
+          "name": "gat_loss_focal_set_03_seed42",
+          "status": "FINISHED",
+          "start_time": 1778108546760,
+          "evaluation_metric_key_count": 459
+        },
+        {
+          "run_uuid": "cc0b00c9b9b84ac3bf2e9b84bb30c053",
+          "experiment": "graphids/set_03/gat_loss",
+          "name": "gat_loss_ce_set_03_seed42",
+          "status": "FINISHED",
+          "start_time": 1778109611796,
+          "evaluation_metric_key_count": 456
+        },
+        {
+          "run_uuid": "f108135d796a45b484dc6d519fdb35fc",
+          "experiment": "graphids/set_03/gat_loss",
+          "name": "gat_loss_weighted_ce_set_03_seed42",
+          "status": "FINISHED",
+          "start_time": 1778109698538,
+          "evaluation_metric_key_count": 457
+        },
+        {
+          "run_uuid": "0270792167234abcbd63e5edf4f9e911",
+          "experiment": "graphids/set_03/gat_sampling",
+          "name": "gat_sampling_curriculum_random_set_03_seed42",
+          "status": "FINISHED",
+          "start_time": 1778109745995,
+          "evaluation_metric_key_count": 457
+        },
+        {
+          "run_uuid": "8af978cbc9b54babbad46c12ee1b6209",
+          "experiment": "graphids/set_03/gat_sampling",
+          "name": "gat_sampling_none_set_03_seed42",
+          "status": "FINISHED",
+          "start_time": 1778116565881,
+          "evaluation_metric_key_count": 215
+        },
+        {
+          "run_uuid": "b53b57e0b25240e48aace48ede116b7a",
+          "experiment": "graphids/set_03/gat_sampling",
+          "name": "gat_sampling_curriculum_vgae_set_03_seed42",
+          "status": "FINISHED",
+          "start_time": 1778116655903,
+          "evaluation_metric_key_count": 213
+        },
+        {
+          "run_uuid": "8107d12c690e421fae54a52971e3de86",
+          "experiment": "graphids/set_03/id_encoding",
+          "name": "id_encoding_lookup_set_03_seed42",
+          "status": "FINISHED",
+          "start_time": 1778109879031,
+          "evaluation_metric_key_count": 458
+        },
+        {
+          "run_uuid": "5c61d2e7e8b94051ab6230efc195e617",
+          "experiment": "graphids/set_03/id_encoding",
+          "name": "id_encoding_hash_set_03_seed42",
+          "status": "FINISHED",
+          "start_time": 1778116589885,
+          "evaluation_metric_key_count": 213
+        },
+        {
+          "run_uuid": "3dda2aa02f16473ca2d8e7f25f4b60c4",
+          "experiment": "graphids/set_03/student_nokd",
+          "name": "student_nokd_student_vgae_nokd_set_03_seed42",
+          "status": "FINISHED",
+          "start_time": 1778213493626,
+          "evaluation_metric_key_count": 102
+        },
+        {
+          "run_uuid": "9c33028fe3834800ac950938b22a1696",
+          "experiment": "graphids/set_03/student_nokd",
+          "name": "student_nokd_student_gat_nokd_set_03_seed42",
+          "status": "FINISHED",
+          "start_time": 1778214124988,
+          "evaluation_metric_key_count": 215
+        },
+        {
+          "run_uuid": "b610fc9f46e64ec1a76fe3ecff945a0e",
+          "experiment": "graphids/set_03/unsupervised",
+          "name": "unsupervised_vgae_set_03_seed42",
+          "status": "FINISHED",
+          "start_time": 1778101229217,
+          "evaluation_metric_key_count": 346
+        },
+        {
+          "run_uuid": "465646a985d14f729dd8f0a02217d705",
+          "experiment": "graphids/set_04/fusion",
+          "name": "fusion_weighted_avg_set_04_seed42",
+          "status": "FINISHED",
+          "start_time": 1778119420047,
+          "evaluation_metric_key_count": 35
+        },
+        {
+          "run_uuid": "4f148199761c4048866453568f5a902b",
+          "experiment": "graphids/set_04/fusion",
+          "name": "fusion_mlp_set_04_seed42",
+          "status": "FINISHED",
+          "start_time": 1778119477977,
+          "evaluation_metric_key_count": 35
+        },
+        {
+          "run_uuid": "547d0c6e6e43499fa4d818b40278cda4",
+          "experiment": "graphids/set_04/fusion",
+          "name": "fusion_dqn_set_04_seed42",
+          "status": "FINISHED",
+          "start_time": 1778123181697,
+          "evaluation_metric_key_count": 35
+        },
+        {
+          "run_uuid": "016f47857b024301b36e97b746e70f32",
+          "experiment": "graphids/set_04/fusion",
+          "name": "fusion_bandit_set_04_seed42",
+          "status": "FINISHED",
+          "start_time": 1778124583420,
+          "evaluation_metric_key_count": 35
+        },
+        {
+          "run_uuid": "2b89e0e748ec42329df2472c45d74d7e",
+          "experiment": "graphids/set_04/fusion",
+          "name": "fusion_weighted_avg_set_04_seed42",
+          "status": "FINISHED",
+          "start_time": 1778150807635,
+          "evaluation_metric_key_count": 35
+        },
+        {
+          "run_uuid": "4c0f006d0a1a4c7285d8cd667471ebee",
+          "experiment": "graphids/set_04/fusion",
+          "name": "fusion_moe_set_04_seed42",
+          "status": "FINISHED",
+          "start_time": 1778190180944,
+          "evaluation_metric_key_count": 44
+        },
+        {
+          "run_uuid": "1285fb11d1704ab2bd5177befc2c3ac0",
+          "experiment": "graphids/set_04/fusion",
+          "name": "fusion_moe_noaux_set_04_seed42",
+          "status": "FINISHED",
+          "start_time": 1778190492041,
+          "evaluation_metric_key_count": 44
+        },
+        {
+          "run_uuid": "e35c63504a0d463f88dc1d0ec41a7a6c",
+          "experiment": "graphids/set_04/fusion",
+          "name": "fusion_moe_noaux_set_04_seed42",
+          "status": "FINISHED",
+          "start_time": 1778199063375,
+          "evaluation_metric_key_count": 44
+        },
+        {
+          "run_uuid": "6e0223418c114c54b2e6c934250865de",
+          "experiment": "graphids/set_04/fusion",
+          "name": "fusion_moe_set_04_seed42",
+          "status": "FINISHED",
+          "start_time": 1778199063375,
+          "evaluation_metric_key_count": 44
+        },
+        {
+          "run_uuid": "21bbe7aba8354bb5b0d944bcf7cb1538",
+          "experiment": "graphids/set_04/fusion",
+          "name": "fusion_moe_noaux_set_04_seed42",
+          "status": "FINISHED",
+          "start_time": 1778199122499,
+          "evaluation_metric_key_count": 213
+        },
+        {
+          "run_uuid": "a2c435c9045949d3b0160bb4eaf27339",
+          "experiment": "graphids/set_04/fusion",
+          "name": "fusion_weighted_avg_set_04_seed42",
+          "status": "FINISHED",
+          "start_time": 1778199122498,
+          "evaluation_metric_key_count": 213
+        },
+        {
+          "run_uuid": "f0f904741bf6479d83704c86dfc065d0",
+          "experiment": "graphids/set_04/fusion",
+          "name": "fusion_mlp_set_04_seed42",
+          "status": "FINISHED",
+          "start_time": 1778199122618,
+          "evaluation_metric_key_count": 215
+        },
+        {
+          "run_uuid": "bb37e2300e5d41ddaa1c7c1eb10659a2",
+          "experiment": "graphids/set_04/fusion",
+          "name": "fusion_dqn_set_04_seed42",
+          "status": "FINISHED",
+          "start_time": 1778199127441,
+          "evaluation_metric_key_count": 213
+        },
+        {
+          "run_uuid": "438b41d2a79e44e8a7a46f52a87c8ae1",
+          "experiment": "graphids/set_04/fusion",
+          "name": "fusion_bandit_set_04_seed42",
+          "status": "FINISHED",
+          "start_time": 1778199127440,
+          "evaluation_metric_key_count": 213
+        },
+        {
+          "run_uuid": "b8089c15e529402fa92999e5de909d1a",
+          "experiment": "graphids/set_04/gat_loss",
+          "name": "gat_loss_focal_set_04_seed42",
+          "status": "FINISHED",
+          "start_time": 1778112555340,
+          "evaluation_metric_key_count": 214
+        },
+        {
+          "run_uuid": "599547ca372245ba80bdc0ab14e27fea",
+          "experiment": "graphids/set_04/gat_loss",
+          "name": "gat_loss_ce_set_04_seed42",
+          "status": "FINISHED",
+          "start_time": 1778113101380,
+          "evaluation_metric_key_count": 214
+        },
+        {
+          "run_uuid": "dfa465ee231040148e8b8022587e1d3c",
+          "experiment": "graphids/set_04/gat_loss",
+          "name": "gat_loss_weighted_ce_set_04_seed42",
+          "status": "FINISHED",
+          "start_time": 1778115565768,
+          "evaluation_metric_key_count": 216
+        },
+        {
+          "run_uuid": "d555943650394a2da710febdd2e0b708",
+          "experiment": "graphids/set_04/gat_sampling",
+          "name": "gat_sampling_none_set_04_seed42",
+          "status": "FINISHED",
+          "start_time": 1778115631512,
+          "evaluation_metric_key_count": 213
+        },
+        {
+          "run_uuid": "30af47d8a51d430daa853423980fee1b",
+          "experiment": "graphids/set_04/gat_sampling",
+          "name": "gat_sampling_curriculum_random_set_04_seed42",
+          "status": "FINISHED",
+          "start_time": 1778115666088,
+          "evaluation_metric_key_count": 213
+        },
+        {
+          "run_uuid": "a3c15916b3074e4f84e843bb3cca99f1",
+          "experiment": "graphids/set_04/gat_sampling",
+          "name": "gat_sampling_curriculum_vgae_set_04_seed42",
+          "status": "FINISHED",
+          "start_time": 1778115707903,
+          "evaluation_metric_key_count": 216
+        },
+        {
+          "run_uuid": "ae61d369739e40c394481ee47303b2cd",
+          "experiment": "graphids/set_04/id_encoding",
+          "name": "id_encoding_lookup_set_04_seed42",
+          "status": "FINISHED",
+          "start_time": 1778110147258,
+          "evaluation_metric_key_count": 457
+        },
+        {
+          "run_uuid": "97d8683a10da406583383d504c0a792b",
+          "experiment": "graphids/set_04/id_encoding",
+          "name": "id_encoding_hash_set_04_seed42",
+          "status": "FINISHED",
+          "start_time": 1778115630306,
+          "evaluation_metric_key_count": 216
+        },
+        {
+          "run_uuid": "107d48961ebd4145ac9b7a43abdfac9f",
+          "experiment": "graphids/set_04/student_nokd",
+          "name": "student_nokd_student_gat_nokd_set_04_seed42",
+          "status": "FINISHED",
+          "start_time": 1778213672922,
+          "evaluation_metric_key_count": 213
+        },
+        {
+          "run_uuid": "95c660848a2f4bbc99470583403a5027",
+          "experiment": "graphids/set_04/student_nokd",
+          "name": "student_nokd_student_vgae_nokd_set_04_seed42",
+          "status": "FINISHED",
+          "start_time": 1778214285671,
+          "evaluation_metric_key_count": 104
+        },
+        {
+          "run_uuid": "9e9e8bb133b1400c8fb3768fa1414297",
+          "experiment": "graphids/set_04/unsupervised",
+          "name": "unsupervised_vgae_set_04_seed42",
+          "status": "FINISHED",
+          "start_time": 1778101283375,
+          "evaluation_metric_key_count": 348
+        }
+      ]
+    },
+    {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/mlflow.db",
+      "bytes": 663552,
+      "mtime_ns": 1778269551981196334,
+      "unchanged": true,
+      "evaluation_runs": []
+    }
+  ]
+}

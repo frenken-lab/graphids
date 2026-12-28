@@ -1,0 +1,7 @@
+{
+ "status":"declared_before_checkpoint_replay",
+ "scope":"Every declared method/seed, all source-selection physical rows, completed selected checkpoints only; no target traffic or target calibration",
+ "input_identity":"Execute each study's frozen source with its pinned dependencies; verify data/model/timing/score-index/score-array hashes and selected-checkpoint metadata; recompute pooled normal-training timing statistics",
+ "acceptance":"Require exact float32 score values and exact source-threshold decisions for every physical row. Record differing-value counts and maximum absolute discrepancy before failing. Do not relax the gate, rewrite scores, select another seed, or refit a model after seeing a discrepancy.",
+ "reporting":"Seed summaries describe complete declared seed sets only. Standard deviations over seeds are descriptive, not acquisition confidence intervals. No statistical-superiority or independent-confirmation claim."
+}

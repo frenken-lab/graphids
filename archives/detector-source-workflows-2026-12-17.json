@@ -1,0 +1,134 @@
+{
+  "archive": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/detector-source-retirement-20261217T155522Z/before-source.tar.gz",
+  "sha256": "0b0024d93cb080392f3b1faafea534ef7c6f7dbc20a3ddcb97457d33ee1a2ca8",
+  "source_manifest": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/detector-source-retirement-20261217T155522Z/before.json",
+  "source_manifest_sha256": "a0e2c859ee220e86a40ee6d59aa8efdb7fd11e84ea8c06e0357a69710ef1361f",
+  "git_head": "b4249361f41b2efad841343195867167a709e4d4",
+  "reason": "Authorized retirement of source-only detector grid selection, packed-score conversion and profile construction/publication; retain frozen scoring, live calibration and independent oracles.",
+  "removed_definitions": [
+    {
+      "path": "graphids/detection/policy.py",
+      "name": "study",
+      "line": 323,
+      "lines": 101
+    },
+    {
+      "path": "graphids/detection/io.py",
+      "name": "read_saved_evidence",
+      "line": 57,
+      "lines": 51
+    },
+    {
+      "path": "graphids/detection/io.py",
+      "name": "save_normal_profiles",
+      "line": 21,
+      "lines": 8
+    },
+    {
+      "path": "graphids/detection/profiles.py",
+      "name": "fit_controls",
+      "line": 313,
+      "lines": 28
+    },
+    {
+      "path": "graphids/detection/profiles.py",
+      "name": "save_profiles",
+      "line": 285,
+      "lines": 26
+    },
+    {
+      "path": "graphids/detection/profiles.py",
+      "name": "fit_payload_profiles",
+      "line": 142,
+      "lines": 36
+    },
+    {
+      "path": "graphids/detection/profiles.py",
+      "name": "normal_payload_recordings",
+      "line": 127,
+      "lines": 13
+    },
+    {
+      "path": "graphids/detection/profiles.py",
+      "name": "_totals",
+      "line": 112,
+      "lines": 5
+    },
+    {
+      "path": "graphids/detection/profiles.py",
+      "name": "_table",
+      "line": 107,
+      "lines": 3
+    },
+    {
+      "path": "graphids/detection/profiles.py",
+      "name": "byte_keys",
+      "line": 57,
+      "lines": 15
+    },
+    {
+      "path": "graphids/detection/profiles.py",
+      "name": "extend_timing_support",
+      "line": 23,
+      "lines": 32
+    },
+    {
+      "path": "graphids/data/context.py",
+      "name": "fit_missing_timing_statistics",
+      "line": 135,
+      "lines": 48
+    },
+    {
+      "path": "graphids/data/context.py",
+      "name": "fit_normal_id_profiles",
+      "line": 6,
+      "lines": 23
+    }
+  ],
+  "retired_test_definitions": [
+    {
+      "path": "tests/test_detection.py",
+      "name": "test_dos_floor_excludes_a_nondos_improvement_that_loses_dos",
+      "line": 128,
+      "lines": 22
+    },
+    {
+      "path": "tests/test_detection.py",
+      "name": "test_selection_gate_and_gained_lost_counts_use_changed_baseline",
+      "line": 62,
+      "lines": 37
+    },
+    {
+      "path": "tests/test_detection_io.py",
+      "name": "test_reader_rejects_changed_sources_rows_and_missing_coverage",
+      "line": 15,
+      "lines": 51
+    }
+  ],
+  "reworked_test_modules": [
+    "tests/test_detection_controls.py",
+    "tests/test_detection_profiles.py",
+    "tests/event_fixtures.py"
+  ],
+  "historical_command_archive": "archives/source-workflows-2026-12-16.json",
+  "runtime_validation": "not_run_compute_budget_deferred",
+  "reworked_test_definitions": {
+    "tests/test_detection_profiles.py": {
+      "test_predictive_distributions_match_serial_counts_and_normalize": "Same serial probability oracle with literal sparse-table input",
+      "test_frame_scores_match_independent_serial_oracle_with_variable_lengths": "Same serial NLL and masking oracle with literal sparse-table input",
+      "test_scoring_is_causal_label_independent_and_block_invariant": "Same causal/chunk/immutability checks with literal sparse-table input",
+      "test_fitting_skips_untrusted_arrays_and_unverified_payloads": "Archived fitting assertions; retained scorer abstention as test_unverified_payloads_and_unprofiled_vehicles_abstain_without_reading_arrays",
+      "test_profiles_preserve_29_bit_ids_and_reload_exactly": "Archived exporter assertions; retained wide-ID persistence through live loader as test_frozen_profiles_preserve_29_bit_ids_and_reload_exactly"
+    },
+    "tests/test_detection_controls.py": {
+      "test_profiles_use_only_verified_training_and_keep_numeric_ids_vehicle_local": "Archived source-fit assertions; retained frozen vehicle-local scoring as test_frozen_profiles_keep_numeric_ids_vehicle_local_and_abstain_without_a_vehicle",
+      "test_history_is_preceding_only_unknown_labels_still_advance_and_resets": "Same serial causal/timing oracle with literal frozen table input",
+      "test_low_support_ids_abstain_even_when_present_in_normal_training": "Archived fitter validation; retained support abstention as test_ids_without_frozen_timing_support_abstain_even_when_known",
+      "test_same_id_transition_crosses_chunks_and_respects_lengths_and_provenance": "Archived fitter key encoding; retained live payload-fields chunk/sentinel checks as test_same_id_payload_fields_cross_chunks_and_keep_missing_byte_sentinels",
+      "test_normal_profiles_are_training_only_vehicle_local_and_query_immutable": "Archived source-fit assertions; retained frozen novelty isolation as test_frozen_id_novelty_is_vehicle_local_and_query_immutable"
+    },
+    "tests/test_detection.py": {
+      "test_selection_gate_and_gained_lost_counts_use_changed_baseline": "Archived source selection; retained original literal gained/lost decision-count assert as test_changed_decision_counts_match_literal_oracle"
+    }
+  }
+}

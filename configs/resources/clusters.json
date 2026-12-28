@@ -1,5 +1,5 @@
 {
-  "_source": "sinfo -M <cluster>; ./scripts/scrape_clusters.py",
+  "_source": "sinfo -M <cluster>; ./scripts/maintenance/scrape_clusters.py",
   "clusters": {
     "pitzer": [
       {

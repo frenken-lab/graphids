@@ -7,8 +7,7 @@
 
 set -euo pipefail
 
-# Without this, Python fully buffers stdout under SLURM (no TTY).
-# turm and tail -f see nothing until the process exits.
+# Keep progress visible in Slurm logs without a terminal.
 export PYTHONUNBUFFERED=1
 
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -30,16 +29,4 @@ if [[ "${SKIP_CUDA_CONF:-0}" != "1" ]]; then
     # disk cache. Stale artifacts from prior jobs on shared nodes can
     # cause compilation failures. (pytorch/pytorch#172024)
     rm -rf "/tmp/torchinductor_${USER:-$LOGNAME}"
-fi
-
-# NOTE: `python -m graphids stage-data` (NFS → scratch → TMPDIR) used to
-# run here. The command was deleted in an earlier refactor; the call
-# itself remained because its `grep '^export '` pipe swallowed the
-# error. Rebuild + training jobs read directly from ESS NFS and work
-# fine. If training ever gets I/O-bound, reintroduce a real stage-data
-# command — don't paper over with another silent eval.
-
-if [[ -n "${TMPDIR:-}" ]]; then
-    export GRAPHIDS_STAGE_DIR="$TMPDIR/graphids-stage"
-    mkdir -p "$GRAPHIDS_STAGE_DIR"
 fi

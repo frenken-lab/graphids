@@ -1,0 +1,58 @@
+{
+  "admission": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/admission-review.json",
+    "sha256": "a5d3e2e5ef8f397baac0d288453c866485a835c99289202d0e86e4c3e8db4af7"
+  },
+  "axis": "corpus",
+  "execution_limits": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/graph-execution-limits.json",
+    "sha256": "27631ee2d003d23b59d1f16f14220a84bdaf919074e3c6f0287a28edbc033196"
+  },
+  "implementation": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/implementation.json",
+    "sha256": "926e37745dd8a7bf22a53a1c053cfd84c14696dcbad002f36ede58fc5b8757cc"
+  },
+  "methods": [
+    "graph_mamba",
+    "gru",
+    "histogram"
+  ],
+  "mode": "frozen",
+  "order": "Complete target cache construction; GPU source equality check before neural target scoring; assess all three fixed methods; paired physical-row audit and insufficient-support uncertainty disposition.",
+  "preflight": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/preflight.json",
+    "sha256": "6bb933ff3ed842f4749695a7976b25d4cedfb9875f776254c36792c3e7f22630"
+  },
+  "roster": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-roster.json",
+    "sha256": "250ed2999076e5e9dc8a8471a82390b079d849e36abe4ccf2703ca16610daa47"
+  },
+  "status": "declared_before_target_scores",
+  "target_predictions_at_declaration": 0,
+  "workers": {
+    "cache.py": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/cache.py",
+      "sha256": "155cfeb803b8f4807e465cf0b119fbe1da45b909e23c902bb43b22a4a3424f00"
+    },
+    "cache.sbatch": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/cache.sbatch",
+      "sha256": "b396d4ab95029e978274c046124bf716594466fa6748e07ee03c435854a77b67"
+    },
+    "check-guard-equivalence.py": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/check-guard-equivalence.py",
+      "sha256": "049e3f4e31c7632f738c5184cfa08a3cebb5cfb793cedfce9db53a52c6d2b609"
+    },
+    "histogram.sbatch": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/histogram.sbatch",
+      "sha256": "1e7fbf56bf657444f118d2e0ab8a22d400c0f2a16d5a0834a0c9f8edc759af8c"
+    },
+    "neural.sbatch": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/neural.sbatch",
+      "sha256": "7b9ab14a1e6e2948dbe1c0e17f753f264aa13270d7bd44ea9e85d0f21a588b54"
+    },
+    "uncertainty.sbatch": {
+      "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/uncertainty.sbatch",
+      "sha256": "84c0e3500d81a178081bfc1b4664fe9b63aefb6039d03bf7b4ccd0c5e2d73957"
+    }
+  }
+}

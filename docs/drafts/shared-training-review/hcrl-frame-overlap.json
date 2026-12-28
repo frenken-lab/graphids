@@ -1,0 +1,329 @@
+{
+  "pairs": [
+    {
+      "first": "hcrl-original-normal",
+      "first_minmax": null,
+      "first_rows": [],
+      "label_conflicts": 0,
+      "second": "hcrl-original-dos",
+      "second_minmax": null,
+      "second_rows": [],
+      "shared_frame_identities": 0
+    },
+    {
+      "first": "hcrl-original-normal",
+      "first_minmax": null,
+      "first_rows": [],
+      "label_conflicts": 0,
+      "second": "hcrl-original-gear_spoofing",
+      "second_minmax": null,
+      "second_rows": [],
+      "shared_frame_identities": 0
+    },
+    {
+      "first": "hcrl-original-normal",
+      "first_minmax": null,
+      "first_rows": [],
+      "label_conflicts": 0,
+      "second": "hcrl-original-rpm_spoofing",
+      "second_minmax": null,
+      "second_rows": [],
+      "shared_frame_identities": 0
+    },
+    {
+      "first": "hcrl-original-normal",
+      "first_minmax": null,
+      "first_rows": [],
+      "label_conflicts": 0,
+      "second": "hcrl-original-fuzzing",
+      "second_minmax": null,
+      "second_rows": [],
+      "shared_frame_identities": 0
+    },
+    {
+      "first": "hcrl-original-dos",
+      "first_minmax": [
+        2774703,
+        3665770
+      ],
+      "first_rows": [
+        3116850,
+        3502376,
+        3170469,
+        2826980,
+        2832450,
+        2866144,
+        3263577,
+        3290165,
+        3655673,
+        2835364
+      ],
+      "label_conflicts": 0,
+      "second": "hcrl-original-gear_spoofing",
+      "second_minmax": [
+        3552074,
+        4443141
+      ],
+      "second_rows": [
+        3894221,
+        4279747,
+        3947840,
+        3604351,
+        3609821,
+        3643515,
+        4040948,
+        4067536,
+        4433044,
+        3612735
+      ],
+      "shared_frame_identities": 891068
+    },
+    {
+      "first": "hcrl-original-dos",
+      "first_minmax": [
+        2774703,
+        3665770
+      ],
+      "first_rows": [
+        3116850,
+        3502376,
+        3170469,
+        2826980,
+        2832450,
+        2866144,
+        3263577,
+        3290165,
+        3655673,
+        2835364
+      ],
+      "label_conflicts": 0,
+      "second": "hcrl-original-rpm_spoofing",
+      "second_minmax": [
+        3730634,
+        4621701
+      ],
+      "second_rows": [
+        4072781,
+        4458307,
+        4126400,
+        3782911,
+        3788381,
+        3822075,
+        4219508,
+        4246096,
+        4611604,
+        3791295
+      ],
+      "shared_frame_identities": 891068
+    },
+    {
+      "first": "hcrl-original-dos",
+      "first_minmax": [
+        2774703,
+        3665770
+      ],
+      "first_rows": [
+        3116850,
+        3502376,
+        3170469,
+        2826980,
+        2832450,
+        2866144,
+        3263577,
+        3290165,
+        3655673,
+        2835364
+      ],
+      "label_conflicts": 0,
+      "second": "hcrl-original-fuzzing",
+      "second_minmax": [
+        2947792,
+        3838859
+      ],
+      "second_rows": [
+        3289939,
+        3675465,
+        3343558,
+        3000069,
+        3005539,
+        3039233,
+        3436666,
+        3463254,
+        3828762,
+        3008453
+      ],
+      "shared_frame_identities": 891068
+    },
+    {
+      "first": "hcrl-original-gear_spoofing",
+      "first_minmax": [
+        3552074,
+        4443141
+      ],
+      "first_rows": [
+        3894221,
+        4279747,
+        3947840,
+        3604351,
+        3609821,
+        3643515,
+        4040948,
+        4067536,
+        4433044,
+        3612735
+      ],
+      "label_conflicts": 0,
+      "second": "hcrl-original-rpm_spoofing",
+      "second_minmax": [
+        3730634,
+        4621701
+      ],
+      "second_rows": [
+        4072781,
+        4458307,
+        4126400,
+        3782911,
+        3788381,
+        3822075,
+        4219508,
+        4246096,
+        4611604,
+        3791295
+      ],
+      "shared_frame_identities": 891068
+    },
+    {
+      "first": "hcrl-original-gear_spoofing",
+      "first_minmax": [
+        3552074,
+        4443141
+      ],
+      "first_rows": [
+        3894221,
+        4279747,
+        3947840,
+        3604351,
+        3609821,
+        3643515,
+        4040948,
+        4067536,
+        4433044,
+        3612735
+      ],
+      "label_conflicts": 0,
+      "second": "hcrl-original-fuzzing",
+      "second_minmax": [
+        2947792,
+        3838859
+      ],
+      "second_rows": [
+        3289939,
+        3675465,
+        3343558,
+        3000069,
+        3005539,
+        3039233,
+        3436666,
+        3463254,
+        3828762,
+        3008453
+      ],
+      "shared_frame_identities": 891068
+    },
+    {
+      "first": "hcrl-original-rpm_spoofing",
+      "first_minmax": [
+        3730634,
+        4621701
+      ],
+      "first_rows": [
+        4072781,
+        4458307,
+        4126400,
+        3782911,
+        3788381,
+        3822075,
+        4219508,
+        4246096,
+        4611604,
+        3791295
+      ],
+      "label_conflicts": 0,
+      "second": "hcrl-original-fuzzing",
+      "second_minmax": [
+        2947792,
+        3838859
+      ],
+      "second_rows": [
+        3289939,
+        3675465,
+        3343558,
+        3000069,
+        3005539,
+        3039233,
+        3436666,
+        3463254,
+        3828762,
+        3008453
+      ],
+      "shared_frame_identities": 891068
+    }
+  ],
+  "plan": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/hcrl-overlap-plan.json",
+    "sha256": "fd159425e8c31a5f5069706807e2c0b124984734c18fa9f6a2491aeee5388c5b"
+  },
+  "records": [
+    {
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/hcrl-canonical/normal.csv",
+        "sha256": "f90758a54c49bcc5c70945d32b7b0d1e0ab37a27f677cbc57ea47c2a736aaf71"
+      },
+      "count": 988871,
+      "distinct_frames": 988871,
+      "recording": "hcrl-original-normal",
+      "role": "train_query"
+    },
+    {
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/hcrl-canonical/dos.csv",
+        "sha256": "eeb90f2e2f1eba5a1e1ae06323c1d32a5ac689a40e4ee5800a7065323fa63d28"
+      },
+      "count": 3665771,
+      "distinct_frames": 3665771,
+      "recording": "hcrl-original-dos",
+      "role": "train_query"
+    },
+    {
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/hcrl-canonical/gear_spoofing.csv",
+        "sha256": "f58c09d515ab4f06a0159f4e05a138298a2d166d8d5f37b4a573f197dfb55e2e"
+      },
+      "count": 4443142,
+      "distinct_frames": 4443142,
+      "recording": "hcrl-original-gear_spoofing",
+      "role": "train_query"
+    },
+    {
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/hcrl-canonical/rpm_spoofing.csv",
+        "sha256": "192e9509cd5708706835e1b4541285db9291a641219ab7c1935e752bf52ca80a"
+      },
+      "count": 4621702,
+      "distinct_frames": 4621702,
+      "recording": "hcrl-original-rpm_spoofing",
+      "role": "val_query"
+    },
+    {
+      "canonical": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/publication-followup-20261212T165836Z/hcrl-canonical/fuzzing.csv",
+        "sha256": "df070e1e49f4b65c6b2e62b45417a21b2190fa1928b7bd4d3e506a28e3212124"
+      },
+      "count": 3838860,
+      "distinct_frames": 3838860,
+      "recording": "hcrl-original-fuzzing",
+      "role": "val_query"
+    }
+  ],
+  "status": "complete"
+}

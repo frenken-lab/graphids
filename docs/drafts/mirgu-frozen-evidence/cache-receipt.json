@@ -1,0 +1,308 @@
+{
+  "frames": 121028289,
+  "records": [
+    {
+      "frames": 508148,
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-8fa83426e7a0a14ee2116fa31b0b6c0b6ba274cade980a4ec664a86ef6c102ff/metadata.json",
+        "sha256": "05d77164862585c83c759dbd93263534047fd283755add3e77454aae7a73717c"
+      },
+      "recording": "can-mirgu/Attack/Real_attacks/Break_and_fog_light_attack"
+    },
+    {
+      "frames": 588592,
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-eeb79923b90118079b55194a2d0edca1316de18e9e2f8abdcf290984b61d862c/metadata.json",
+        "sha256": "e875ee531f6a530b92c53bf1a7474417e886c7c1f9a5e43f178036a8a2a51177"
+      },
+      "recording": "can-mirgu/Attack/Real_attacks/Break_warning_attack"
+    },
+    {
+      "frames": 341787,
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-48306a0995dda619a2ae7af6f23bdd49e7d9fb890404323d43fea7e9b82f8cce/metadata.json",
+        "sha256": "72560d87e5387c5d066a7634b0df0bc07a6995de1fa857da4250249003f5152f"
+      },
+      "recording": "can-mirgu/Attack/Real_attacks/DoS_attack"
+    },
+    {
+      "frames": 406609,
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-23a8661c22c0ccdfa29db90650dfd3e559abf0d839c0a3931edee18572fc2d82/metadata.json",
+        "sha256": "2009d1489926e6b51289af83e378bd71618e47cb6c4995e5897d8beb8a742e3b"
+      },
+      "recording": "can-mirgu/Attack/Real_attacks/Door_open_warning_attack"
+    },
+    {
+      "frames": 238877,
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-ac2e13a65de8367a96e77e259d476d5007b3179b93afa20ffe0d22e70e0f7408/metadata.json",
+        "sha256": "11cecb8b64e9bfaaa3dd1ac5d5d7364e2dd209bb8ec8c38da39ba11a9e936987"
+      },
+      "recording": "can-mirgu/Attack/Real_attacks/Drive_mode_changing_attack"
+    },
+    {
+      "frames": 325678,
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-fb420d563e7d045089a9bb3519d906fb86151c7729b6ff7ae0aea7daa71d32a0/metadata.json",
+        "sha256": "3118521eb207f7b36698be89e1d688c7d65afbdeb32647cee78e7f1ce7eb02c9"
+      },
+      "recording": "can-mirgu/Attack/Real_attacks/EMS_attack"
+    },
+    {
+      "frames": 324147,
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-8cd83f8d7405041d11aaac4e9f45f0650fc2156d323978be97eac270edb765f4/metadata.json",
+        "sha256": "754edb8be23ca34987d20e5dca960a0c3beaa596480834805224d4e4a11e2780"
+      },
+      "recording": "can-mirgu/Attack/Real_attacks/EMS_replay_attack"
+    },
+    {
+      "frames": 2051085,
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-cf51cb3a69567e9d20161d2ba05d994a72e426f0a35397dd1f2f78861e65cc3b/metadata.json",
+        "sha256": "2205a1099c055ec896f28b6b2e1a078a8c523b8c58a345ffedd857de14dc608b"
+      },
+      "recording": "can-mirgu/Attack/Real_attacks/EMS_replay_long_attack"
+    },
+    {
+      "frames": 581637,
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-8c045c639245579fcb336384529444a31b5edc726b13e21609603a3d8402f5c4/metadata.json",
+        "sha256": "2c27338f6ad924fdaab758eeff56bc8bbe1c8481dc1a473a9253e424daef6324"
+      },
+      "recording": "can-mirgu/Attack/Real_attacks/FCA_warning_attack"
+    },
+    {
+      "frames": 729007,
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-971328b387012fcf4082ac7f58acf3d1d8717e5091c9aa9dc133d3014a7f4a2e/metadata.json",
+        "sha256": "412b4b7204d185161de0dace26787e2a5cce3b33cbf26a6cebf969144d72b699"
+      },
+      "recording": "can-mirgu/Attack/Real_attacks/Fuzzing_random_IDs"
+    },
+    {
+      "frames": 257413,
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-1dfb8429116ecd68a7a3b2dda5d9cf98d2638e917fb7fab78956538b35768952/metadata.json",
+        "sha256": "1098cc989bc331f57d84c2629c14e1ec811612917bd3b83190f0d549ffb03961"
+      },
+      "recording": "can-mirgu/Attack/Real_attacks/Fuzzing_valid_IDs"
+    },
+    {
+      "frames": 438213,
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-431af3d02c9a11f1e97a01ae81943d862ef6c0bc02a6b4ffa14ef832523196d1/metadata.json",
+        "sha256": "aebe7bcd7a60869de76d74ca39d5e5f0eb39178746f720ba336f74ececaa8a8c"
+      },
+      "recording": "can-mirgu/Attack/Real_attacks/Gear_shifter_attack_1"
+    },
+    {
+      "frames": 406438,
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-86df5fdc4a4600f50446a2021308223206bc61f85595a4f74ce1068bc4f210fa/metadata.json",
+        "sha256": "55f8d56bb62f78802e460792fdb98336718c0091c2dc7b262e1e1b0cd444b057"
+      },
+      "recording": "can-mirgu/Attack/Real_attacks/Gear_shifter_attack_2"
+    },
+    {
+      "frames": 417094,
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-7edad491f2247a16b3a5a84c33df6db48a806a2a5aad4baba66cc60f6de015f9/metadata.json",
+        "sha256": "042303f70e1d1c392042acfff0500629d9c1b5ea689ea3909f0936babb4f4d2d"
+      },
+      "recording": "can-mirgu/Attack/Real_attacks/Max_speedometer_attack"
+    },
+    {
+      "frames": 545604,
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-a1b59f71a5e304bdbfb1992da91af8bcb198cf884c1110e4025053166843ea45/metadata.json",
+        "sha256": "f39b22fd9d95d2a5c0b488447f93f9f8c92f5082a475e879edc3ef3c8066469e"
+      },
+      "recording": "can-mirgu/Attack/Real_attacks/Min_speedometer_attack_1"
+    },
+    {
+      "frames": 578618,
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-60904bd46cce7297640e1770a7acaaf43efde8d0e391f51d4223dd01c459c1e7/metadata.json",
+        "sha256": "6eb82ea9f35ca9b029d2f9e49f82b88d9c3d5fc99beeea16da1d8a4be1df7120"
+      },
+      "recording": "can-mirgu/Attack/Real_attacks/Min_speedometer_attack_2"
+    },
+    {
+      "frames": 279517,
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-cbe2ed59af824e7668a646a3809a29f7c1cf19c35bd7e48d2c15aba43cfdf5fb/metadata.json",
+        "sha256": "9461612c660a839aab86f836ac2a09adc125fa10a080bafd5ed06aaabece0c60"
+      },
+      "recording": "can-mirgu/Attack/Real_attacks/Min_speedometer_attack_3"
+    },
+    {
+      "frames": 1672671,
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-c61c2e82ae4e1775b092bec833dddf0f3166cd31633fdc0139be01b4b19f4c47/metadata.json",
+        "sha256": "ee64001b8099013256ee848c7641785ec4036dfd1e93f772e36e4a94f516a7b8"
+      },
+      "recording": "can-mirgu/Attack/Real_attacks/Multiple_attacks_1"
+    },
+    {
+      "frames": 2093747,
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-e70dfd595500ae2fe8995def077afdf738d32f1647ee792b3964f7078d5e2c2b/metadata.json",
+        "sha256": "f04b261fc1722ec36be7f4fca8531f77c2904e30216f22d45b88634be2e2260b"
+      },
+      "recording": "can-mirgu/Attack/Real_attacks/Multiple_attacks_2"
+    },
+    {
+      "frames": 146664,
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-0fba967799d251d1f10c6fc4f91952f1bd69668e55dcda61688a89dd2607b653/metadata.json",
+        "sha256": "464176f876276c31bcf6d5a9a936f55eb5ed2caf2b57956cfc53939701b5e92c"
+      },
+      "recording": "can-mirgu/Attack/Real_attacks/Parking_break_attack"
+    },
+    {
+      "frames": 361198,
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-bd28b27819cb7671c29d22c88a5f793de3bc7d42b68bcafd6289c94b7ad5fe16/metadata.json",
+        "sha256": "915441053df86498290046aaa1e99c16f5eb5fb45c84f29c2a6178a993b7dcb7"
+      },
+      "recording": "can-mirgu/Attack/Real_attacks/Power_steering_attack"
+    },
+    {
+      "frames": 177130,
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-df8b178fc790487fd057282c4260540b057651bf41eeac69df49e206d824ff08/metadata.json",
+        "sha256": "b7b25fc7926398280230e734b2846accbbccfdce163cae16141bcd04ca40ffea"
+      },
+      "recording": "can-mirgu/Attack/Real_attacks/Reverse_speedometer_fuzzing_attack"
+    },
+    {
+      "frames": 369630,
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-420c51b244f88874c32e9598d82c6cd21513c12dcac178c72291ec2c3cd57c22/metadata.json",
+        "sha256": "fc0769579d65b035b232d7acc5e3775f7a96eadae9a04fb1ab852f0282234d6c"
+      },
+      "recording": "can-mirgu/Attack/Real_attacks/Steering_angle_attack"
+    },
+    {
+      "frames": 475808,
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-d1be36275bfa89e4b47069da6a41406c45469f0ef2ae8783c90d70d66dcf10ee/metadata.json",
+        "sha256": "9afeff53e767a6a680ba540dda5746803f1c59edeac53d7a04e0aa419f7d5fbf"
+      },
+      "recording": "can-mirgu/Attack/Real_attacks/Steering_angle_replay"
+    },
+    {
+      "frames": 233555,
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-65ba8a474f5877360ce2116732e8c002d9d2e1bae08e0bc044e0bd2543139c5e/metadata.json",
+        "sha256": "43af22c14bfe6225c39dd625cc84e608acbf57a043e87ce2ef3d8516080fadc3"
+      },
+      "recording": "can-mirgu/Attack/Real_attacks/Wiper_warning_attack"
+    },
+    {
+      "frames": 10000000,
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-7dad7a8c9b5fde753fd9465a86075dcf55e15d0041d3ad20a1796d38aa7ac1cd/metadata.json",
+        "sha256": "77460042738879663e40726cf20be11a0d7e9b815fb80fd83416e82641551502"
+      },
+      "recording": "can-mirgu/Benign/Day_1/Benign_day1_file1"
+    },
+    {
+      "frames": 10000000,
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-6345a41c4980218f95ee69090721d79a2c3a251ab65190eccb4c1a17c6966315/metadata.json",
+        "sha256": "a9a172a7af199a85ddee106d5a49aa126dbf247abad1c93db64e66c0bae7979f"
+      },
+      "recording": "can-mirgu/Benign/Day_1/Benign_day1_file2"
+    },
+    {
+      "frames": 8494995,
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-6cc5df6dcbd934cf8719960da7b216ed59eb4da2a9546eac56515bab2a18fd41/metadata.json",
+        "sha256": "227751f2a0ec7a6a30b43a99571959bc6845361c18b091c576aec100f08ae782"
+      },
+      "recording": "can-mirgu/Benign/Day_1/Benign_day1_file3"
+    },
+    {
+      "frames": 10000000,
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-0f032ac283ac0225f2d602a3103ff6ea59fb1a50a868b873ece76466e3235bdb/metadata.json",
+        "sha256": "41e07328f338ab35db9964da1c7903bd0327ad656b3167480d8e8cac514178b5"
+      },
+      "recording": "can-mirgu/Benign/Day_1/Benign_day1_file4"
+    },
+    {
+      "frames": 7000000,
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-6c4d4b74e5df9c815a1b97fcf016d82f910e741a25ca4a7a48b942487ae4b101/metadata.json",
+        "sha256": "d5d5a488f35c6bec920710c37e6a9bf588a6f82126b6b2dc28e97af118e8cc8e"
+      },
+      "recording": "can-mirgu/Benign/Day_1/Benign_day1_file5"
+    },
+    {
+      "frames": 589705,
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-1b5cfeec809ea1e99827210159b42dcf8556a4d2ac152ef98c50478a9642de76/metadata.json",
+        "sha256": "a6b8826613a396ba935bbc5d6a761c0a3b32478ce11381da393d789d60a8faf2"
+      },
+      "recording": "can-mirgu/Benign/Day_1/Benign_day1_file6"
+    },
+    {
+      "frames": 10110000,
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-b786fe33279f103d10729e2c418447353fc347be925f9338b3961ffb953adf97/metadata.json",
+        "sha256": "561ffdd8eeaf18bfbf9686df9ad13e82033b12ea36a9e29253eab4856512bd60"
+      },
+      "recording": "can-mirgu/Benign/Day_2/Benign_day2_file1"
+    },
+    {
+      "frames": 10094091,
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-50acc6914f94503df1fec6e0c1ee291c6ff910fd65ee3cdd7cbf8240130c3c9a/metadata.json",
+        "sha256": "9f1dc07cb4b1cb402d38e88c378900b055d15d273633218ab2a6d4706bb87a83"
+      },
+      "recording": "can-mirgu/Benign/Day_2/Benign_day2_file2"
+    },
+    {
+      "frames": 9807445,
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-bf84607e14733d6da45238c7d9e24cb606347b685dd826abbfc6b011848ccc8d/metadata.json",
+        "sha256": "3ccf7838990fc0d27a9ced27318191eae79cf678af9548762c7d0abbe04f1b08"
+      },
+      "recording": "can-mirgu/Benign/Day_3/Benign_day3_file1"
+    },
+    {
+      "frames": 9670832,
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-d7bd4fa74838e4e572df5a8f7cff4794e84a99dc07e7bbde06ec0d45b5c94708/metadata.json",
+        "sha256": "5a579803b89abc1bbc2d399e57eccf0dff4671f60b04e87b5ceb8e5c17358d1e"
+      },
+      "recording": "can-mirgu/Benign/Day_4/Benign_day4_file1"
+    },
+    {
+      "frames": 10435392,
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-a05f523b68e45ce6d62533b16e6602a35ecf7b209d00443d630dde4bedb42e63/metadata.json",
+        "sha256": "0d7c58d72367dec6a182b7ef07f55eb9be14483f75016b6d8566b8eddfa9e850"
+      },
+      "recording": "can-mirgu/Benign/Day_5/Benign_day5_file1"
+    },
+    {
+      "frames": 10276962,
+      "metadata": {
+        "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/graph-mamba-events-source-v1/cache/event-v1-2d0a39dde247d9c13afbeb8ab11a3fd3dc2edf2d2e89cfc22759d0a3373cd587/metadata.json",
+        "sha256": "a0fe057807177ff5ad9df68ad71147c772a5b8e141a2195a6af83997d6201dd1"
+      },
+      "recording": "can-mirgu/Benign/Day_6/Benign_day6_file1"
+    }
+  ],
+  "roster": {
+    "path": "/fs/ess/PAS1266/graphids/dev/rf15/experimentruns/mirgu-frozen-assessment-20261215T205750Z/assessment-roster.json",
+    "sha256": "250ed2999076e5e9dc8a8471a82390b079d849e36abe4ccf2703ca16610daa47"
+  },
+  "slurm_job_id": "58412104",
+  "status": "complete",
+  "target_predictions": 0
+}

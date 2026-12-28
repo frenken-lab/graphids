@@ -1,73 +1,14 @@
-"""Exact joins across old packed artifacts and new independent evidence."""
+"""Frozen evidence requires hash-bound components and complete physical rows."""
 
 import json
 
 import numpy as np
 import pytest
 
-from graphids.detection import Evidence
-from graphids.detection_io import (
-    link,
-    read_evidence,
-    read_saved_evidence,
-    save_evidence,
-    verify_link,
-)
-from graphids.evaluation import EventScores
+from graphids.artifacts import link, verify_link
+from graphids.detection.io import read_evidence, save_evidence
+from graphids.detection.policy import Evidence
 from tests.event_fixtures import event_record
-
-
-def test_reader_rejects_changed_sources_rows_and_missing_coverage(tmp_path):
-    _, events = event_record(tmp_path)
-    records = {events.recording.key: events}
-    values = np.column_stack(
-        [events.arrays[k] for k in ("times", "ids", "labels")]
-        + [
-            np.linspace(0, 1, events.count),
-            np.full(events.count, np.nan),
-            np.zeros(events.count),
-        ]
-    )
-    directory = tmp_path / "saved"
-    writer = EventScores(directory, heads=("classification",))
-    writer.write(
-        values[:2],
-        recording=events.recording.key,
-        source_digest=events.digest,
-        row_start=0,
-    )
-    writer.write(
-        values[2:],
-        recording=events.recording.key,
-        source_digest=events.digest,
-        row_start=2,
-    )
-    writer.finish({events.recording.key: events.count})
-    out = tmp_path / "reader"
-    out.mkdir()
-    scores = read_saved_evidence(directory, records, "classification", out)
-    np.testing.assert_equal(scores[events.recording.key].score, values[:, 3])
-    index = save_evidence(
-        tmp_path / "evidence",
-        records,
-        {events.recording.key: dict(classifier=scores[events.recording.key])},
-    )
-    assert verify_link(index).is_file()
-    original = json.loads((directory / "index.json").read_text())
-    for field, value in (("row_start", 1), ("source_digest", "changed")):
-        changed = json.loads(json.dumps(original))
-        changed["chunks"][0][field] = value
-        (directory / "index.json").write_text(json.dumps(changed))
-        with pytest.raises(ValueError, match="prediction"):
-            read_saved_evidence(directory, records, "classification", out)
-    (directory / "index.json").write_text(json.dumps(original))
-    packed = np.memmap(
-        directory / "scores.bin", dtype="<f8", mode="r+", shape=values.shape
-    )
-    packed[0, 1] += 1
-    packed.flush()
-    with pytest.raises(ValueError, match="timestamps/IDs/labels"):
-        read_saved_evidence(directory, records, "classification", out)
 
 
 def test_frozen_evidence_requires_exact_coverage_and_intact_components(tmp_path):
