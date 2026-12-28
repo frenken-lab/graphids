@@ -54,26 +54,28 @@ drafts and uses one bibliography. It is a research draft, not a venue-formatted
 submission. See the [December 15 completion note](../empirical-notes/2026-12-15-publication-completion.md)
 for verification receipts and remaining independent-evaluation requirements.
 
+The December 27 editorial revision distinguishes Lightning resume from
+comparison-study inference checkpoints and updates the live/archived code map
+and reproduction instructions. Numerical tables, reports and evidence manifests
+remain unchanged. The bundles' `manuscript-sources.json` records still identify
+their frozen December manuscript versions, rather than this later editorial copy.
+
 ## Regenerate evidence
 
-The exporter reads completed lab artifacts, verifies their identities and writes
-a new output directory. It performs no training, candidate approval or target
-scoring. Run inside a CPU Slurm allocation:
-
-```bash
-python -m scripts.event_publication_report \
-  --evidence-root /path/to/experimentruns \
-  --output /new/path/publication-evidence
-```
-
-Review the generated bundle before replacing the manuscript's copy. Compilation
-does not regenerate evidence. Do not hand-edit numerical tables or historical
-provenance to match a newer checkout.
+The historical exporter is retired. To regenerate its evidence, restore the
+[matching source-workflow archive](../../archives/source-workflows-2026-12-16.json)
+and use its original command, dependencies and completed lab inputs inside a
+CPU Slurm allocation. In that restored runtime, the consolidated exporter is
+`python -m scripts.reports.publication`; it is not available in the live checkout.
+Review the new bundle before replacing the manuscript's copy. Compilation
+consumes checked-in evidence without regenerating it; numerical
+tables and historical provenance must retain their original identities.
 
 ## Document ownership
 
 Current architecture lives in `docs/reference/`; current priorities live in
 the root `NEXT_STEPS.md`. Dated empirical notes preserve completed findings and
-receipts. [Archived plans](archive/README.md) preserve earlier proposals; they
-are not current execution instructions. Other files in this directory are
-working drafts and are excluded from the published documentation site.
+receipts. [Historical model progress](archive/README.md) retains dated model
+investigations; superseded design proposals live with their frozen source in
+the archive. Manuscripts and evidence bundles are excluded from the published
+documentation site.

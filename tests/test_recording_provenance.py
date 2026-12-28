@@ -99,7 +99,10 @@ def test_capture_overlap_respects_replay_bus_domains():
     assert not acquisition_overlap(left, dict(right, clock_domain="physical"))
 
 
-def test_reviewed_group_reconstruction_rejects_cross_role_reuse_and_ignores_targets():
+@pytest.mark.parametrize("intermediate", ["unselected", "0-unselected"])
+def test_reviewed_group_reconstruction_rejects_cross_role_reuse_and_ignores_targets(
+    intermediate,
+):
     def recording(key, role):
         return Recording(
             key=key,
@@ -137,14 +140,18 @@ def test_reviewed_group_reconstruction_rejects_cross_role_reuse_and_ignores_targ
     assert set(source_groups(manifest, proof, review)) == {"a", "b"}
     # Reuse closure must include an unselected intermediate capture.
     review["candidate_reuse"] = [
-        dict(paths=["a", "unselected"]),
-        dict(paths=["unselected", "b"]),
+        dict(paths=["a", intermediate]),
+        dict(paths=[intermediate, "b"]),
     ]
     with pytest.raises(ValueError, match="identity/group differs"):
         source_groups(manifest, proof, review)
     # Even a manipulated manifest matching the recomputed session cannot hide
     # a group split across train/validation.
-    manifest = replace(manifest, records=(a, replace(b, session=a.session)))
+    session = "capture-group:" + min("a", intermediate)
+    manifest = replace(
+        manifest,
+        records=(replace(a, session=session), replace(b, session=session)),
+    )
     with pytest.raises(ValueError, match="reuse group crosses roles"):
         source_groups(manifest, proof, review)
 

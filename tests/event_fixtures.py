@@ -88,6 +88,59 @@ def model(backend="reference", **kwargs):
     )
 
 
+def frozen_payload_profiles():
+    """Hand-counted sparse tables for the serial payload oracle's three logs.
+
+    V has ID 10 first bytes 0,1,0,2,0 then a reset log 7,1; its second
+    bytes are 4,5,4 with only the 5->4 transition observed. ID 11 has 9.
+    B has ID 10 first bytes 255,255,254. Counts are literals, never fitted.
+    """
+    tables = {
+        "v": dict(
+            marginal_keys=[20480, 20481, 20482, 20487, 20740, 20741, 22537],
+            marginal_counts=[3, 2, 1, 1, 2, 1, 1],
+            position_keys=[80, 81, 88],
+            position_counts=[7, 3, 1],
+            transition_keys=[5242881, 5242882, 5243136, 5243392, 5244673, 5309700],
+            transition_counts=[1, 1, 1, 1, 1, 1],
+            context_keys=[20480, 20481, 20482, 20487, 20741],
+            context_counts=[2, 1, 1, 1, 1],
+        ),
+        "b": dict(
+            marginal_keys=[20734, 20735],
+            marginal_counts=[1, 2],
+            position_keys=[80],
+            position_counts=[3],
+            transition_keys=[5308414, 5308415],
+            transition_counts=[1, 1],
+            context_keys=[20735],
+            context_counts=[2],
+        ),
+    }
+    return {
+        vehicle: {
+            name: np.array(values, dtype=np.int64) for name, values in table.items()
+        }
+        for vehicle, table in tables.items()
+    }
+
+
+def frozen_timing_profiles():
+    """Explicit vehicle-local tables; scoring tests never construct them by fitting."""
+    return {
+        "v": dict(
+            ids=[10],
+            timing_ids=[10],
+            timing_statistics=[[1, 0, 1, 10] for _ in range(3)],
+        ),
+        "b": dict(
+            ids=[10, 11],
+            timing_ids=[10],
+            timing_statistics=[[20, 0, 1, 200] for _ in range(3)],
+        ),
+    }
+
+
 def source_dm(tmp_path, *, representation_cfg=None, train_rows=None):
     """Reviewed source fixtures with an inaccessible reserved target recording."""
     import json
@@ -134,6 +187,7 @@ def source_dm(tmp_path, *, representation_cfg=None, train_rows=None):
 def detection_bundle(tmp_path, *, backend="reference", parallel=False, additive=False):
     """Untrained tiny checkpoint and explicitly synthetic approved assessment."""
     import json
+    from copy import deepcopy
     from dataclasses import asdict
 
     import lightning.pytorch as pl
@@ -141,13 +195,8 @@ def detection_bundle(tmp_path, *, backend="reference", parallel=False, additive=
 
     from graphids.artifacts import link
     from graphids.data.representation import CANEventRepresentationConfig
-    from graphids.detection.io import save_normal_profiles, write_json
+    from graphids.detection.io import write_json
     from graphids.detection.policy import Policy
-    from graphids.detection.profiles import (
-        extend_timing_support,
-        fit_controls,
-        fit_payload_profiles,
-    )
 
     parallel = parallel or additive
     dm = source_dm(
@@ -176,14 +225,39 @@ def detection_bundle(tmp_path, *, backend="reference", parallel=False, additive=
     config.write_text("# Synthetic fixture, not a training-quality result.\n")
     source = tmp_path / "source-manifest.json"
     write_json(source, asdict(dm.manifest))
-    timing = fit_controls(
-        dm.event_recordings.values(), min_support=2 if parallel else 1
+    # Authored frozen controls, independent of the model's training-only timing fit.
+    # Parallel fixtures deliberately leave ID 501 out of the legacy gap table.
+    timing = {
+        "v": dict(
+            recordings=["train"],
+            rows=6,
+            ids=[201, 501],
+            timing_ids=[201] if parallel else [201, 501],
+            timing_statistics=[[0.001, 0, 1, 0.1] for _ in range(3)]
+            + ([] if parallel else [[0.01, 0, 1, 1]]),
+        )
+    }
+    directory = tmp_path / "profiles"
+    directory.mkdir()
+    payload = directory / "payload.npz"
+    # Fixed first-byte counts; variable-length scoring has its own serial oracle.
+    table = dict(
+        marginal_keys=[411648, 411903, 1026048],
+        marginal_counts=[3, 1, 1],
+        position_keys=[1608, 4008],
+        position_counts=[4, 1],
+        transition_keys=[105381888, 105382143, 105447168],
+        transition_counts=[1, 1, 1],
+        context_keys=[411648, 411903],
+        context_counts=[2, 1],
     )
-    profiles = save_normal_profiles(
-        tmp_path / "profiles",
-        timing,
-        fit_payload_profiles(dm.event_recordings.values()),
+    np.savez_compressed(
+        payload,
+        **{name: np.array(values, dtype=np.int64) for name, values in table.items()},
     )
+    index = directory / "profiles.json"
+    write_json(index, dict(timing=timing, payload={"v": dict(artifact=link(payload))}))
+    profiles = link(index)
     system = dict(
         schema_version=1,
         stage="source_diagnostic",
@@ -203,17 +277,14 @@ def detection_bundle(tmp_path, *, backend="reference", parallel=False, additive=
     if parallel:
         from graphids.detection.parallel import ParallelGapSpec
 
-        extended = extend_timing_support(
-            dm.event_recordings.values(), timing, min_support=1
-        )
+        extended = deepcopy(timing)
+        extended["v"]["timing_ids"] = [201, 501]
+        extended["v"]["timing_statistics"].append([0.01, 0, 1, 1])
         extension = tmp_path / "extended-timing.json"
         write_json(extension, extended)
         spec = ParallelGapSpec(
             extended_profiles=link(extension),
-            added_ids={
-                v: p["timing_support_extension"]["added_ids"]
-                for v, p in extended.items()
-            },
+            added_ids={"v": [501]},
             legacy_threshold=1,
             missing_threshold=1,
         )

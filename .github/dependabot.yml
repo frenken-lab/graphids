@@ -8,14 +8,12 @@ updates:
     labels:
       - "dependencies"
     ignore:
-      # PyTorch/PyG/CUDA constraint triangle — manual upgrades only.
-      # See .claude/rules/pytorch-compat.md for pinned versions.
+      # Validate the Torch/Mamba CUDA runtime together before upgrading.
+      # See docs/reference/pytorch-compat.md for the checked-in requirements.
       - dependency-name: "torch"
-      - dependency-name: "torch-scatter"
-      - dependency-name: "torch-sparse"
-      - dependency-name: "torch-cluster"
-      - dependency-name: "torch-geometric"
-      - dependency-name: "pytorch-lightning"
+      - dependency-name: "lightning"
+      - dependency-name: "mamba-ssm"
+      - dependency-name: "causal-conv1d"
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:

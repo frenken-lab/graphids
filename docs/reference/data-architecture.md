@@ -35,5 +35,5 @@ score blocks are not retained by the model. This artifact component has no torch
 or Lightning dependency.
 
 See [model and training contract](graph-mamba-events.md) and the
-[retired snapshot archive](graph-mamba.md). The experiment CLI, Lightning
+[retired snapshot archive](snapshot-archive.md). The experiment CLI, Lightning
 and Slurm infrastructure retain their existing roles.

@@ -26,9 +26,10 @@ answer different questions; none substitutes for the others.
 The [independent detector pipeline](docs/reference/independent-detection.md)
 separates trained classifier scores, frozen novelty/timing/byte controls and
 optional historical payload comparators from a combined OR decision policy.
-It provides source development selection at a total 0.01% normal-frame FP
-budget and a separate approved calibration/evaluation path. A second learned
-model is evidence-gated; this implementation adds no full fit.
+It consumes frozen systems selected under a total 0.01% normal-frame FP budget
+and provides a separate approved calibration/evaluation path. Source candidate
+search and profile-building workflows are archived. A second learned model
+remains evidence-gated.
 The [completed source study](docs/empirical-notes/2026-12-05-independent-detector-system.md)
 selects classifier plus novelty plus a statistical timing-gap specialist. It
 improves non-DoS recall on reused selection while increasing all-negative FP.
@@ -62,5 +63,5 @@ normal coverage requires its own provenance and split review.
 
 The full earlier plan, measured diagnostics and job receipts are retained in the
 [archived model plan](docs/drafts/archive/MODEL_IMPROVEMENT_PLAN.md).
-Earlier architecture proposals are indexed in the [plan archive](docs/drafts/archive/README.md).
-Their schedules and instructions are historical.
+Earlier architecture proposals are retained with their
+[frozen source](archives/source-workflows-2026-12-16.json).

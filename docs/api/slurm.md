@@ -8,6 +8,9 @@ single-node sbatch script under the configured log directory and submits it with
 `sbatch`. The script runs Lightning directly in the allocation. Preflight checks
 run before training and failures propagate to the scheduler.
 
+Source freezing and dependency inventories live in `graphids.exp.provenance`.
+Study preparation imports that owner directly, without scheduler submission code.
+
 Useful commands:
 
 ```bash

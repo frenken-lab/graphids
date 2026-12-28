@@ -2,9 +2,7 @@
 
 > Status: **current**
 
-GraphIDS now launches experiments from typed YAML files. The old
-`graphids/plan` row renderer and `graphids/orchestrate.py` dispatcher are
-retired.
+GraphIDS launches experiments from typed YAML files.
 
 ## 1. User Surface
 
@@ -73,9 +71,15 @@ extend a base; there are no templates, list merges, or deletion directives.
 Existing standalone experiment YAML remains supported.
 
 Use `load_experiment_yaml(path)` when a runner needs an expanded dictionary;
-use `ExperimentConfig.from_yaml(path)` for validation. Benchmark variants are
-written as expanded standalone YAML. Every executed run saves
+use `ExperimentConfig.from_yaml(path)` for a typed experiment and `build_run()`
+for launch validation. Benchmark variants are written as expanded standalone
+YAML. Every executed run saves
 `resolved-run.yml`, loadable as `RunConfig`, with concrete output paths.
+
+`experiment.build_run(run_dir=...)` resolves the experiment's declared name,
+stage and settings. The optional `run_dir` selects its output directory; other
+variants belong in a child YAML. Without an override, the directory remains
+`<trial_dir>/<dataset>/<experiment_name>/<experiment_name>`.
 
 ### Inspect the classifier core
 
@@ -83,11 +87,17 @@ written as expanded standalone YAML. Every executed run saves
 gx exp config configs/experiments/graph_mamba_events_classifier_core.yml
 ```
 
-This read-only command prints validated JSON with inherited experiment settings.
-It does not open recordings, fit normalizers, submit work or construct the model.
-Omitted component defaults remain in `graphids/models/config.py` and
-`graphids/data/config.py`; `RunPayload` validates these dictionaries without
-replacing them with expanded default-filled component models.
+This read-only command expands inheritance and calls `build_run()` to validate
+the same built-in model/data settings, representation agreement and single-device
+constraints as launch or submission preparation. It prints the experiment
+envelope as JSON, preserving placeholders and leaving omitted component defaults
+unexpanded. Those defaults remain in `graphids/models/config.py` and
+`graphids/data/config.py`.
+
+Inspection does not open recordings, fit normalizers, construct components or
+write run artifacts. Custom `class_path` specs remain lazy; constructor-specific
+checks run when execution instantiates them. Inspection validates configuration
+metadata, without establishing that data, dependencies or checkpoints are ready.
 
 The core's inheritance chain, from leaf to root, is:
 
@@ -103,8 +113,8 @@ preset extends the shared source base. Earlier scheduling, payload-objective and
 joint graph-control presets are retained in the
 [research reduction archive](snapshot-archive.md#research-reduction).
 
-Key effective settings are shown together here; the validated CLI output and
-owning configuration classes are authoritative.
+Key effective settings are shown together here; the expanded CLI output and
+owning configuration classes define the settings and their validation.
 
 | Setting | Classifier core |
 | --- | --- |
@@ -167,21 +177,20 @@ callbacks without putting import logic in the YAML loader or CLI.
 
 ## 4. Run execution and records
 
-The experiment package has six implementation modules:
+The experiment package separates configuration, execution and provenance:
 
 | Module | Responsibility |
 | --- | --- |
 | `config.py` | YAML composition, validation, resolved configuration |
 | `run.py` | Component construction and direct Lightning execution |
 | `records.py` | Resolved input file, manifest, events and status summaries |
-| `slurm.py` | Single-node scripts, source snapshots, dependencies and submission |
+| `slurm.py` | Single-node scripts, scheduler dependencies and submission |
+| `provenance.py` | Source snapshots, Git identity and dependency inventory |
 | `tracking.py` | MLflow tags, export and ingestion, including historical readers |
 | `results.py` | MLflow result queries and comparison views |
 
 `RunConfig` is configuration data. File writing and manifest construction belong
-in `records`; MLflow formatting belongs in `tracking`. The former `runtime`,
-`ray_backend`, `journal` and `ingest` modules have been replaced by these owners;
-Python callers should use the current module paths.
+in `records`; MLflow formatting belongs in `tracking`.
 
 `run.launch_run(run)` calls `run.execute_run(run)` in the current process and
 returns the saved summary. `execute_run` records startup, executes Lightning and
@@ -228,11 +237,11 @@ scheduler receipts and cancellation on invalid dependencies for either a trainin
 job or a recipe-specific gate/report script. `submit_experiment` combines these
 steps for the CLI. `--dry-run` prints without writing or submitting.
 
-`snapshot_source` freezes selected runtime source, including dirty and untracked
+`graphids.exp.provenance.snapshot_source` freezes selected runtime source, including dirty and untracked
 code, plus a Git provenance receipt. It refuses to overwrite an existing snapshot;
 callers supply their runtime environment settings separately. `dependency_versions`
-records the Python environment. The quality-suite recipe uses these APIs and
-contains only its experiment definitions, provenance checks and scheduling policy.
+in the same module records the Python environment. Comparison study preparation
+uses these APIs without importing scheduler submission code.
 The CLI also accepts `--source-root` and `--dependency`.
 
 ## 6. Continuous event training
@@ -264,8 +273,3 @@ Datasets, results, clock repairs and reviewed manifests remain in place.
 
 Add tests when the YAML exercises new launch behavior, component fields, or
 representation semantics.
-
-Recipe preparation preserves the expanded YAML's model, data, trainer, seed and
-callback settings. An explicit `--seed` overrides only the seed. Preparation
-relocates the reviewed manifest, binds source provenance and chooses output
-paths; invalid recipes fail validation instead of being silently rewritten.

@@ -1,0 +1,255 @@
+{
+  "date": "2026-12-22",
+  "reason": "Remove superseded design proposals and guides from the checkout while retaining dated progress, evidence and matching frozen-source recovery.",
+  "source_archive_sha256": "7b20225618ee2138e855567ab64ff6d166ccec5ff25775e9022503adfd9a9e31",
+  "removed_documents": [
+    {
+      "path": "MLFLOW_SLURM_NFS.md",
+      "sha256": "209b8e3249422f41291f3c4abf249d0c9345748652e6f38610feafa459861e6e",
+      "recovery": {
+        "git_revision": "b4249361f41b2efad841343195867167a709e4d4",
+        "path": "MLFLOW_SLURM_NFS.md"
+      }
+    },
+    {
+      "path": "docs/drafts/archive/Future_steps.md",
+      "sha256": "27961c8d8ccdf1bf5769da611416313fb86649d81e04ffcd1cc4400ee98676ce",
+      "recovery": {
+        "archive_inventory": "archives/source-workflows-2026-12-16.json",
+        "member": "docs/drafts/archive/Future_steps.md"
+      }
+    },
+    {
+      "path": "docs/drafts/archive/cross-vehicle-can-ids-investigation.md",
+      "sha256": "e11c860977d96feaf25f3d93738080356008f618e642d1a2f64bfa09b40327c4",
+      "recovery": {
+        "archive_inventory": "archives/source-workflows-2026-12-16.json",
+        "member": "docs/drafts/archive/cross-vehicle-can-ids-investigation.md"
+      }
+    },
+    {
+      "path": "docs/drafts/archive/parallel-mamba-gnn-cross-vehicle-plan.md",
+      "sha256": "55678e33807208f688516132946218e35a9f6494d6c99c8c888052d99df36bfa",
+      "recovery": {
+        "archive_inventory": "archives/source-workflows-2026-12-16.json",
+        "member": "docs/drafts/archive/parallel-mamba-gnn-cross-vehicle-plan.md"
+      }
+    },
+    {
+      "path": "docs/drafts/archive/pipeline_ideas.md",
+      "sha256": "2b6446ec62fd82420d9956273ee68786112b9b40a8910e8f12c1b642b90dbe52",
+      "recovery": {
+        "archive_inventory": "archives/source-workflows-2026-12-16.json",
+        "member": "docs/drafts/archive/pipeline_ideas.md"
+      }
+    },
+    {
+      "path": "docs/drafts/archive/vehicle-graph-mamba-joint-plan.md",
+      "sha256": "4f16df79ba9fa20a3b2ca22a5ba0e20a47fb7ea3c920de8c736f286d7040fa08",
+      "recovery": {
+        "archive_inventory": "archives/source-workflows-2026-12-16.json",
+        "member": "docs/drafts/archive/vehicle-graph-mamba-joint-plan.md"
+      }
+    },
+    {
+      "path": "docs/drafts/canbus-segmenter-draft.md",
+      "sha256": "bad8c8da450051d4c6c47ff8d03c246a0a7499d002f1953a38ccfe6069bbd213",
+      "recovery": {
+        "archive_inventory": "archives/source-workflows-2026-12-16.json",
+        "member": "docs/drafts/canbus-segmenter-draft.md"
+      }
+    },
+    {
+      "path": "docs/drafts/canbus-view-primitive.md",
+      "sha256": "f398f0e0d44bd0760c2b6cfa2685ccb7f567cd17c53cf0852897055d42e9f363",
+      "recovery": {
+        "archive_inventory": "archives/source-workflows-2026-12-16.json",
+        "member": "docs/drafts/canbus-view-primitive.md"
+      }
+    },
+    {
+      "path": "docs/drafts/chassis-design-lessons.md",
+      "sha256": "136c6e1dd44e03b8ea5ce1cf22eead0fd59ffd1e3af3569dc5e308e6a3a847d7",
+      "recovery": {
+        "archive_inventory": "archives/source-workflows-2026-12-16.json",
+        "member": "docs/drafts/chassis-design-lessons.md"
+      }
+    },
+    {
+      "path": "docs/drafts/chassis-followons.md",
+      "sha256": "7050aa4f782b7f5b5409a3f51f56cc893ebf372a050661d8771fd51db40e093d",
+      "recovery": {
+        "archive_inventory": "archives/source-workflows-2026-12-16.json",
+        "member": "docs/drafts/chassis-followons.md"
+      }
+    },
+    {
+      "path": "docs/drafts/cross-vehicle-temporal-pilot.md",
+      "sha256": "0d949b3a3fc839b213505df84ee1468eee03b28890ab556601a5ff3b34475c73",
+      "recovery": {
+        "archive_inventory": "archives/source-workflows-2026-12-16.json",
+        "member": "docs/drafts/cross-vehicle-temporal-pilot.md"
+      }
+    },
+    {
+      "path": "docs/drafts/cross_vehicle_feature_store.md",
+      "sha256": "6b14c1b4353ba2555eac125440103159cb390697dfe3ab14e1203fb5aebe851f",
+      "recovery": {
+        "archive_inventory": "archives/source-workflows-2026-12-16.json",
+        "member": "docs/drafts/cross_vehicle_feature_store.md"
+      }
+    },
+    {
+      "path": "docs/drafts/curriculum-vs-undersampling-investigation.md",
+      "sha256": "7abf28592208e6416d097a2338bb3ca62404df49b175e1ce0f5ed56a599a1657",
+      "recovery": {
+        "archive_inventory": "archives/source-workflows-2026-12-16.json",
+        "member": "docs/drafts/curriculum-vs-undersampling-investigation.md"
+      }
+    },
+    {
+      "path": "docs/drafts/data_storage_layout.md",
+      "sha256": "daa7a2dce78a28185fb13d864fa8ef7b37a20403c3c3b4aab218180e73b4904e",
+      "recovery": {
+        "archive_inventory": "archives/source-workflows-2026-12-16.json",
+        "member": "docs/drafts/data_storage_layout.md"
+      }
+    },
+    {
+      "path": "docs/drafts/experiment-framework-evaluation.md",
+      "sha256": "9205bb2140076e9cf91e65d08697a987751092c082d3433b95c5cef648814577",
+      "recovery": {
+        "archive_inventory": "archives/source-workflows-2026-12-16.json",
+        "member": "docs/drafts/experiment-framework-evaluation.md"
+      }
+    },
+    {
+      "path": "docs/drafts/fusion-improvement-plan.md",
+      "sha256": "49512f1fb731f47bfdaffcb4b32605b0169abe89eedbcc7d22e939bc5d525a55",
+      "recovery": {
+        "archive_inventory": "archives/source-workflows-2026-12-16.json",
+        "member": "docs/drafts/fusion-improvement-plan.md"
+      }
+    },
+    {
+      "path": "docs/drafts/fusion-research-notes.md",
+      "sha256": "f47ec94819bb58385a573b5d819aa6ddd4d149d282ffe2e6a42b750e3cd17fc0",
+      "recovery": {
+        "archive_inventory": "archives/source-workflows-2026-12-16.json",
+        "member": "docs/drafts/fusion-research-notes.md"
+      }
+    },
+    {
+      "path": "docs/drafts/fusion-rich-features.md",
+      "sha256": "a389bdcb5963275fe400ce9e45cfce62ae7f52d1928755db1199fed93c5b73d0",
+      "recovery": {
+        "archive_inventory": "archives/source-workflows-2026-12-16.json",
+        "member": "docs/drafts/fusion-rich-features.md"
+      }
+    },
+    {
+      "path": "docs/drafts/kd-wiring-checklist.md",
+      "sha256": "9892fac252cf5a86c515437b8af27b9db30e060d492af15aef36747cefb90aa4",
+      "recovery": {
+        "archive_inventory": "archives/source-workflows-2026-12-16.json",
+        "member": "docs/drafts/kd-wiring-checklist.md"
+      }
+    },
+    {
+      "path": "docs/drafts/moe-fusion-design.md",
+      "sha256": "2c8ad0f1ad1dd82097b4de91e4f1cca5b4143d25f7771b39502cf97dd162b46e",
+      "recovery": {
+        "archive_inventory": "archives/source-workflows-2026-12-16.json",
+        "member": "docs/drafts/moe-fusion-design.md"
+      }
+    },
+    {
+      "path": "docs/drafts/more-fusion-notes.md",
+      "sha256": "e77179492a2a96e5ea4f0893da45d49d0e87caaf6424401d970cf617effa4113",
+      "recovery": {
+        "archive_inventory": "archives/source-workflows-2026-12-16.json",
+        "member": "docs/drafts/more-fusion-notes.md"
+      }
+    },
+    {
+      "path": "docs/drafts/ray-train-tune-execution-backend.md",
+      "sha256": "553427086434520590288ed95b6621b8aa270764ffb897cc5482dcf7606a7d66",
+      "recovery": {
+        "archive_inventory": "archives/source-workflows-2026-12-16.json",
+        "member": "docs/drafts/ray-train-tune-execution-backend.md"
+      }
+    },
+    {
+      "path": "docs/drafts/temporal-novel-model-directions.md",
+      "sha256": "25187474aef1222728f5dc86903216ff24efba5de184ba6473f8ad66bdb7d101",
+      "recovery": {
+        "archive_inventory": "archives/source-workflows-2026-12-16.json",
+        "member": "docs/drafts/temporal-novel-model-directions.md"
+      }
+    },
+    {
+      "path": "docs/drafts/temporaldata-primary-representation-refactor.md",
+      "sha256": "d210bcbf404db21b2d6191c7f2d92565a251171d802a0108b0d25912580f57a6",
+      "recovery": {
+        "archive_inventory": "archives/source-workflows-2026-12-16.json",
+        "member": "docs/drafts/temporaldata-primary-representation-refactor.md"
+      }
+    },
+    {
+      "path": "docs/reference/fusion-state.md",
+      "sha256": "75c7008ea830c2e91fb0e67546e5bfd6b5e59b3588c2f7754eb5aaadf9b20e45",
+      "recovery": {
+        "archive_inventory": "archives/source-workflows-2026-12-16.json",
+        "member": "docs/reference/fusion-state.md"
+      }
+    },
+    {
+      "path": "docs/reference/graph-mamba.md",
+      "sha256": "78262f281d1d580b274e277a8871acc105dbe2ffc49c363a1fd7cb96e57ef084",
+      "recovery": {
+        "archive_inventory": "archives/source-workflows-2026-12-16.json",
+        "member": "docs/reference/graph-mamba.md"
+      }
+    },
+    {
+      "path": "docs/reference/missed-attack-diagnostics.md",
+      "sha256": "a10a235f1d26d331f4dcee9d0703e1f27cf7808800fb36bb054a0751aa15adfc",
+      "recovery": {
+        "archive_inventory": "archives/source-workflows-2026-12-16.json",
+        "member": "docs/reference/missed-attack-diagnostics.md"
+      }
+    },
+    {
+      "path": "docs/reference/orchestration.md",
+      "sha256": "18caa8f260229ff5867e4a7f0033e8cd79bb0579f54b091fd566b05c175f46ca",
+      "recovery": {
+        "archive_inventory": "archives/source-workflows-2026-12-16.json",
+        "member": "docs/reference/orchestration.md"
+      }
+    },
+    {
+      "path": "docs/reference/prebatch-timing.md",
+      "sha256": "8ff4ea8edf6656138883382b0db28cb6230207905a38576fde45c3cd518a21d1",
+      "recovery": {
+        "archive_inventory": "archives/source-workflows-2026-12-16.json",
+        "member": "docs/reference/prebatch-timing.md"
+      }
+    },
+    {
+      "path": "docs/reference/temporal-dependency.md",
+      "sha256": "240947a76b766449892f0b8c18e0613720245752322c780a2abb8865564176bf",
+      "recovery": {
+        "archive_inventory": "archives/source-workflows-2026-12-16.json",
+        "member": "docs/reference/temporal-dependency.md"
+      }
+    },
+    {
+      "path": "docs/reference/temporal-throughput.md",
+      "sha256": "b0b923fe01dc2b39c54e815f5cba3abbe66cae8694b10af5e78f38c82eb283c8",
+      "recovery": {
+        "archive_inventory": "archives/source-workflows-2026-12-16.json",
+        "member": "docs/reference/temporal-throughput.md"
+      }
+    }
+  ]
+}

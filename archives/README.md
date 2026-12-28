@@ -38,3 +38,16 @@ following reduction of dormant detector research, historical presets and
 test-only helpers. Its complete pre-reduction runtime includes the original
 tests, 13 YAML presets and lockfile. The four live presets retain identical
 expanded and validated settings; use the recorded archive for retired variants.
+
+[detector-source-workflows-2026-12-17.json](detector-source-workflows-2026-12-17.json)
+records the following retirement of source-only detector grid selection,
+packed-score conversion and normal-profile fitting/publication. Its full pre-edit
+archive retains the matching tests, fixtures, configuration and dependencies.
+Current detector calibration/evaluation still loads frozen profiles and retains
+independent scoring, budget, provenance and coverage checks.
+
+[documentation-cleanup-2026-12-22.json](documentation-cleanup-2026-12-22.json)
+records superseded guides and design proposals removed from the checkout. It
+binds each removed file to its exact copy in the verified December 16 archive
+or, for the obsolete MLflow/NFS guide, to its Git revision. Dated progress notes
+and measured evidence remain in place.

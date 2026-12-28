@@ -1,20 +1,16 @@
-# Historical plans
+# Historical model progress
 
-These documents preserve earlier proposals, implementation investigations and
-session decisions. Their architecture descriptions, pending jobs and commands
-belong to their original sessions. Use [current work](../../../NEXT_STEPS.md)
-and the [model guide](../../reference/graph-mamba-events.md) for today's path.
+[MODEL_IMPROVEMENT_PLAN.md](MODEL_IMPROVEMENT_PLAN.md) retains dated diagnostics,
+implementation decisions and job receipts. Its pending jobs and commands belong
+to their original sessions. Current priorities live in
+[NEXT_STEPS.md](../../../NEXT_STEPS.md).
 
-| Record | Historical subject |
-| --- | --- |
-| [Model improvement plan](MODEL_IMPROVEMENT_PLAN.md) | October–December diagnostics, implementation decisions and job receipts |
-| [Future steps](Future_steps.md) | Earlier temporal-stack publication audit |
-| [Behavioral profiles](pipeline_ideas.md) | Cross-vehicle representation proposals |
-| [Parallel temporal plan](parallel-mamba-gnn-cross-vehicle-plan.md) | Earlier acceleration and graph extensions |
-| [Vehicle graph–Mamba plan](vehicle-graph-mamba-joint-plan.md) | Snapshot-era joint-model design and cutover |
-| [Cross-vehicle investigation](cross-vehicle-can-ids-investigation.md) | Mapping, adaptation and transfer questions |
+Other superseded proposals have been removed from the checkout. Exact copies
+remain with their matching implementation in the
+[December 16 source-workflow archive](../../../archives/source-workflows-2026-12-16.json).
+The [documentation cleanup inventory](../../../archives/documentation-cleanup-2026-12-22.json)
+records the removed paths and hashes.
 
-The [handoff history](../../empirical-notes/2026-12-02-handoff-history.md) and
+Dated [handoff history](../../empirical-notes/2026-12-02-handoff-history.md) and
 [previous event reference](../../empirical-notes/2026-12-02-event-reference-history.md)
-retain the earlier status narratives. Frozen source archives and evidence hashes
-are unchanged; moving these documents does not revise their historical results.
+retain earlier status narratives and measurements.

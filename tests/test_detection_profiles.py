@@ -1,4 +1,4 @@
-"""Independent categorical-count oracle, causal backoff and cohort checks."""
+"""Independent categorical-count oracle, frozen sparse tables and causal backoff."""
 
 from collections import Counter, defaultdict
 from copy import deepcopy
@@ -7,13 +7,11 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
+from graphids.artifacts import link
 from graphids.data.context import previous_rows
-from graphids.detection.profiles import (
-    byte_probabilities,
-    fit_payload_profiles,
-    payload_scores,
-    save_profiles,
-)
+from graphids.detection.io import load_normal_profiles, write_json
+from graphids.detection.profiles import byte_probabilities, payload_scores
+from tests.event_fixtures import frozen_payload_profiles
 from tests.event_fixtures import synthetic_events as events
 
 
@@ -62,7 +60,7 @@ def training():
 def test_predictive_distributions_match_serial_counts_and_normalize():
     records = training()
     marginal, pairs = serial_counts(records)
-    profiles = fit_payload_profiles(records, block=2)
+    profiles = frozen_payload_profiles()
     current = np.arange(256)
     for vehicle, key, position in marginal:
         for prior in (-1, 0, 1, 7, 128):
@@ -105,7 +103,7 @@ def test_predictive_distributions_match_serial_counts_and_normalize():
 def test_frame_scores_match_independent_serial_oracle_with_variable_lengths():
     records = training()
     marginal, pairs = serial_counts(records)
-    profiles = fit_payload_profiles(records)
+    profiles = frozen_payload_profiles()
     query = events(
         "q",
         [10, 11, 10, 10, 10, 99, 10, 10],
@@ -160,8 +158,7 @@ def test_frame_scores_match_independent_serial_oracle_with_variable_lengths():
 
 
 def test_scoring_is_causal_label_independent_and_block_invariant():
-    records = training()
-    profiles = fit_payload_profiles(records, block=1)
+    profiles = frozen_payload_profiles()
     unchanged = deepcopy(profiles)
     query = events(
         "q", [10] * 6, [7, 1, 0, 2, 0, 1], role="val_query", labels=[0, -1, 1, 0, 1, 0]
@@ -189,29 +186,8 @@ def test_scoring_is_causal_label_independent_and_block_invariant():
             np.testing.assert_equal(profiles[vehicle][name], unchanged[vehicle][name])
 
 
-def test_fitting_skips_untrusted_arrays_and_unverified_payloads():
-    forbidden = [
-        SimpleNamespace(
-            recording=SimpleNamespace(
-                role=role, verified_normal=normal, payload_length_verified=verified
-            )
-        )
-        for role, normal, verified in (
-            ("val_query", True, True),
-            ("target_reference", True, True),
-            ("train_query", False, True),
-            ("train_query", True, False),
-        )
-    ]
-    trusted = training()[0]
-    result = fit_payload_profiles([*forbidden, trusted])
-    assert set(result) == {"v"}
-    assert result["v"]["recordings"] == ["a"]
-    with pytest.raises(ValueError, match="payload training"):
-        fit_payload_profiles(forbidden)
-    trusted.arrays["labels"][0] = -1
-    with pytest.raises(ValueError, match="nonnormal"):
-        fit_payload_profiles([trusted])
+def test_unverified_payloads_and_unprofiled_vehicles_abstain_without_reading_arrays():
+    profiles = frozen_payload_profiles()
     for vehicle, verified in (("v", False), ("unprofiled", True)):
         query = SimpleNamespace(
             count=4,
@@ -219,24 +195,34 @@ def test_fitting_skips_untrusted_arrays_and_unverified_payloads():
                 vehicle=vehicle, payload_length_verified=verified
             ),
         )
-        assert all(not value.any() for value in payload_scores(query, result).values())
+        assert all(
+            not value.any() for value in payload_scores(query, profiles).values()
+        )
 
 
-def test_profiles_preserve_29_bit_ids_and_reload_exactly(tmp_path):
-    trusted = events(
-        "wide", [2**29 - 1] * 3, [255, 254, 255], normal=True, lengths=[8] * 3
+def test_frozen_profiles_preserve_29_bit_ids_and_reload_exactly(tmp_path):
+    # One explicit observation/pair for every byte position of the largest CAN ID.
+    positions = (2**29 - 1) * 8 + np.arange(8, dtype=np.int64)
+    counts = np.ones(8, dtype=np.int64)
+    profile = dict(
+        position_keys=positions,
+        position_counts=counts,
+        marginal_keys=positions * 256 + 255,
+        marginal_counts=counts,
+        context_keys=positions * 256 + 255,
+        context_counts=counts,
+        transition_keys=(positions * 256 + 255) * 256 + 255,
+        transition_counts=counts,
     )
-    trusted.arrays["payload"][:, 7] = [254, 255, 255]
-    profiles = fit_payload_profiles([trusted])
-    summaries = save_profiles(profiles, tmp_path)
-    assert summaries["v"]["training_bytes"] == 24
-    assert summaries["v"]["training_pairs"] == 16
-    assert profiles["v"]["transition_keys"].max() > 2**32
-    with np.load(tmp_path / summaries["v"]["file"]) as restored:
-        for name in restored.files:
-            np.testing.assert_array_equal(restored[name], profiles["v"][name])
-        query = events("q", [2**29 - 1] * 2, [0, 255], role="val_query", lengths=[8, 8])
-        for name, values in payload_scores(query, profiles).items():
-            np.testing.assert_array_equal(
-                payload_scores(query, {"v": restored})[name], values
-            )
+    assert profile["transition_keys"].max() > 2**32
+    path = tmp_path / "payload.npz"
+    np.savez_compressed(path, **profile)
+    index = tmp_path / "profiles.json"
+    write_json(index, dict(timing={}, payload={"v": dict(artifact=link(path))}))
+    _, restored = load_normal_profiles(link(index))
+    for name in profile:
+        np.testing.assert_array_equal(restored["v"][name], profile[name])
+    query = events("q", [2**29 - 1] * 2, [0, 255], role="val_query", lengths=[8, 8])
+    query.arrays["payload"][0] = 255
+    for name, values in payload_scores(query, {"v": profile}).items():
+        np.testing.assert_array_equal(payload_scores(query, restored)[name], values)

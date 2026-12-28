@@ -10,22 +10,11 @@ import numpy as np
 from graphids._fs import atomic_write_json
 from graphids.artifacts import link, verify_link
 from graphids.detection.policy import Evidence, apply_policy
-from graphids.detection.profiles import control_scores, payload_scores, save_profiles
-from graphids.evaluation import iter_score_chunks, score_heads
+from graphids.detection.profiles import control_scores, payload_scores
 
 
 def write_json(path, value):
     atomic_write_json(Path(path), value, allow_nan=False)
-
-
-def save_normal_profiles(directory, timing, payload):
-    directory.mkdir()
-    summaries = save_profiles(payload, directory)
-    for summary in summaries.values():
-        summary["artifact"] = link(directory / summary["file"])
-    path = directory / "profiles.json"
-    write_json(path, dict(timing=timing, payload=summaries))
-    return link(path)
 
 
 def load_normal_profiles(entry):
@@ -51,59 +40,6 @@ def statistical_evidence(events, timing, payload):
             for name in ("byte_marginal", "byte_transition")
         }
     )
-    return result
-
-
-def read_saved_evidence(directory, records, head, output):
-    """Read retained scores into disk mappings; validate every physical row."""
-    if head not in score_heads(json.loads((directory / "index.json").read_text())):
-        raise ValueError("requested score head is unavailable")
-    result, coverage = {}, {}
-    for number, (key, events) in enumerate(records.items()):
-        score = np.lib.format.open_memmap(
-            output / f"{head}-{number:03d}.npy",
-            mode="w+",
-            dtype="float64",
-            shape=(events.count,),
-        )
-        score[:] = 0
-        support = (
-            np.ones(events.count, bool)
-            if head == "classification"
-            else np.zeros(events.count, bool)
-        )
-        result[key] = Evidence(score, support)
-    for chunk, values in iter_score_chunks(directory):
-        key, start, count = chunk["recording"], chunk["row_start"], chunk["count"]
-        if key not in records or start != coverage.get(key, 0):
-            raise ValueError("missing/duplicate/unexpected prediction rows")
-        events = records[key]
-        stop = start + count
-        if stop > events.count or chunk["source_digest"] != events.digest:
-            raise ValueError("prediction source/count differs")
-        expected = np.column_stack(
-            [events.arrays[name][start:stop] for name in ("times", "ids", "labels")]
-        )
-        if not np.array_equal(values[:, :3], expected):
-            raise ValueError("prediction timestamps/IDs/labels differ")
-        if head == "payload":
-            supported = (
-                events.arrays["lengths"][start:stop] > 0
-            ) & events.recording.payload_length_verified
-            if not np.array_equal(values[:, 5], supported):
-                raise ValueError("payload support differs")
-            result[key].supported[start:stop] = supported
-            data = values[:, 4]
-        else:
-            data = values[:, 3]
-            if ((data < 0) | (data > 1)).any():
-                raise ValueError("invalid classifier probability")
-        if not np.isfinite(data).all():
-            raise ValueError("nonfinite saved evidence")
-        result[key].score[start:stop] = data
-        coverage[key] = stop
-    if coverage != {key: events.count for key, events in records.items()}:
-        raise ValueError("incomplete prediction coverage")
     return result
 
 

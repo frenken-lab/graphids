@@ -5,9 +5,10 @@ and one classifier-core GraphIDS network on the same reviewed source population.
 Each method shares its weights across source vehicles. Recording histories reset
 independently; a state reset does not train another model.
 
-The initial cohort is CTAT Impala/Silverado: two vehicles in one corpus, with no
-approved independent target roster. The four `set_0*` folders are all CTAT, not
-four corpora. New vehicle/corpus folds require reviewed acquisition groups.
+The initial source cohort is CTAT Impala/Silverado: two vehicles in one corpus.
+The four `set_0*` folders are all CTAT. Completed studies include three-seed source
+repeats, pooled CTAT + HCRL training and a frozen CAN-MIRGU point assessment.
+New vehicle/corpus folds require reviewed acquisition groups.
 
 ## Matched inputs and measurements
 
@@ -26,8 +27,9 @@ The GRU has a projection, layer normalization, recurrent layers and a classifier
 Neural checkpoints use earliest maximum aggregate source-selection AP. Histogram
 boosting uses 100 predeclared iterations, without random internal validation or
 early stopping. Its fixed capacity is not selected from a neural epoch grid;
-disclose that difference. The initial study has seed 42; repeatability requires
-additional independently declared seeds.
+disclose that difference. The initial study has seed 42; completed source repeats
+use seeds 42, 43 and 44. Their mixed rankings are recorded in
+[publication completion](https://github.com/frenken-lab/graphids/blob/main/docs/empirical-notes/2026-12-15-publication-completion.md).
 
 `configs/experiments/shared_vehicle_repeats_v1.json` declares seeds 42, 43 and 44
 and adds `graph_mamba_no_graph`. That control uses the same initial parameter
@@ -36,6 +38,10 @@ GraphIDS. Only graph aggregation/gating is disabled; the temporal readout still
 uses layer normalization. Allocated graph parameters remain present but unused
 in that control, so equal allocated counts do not imply equal active capacity.
 The original three-method configuration remains valid and unchanged.
+The training CLI accepts all four source methods, including
+`--method graph_mamba_no_graph` when the frozen study declares it. Assessment
+retains the original `histogram`, `gru` and `graph_mamba` choices; source controls
+do not expand the locked target protocol.
 
 `configs/experiments/shared_multicorpus_v1.json` declares a separate seed-42
 CTAT + HCRL Car-Hacking source study. It uses whole original HCRL captures,
@@ -63,8 +69,11 @@ chunk execution, score publication and population metrics live in
 `graphids/comparison/execution.py`; transfer checks and assessment live in
 `graphids/comparison/assessment.py`. CPU feature construction lives in
 `graphids/data/frame_features.py`. Import Python interfaces from these owners;
-the scripts only parse and dispatch commands. See the
+the CLI handlers parse and dispatch commands. See the
 [module map](../responsibilities.md) for the provenance-review owners.
+`graphids/comparison/methods.py` shares source method names between configuration
+and CLI discovery without importing numerical code; its separate assessment
+enum preserves the locked three-method interface.
 
 Assessment and audit replay use the same `load_model` checkpoint/timing loader
 and `score_recording` execution path. A bounded replay supplies `row_limit` while
@@ -98,7 +107,7 @@ cover feature parity, causality and a complete synthetic three-method assessment
 Tree feature matrices are temporary. Neural fits retain selected scores and
 checkpoint, the latest checkpoint and small epoch summaries; event caches are shared.
 
-The `summary` command uses `graphids/comparison/reporting.py` to verify completed
+The `report --output` command uses `graphids/comparison/reporting.py` to verify completed
 reports against the frozen study, data and artifact hashes. It checks physical-row
 coverage, the earliest-maximum-AP checkpoint rule, complete epoch exposure and
 the source-normal threshold, then recomputes every saved metric from selected
@@ -107,7 +116,7 @@ ranges and paired GraphIDS-minus-control differences only for complete declared
 seed sets. Missing fits remain explicit; no best partial seed is substituted.
 These are descriptive source-development statistics, not acquisition confidence
 intervals. Recomputing saved scores is separate from replaying inference from
-the selected checkpoint; the [source-result review](../empirical-notes/2026-12-12-source-results-review.md)
+the selected checkpoint; the [source-result review](https://github.com/frenken-lab/graphids/blob/main/docs/empirical-notes/2026-12-12-source-results-review.md)
 records the latter's exact-value and exact-decision checks.
 
 Selected-checkpoint replay must also preserve the original execution platform.
@@ -131,7 +140,7 @@ python -m graphids comparison replay-summary /path/study \
   --output /new/path/complete-replay.json
 ```
 
-This command aggregates successful inference receipts; `summary` separately
+This command aggregates successful inference receipts; `report --output` separately
 recomputes metrics and checkpoint-selection rules. Neither performs target
 assessment or proves deterministic refitting.
 
@@ -164,7 +173,7 @@ scoring; score arrays bind exact recording/digest/row coverage. Prior inspection
 is disclosed. Repeated folds and paired acquisition-level uncertainty remain
 necessary for publication claims once independent acquisitions are available.
 
-The [December 12 review](../empirical-notes/2026-12-12-transfer-assessment-review.md)
+The [December 12 review](https://github.com/frenken-lab/graphids/blob/main/docs/empirical-notes/2026-12-12-transfer-assessment-review.md)
 locks all three completed checkpoints and source thresholds under
 `configs/experiments/shared_transfer_assessment_v1.json`. It specifies the paired
 acquisition-level analysis before any target scores. The later CAN-MIRGU paired
@@ -180,7 +189,7 @@ pairs draws across all three locked methods, stratifies by vehicle, recomputes
 pooled non-DoS AP, and reports insufficient support without intervals when the
 protocol's minimum support is absent.
 
-The [CAN-MIRGU preparation](../empirical-notes/2026-12-15-mirgu-evaluation-preparation.md)
+The [CAN-MIRGU preparation](https://github.com/frenken-lab/graphids/blob/main/docs/empirical-notes/2026-12-15-mirgu-evaluation-preparation.md)
 checks all 38 original injection/benign files without scoring models. Its strict
 parser preserves publisher binary labels, physical order, equal timestamps and
 serialized payload lengths. Clock regressions, malformed frames, mixed interfaces
@@ -193,20 +202,16 @@ python -m graphids can review-mirgu /frozen/plan.json \
   /completed/download-receipt.json /new/path/ingestion --workers 4
 ```
 
-The 37-record assessment proposal is unapproved. It excludes the mixed
-DoS/fuzzing capture from the main non-DoS endpoint before any model predictions.
-A conservative single target unit is a proposal for frozen-threshold review,
-not proof of multiple independent sessions. It cannot support acquisition
-intervals or a separate normal-calibrated condition. Project/team history and
-acquisition admission must be resolved before invoking assessment; the original
-model/timing/threshold locks remain unchanged.
-
-The [December 15 frozen assessment review](../empirical-notes/2026-12-15-mirgu-frozen-assessment.md)
+The [December 15 frozen assessment review](https://github.com/frenken-lab/graphids/blob/main/docs/empirical-notes/2026-12-15-mirgu-frozen-assessment.md)
 records the owner's disclosure of earlier HCRL/CTAT use and no earlier CAN-MIRGU
-use. It admits a bounded external-dataset point assessment using the conservative
-union group; prior ingestion inspection stays disclosed and `untouched=false`.
-Original session identities remain unresolved, so there is no acquisition
-interval or independent-normal calibration.
+use. The completed point assessment covers 37 recordings and 121,028,289 frames;
+the mixed DoS/fuzzing capture was excluded from the non-DoS endpoint before scoring.
+GraphIDS non-DoS AP is 0.001419, with 75.0383% benign-frame false positives at its
+source threshold. Prior ingestion inspection stays disclosed and `untouched=false`.
+All targets share one conservative acquisition group because original session
+identities remain unresolved. Acquisition intervals and independent normal
+calibration remain unavailable. This observed population cannot become untouched
+confirmation for later development.
 
 For a declared execution-capacity increase, `assess --execution-limits limits.json`
 accepts only integer `node_capacity` and `max_graph_tokens` values at least as

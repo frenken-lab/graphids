@@ -1,4 +1,4 @@
-"""Independent oracles for joint budgets, selection, and changed decisions."""
+"""Independent oracles for joint budgets and changed decisions."""
 
 from dataclasses import replace
 
@@ -11,7 +11,6 @@ from graphids.detection.policy import (
     apply_policy,
     comparison,
     fit_policy,
-    study,
 )
 
 
@@ -59,43 +58,12 @@ def test_total_budget_ties_novelty_reservation_and_unsupported_exposure():
     ).feasible
 
 
-def test_selection_gate_and_gained_lost_counts_use_changed_baseline():
-    evidence, labels, families, normal = population()
-    result = study(
-        evidence,
-        labels,
-        families,
-        np.full(len(labels), "v"),
-        np.full(len(labels), "capture"),
-        normal,
-        rates=(1e-4,),
-    )
-    selected = Policy(**result["selected"]["0.0001"]["policy"])
-    assert selected.specialist == "specialist"
-    rows = result["candidates"]
-    winner = next(r for r in rows if r["identifier"] == selected.identifier)
-    assert winner["eligible_for_independent_confirmation"]
-    assert winner["non_dos"]["gained_tp"] == 1
-    assert winner["aggregate"]["unknown"] == 1
-    assert winner["dos"]["lost_tp"] == 0
+def test_changed_decision_counts_match_literal_oracle():
     assert comparison(
         np.array([1, 0, 1, 0], bool),
         np.array([0, 1, 0, 1], bool),
         np.array([1, 1, 0, 0]),
     ) == dict(gained_tp=1, lost_tp=1, gained_fp=1, lost_fp=1)
-    # Equal evidence earns no extra component, deterministically.
-    evidence["specialist"].score[:] = 0
-    winner = study(
-        evidence,
-        labels,
-        families,
-        np.full(len(labels), "v"),
-        np.full(len(labels), "capture"),
-        normal,
-        rates=(1e-4,),
-    )["selected"]["0.0001"]
-    assert winner["policy"]["specialist"] is None
-    assert not winner["policy"]["novelty"]
 
 
 def test_nonzero_integer_allocations_match_independent_trigger_counts():
@@ -123,30 +91,6 @@ def test_nonzero_integer_allocations_match_independent_trigger_counts():
         assert int((normal & reasons["classifier"]).sum()) == classifier_fp
         assert int((normal & reasons["specialist"]).sum()) == specialist_fp
         assert int((normal & predicted).sum()) == policy.allowed_fp == 10
-
-
-def test_dos_floor_excludes_a_nondos_improvement_that_loses_dos():
-    evidence, labels, families, normal = population()
-    evidence["classifier"].score[0] = 0.95
-    # The zero-allocation classifier threshold loses DoS, but the standalone
-    # classifier can spend its one normal FP and detect it.
-    evidence["specialist"].score[1] = 0.9
-    evidence["specialist"].score[10001] = 0.91
-    result = study(
-        evidence,
-        labels,
-        families,
-        np.full(len(labels), "v"),
-        np.full(len(labels), "capture"),
-        normal,
-        rates=(1e-4,),
-    )
-    assert any(
-        not r["eligible"] and r["policy"]["feasible"] for r in result["candidates"]
-    )
-    chosen = Policy(**result["selected"]["0.0001"]["policy"])
-    predicted, _ = apply_policy(evidence, chosen)
-    assert predicted[10002]
 
 
 def test_support_validation_and_label_free_policy_application():

@@ -24,7 +24,7 @@
 ]
 #v(0.7em)
 #text(size: 9pt)[
-  Manuscript draft · Revised 15 December 2026 · Historical implementation basis
+  Manuscript draft · Editorial revision 27 December 2026 · Historical implementation basis
   #link("https://github.com/frenken-lab/graphids/tree/bd0ba66784d8f43c3a7dbd9030ff9edf33cac687")[`bd0ba66`].
   The main method describes the classifier core. Historical objective controls
   and current-core source comparisons are distinguished in the evidence table.
@@ -323,11 +323,21 @@ support, and matched-budget recall. Counts refer to individual frames, not
 merged alerts or alerts per hour.
 
 All predictions are aligned to recording/source identities, physical rows,
-timestamps, IDs, and labels, with exact coverage required before an epoch is
-published. Model checkpoints include fitted timing buffers, source/configuration
-identity, and Python, NumPy, PyTorch, and CUDA RNG states. Resume is supported at
-complete epoch boundaries; incompatible configurations and incomplete coverage
-are rejected. Live and averaged variants retain separate selected/latest scores.
+timestamps, IDs, and labels. In the Lightning experiment path, exact coverage is
+required before an epoch is published. Lightning checkpoints include fitted
+timing buffers, source/configuration identity, and Python, NumPy, PyTorch, and
+CUDA RNG states. That path supports resume at complete epoch boundaries;
+incompatible configurations and incomplete coverage are rejected. Live and
+averaged variants retain separate selected/latest scores.
+
+The matched GraphIDS/GRU/tree studies use a separate comparison loop. Neural
+`best.pt` files retain selected weights and method, seed, epoch, and source
+identity; `latest.pt` retains weights, optimizer state, and epoch. Frozen timing
+profiles are also saved in `timing.npz`. The study artifacts bind selected
+weights, timing profiles, and row-aligned scores for inference replay. The
+comparison loop does not save the full RNG/resume contract or expose Lightning's
+epoch-boundary resume interface. Exact checkpoint inference replay and exact
+training continuation are therefore separate claims.
 
 #block(breakable: false)[
   The current public test loader uses the same source-validation role; it is not
@@ -495,30 +505,52 @@ selection-data thresholds are not an independently calibrated deployment rule.
 
 = Appendix F. Implementation and reproduction map
 
-The implementation basis is revision `bd0ba66`; the prose and figures were
-reorganized on 4 December 2026. This editorial pass does not change the numerical
-method or the historical evidence. Capacity guards and checkpoint/coverage
-validation are implementation contracts described in the repository reference.
+Revision `bd0ba66` remains the historical method implementation anchor. The
+completed comparisons and external assessment retain their own frozen source,
+configuration, dependency, and artifact identities in the evidence bundles.
+The 27 December editorial revision updates repository guidance without changing
+those identities, the numerical method, or the reported results. Capacity guards
+and checkpoint/coverage validation remain implementation contracts described in
+the repository reference.
 
 #figure(
   table(
     columns: (1.05fr, 1.3fr, 1.65fr),
     inset: 5pt,
     align: left,
-    table.header([*Component*], [*Specification*], [*Implementation anchor*]),
+    table.header([*Component*], [*Specification*], [*Current or archived anchor*]),
     [Observation], [51 fields; raw bytes and timing], [`EventGraphMamba.fields`],
     [Temporal], [2 layers; width 128; state 16], [`mamba_chunk`; `_execute`],
     [Graph], [Latest preceding state per ID], [`_graph_aggregate`; `_readout_batched`],
     [Training], [BCE; AdamW; chronological TBPTT], [`training_step`; `EventStreamWindows`],
     [EMA], [Optional; decay 0.999], [`ParameterEMA`; classifier EMA preset],
-    [Novelty], [Frozen vehicle-local normal ID union], [`fit_normal_id_profiles`; novelty report],
+    [Novelty], [Frozen vehicle-local normal ID union], [Archived `fit_normal_id_profiles` and diagnostic report; live `id_novelty` scoring],
     [Metrics], [Exact tied-score frame AP], [`EventScores`; `frame_metrics`],
   ),
-  caption: [Reproduction map for revision `bd0ba66`. The active preset is
+  caption: [Repository map with the archived novelty-fitting workflow identified
+    explicitly. The current classifier-core preset is
     `configs/experiments/graph_mamba_events_classifier_core.yml`; the EMA
     variant extends it with `graph_mamba_events_classifier_ema.yml`.],
   kind: table,
 )
+
+The source-only novelty fitter and saved-score diagnostic workflows are archived
+with their original implementations and evidence. Their retirement is recorded
+in `archives/detector-source-workflows-2026-12-17.json` and
+`archives/source-workflows-2026-12-16.json`. Live novelty scoring consumes frozen
+profiles through `graphids.data.context.id_novelty`; it does not fit a replacement
+profile from query traffic.
+
+The current command surface is `gx` (also `python -m graphids`). `gx exp config`
+checks launch metadata without constructing models or opening recording data;
+`gx exp launch` and `gx exp submit` execute or schedule a configured Lightning
+run. `gx comparison` provides the separate shared-study preparation, training,
+reporting, and assessment commands. Numerical work requires a Slurm allocation.
+Current code and presets support new experiments; reproducing a reported
+historical run requires its frozen implementation and environment. The paper
+draft guide, `docs/drafts/README.md`, separates compilation from archived evidence
+regeneration. Post-study repository cleanup has static checks; runtime parity
+and checkpoint validation of the current checkout remain pending.
 
 ]
 

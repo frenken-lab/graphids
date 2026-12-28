@@ -14,7 +14,8 @@ and `docs/responsibilities.md` for the active module map.
 
 ## Active architecture
 
-- YAML → `ExperimentConfig` → `RunConfig` → Ray/SLURM → Lightning `fit`/`test`.
+- YAML → `ExperimentConfig` → `RunConfig` → Lightning `fit`/`test`, directly
+  or through a Slurm job.
 - `graphids/exp/config.py` owns YAML inheritance and launch validation;
   `graphids/exp/run.py` constructs built-in and class-path components.
 - `graphids/data/config.py` and `graphids/models/config.py` own component configs

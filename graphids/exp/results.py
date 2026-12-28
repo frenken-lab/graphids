@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any
 
 import yaml
 from mlflow.tracking import MlflowClient
@@ -156,15 +156,3 @@ def query_result_view(
                     )
                 )
     return rows
-
-
-def result_rows_as_json(rows: list[ResultRow]) -> list[dict[str, Any]]:
-    return [row.flat() for row in rows]
-
-
-def sort_rows(
-    rows: list[ResultRow], *, by: Literal["dataset", "variant"] = "dataset"
-) -> list[ResultRow]:
-    if by == "variant":
-        return sorted(rows, key=lambda r: (r.variant, r.dataset, r.start_time or 0))
-    return sorted(rows, key=lambda r: (r.dataset, r.variant, r.start_time or 0))

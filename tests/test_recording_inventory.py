@@ -39,7 +39,8 @@ def inventory(*records):
     )
 
 
-def test_transitive_alias_hash_and_reuse_groups_propagate_inspection():
+@pytest.mark.parametrize("reverse", [False, True])
+def test_transitive_alias_hash_and_reuse_groups_propagate_inspection(reverse):
     records = [
         record("a", group="g", status="historically_inspected_or_reuse_connected"),
         record("b", group="g", aliases=["b", "shared"]),
@@ -47,8 +48,17 @@ def test_transitive_alias_hash_and_reuse_groups_propagate_inspection():
         record("d", sha256="same-bytes"),
         record("e"),
     ]
+    if reverse:
+        records.reverse()
     audit = audit_inventory(inventory(*records))
     assert audit["counts"]["known_reuse_groups"] == 2
+    assert {r["path"]: r["audit_group"] for r in audit["records"]} == {
+        "a": "a",
+        "b": "a",
+        "c": "a",
+        "d": "a",
+        "e": "e",
+    }
     assert {
         r["path"]
         for r in audit["records"]

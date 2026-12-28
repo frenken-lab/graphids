@@ -78,6 +78,17 @@ class EventGraphMambaState:
 
 
 class EventGraphMamba(pl.LightningModule):
+    """Shared frame encoder, causal CAN-ID readout and Lightning lifecycle.
+
+    Follow fields -> scan/_execute -> _readout_batched -> losses for the
+    scientific computation. Training hooks carry detached recording histories
+    through objective-normalized optimizer windows; evaluation and checkpoint
+    hooks own score publication, fitted buffers and epoch-boundary resume.
+
+    Layers remain registered directly on this model so parameter names,
+    initialization order and checkpoint identities have one owner.
+    """
+
     def __init__(
         self,
         *,
@@ -556,7 +567,8 @@ class EventGraphMamba(pl.LightningModule):
         ]
         return outputs, nodes
 
-    def forward(self, batch):
+    def forward(self, batch: CANEventBatch) -> dict[str, torch.Tensor]:
+        """Encode a stateless physical slice; use scan to carry recording history."""
         # Stateless execution intentionally accepts arbitrary physical slices.
         # Prepared routes describe recording-prefix history, which is absent here.
         outputs, _ = self._execute(
@@ -701,10 +713,15 @@ class EventGraphMamba(pl.LightningModule):
         )
         return outputs[0], states[0]
 
-    def loss_sums(self, output, batch):
+    def loss_sums(
+        self, output: dict[str, torch.Tensor], batch: CANEventBatch
+    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
+        """Return classification sum/count and eligible normal-byte sum/count."""
         return self.batched_loss_sums([output], [batch])
 
-    def batched_loss_sums(self, outputs, batches):
+    def batched_loss_sums(
+        self, outputs: list[dict[str, torch.Tensor]], batches: list[CANEventBatch]
+    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
         """One classification reduction and one eligible normal-byte reduction."""
         return self._loss_sums(outputs, batches)
 
@@ -765,7 +782,10 @@ class EventGraphMamba(pl.LightningModule):
             count = valid.sum()
         return cls, known.sum(), payload, count
 
-    def losses(self, output, batch):
+    def losses(
+        self, output: dict[str, torch.Tensor], batch: CANEventBatch
+    ) -> tuple[torch.Tensor, dict[str, torch.Tensor]]:
+        """Return the weighted objective and separately normalized active losses."""
         return self._normalize_loss_sums(self.loss_sums(output, batch))
 
     def _normalize_loss_sums(self, sums):

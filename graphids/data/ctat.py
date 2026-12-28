@@ -11,6 +11,7 @@ from decimal import Decimal
 from pathlib import Path
 
 from graphids._fs import file_hash
+from graphids.data.inventory import Components
 from graphids.data.recordings import CANRecordingManifest
 
 
@@ -239,21 +240,6 @@ def repair_replay_clock(source, log_path, destination, bound=Decimal("0.001")):
         audit=str(audit),
         audit_sha256=file_hash(audit),
     )
-
-
-class Components:
-    def __init__(self):
-        self.parent = {}
-
-    def find(self, key):
-        self.parent.setdefault(key, key)
-        if self.parent[key] != key:
-            self.parent[key] = self.find(self.parent[key])
-        return self.parent[key]
-
-    def union(self, left, right):
-        a, b = self.find(left), self.find(right)
-        self.parent[max(a, b)] = min(a, b)
 
 
 def acquisition_overlap(left, right):

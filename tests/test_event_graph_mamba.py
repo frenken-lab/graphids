@@ -12,17 +12,13 @@ from graphids.data.events import (
     EventRecording,
     materialize_events,
 )
-from graphids.data.recordings import (
-    iter_rows,
-    read_rows,
-)
+from graphids.data.recordings import iter_rows
 from tests.event_fixtures import event_record, model, source_dm
 
 
 def test_all_frames_payload_lengths_tied_timestamps_and_order_survive(tmp_path):
     rec, events = event_record(tmp_path)
-    original = read_rows(rec)
-    assert list(iter_rows(rec)) == original
+    original = list(iter_rows(rec))
     batch = events.batch(0, events.count)
     assert len(batch.ids) == len(original) == 6
     for i, row in enumerate(original):

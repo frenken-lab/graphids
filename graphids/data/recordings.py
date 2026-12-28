@@ -218,11 +218,6 @@ def iter_rows(rec: Recording):
         raise ValueError(f"{rec.key}: insufficient time exposure")
 
 
-def read_rows(rec: Recording) -> list[dict]:
-    """Read one ordered recording; never infer normality or labels from names."""
-    return list(iter_rows(rec))
-
-
 def audit_catalog(raw_root: str | Path, catalog: dict) -> dict:
     """Inventory all requested datasets without assigning trusted split roles."""
     result = {"version": 1, "datasets": {}, "duplicates": [], "fit_ready": False}

@@ -113,11 +113,20 @@ do not establish suppression detection or incident-level recall.
 | --- | --- |
 | `CANEventBatch` in `graphids/data/events.py` | A chronological slice of T frames and its source identity |
 | `EventGraphMamba.fields` | Frame fields → `[T, 51]` observations and `[T, 35]` headers |
+| `EventGraphMambaState` | One recording's physical-row position, per-layer convolution/SSM caches and preceding CAN-ID states |
 | `EventGraphMamba.scan` | B independent, equal-length streams plus states → B outputs and following states |
 | `mamba_chunk` in `graphids/models/mamba_chunk.py` | `[B, T, 128]` sequence and carried convolution/SSM caches |
 | `_graph_aggregate`, `_readout_batched` | Preceding-ID attention, gate and classifier; logits `[T]` per stream |
+| `loss_sums`, `batched_loss_sums`, `losses` | Classification and eligible normal-byte sums/counts → separately normalized, weighted objective |
 | `training_step` | Objective-normalized gradient accumulation and one eligible optimizer update |
 | `EventScores` in `graphids/evaluation.py` | Row-aligned predictions, coverage checks and exact metrics |
+
+The scientific path is frame features → temporal recurrence → causal readout →
+objective reductions. Learned layers and fitted timing buffers are registered
+directly on `EventGraphMamba`; Lightning hooks own training, publication and
+checkpoint lifecycle. `CausalGRU` is the separate 51-field comparison baseline.
+`ReferenceMamba` exposes the diagnostic recurrence, while `ParameterEMA` carries
+parameter shadows independently of fitted buffers and recording history.
 
 `forward` is stateless and accepts a physical slice. Use `scan` with explicit
 state for differentiable continuous history, or `stream` in evaluation mode for
@@ -139,12 +148,12 @@ The historical weight-zero control and stripped core are distinct implementation
 Omitting payload-head initialization changes RNG consumption, so bounded common-
 tensor parity does not establish identical full-training trajectories. Cross-mode
 checkpoint resume is rejected. Existing checkpoints retain their original mode.
-The [shared-model source comparison](../empirical-notes/2026-12-11-shared-model-comparison.md)
+The [shared-model source comparison](https://github.com/frenken-lab/graphids/blob/main/docs/empirical-notes/2026-12-11-shared-model-comparison.md)
 measures the current core with a common comparison loop. The
-[completed repeats](../empirical-notes/2026-12-15-publication-completion.md)
+[completed repeats](https://github.com/frenken-lab/graphids/blob/main/docs/empirical-notes/2026-12-15-publication-completion.md)
 add matched BCE graph-on/off controls. Neither establishes training equivalence
 to the historical weight-zero control. The
-[frozen external assessment](../empirical-notes/2026-12-15-mirgu-frozen-assessment.md)
+[frozen external assessment](https://github.com/frenken-lab/graphids/blob/main/docs/empirical-notes/2026-12-15-mirgu-frozen-assessment.md)
 reports poor transfer; independent normal calibration remains unavailable.
 
 The historical payload predictor uses preceding bus/ID states and the current
@@ -156,8 +165,10 @@ input while removing this predictor.
 Graph-disabled controls replace attention/gating with pointwise normalization.
 Completed joint-objective controls improve selected non-DoS and macro AP with
 graph context across three seeds, while no-graph late stability is better.
-Graph benefit under BCE alone remains unmeasured. See the
-[publication-control record](../empirical-notes/2026-11-23-ctat-publication-controls.md)
+Completed BCE-only source controls have mean non-DoS AP 0.650178 with graph
+context and 0.617685 without it across three seeds on reused CTAT selection.
+An independent graph-context benefit remains unmeasured. See the
+[publication-control record](https://github.com/frenken-lab/graphids/blob/main/docs/empirical-notes/2026-11-23-ctat-publication-controls.md)
 and [novelty/EMA reference](event-novelty-and-ema.md).
 
 ## Evaluation and artifacts
@@ -169,9 +180,11 @@ The public `test_dataloader` currently uses the same `val_query` role. A `test`
 command does not create an independent test population.
 
 Model selection and diagnostic threshold fitting have reused source validation.
-The December 2 inventory approves no independent evaluation recordings. Known
-reuse groups and acquisition identities must be resolved before locked-checkpoint
-assessment. Independent normal exposure is needed for untouched-normal claims.
+The frozen CAN-MIRGU assessment admits the three locked individual classifiers;
+the separate detector-composition roster remains empty. All 37 CAN-MIRGU files
+share one conservative acquisition group, so acquisition confidence intervals
+are unavailable. Independent normal calibration and evaluation exposure remain
+unresolved.
 See the paper's evaluation protocol and readiness audit, linked from the root
 `NEXT_STEPS.md`.
 
@@ -211,6 +224,6 @@ combined gate launcher is preserved with its original source in the workflow
 archive; it does not replace a learning-quality study.
 
 Detailed historical commands, performance measurements and receipts are retained
-in the [previous event reference](../empirical-notes/2026-12-02-event-reference-history.md).
+in the [previous event reference](https://github.com/frenken-lab/graphids/blob/main/docs/empirical-notes/2026-12-02-event-reference-history.md).
 The retired snapshot implementation is preserved in the
 [verified source archive](snapshot-archive.md).

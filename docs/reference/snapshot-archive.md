@@ -26,7 +26,7 @@ Use that directory's configuration, lockfile, tests and scripts. Snapshot weight
 and calibration are incompatible with the active event model. The active runtime
 supports only current primitives; restore historical configurations with their archived source.
 
-The [December 11 cleanup](../empirical-notes/2026-12-11-storage-cleanup.md)
+The [December 11 cleanup](https://github.com/frenken-lab/graphids/blob/main/docs/empirical-notes/2026-12-11-storage-cleanup.md)
 removed retired `cache/v10.0.0` data tensors and completion markers, retaining
 their metadata, hash sidecars, scalers and discovery artifacts. Reproduction now
 requires rebuilding these derived tensors from raw inputs with archived source.
@@ -58,3 +58,30 @@ and validated settings. The classifier core now extends the source base directly
 Historical scheduling, payload-objective and joint graph-control presets are
 reproduced with their archived runtime. Model variants, training arithmetic,
 frozen checkpoint identities and measured evidence are unchanged by this pass.
+
+## Detector source-helper retirement
+
+`archives/detector-source-workflows-2026-12-17.json` records the complete pre-edit
+source archive and hashes for the retired detector candidate grid, packed-score
+conversion and profile-building closure. Their original tests and fixtures remain
+with the implementation. Use the earlier source-workflow archive for historical
+command drivers, with its matching implementation; do not mix archived drivers
+with current library modules.
+
+Current detector assessment reads frozen profiles and calibrates a declared
+policy. Its scoring, threshold, profile-loading and evidence-coverage definitions
+are unchanged. Retained tests use explicit small frozen profile tables and keep
+independent numerical oracles; runtime execution remains deferred for budget.
+
+## Documentation cleanup
+
+Superseded snapshot/temporal/fusion guides and design proposals have been removed
+from the checkout. Their exact copies remain in the December 16 source-workflow
+archive, alongside the implementation they describe. The
+[documentation cleanup inventory](https://github.com/frenken-lab/graphids/blob/main/archives/documentation-cleanup-2026-12-22.json)
+records removed paths, hashes and recovery locations. The obsolete concurrent
+MLflow/NFS guide remains recoverable from Git history.
+
+Dated empirical notes, manuscript evidence and model progress records remain in
+the repository. Current architecture belongs in the live guides; historical
+commands should be run only with their matching frozen source.

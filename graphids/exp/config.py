@@ -29,11 +29,10 @@ def merge_config(base: Mapping[str, Any], child: Mapping[str, Any]) -> dict[str,
     result = copy.deepcopy(dict(base))
     for key, value in child.items():
         previous = result.get(key)
-        result[key] = (
-            merge_config(previous, value)
-            if isinstance(previous, Mapping) and isinstance(value, Mapping)
-            else copy.deepcopy(value)
-        )
+        if isinstance(previous, Mapping) and isinstance(value, Mapping):
+            result[key] = merge_config(previous, value)
+        else:
+            result[key] = copy.deepcopy(value)
     return result
 
 
@@ -255,51 +254,34 @@ class ExperimentConfig(_StrictModel):
         _reject_loss_override(self.config)
         return self
 
-    def _run_dir(self, name: str, *, output_suffix: str | None = None) -> Path:
+    def build_run(self, *, run_dir: str | Path | None = None) -> RunConfig:
+        """Resolve this experiment's run, optionally choosing its output directory."""
         from graphids.paths import trial_dir
 
-        run_dir = trial_dir() / self.dataset / self.experiment_name / name
-        if output_suffix:
-            run_dir = run_dir / output_suffix
-        return run_dir
-
-    def build_run(
-        self,
-        *,
-        name: str,
-        stage: Stage,
-        config: dict[str, Any] | None = None,
-        output_suffix: str | None = None,
-        run_dir: str | Path | None = None,
-    ) -> RunConfig:
-        cfg = {**self.config, **(config or {})}
+        run_root = trial_dir()
         run_dir = (
             Path(run_dir)
             if run_dir is not None
-            else self._run_dir(name, output_suffix=output_suffix)
+            else run_root / self.dataset / self.experiment_name / self.experiment_name
         )
-        from graphids.paths import trial_dir
-
         cfg = _format_strings(
-            cfg,
+            self.config,
             {
-                "trial_dir": str(trial_dir()),
+                "trial_dir": str(run_root),
                 "run_dir": str(run_dir),
                 "dataset": self.dataset,
                 "experiment_name": self.experiment_name,
-                "name": name,
-                "stage": stage,
+                "name": self.experiment_name,
+                "stage": self.stage,
             },
         )
         _reject_loss_override(cfg)
         data_representation = _find_data_representation_payload(cfg.get("data", {}))
         if data_representation is not None:
-            if (
-                TypeAdapter(CANEventRepresentationConfig).validate_python(
-                    data_representation
-                )
-                != self.representation_cfg
-            ):
+            representation = TypeAdapter(CANEventRepresentationConfig).validate_python(
+                data_representation
+            )
+            if representation != self.representation_cfg:
                 raise ValueError(
                     "fit/test data.source.representation_cfg must match top-level "
                     "representation_cfg so run metadata and materialized data cannot drift"
@@ -316,8 +298,8 @@ class ExperimentConfig(_StrictModel):
             }
         )
         return RunConfig(
-            name=name,
-            stage=stage,
+            name=self.experiment_name,
+            stage=self.stage,
             dataset=self.dataset,
             seed=self.seed,
             plan_id=self.plan_id,

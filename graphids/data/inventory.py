@@ -24,6 +24,28 @@ STATUSES = {
 }
 
 
+class Components:
+    """Known path connections with stable minimum-path representatives.
+
+    Paths need not be selected inventory records: reuse intermediates still
+    connect their neighbors. A connection does not establish approval.
+    """
+
+    def __init__(self) -> None:
+        self.parent: dict[str, str] = {}
+
+    def find(self, key: str) -> str:
+        self.parent.setdefault(key, key)
+        while self.parent[key] != key:
+            self.parent[key] = self.parent[self.parent[key]]
+            key = self.parent[key]
+        return key
+
+    def union(self, left: str, right: str) -> None:
+        a, b = self.find(left), self.find(right)
+        self.parent[max(a, b)] = min(a, b)
+
+
 def audit_inventory(inventory):
     """Close known reuse/alias/hash links before assigning review dispositions.
 
@@ -37,27 +59,20 @@ def audit_inventory(inventory):
         raise ValueError("duplicate canonical inventory path")
     if not all(r["status"] in STATUSES for r in records):
         raise ValueError("unknown inventory status")
-    parent = list(range(len(records)))
-
-    def find(i):
-        while parent[i] != i:
-            parent[i] = parent[parent[i]]
-            i = parent[i]
-        return i
-
+    components = Components()
     known = {}
-    for i, r in enumerate(records):
+    for r in records:
         if not r["group"] or not r["sha256"]:
             raise ValueError("inventory lacks reuse identity")
         tokens = [("group", r["group"]), ("sha256", r["sha256"])]
         tokens += [("alias", p) for p in set(r["aliases"]) | {r["path"]}]
         for token in tokens:
             if token in known:
-                parent[find(i)] = find(known[token])
-            known[token] = i
+                components.union(r["path"], known[token])
+            known[token] = r["path"]
     groups = defaultdict(list)
-    for i, r in enumerate(records):
-        groups[find(i)].append(r)
+    for r in records:
+        groups[components.find(r["path"])].append(r)
     audited = []
     for members in groups.values():
         statuses = {r["status"] for r in members}

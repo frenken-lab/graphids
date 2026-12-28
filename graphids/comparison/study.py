@@ -13,10 +13,10 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from graphids._fs import atomic_write_json, file_hash
 from graphids.artifacts import link, verify_link
+from graphids.comparison.methods import SourceMethod
 from graphids.data.recordings import CANRecordingManifest
 
-Method = Literal["histogram", "gru", "graph_mamba", "graph_mamba_no_graph"]
-METHODS = tuple(Method.__args__)
+METHODS = tuple(method.value for method in SourceMethod)
 
 
 class SharedComparisonConfig(BaseModel):
@@ -26,8 +26,13 @@ class SharedComparisonConfig(BaseModel):
     cache_root: str
     datasets: list[str] = Field(min_length=1)
     corpus_by_dataset: dict[str, str]
-    methods: list[Method] = Field(
-        default_factory=lambda: ["histogram", "gru", "graph_mamba"], min_length=1
+    methods: list[SourceMethod] = Field(
+        default_factory=lambda: [
+            SourceMethod.histogram,
+            SourceMethod.gru,
+            SourceMethod.graph_mamba,
+        ],
+        min_length=1,
     )
     seeds: list[int] = Field(default_factory=lambda: [42], min_length=1)
     epochs: int = Field(default=100, ge=1)
@@ -61,7 +66,7 @@ class SharedComparisonConfig(BaseModel):
 
 def prepare(config, output):
     from graphids.data.events import COLUMNS, recording_digest
-    from graphids.exp.slurm import dependency_versions, snapshot_source
+    from graphids.exp.provenance import dependency_versions, snapshot_source
 
     cfg = SharedComparisonConfig.model_validate_json(config.read_text())
     raw = CANRecordingManifest.load(cfg.source_manifest, verify_files=False)

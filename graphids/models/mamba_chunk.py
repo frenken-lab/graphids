@@ -1,17 +1,37 @@
 """State-carrying Mamba-1 scan using the pinned official CUDA operators."""
 
+from __future__ import annotations
+
 import torch
+from torch import nn
 from torch.nn import functional as F
 
 _WORKSPACE_BYTES = 64 * 1024**2
 
 
-def mamba_chunk(block, x, conv, state, *, official, differentiable_state=True):
+def mamba_chunk(
+    block: nn.Module,
+    x: torch.Tensor,
+    conv: torch.Tensor,
+    state: torch.Tensor,
+    *,
+    official: bool,
+    differentiable_state: bool = True,
+) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
     """Return outputs and both final caches without resetting incoming history.
+
+    x is [B, T, d_model]; conv is [B, d_inner, d_conv]; state is
+    [B, d_inner, d_state]. Outputs retain x's shape and final caches retain
+    the incoming cache shapes. Batch entries carry independent stream histories.
 
     The official scan starts at zero. Linearity of the SSM recurrence lets us add
     exp(A * sum(delta)) * incoming_state before gating, without dividing by decay.
     The correction is tiled to bound temporary [streams, channels, time, state].
+
+    official selects the explicit reference path or the required CUDA operators;
+    it never falls back between them. On the official path, differentiable_state
+    controls reconstruction of outgoing SSM-state gradients, without detaching
+    current chunk outputs.
     """
     if not official:
         projected, z = block.in_proj(x).chunk(2, -1)

@@ -19,7 +19,7 @@
   #text(size: 13pt)[for frame-level CAN intrusion detection]
 ]
 #v(0.6em)
-#align(center, text(size: 9pt)[Research manuscript draft · 15 December 2026])
+#align(center, text(size: 9pt)[Research manuscript draft · Editorial revision 27 December 2026])
 #v(0.7em)
 
 #heading(numbering: none, outlined: false)[Abstract]

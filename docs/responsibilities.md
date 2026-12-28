@@ -33,10 +33,10 @@ Lightning directly. `graphids/exp/records.py` owns saved configuration, authorit
 status/results and lifecycle events. `graphids/exp/tracking.py` configures MLflow,
 constructs online loggers, derives exports from those records and reads historical
 offline payloads.
-`graphids/exp/slurm.py` renders single-node jobs, freezes source and submits
+`graphids/exp/slurm.py` renders single-node jobs and submits
 dependency-aware jobs. `graphids/cli/exp.py` exposes these operations.
-`graphids/exp/provenance.py` captures source identities from a working checkout
-or frozen runtime copy for diagnostic report publication.
+`graphids/exp/provenance.py` freezes source, inventories dependency versions and
+captures source identities from a working checkout or frozen runtime copy.
 `graphids/callbacks.py` provides checkpoint hashes, optional task-gradient logs,
 phase throughput reports and online MLflow system metrics.
 
@@ -59,6 +59,7 @@ assessment:
 
 | Module | Responsibility |
 | --- | --- |
+| `graphids/comparison/methods.py` | Import-safe source-method names and the separate locked assessment CLI choices |
 | `graphids/comparison/study.py` | Comparison configuration, frozen studies, dependency/data identities, model construction and hash-bound checkpoint/timing loading |
 | `graphids/comparison/training.py` | Source fitting, optimizer windows, checkpoint selection and bounded CUDA benchmark |
 | `graphids/data/frame_features.py` | Identical causal 51-field CPU inputs for the three methods |
@@ -73,14 +74,17 @@ assessment:
 `gx comparison` exposes these operations, with input-audit stages under
 `gx comparison audit`. Numerical commands require Slurm; help stays free of model
 imports. Model implementations remain in `graphids/models/`. See the
-[audit execution record](empirical-notes/2026-12-16-transfer-input-audit.md).
+[audit execution record](https://github.com/frenken-lab/graphids/blob/main/docs/empirical-notes/2026-12-16-transfer-input-audit.md).
 `graphids/data/ctat.py` owns retained upstream correspondence, clock repair and
 reviewed source grouping. `graphids/data/mirgu.py` also owns reviewed ingestion,
 called by `gx can review-mirgu`, without assigning acquisition approval.
 
 `graphids/data/provenance.py` owns commit-pinned remote identities, normal-log
 clock checks and verified vehicle corrections. `graphids/data/inventory.py`
-inspects recording integrity/reuse leads and closes known reuse/alias/hash groups without approving them.
+inspects recording integrity/reuse leads and closes known reuse/alias/hash groups
+without approving them. It owns `Components`, the shared metadata path closure
+with stable minimum-path representatives; CTAT retains its reviewed overlap,
+alias and source-role rules.
 `graphids/data/inspection.py` owns read-only historical metric-name queries,
 allowlisted data parameters and retained cache metadata. It separates exact
 input declarations from path/directory preparation without claiming actual
@@ -88,9 +92,12 @@ file-level scoring. These review modules do not import model/training code.
 `gx can review-provenance`, `review-inputs` and `review-recordings` expose these
 review operations; their receipts retain implementation provenance.
 
-`graphids/detection/policy.py` owns independent evidence, budgeted OR policies and
-development selection. `graphids/detection/profiles.py` owns frozen statistical
-controls and their shared causal payload fields. Timing definitions remain in
+`graphids/detection/policy.py` owns independent evidence, budgeted OR policies,
+calibration and descriptive reports. `graphids/detection/profiles.py` owns scoring
+from frozen statistical profiles and the shared causal payload fields.
+Source-only candidate selection, profile fitting and profile export are archived
+with their original tests; current detector assessment loads frozen profiles.
+Live training-only timing definitions remain in
 `graphids/data/context.py`. The unused adjacent-byte research scorer and
 source-only diagnostic module are retained with their tests in the research
 reduction archive.

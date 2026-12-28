@@ -10,7 +10,7 @@ policy produces binary frame decisions and component reason flags. Its output is
 not a calibrated attack probability. Historical joint and single-task models
 remain comparators with their original implementation and checkpoint identities.
 
-## Components and selection
+## Frozen components
 
 | Component | Training/profile source | Abstention |
 | --- | --- | --- |
@@ -26,7 +26,10 @@ history without updating fitted statistics. History resets per recording and
 continues across computational chunks. Transition smoothing and timing support
 retain the existing controls' definitions.
 
-The primary development objective is non-DoS frame recall at **0.01% empirical
+## Historical source selection
+
+Frozen systems record the source protocol that selected their components.
+The archived development objective is non-DoS frame recall at **0.01% empirical
 verified-normal frame FPR**. The report also uses the existing 0%, 0.001% and 0.1%
 budgets. Each budget permits `floor(rate * normal_frames)` false-positive frames.
 Novelty consumes its allowance first. Continuous thresholds divide the remainder
@@ -49,8 +52,10 @@ The earlier source-composition, refinement, additive/context and bundle-export
 launchers are retired. Their full source, configurations, tests and this guide's
 original recipes are retained in the
 [December 16 workflow archive](snapshot-archive.md#source-workflow-retirement).
-The numerical policy/profile/assessment modules remain available. This archival
-change does not approve another experiment or promote a detector policy.
+Current policy, frozen-profile scoring and assessment modules consume existing
+systems. Source grid search, profile fitting/publication and packed-score
+conversion helpers are also retired; see the
+[December 17 archive](snapshot-archive.md#detector-source-helper-retirement).
 The unused adjacent-byte research scorer and source-only diagnostic analyses
 are also archived, with their own tests and original presets; see the
 [research reduction record](snapshot-archive.md#research-reduction).

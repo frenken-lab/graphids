@@ -10,6 +10,7 @@ from typing import Annotated
 import typer
 
 from graphids.cli.app import app, require_allocation
+from graphids.comparison.methods import AssessmentMethod, SourceMethod
 
 comparison = typer.Typer(
     help="Prepare, train and assess matched source models.", no_args_is_help=True
@@ -19,12 +20,6 @@ audit = typer.Typer(
 )
 app.add_typer(comparison, name="comparison")
 comparison.add_typer(audit, name="audit")
-
-
-class Method(StrEnum):
-    histogram = "histogram"
-    gru = "gru"
-    graph_mamba = "graph_mamba"
 
 
 class Mode(StrEnum):
@@ -77,7 +72,7 @@ def verify(root: Path):
 @comparison.command("train")
 def train(
     root: Path,
-    method: Annotated[Method, typer.Option()],
+    method: Annotated[SourceMethod, typer.Option()],
     seed: int = 42,
     device: Device = Device.cpu,
 ):
@@ -140,7 +135,7 @@ def readiness(
 @comparison.command("assess")
 def assess(
     root: Path,
-    method: Annotated[Method, typer.Option()],
+    method: Annotated[AssessmentMethod, typer.Option()],
     roster: Annotated[Path, typer.Option()],
     output: Annotated[Path, typer.Option()],
     mode: Annotated[Mode, typer.Option()],

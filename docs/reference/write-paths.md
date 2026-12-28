@@ -17,7 +17,7 @@
 | Repo | `/users/PAS2022/rf15/projects/lab/graphids` | source code |
 | Lake | `$GRAPHIDS_LAKE_ROOT`, typically `/fs/ess/PAS1266/graphids` | raw data, caches, MLflow DB, MLflow artifacts |
 | Runs | `GRAPHIDS_RUN_ROOT`, otherwise `{lake_root}/runs`, otherwise `{repo}/runs` | run journals, checkpoints, non-MLflow artifacts |
-| SLURM logs | `GRAPHIDS_SLURM_LOG_DIR`, `.env`, or `{lake_root}/slurm`; current jobs use `/fs/ess/PAS1266/graphids/slurm_logs` | sbatch scripts, stdout, stderr |
+| SLURM logs | `GRAPHIDS_SLURM_LOG_DIR` from the environment or `.env`, otherwise `{lake_root}/slurm` or `{repo}/slurm` | sbatch scripts, stdout, stderr |
 
 Relevant code:
 
@@ -31,10 +31,11 @@ Relevant code:
 ```text
 $GRAPHIDS_LAKE_ROOT/
   raw/{dataset}/
-  cache/v{PREPROCESSING_VERSION}/{dataset}/
   mlflow.db
   mlartifacts/{dataset}/{stage}/
-  slurm_logs/
+  # Slurm logs may use a separate configured root.
+
+{slurm_log_dir}/
     scripts/train-{experiment_name}.sbatch
     scripts/{experiment_name}-{config_hash}.yml
     train-{experiment_name}_{job_id}.out
@@ -79,11 +80,6 @@ publishing the new index and removing the old shards. Incomplete epochs without
 an index are not migrated. Score artifact schema changes do not alter model
 checkpoint identity or the raw-message input contract.
 
-October 23 cleanup archived obsolete run directories and logs outside ESS after
-content comparisons, while retaining current inputs/caches, baseline results and
-checkpoints. Inventories, archive paths, checksums and the final file-count audit
-are under `/users/PAS2022/rf15/graphids-cleanup-audits/20261023T182040Z/`.
-
 ## Cache Paths
 
 Lossless event caches live under the configured `config.data.cache_root`:
@@ -101,7 +97,6 @@ Lossless event caches live under the configured `config.data.cache_root`:
 `recording_digest` is the SHA256 of the reviewed recording dataclass serialized
 with sorted JSON keys. Cache construction verifies source bytes, builds in a
 staging directory, and publishes the complete directory under a file lock.
-The removed generic representation digest was not used by this active cache.
 
 ## Run Journals
 
@@ -168,7 +163,7 @@ in online mode.
 The script runs directly inside the single-node Slurm allocation:
 
 ```bash
-cd /users/PAS2022/rf15/graphids
+cd /path/to/source-checkout
 source scripts/slurm/_preamble.sh
 python -m graphids exp launch /abs/path/to/config.yml
 source scripts/slurm/_epilog.sh
@@ -200,10 +195,3 @@ compute node:
   -> authoritative manifest + lifecycle events
   -> scripts/slurm/_epilog.sh
 ```
-
-A scheduling study stores one shared `source/` snapshot, source/dependency hashes
-and two arm directories. Each arm's `source` and source-provenance files link to
-the common snapshot; its `runs/`, manifest, expanded config and receipts remain
-separate. The shared gate writes `candidate-gate/`; both arm gate paths link to
-that result. The final CPU job writes both `candidate-results.json` files and
-`comparison-results.json` at study level.

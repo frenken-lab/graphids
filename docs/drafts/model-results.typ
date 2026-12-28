@@ -1,4 +1,4 @@
-// Generate publication-evidence/ with scripts.event_publication_report, then:
+// Compile from bundled evidence; historical regeneration requires the archived workflow.
 // typst compile docs/drafts/model-results.typ docs/drafts/model-results.pdf
 // All numerical tables are read from the hash-verified evidence export.
 #set document(title: "Graph–Mamba: experimental evidence and evaluation protocol")
@@ -39,7 +39,7 @@
 ]
 #v(0.7em)
 #text(size: 9pt)[
-  Manuscript draft · Revised 15 December 2026.
+  Manuscript draft · Editorial revision 27 December 2026.
   This section accompanies `model-methodology.typ`. Results below are completed
   source-selection studies with their own frozen implementations and a separate
   frozen external-dataset assessment. Acquisition-level confirmation and EMA
@@ -633,27 +633,42 @@ resolve acquisition uncertainty.
 
 = Artifact reproduction
 
-The numerical export was produced by job #evidence.slurm_job_id from checkout
-#evidence.git_head.slice(0, 7). These historical identities remain unchanged by
-the 4 December editorial revision.
+The historical numerical export was produced by job #evidence.slurm_job_id from
+checkout #evidence.git_head.slice(0, 7). These identities and the later study and
+assessment identities remain unchanged by this editorial revision.
 
 The export hashes seven completed input reports, their linked source prediction
 artifacts, reviewed inventory metadata, and selected historical checkpoints.
 Its own source hashes and generated-artifact hashes accompany the tables.
 Rounded values in this document are derived from the full-precision export;
-learning curves are generated with Matplotlib. To reproduce inside a CPU Slurm
-allocation, provide the experiment-runs directory and a new output directory:
+learning curves were generated with Matplotlib. The checked-in evidence bundles
+are sufficient to compile the manuscripts without fitting models, scoring
+targets, or regenerating evidence. From the repository root:
 
 ```sh
-python -m scripts.event_publication_report \
+typst compile docs/drafts/model-results.typ /path/to/output/model-results.pdf
+typst compile docs/drafts/paper.typ /path/to/output/paper.pdf
+```
+
+The publication exporter is retired from the live checkout. Historical evidence
+regeneration requires the complete archived runtime identified by
+`archives/source-workflows-2026-12-16.json`, its matching dependencies, and the
+completed lab inputs. From that restored archived source tree, inside a CPU Slurm
+allocation, the consolidated publication entry point is:
+
+```sh
+python -m scripts.reports.publication \
   --evidence-root /path/to/experimentruns \
   --output /new/path/publication-evidence
 ```
 
-Place the resulting `publication-evidence` directory beside this Typst source,
-then compile with `typst compile model-results.typ model-results.pdf`.
-`artifacts.json` binds generated JSON, SVG, and PDF artifacts to their hashes.
-No neural fitting, target scoring, or candidate approval occurs during export.
+This command belongs to the archived runtime; it is not a current `gx` command.
+Review regenerated artifacts and their provenance before using a new bundle;
+preserve the original reports, experiment identities, and evidence manifests.
+`artifacts.json` binds the bundled JSON, SVG, and PDF artifacts to their hashes.
+The historical export performs no neural fitting, target scoring, or candidate
+approval. Source manifests retained in the evidence bundles describe the frozen
+December manuscript versions; this editorial revision is separate from them.
 The separate `mirgu-frozen-evidence` bundle retains all three completed target
 reports, source-threshold worker protocols, admission/disclosure, execution
 guards, real source equality check, full physical-row audit and the insufficient

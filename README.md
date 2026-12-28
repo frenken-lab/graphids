@@ -13,6 +13,8 @@ measure incident detection, and no score is produced during complete bus silence
 
 ## Start here
 
+- [Repository walkthrough](docs/reference/repository-walkthrough.md): follow a
+  recording through the model and choose between the experiment workflows.
 - [Model explanation](docs/reference/graph-mamba-events.md): architecture, a
   three-frame example, state and training.
 - [Module map](docs/responsibilities.md): where data, model and execution live.
@@ -63,9 +65,11 @@ uv run gx --help
 uv run gx exp config configs/experiments/graph_mamba_events_classifier_core.yml
 ```
 
-The last command validates and prints the inherited experiment settings. It does
-not train or open recording data. Model defaults are defined in
-`graphids/models/config.py`; data defaults are in `graphids/data/config.py`.
+The last command expands inheritance, validates built-in components and launch
+metadata, and prints the experiment settings. Inspection does not construct
+components or open recording data; custom class-path constructors remain lazy.
+Model defaults are defined in `graphids/models/config.py`; data defaults are in
+`graphids/data/config.py`.
 For the pinned official CUDA backend, install the optional Mamba dependencies
 in the compute environment with `uv sync --extra dev --extra mamba`.
 See [runtime compatibility](docs/reference/pytorch-compat.md).

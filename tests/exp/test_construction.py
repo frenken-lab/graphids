@@ -94,8 +94,17 @@ sys.meta_path.insert(0, NoTrainingImports())
 import graphids.data.config
 import graphids.models.config
 import graphids.exp.config
-import graphids.cli.app
+from graphids.cli.app import app
 from graphids.exp.run import resolve_spec
+from typer.testing import CliRunner
+
+runner = CliRunner()
+for arguments in (
+    ['comparison', 'train', '--help'],
+    ['exp', 'config', 'configs/experiments/graph_mamba_events_classifier_core.yml'],
+):
+    result = runner.invoke(app, arguments)
+    assert result.exit_code == 0, result.exception
 
 resolve_spec({'type': 'event_graph_mamba'})
 resolve_spec({

@@ -10,7 +10,7 @@ docs/
   decisions/    # ADRs — final verdicts, permanent
   reference/    # Living docs for current architecture
   drafts/       # Work-in-progress (not site-rendered)
-    archive/    # Historical proposals, explicitly separated from current work
+    archive/    # Dated model progress; obsolete proposals live in source archives
   empirical-notes/ # Dated evidence and receipts (not site-rendered)
   api/          # Auto-generated from docstrings
 ```
@@ -59,9 +59,9 @@ and evidence. It should not accumulate completed session narratives.
 
 - `empirical-notes/` preserves completed measurements, evidence paths and receipts.
   Date each record and state its population and interpretation limits.
-- Superseded root plans live in `drafts/archive/`, with an index and a historical
-  banner. Retain evidence without presenting old commands or pending states as
-  current instructions.
+- Keep timestamped progress and evidence records. Remove superseded proposals
+  and guides from the checkout; use frozen source archives for historical
+  implementation instructions.
 - Current behavior belongs in reference docs; current priorities belong in the
   short root handoff. Link to dated records rather than repeating their history.
 

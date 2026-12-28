@@ -8,8 +8,7 @@ def test_frozen_source_retains_dirty_untracked_and_deleted_file_identity(tmp_pat
     import subprocess
 
     from graphids._fs import file_hash
-    from graphids.exp.provenance import source_provenance
-    from graphids.exp.slurm import snapshot_source
+    from graphids.exp.provenance import snapshot_source, source_provenance
 
     source = tmp_path / "working checkout"
     package = source / "graphids"
