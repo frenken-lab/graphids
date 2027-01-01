@@ -13,10 +13,6 @@ from graphids.detection.policy import Evidence, apply_policy
 from graphids.detection.profiles import control_scores, payload_scores
 
 
-def write_json(path, value):
-    atomic_write_json(Path(path), value, allow_nan=False)
-
-
 def load_normal_profiles(entry):
     path = verify_link(entry)
     index = json.loads(path.read_text())
@@ -43,7 +39,7 @@ def statistical_evidence(events, timing, payload):
     return result
 
 
-def save_evidence(directory, records, evidence):
+def save_evidence(directory: Path, records, evidence) -> dict[str, str]:
     """Publish one sidecar per recording/component without changing EventScores."""
     directory.mkdir()
     entries = []
@@ -67,7 +63,7 @@ def save_evidence(directory, records, evidence):
             )
         )
     path = directory / "index.json"
-    write_json(path, dict(schema_version=1, records=entries))
+    atomic_write_json(path, dict(schema_version=1, records=entries), allow_nan=False)
     return link(path)
 
 
@@ -139,7 +135,7 @@ def flatten(records, evidence):
     return scores, labels, vehicles, keys, normal
 
 
-def save_decisions(directory, records, evidence, policies):
+def save_decisions(directory: Path, records, evidence, policies) -> None:
     directory.mkdir()
     entries = []
     for number, (name, policy) in enumerate(policies.items()):
@@ -163,4 +159,8 @@ def save_decisions(directory, records, evidence, policies):
                     artifact=link(path),
                 )
             )
-    write_json(directory / "index.json", dict(schema_version=1, records=entries))
+    atomic_write_json(
+        directory / "index.json",
+        dict(schema_version=1, records=entries),
+        allow_nan=False,
+    )

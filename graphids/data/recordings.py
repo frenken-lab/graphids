@@ -75,6 +75,11 @@ class Recording:
                 )
 
 
+def recording_digest(rec: Recording) -> str:
+    """Bind every recording field to its cache and assessment identity."""
+    return hashlib.sha256(json.dumps(asdict(rec), sort_keys=True).encode()).hexdigest()
+
+
 class AssessmentRecording(BaseModel):
     model_config = ConfigDict(extra="forbid")
     recording: Recording

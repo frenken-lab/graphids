@@ -1,6 +1,6 @@
 # Current work
 
-Updated: 2026-12-28.
+Updated: 2027-01-01.
 
 ## Execution constraint
 
@@ -40,6 +40,13 @@ build pass; test execution remains pending under the compute constraint. See the
 [repository walkthrough](docs/reference/repository-walkthrough.md) for current
 ownership and [archive inventory](archives/README.md) for retired implementations.
 Dated empirical notes retain the completed investigations and receipts.
+
+The [January 1 helper cleanup](docs/empirical-notes/2027-01-01-helper-consolidation.md)
+moves recording digest ownership to recording metadata, replaces the detector's
+JSON wrapper with direct strict atomic publication, and annotates CLI/helper
+interfaces. Model files and the independent cache verifier remain byte-identical
+to the pre-cleanup checkout. This adds static verification only; the runtime
+validation gate below remains unmet.
 
 Static checks do not establish numerical parity, checkpoint compatibility or
 runtime correctness. The December 15 result of 290 CPU tests applies to that

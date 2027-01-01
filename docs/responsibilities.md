@@ -10,7 +10,9 @@ and rejects retired contracts. `graphids/data/config.py` and
 `can_event_dm` and `event_graph_mamba` directly to their config classes.
 
 `graphids/data/recordings.py` owns reviewed recording/provenance validation and
-the shared `AssessmentRecording`/`AssessmentRoster` metadata schemas. Assessment
+the shared `AssessmentRecording`/`AssessmentRoster` metadata schemas. Its
+`recording_digest` binds every recording field to cache and assessment identities;
+callers import it directly without loading event execution. Assessment
 protocols import these schemas without importing another protocol's execution.
 `graphids/data/events.py` owns lossless caches, chronological independent-stream
 scheduling, and eligible target totals. `graphids/data/verify.py` owns full
@@ -47,7 +49,9 @@ Training uses one GPU. Snapshot reproduction lives in the verified
 
 `graphids/_fs.py` owns streamed file hashing and atomic JSON publication.
 `graphids/artifacts.py` owns `Artifact`, `link` and `verify_link` for hash-bound
-study, review and detector files. Numerical sidecar readers stay in their domain.
+study, review and detector files. Filesystem primitives remain independent of
+Pydantic. Detector writers call `atomic_write_json` directly with
+`allow_nan=False`; numerical sidecar readers stay in their domain.
 Scientific commands live in `graphids/cli`: `gx comparison`, `gx can`,
 `gx detector` and `gx exp`. `scripts/maintenance` contains three repository tools;
 `scripts/slurm` retains the common shell job environment. Historical source

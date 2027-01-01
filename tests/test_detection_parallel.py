@@ -8,9 +8,10 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from graphids._fs import atomic_write_json
 from graphids.artifacts import link
 from graphids.detection.assessment import assessment, verify_system
-from graphids.detection.io import load_normal_profiles, read_evidence, write_json
+from graphids.detection.io import load_normal_profiles, read_evidence
 from graphids.detection.parallel import ParallelGapStream, load_parallel, score_parallel
 from graphids.detection.policy import (
     Evidence,
@@ -122,7 +123,7 @@ def test_bundle_rejects_mask_changes_old_stat_changes_and_unknown_schema(tmp_pat
     extension = Path(system["parallel_gap"]["extended_profiles"]["path"])
     profiles = json.loads(extension.read_text())
     profiles["v"]["timing_statistics"][0][0] += 1
-    write_json(extension, profiles)
+    atomic_write_json(extension, profiles, allow_nan=False)
     with pytest.raises(ValueError, match="artifact hash"):
         verify_system(system)
     system["parallel_gap"]["extended_profiles"] = link(extension)
@@ -207,7 +208,7 @@ def test_parallel_calibration_evaluation_and_saved_decision_parity(tmp_path, bac
     rec = replace(rec, sha256=link(rec.path)["sha256"])
     sparse.records[0].recording = rec
     sparse_path = tmp_path / "sparse-roster.json"
-    write_json(sparse_path, sparse.model_dump(mode="json"))
+    atomic_write_json(sparse_path, sparse.model_dump(mode="json"), allow_nan=False)
     refused = assessment(
         system_path,
         link(system_path)["sha256"],

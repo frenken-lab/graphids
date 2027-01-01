@@ -6,9 +6,11 @@ import json
 import resource
 import time
 from dataclasses import asdict
+from pathlib import Path
 
 import numpy as np
 
+from graphids._fs import atomic_write_json
 from graphids.artifacts import link, verify_link
 from graphids.data.recordings import AssessmentRoster, Recording
 from graphids.detection.io import (
@@ -17,7 +19,6 @@ from graphids.detection.io import (
     save_decisions,
     save_evidence,
     statistical_evidence,
-    write_json,
 )
 from graphids.detection.parallel import (
     calibrate_additive,
@@ -255,17 +256,17 @@ def score_models(models, events, directory, *, chunk_events=16384, row_limit=Non
 
 
 def assessment(
-    system_path,
-    system_sha256,
-    roster_path,
-    output,
+    system_path: str | Path,
+    system_sha256: str,
+    roster_path: Path,
+    output: Path,
     *,
-    phase,
-    cache_root,
-    device="cuda",
-    chunk_events=16384,
-    prepare=False,
-):
+    phase: str,
+    cache_root: str | Path | None,
+    device: str = "cuda",
+    chunk_events: int = 16384,
+    prepare: bool = False,
+) -> dict[str, object]:
     """Refuse before traffic access unless the complete metadata gate passes."""
     started = time.perf_counter()
     system_path = verify_link(dict(path=str(system_path), sha256=system_sha256))
@@ -279,15 +280,16 @@ def assessment(
     ready = roster_readiness(system, roster, phase)
     output.mkdir(parents=True, exist_ok=False)
     if ready["status"] != "ready":
-        write_json(output / "readiness.json", ready)
+        atomic_write_json(output / "readiness.json", ready, allow_nan=False)
         return ready
     for artifact in roster.review_evidence:
         verify_link(artifact.model_dump())
     policy = verify_system(system)
     if prepare:
-        write_json(
+        atomic_write_json(
             output / "readiness.json",
             ready | dict(system=link(system_path), roster=link(roster_path)),
+            allow_nan=False,
         )
         return ready
     import torch
@@ -341,7 +343,7 @@ def assessment(
             )
             if failures:
                 result = dict(status="not_ready", phase=phase, requirements=failures)
-                write_json(output / "readiness.json", result)
+                atomic_write_json(output / "readiness.json", result, allow_nan=False)
                 return result
             start = 0
             for key, events in records.items():
@@ -362,7 +364,7 @@ def assessment(
             )
         if not policy.feasible:
             result = dict(status="not_ready", phase=phase, requirements=[policy.reason])
-            write_json(output / "readiness.json", result)
+            atomic_write_json(output / "readiness.json", result, allow_nan=False)
             return result
         comparisons = {}
         for name, parameters in system.get("comparisons", {}).items():
@@ -392,7 +394,7 @@ def assessment(
             if system["schema_version"] == 3:
                 updated["base_policy"] = asdict(branch_policies["gap"])
         verify_system(updated)
-        write_json(output / "system.json", updated)
+        atomic_write_json(output / "system.json", updated, allow_nan=False)
     comparisons = (
         updated["comparisons"]
         if phase == "calibration"
@@ -487,13 +489,14 @@ def assessment(
     )
     report["evidence"] = save_evidence(output / "evidence", records, evidence)
     save_decisions(output / "decisions", records, evidence, {"frozen": policy})
-    write_json(output / "report.json", report)
-    write_json(
+    atomic_write_json(output / "report.json", report, allow_nan=False)
+    atomic_write_json(
         output / "artifact-sha256.json",
         {
             str(p.relative_to(output)): link(p)["sha256"]
             for p in output.rglob("*")
             if p.is_file()
         },
+        allow_nan=False,
     )
     return report

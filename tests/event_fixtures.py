@@ -193,9 +193,9 @@ def detection_bundle(tmp_path, *, backend="reference", parallel=False, additive=
     import lightning.pytorch as pl
     import torch
 
+    from graphids._fs import atomic_write_json
     from graphids.artifacts import link
     from graphids.data.representation import CANEventRepresentationConfig
-    from graphids.detection.io import write_json
     from graphids.detection.policy import Policy
 
     parallel = parallel or additive
@@ -224,7 +224,7 @@ def detection_bundle(tmp_path, *, backend="reference", parallel=False, additive=
     config = tmp_path / "configuration.yml"
     config.write_text("# Synthetic fixture, not a training-quality result.\n")
     source = tmp_path / "source-manifest.json"
-    write_json(source, asdict(dm.manifest))
+    atomic_write_json(source, asdict(dm.manifest), allow_nan=False)
     # Authored frozen controls, independent of the model's training-only timing fit.
     # Parallel fixtures deliberately leave ID 501 out of the legacy gap table.
     timing = {
@@ -256,7 +256,11 @@ def detection_bundle(tmp_path, *, backend="reference", parallel=False, additive=
         **{name: np.array(values, dtype=np.int64) for name, values in table.items()},
     )
     index = directory / "profiles.json"
-    write_json(index, dict(timing=timing, payload={"v": dict(artifact=link(payload))}))
+    atomic_write_json(
+        index,
+        dict(timing=timing, payload={"v": dict(artifact=link(payload))}),
+        allow_nan=False,
+    )
     profiles = link(index)
     system = dict(
         schema_version=1,
@@ -281,7 +285,7 @@ def detection_bundle(tmp_path, *, backend="reference", parallel=False, additive=
         extended["v"]["timing_ids"] = [201, 501]
         extended["v"]["timing_statistics"].append([0.01, 0, 1, 1])
         extension = tmp_path / "extended-timing.json"
-        write_json(extension, extended)
+        atomic_write_json(extension, extended, allow_nan=False)
         spec = ParallelGapSpec(
             extended_profiles=link(extension),
             added_ids={"v": [501]},
@@ -328,7 +332,7 @@ def detection_bundle(tmp_path, *, backend="reference", parallel=False, additive=
             )
             system["comparisons"]["original_gap"] = asdict(base)
     path = tmp_path / "system.json"
-    write_json(path, system)
+    atomic_write_json(path, system, allow_nan=False)
     review = tmp_path / "review.txt"
     review.write_text("Synthetic independent acquisition review for a test fixture.\n")
     entries = []

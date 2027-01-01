@@ -7,9 +7,10 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
+from graphids._fs import atomic_write_json
 from graphids.artifacts import link
 from graphids.data.context import previous_rows
-from graphids.detection.io import load_normal_profiles, write_json
+from graphids.detection.io import load_normal_profiles
 from graphids.detection.profiles import byte_probabilities, payload_scores
 from tests.event_fixtures import frozen_payload_profiles
 from tests.event_fixtures import synthetic_events as events
@@ -218,7 +219,11 @@ def test_frozen_profiles_preserve_29_bit_ids_and_reload_exactly(tmp_path):
     path = tmp_path / "payload.npz"
     np.savez_compressed(path, **profile)
     index = tmp_path / "profiles.json"
-    write_json(index, dict(timing={}, payload={"v": dict(artifact=link(path))}))
+    atomic_write_json(
+        index,
+        dict(timing={}, payload={"v": dict(artifact=link(path))}),
+        allow_nan=False,
+    )
     _, restored = load_normal_profiles(link(index))
     for name in profile:
         np.testing.assert_array_equal(restored["v"][name], profile[name])

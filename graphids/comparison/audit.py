@@ -460,7 +460,8 @@ def replay_prefixes(plan_path, output, *, device):
     from graphids.comparison.assessment import GraphExecutionLimits
     from graphids.comparison.execution import load_scores, score_recording
     from graphids.comparison.study import load_model, load_study
-    from graphids.data.events import EventRecording, recording_digest
+    from graphids.data.events import EventRecording
+    from graphids.data.recordings import recording_digest
 
     if output.exists():
         raise FileExistsError(output)

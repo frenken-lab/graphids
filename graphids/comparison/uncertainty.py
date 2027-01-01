@@ -195,9 +195,8 @@ def analyze_assessments(
     from graphids.data.events import (
         EventRecording,
         materialize_events,
-        recording_digest,
     )
-    from graphids.data.recordings import iter_rows
+    from graphids.data.recordings import iter_rows, recording_digest
 
     locked = json.loads(protocol_path.read_text())
     models = {x["method"]: x for x in locked["models"]}

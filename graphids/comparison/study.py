@@ -14,7 +14,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from graphids._fs import atomic_write_json, file_hash
 from graphids.artifacts import link, verify_link
 from graphids.comparison.methods import SourceMethod
-from graphids.data.recordings import CANRecordingManifest
+from graphids.data.recordings import CANRecordingManifest, recording_digest
 
 METHODS = tuple(method.value for method in SourceMethod)
 
@@ -65,7 +65,7 @@ class SharedComparisonConfig(BaseModel):
 
 
 def prepare(config, output):
-    from graphids.data.events import COLUMNS, recording_digest
+    from graphids.data.events import COLUMNS
     from graphids.exp.provenance import dependency_versions, snapshot_source
 
     cfg = SharedComparisonConfig.model_validate_json(config.read_text())

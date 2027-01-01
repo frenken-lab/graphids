@@ -32,7 +32,7 @@ def detector(
     phase: Phase = Phase.evaluation,
     device: str = "cuda",
     chunk_events: Annotated[int, typer.Option(min=1)] = 16384,
-):
+) -> None:
     """Prepare, calibrate or evaluate a reviewed frozen detector system."""
     if stage != Stage.prepare:
         require_allocation()

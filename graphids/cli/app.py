@@ -26,7 +26,7 @@ def _main(
     logging.getLogger("graphids").setLevel(logging.DEBUG if verbose else logging.INFO)
 
 
-def require_allocation():
+def require_allocation() -> None:
     """Keep scientific work in a scheduler allocation; help stays import-safe."""
     if not os.environ.get("SLURM_JOB_ID"):
         raise typer.BadParameter("run this command inside a Slurm allocation")

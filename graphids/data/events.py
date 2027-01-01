@@ -6,7 +6,6 @@ row order (including ties), and unknown labels. Chunks never merge or drop rows.
 
 from __future__ import annotations
 
-import hashlib
 import json
 import shutil
 import tempfile
@@ -28,6 +27,7 @@ from graphids.data.recordings import (
     CANRecordingManifest,
     Recording,
     iter_rows,
+    recording_digest,
 )
 
 from .representation import CANEventRepresentationConfig
@@ -41,11 +41,7 @@ COLUMNS = {
 }
 
 
-def recording_digest(rec):
-    return hashlib.sha256(json.dumps(asdict(rec), sort_keys=True).encode()).hexdigest()
-
-
-def materialize_events(rec: Recording, root: Path):
+def materialize_events(rec: Recording, root: Path) -> Path:
     """Two bounded-memory CSV passes; publish only fully written caches."""
     if file_hash(Path(rec.path)) != rec.sha256:
         raise ValueError(f"recording hash changed: {rec.key}")

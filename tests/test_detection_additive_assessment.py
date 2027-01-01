@@ -8,10 +8,11 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from graphids._fs import atomic_write_json
 from graphids.artifacts import link
 from graphids.data.recordings import AssessmentRoster
 from graphids.detection.assessment import assessment, verify_system
-from graphids.detection.io import read_evidence, write_json
+from graphids.detection.io import read_evidence
 from graphids.detection.parallel import ParallelGapSpec, calibrate_additive
 from graphids.detection.policy import Evidence, Policy, apply_policy
 from tests.event_fixtures import detection_bundle
@@ -143,7 +144,7 @@ def test_additive_calibration_evaluation_and_saved_decisions(tmp_path, backend):
         rec, key="sparse", session="sparse", path=str(path), sha256=link(path)["sha256"]
     )
     sparse_path = tmp_path / "sparse-roster.json"
-    write_json(sparse_path, sparse.model_dump(mode="json"))
+    atomic_write_json(sparse_path, sparse.model_dump(mode="json"), allow_nan=False)
     refused = assessment(
         system_path,
         link(system_path)["sha256"],
@@ -181,10 +182,10 @@ def test_unapproved_roster_rejects_before_opening_additive_checkpoint(tmp_path):
     _, _, system_path, roster_path = detection_bundle(tmp_path, additive=True)
     system = json.loads(system_path.read_text())
     system["classifier"]["path"] = "/nonexistent/unapproved-weights.ckpt"
-    write_json(system_path, system)
+    atomic_write_json(system_path, system, allow_nan=False)
     roster = json.loads(roster_path.read_text())
     roster["records"][0]["approved"] = False
-    write_json(roster_path, roster)
+    atomic_write_json(roster_path, roster, allow_nan=False)
     result = assessment(
         system_path,
         link(system_path)["sha256"],

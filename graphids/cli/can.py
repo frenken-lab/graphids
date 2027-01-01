@@ -1,4 +1,4 @@
-"""CAN compatibility inventory without model imports or split assignment."""
+"""CAN recording audits, ingestion reviews and input provenance."""
 
 from pathlib import Path
 from typing import Annotated
@@ -20,7 +20,7 @@ def audit(
         Path | None,
         typer.Option(help="Raw dataset root; defaults to the lake raw directory"),
     ] = None,
-):
+) -> None:
     import json
 
     from graphids.data.recordings import audit_catalog
@@ -39,7 +39,7 @@ def audit(
 def verify_events(
     config: Annotated[Path, typer.Option(help="Event experiment YAML")],
     output: Annotated[Path, typer.Option(help="Verification JSON destination")],
-):
+) -> None:
     """Verify every source frame against its reviewed CSV, in a Slurm allocation."""
     from graphids.data.verify import verify_events as verify
 
@@ -53,7 +53,7 @@ def source_audit(
     review_root: Annotated[Path, typer.Option()],
     output: Annotated[Path, typer.Option()],
     upstream_index: Path | None = None,
-):
+) -> None:
     """Recheck CTAT source correspondence, labels and original clock repairs."""
     import json
 
@@ -78,7 +78,7 @@ def review_mirgu(
     downloads: Path,
     output: Path,
     workers: Annotated[int, typer.Option(min=1, max=4)] = 4,
-):
+) -> None:
     """Review a predeclared original download cohort without scoring or approval."""
     from graphids.data.mirgu import review
 
@@ -94,7 +94,7 @@ def review_recordings(
     inventory: Annotated[Path, typer.Option()],
     output: Annotated[Path, typer.Option()],
     workers: Annotated[int, typer.Option(min=1)] = 8,
-):
+) -> None:
     """Inspect physical recording integrity and sampled reuse leads."""
     from graphids.data.inventory import review_recordings as review
 
@@ -108,7 +108,7 @@ def review_provenance(
     readiness: Annotated[Path, typer.Option()],
     history: Annotated[Path, typer.Option()],
     output: Annotated[Path, typer.Option()],
-):
+) -> None:
     """Review pinned acquisition provenance without model outcomes."""
     from graphids.data.provenance import review
 
@@ -121,7 +121,7 @@ def review_inputs(
     cache_root: Annotated[Path, typer.Option()],
     database: Annotated[list[Path], typer.Option()],
     output: Annotated[Path, typer.Option()],
-):
+) -> None:
     """Review historical file declarations without reading evaluation outcomes."""
     from graphids.data.inspection import review_inputs as review
 

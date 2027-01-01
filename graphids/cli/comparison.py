@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Mapping
 from enum import StrEnum
 from pathlib import Path
 from typing import Annotated
@@ -37,7 +38,7 @@ class Device(StrEnum):
     cuda = "cuda"
 
 
-def show_result(result):
+def show_result(result: Mapping[str, object]) -> None:
     typer.echo(
         json.dumps(
             {
@@ -51,7 +52,7 @@ def show_result(result):
 
 
 @comparison.command("prepare")
-def prepare(config: Path, output: Path):
+def prepare(config: Path, output: Path) -> None:
     """Freeze the source study, inputs and configuration."""
     require_allocation()
     from graphids.comparison.study import prepare as prepare_study
@@ -60,7 +61,7 @@ def prepare(config: Path, output: Path):
 
 
 @comparison.command("verify")
-def verify(root: Path):
+def verify(root: Path) -> None:
     """Verify the frozen study and source data."""
     require_allocation()
     from graphids.comparison.study import load_study
@@ -75,7 +76,7 @@ def train(
     method: Annotated[SourceMethod, typer.Option()],
     seed: int = 42,
     device: Device = Device.cpu,
-):
+) -> None:
     """Fit one source method without target access."""
     require_allocation()
     from graphids.comparison.training import train as train_model
@@ -84,7 +85,7 @@ def train(
 
 
 @comparison.command("benchmark")
-def benchmark(root: Path, device: Device = Device.cuda):
+def benchmark(root: Path, device: Device = Device.cuda) -> None:
     """Run the bounded source throughput/memory benchmark."""
     require_allocation()
     from graphids.comparison.training import benchmark as benchmark_model
@@ -93,7 +94,7 @@ def benchmark(root: Path, device: Device = Device.cuda):
 
 
 @comparison.command("report")
-def report(root: Path, output: Path | None = None):
+def report(root: Path, output: Path | None = None) -> None:
     """Inspect study status, or publish a complete source summary with --output."""
     require_allocation()
     from graphids.comparison.reporting import summarize_source
@@ -107,7 +108,7 @@ def replay_summary(
     root: Path,
     receipt: Annotated[list[Path], typer.Option()],
     output: Annotated[Path, typer.Option()],
-):
+) -> None:
     """Require complete exact checkpoint replay receipts."""
     require_allocation()
     from graphids.comparison.reporting import summarize_replays
@@ -122,7 +123,7 @@ def readiness(
     mode: Annotated[Mode, typer.Option()],
     axis: Annotated[Axis, typer.Option()],
     corpus_map: Path | None = None,
-):
+) -> None:
     """Check acquisition provenance before assessment."""
     require_allocation()
     from graphids.comparison.assessment import readiness as check_readiness
@@ -144,7 +145,7 @@ def assess(
     device: Device = Device.cpu,
     corpus_map: Path | None = None,
     execution_limits: Path | None = None,
-):
+) -> None:
     """Score a reviewed roster using the declared frozen source checkpoint."""
     require_allocation()
     from graphids.comparison.assessment import assess as assess_model
@@ -174,7 +175,7 @@ def uncertainty(
     histogram: Annotated[Path, typer.Option()],
     output: Annotated[Path, typer.Option()],
     corpus_map: Path | None = None,
-):
+) -> None:
     """Publish the locked paired acquisition analysis."""
     require_allocation()
     from graphids.comparison.uncertainty import analyze_assessments
@@ -199,7 +200,7 @@ def prepare_audit(
     source_audit: Annotated[Path, typer.Option()],
     protocol: Annotated[Path, typer.Option()],
     output: Annotated[Path, typer.Option()],
-):
+) -> None:
     """Bind the original source/target inputs and audit implementation."""
     require_allocation()
     from graphids.comparison.audit import prepare_audit as prepare_plan
@@ -212,7 +213,7 @@ def inputs(
     plan: Annotated[Path, typer.Option()],
     output: Annotated[Path, typer.Option()],
     workers: Annotated[int, typer.Option(min=1)] = 4,
-):
+) -> None:
     """Verify full physical rows and declared feature/distribution samples."""
     require_allocation()
     from graphids.comparison.audit import audit_inputs
@@ -225,7 +226,7 @@ def replay(
     plan: Annotated[Path, typer.Option()],
     output: Annotated[Path, typer.Option()],
     device: Annotated[Device, typer.Option()],
-):
+) -> None:
     """Require exact saved float32 scores over original recording prefixes."""
     require_allocation()
     from graphids.comparison.audit import replay_prefixes
@@ -240,7 +241,7 @@ def audit_summary(
     inputs: Annotated[Path, typer.Option()],
     cpu_replay: Annotated[Path, typer.Option()],
     cuda_replay: Annotated[Path, typer.Option()],
-):
+) -> None:
     """Certify only a complete, matching set of audit receipts."""
     require_allocation()
     from graphids.comparison.audit import summarize_audit
